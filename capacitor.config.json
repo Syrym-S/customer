@@ -1,6 +1,6 @@
 {
    "appId": "kz.logistics.customer",
-   "appName": "360Logistics",
+   "appName": "360Logistics Customer",
    "webDir": "dist-app",
    "android": {
       "allowMixedContent": false
