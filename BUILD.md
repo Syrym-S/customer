@@ -23,3 +23,11 @@
 | `build:public` | `deploy` — публичный бандл в `dist/shared/` |
 | `build:capacitor` | `cap:sync` и `cap:sync:dev` |
 | `build:capacitor:staging` | `cap:sync:staging` |
+
+## iOS в Codemagic
+
+Workflow `ios-release` из `codemagic.yaml` собирает приложение с production API и сохраняет подписанный IPA в артефактах. Сборка запускается вручную.
+
+1. В Codemagic откройте **Team settings → Code signing identities**. Добавьте сертификат Apple Distribution и профиль App Store для `kz.logistics.customer`.
+2. Выберите ветку `mobile` и запустите workflow **360Logistics Customer iOS**.
+3. Скачайте IPA из артефактов. Перед повторной загрузкой в App Store Connect увеличьте `CURRENT_PROJECT_VERSION` в настройках проекта Xcode.

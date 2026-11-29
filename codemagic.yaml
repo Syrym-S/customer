@@ -1,0 +1,26 @@
+workflows:
+  ios-release:
+    name: 360Logistics Customer iOS
+    instance_type: mac_mini_m2
+    max_build_duration: 60
+    environment:
+      node: 24.12.0
+      xcode: latest
+      ios_signing:
+        distribution_type: app_store
+        bundle_identifier: kz.logistics.customer
+    scripts:
+      - name: Install npm dependencies
+        script: npm ci
+      - name: Build and sync Capacitor for iOS
+        script: |
+          set -e
+          npm run build:capacitor
+          npx --no-install cap sync ios
+      - name: Apply provisioning profiles
+        script: xcode-project use-profiles
+      - name: Build signed IPA
+        script: xcode-project build-ipa --project ios/App/App.xcodeproj --scheme App
+    artifacts:
+      - build/ios/ipa/*.ipa
+      - /tmp/xcodebuild_logs/*.log
