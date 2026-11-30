@@ -1,3 +1,7 @@
+html {
+    overflow-anchor: none;
+}
+
 body {
     min-width: 300px;
 }
