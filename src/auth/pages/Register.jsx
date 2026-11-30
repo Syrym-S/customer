@@ -412,7 +412,10 @@ export default function Register() {
     <AuthLayout>
       <NotRegisteredModal open={isNotRegisteredOpen} support={support} />
 
-      <AuthHeader languageSelect={<RegistrationLanguageSelect control={control} />}>
+      <AuthHeader
+        languageSelect={<RegistrationLanguageSelect control={control} />}
+        titleSx={{ fontSize: { xs: "1.5rem", md: "1.5rem" } }}
+      >
         {t("Регистрация")}
         {isLoading && <CircularProgress size={16} sx={{ pl: 2 }} />}
       </AuthHeader>

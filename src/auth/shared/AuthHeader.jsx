@@ -5,6 +5,7 @@ export default function AuthHeader({
   children,
   languageSelect = <LanguageSelect />,
   mb = 2,
+  titleSx,
 }) {
   return (
     <Box
@@ -19,6 +20,7 @@ export default function AuthHeader({
           overflowWrap: "anywhere",
           fontSize: { xs: "2rem", md: "1.5rem" },
           fontWeight: { xs: 600, md: 400 },
+          ...titleSx,
         }}
       >
         {children}
