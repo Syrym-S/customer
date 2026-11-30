@@ -45,4 +45,3 @@ android/app/src/main/assets/capacitor.plugins.json
 *.pfx
 *.pem
 *.p8
-GoogleService-Info.plist
