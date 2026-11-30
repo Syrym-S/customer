@@ -340,8 +340,8 @@ export function NotificationsColumn() {
                   sm: 24,
                },
                bottom: {
-                  xs: 12,
-                  sm: 24,
+                  xs: 'calc(12px + var(--safe-bottom))',
+                  sm: 'calc(24px + var(--safe-bottom))',
                },
                display: 'flex',
                flexDirection: 'column-reverse',

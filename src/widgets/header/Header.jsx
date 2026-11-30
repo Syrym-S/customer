@@ -338,6 +338,7 @@ export function Header() {
         sx={{
           position: "relative",
           p: 2,
+          pb: "calc(16px + var(--safe-bottom))",
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
@@ -477,6 +478,7 @@ export function Header() {
         borderBottom: "1px solid",
         borderColor: "divider",
         backgroundColor: "background.paper",
+        pt: "var(--safe-top)",
       }}
     >
       <Box
@@ -671,8 +673,8 @@ export function Header() {
               width: "20vw",
               minWidth: 220,
               boxSizing: "border-box",
-              top: 64,
-              height: "calc(100dvh - 64px)",
+              top: "calc(var(--safe-top) + 64px)",
+              height: "calc(100dvh - var(--safe-top) - 64px)",
               borderRight: "1px solid",
               borderColor: "divider",
               borderRadius: 0,
@@ -690,7 +692,7 @@ export function Header() {
           slotProps={{
             backdrop: {
               sx: {
-                top: 64,
+                top: "calc(var(--safe-top) + 64px)",
               },
             },
             paper: {
@@ -699,8 +701,8 @@ export function Header() {
                   xs: "100%",
                   sm: CUSTOMER_NAV_WIDTH,
                 },
-                top: 64,
-                height: "calc(100dvh - 64px)",
+                top: "calc(var(--safe-top) + 64px)",
+                height: "calc(100dvh - var(--safe-top) - 64px)",
                 borderRadius: 0,
               },
             },

@@ -7,7 +7,7 @@ import { LanguageSwitcher } from '../../../shared/ui/LanguageSwitcher';
 
 export function SharedLeadLayout() {
    return (
-      <Box sx={{ minHeight: '100vh' }}>
+      <Box sx={{ minHeight: '100dvh' }}>
          <Box
             component="header"
             sx={{

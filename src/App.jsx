@@ -73,7 +73,7 @@ function App() {
               display: "flex",
               alignItems: "center",
               justifyContent: "center",
-              minHeight: "100vh",
+              minHeight: "100dvh",
             }}
           >
             <CircularProgress />

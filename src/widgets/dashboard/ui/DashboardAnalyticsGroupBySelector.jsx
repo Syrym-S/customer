@@ -11,7 +11,7 @@ export function DashboardAnalyticsGroupBySelector({ value, options, onChange }) 
          size="small"
          value={value}
          onChange={(event) => onChange(event.target.value)}
-         sx={{ fontSize: 13, height: 32 }}
+         sx={{ fontSize: 13, height: 32, '& .MuiInputBase-input': { fontSize: 13 } }}
       >
          {options.map((option) => (
             <MenuItem key={option.value} value={option.value} sx={{ fontSize: 13 }}>

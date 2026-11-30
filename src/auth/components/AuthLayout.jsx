@@ -20,7 +20,10 @@ export default function AuthLayout({ children }) {
     <Box
       sx={{
         background: "#f3f4f6",
-        minHeight: "100vh",
+        minHeight: "100dvh",
+        pt: "var(--safe-top)",
+        pb: "var(--safe-bottom)",
+        boxSizing: "border-box",
         bgcolor: "#f3f4f6",
         display: "flex",
         alignItems: "center",

@@ -165,6 +165,13 @@ export function createAppTheme(direction = 'ltr') {
             },
          ],
       },
+      MuiInputBase: {
+         styleOverrides: {
+            input: {
+               fontSize: 16,
+            },
+         },
+      },
       MuiButton: {
          styleOverrides: {
             root: {

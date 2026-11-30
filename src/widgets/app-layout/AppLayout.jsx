@@ -54,7 +54,7 @@ export function AppLayout() {
           display: "flex",
           alignItems: "center",
           justifyContent: "center",
-          minHeight: "100vh",
+          minHeight: "100dvh",
         }}
       >
         <CircularProgress />
@@ -63,7 +63,7 @@ export function AppLayout() {
   }
 
   return (
-    <Box sx={{ minHeight: "100vh" }}>
+    <Box sx={{ minHeight: "100dvh" }}>
       <NotificationNavigationWatcher />
 
       <DocumentTitleManager />
