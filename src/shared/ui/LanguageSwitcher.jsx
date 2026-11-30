@@ -1,12 +1,23 @@
 import { useState } from "react";
 import { useTranslation } from "react-i18next";
 import PropTypes from "prop-types";
-import { Button, ListItemText, Menu, MenuItem, Tooltip } from "@mui/material";
+import {
+  Button,
+  List,
+  ListItemButton,
+  ListItemIcon,
+  ListItemText,
+  Menu,
+  MenuItem,
+  Tooltip,
+} from "@mui/material";
+import CheckRounded from "@mui/icons-material/CheckRounded";
+import ExpandMoreRounded from "@mui/icons-material/ExpandMoreRounded";
 
 import { DEFAULT_LANGUAGE } from "../i18n/language";
 import { useLanguagesStore } from "../model/languages.store";
 
-export function LanguageSwitcher({ sx }) {
+export function LanguageSwitcher({ variant = "compact", onSelected, sx }) {
   const { t, i18n } = useTranslation();
   const [anchorEl, setAnchorEl] = useState(null);
   const availableLanguages = useLanguagesStore((state) => state.availableLanguages);
@@ -25,14 +36,47 @@ export function LanguageSwitcher({ sx }) {
     setAnchorEl(null);
   }
 
-  function handleSelect(language) {
+  async function handleSelect(language) {
     handleClose();
 
     if (language === currentLanguage) {
+      onSelected?.(language, false);
       return;
     }
 
-    i18n.changeLanguage(language);
+    await i18n.changeLanguage(language);
+
+    onSelected?.(language, true);
+  }
+
+  if (variant === "list") {
+    return (
+      <List disablePadding sx={sx}>
+        {availableLanguages.map((language) => (
+          <ListItemButton
+            key={language}
+            selected={language === currentLanguage}
+            onClick={() => handleSelect(language)}
+            sx={{ borderRadius: 1 }}
+          >
+            <ListItemText
+              primary={t(`settings.languages.${language}`)}
+              slotProps={{
+                primary: {
+                  fontWeight: language === currentLanguage ? 600 : 400,
+                },
+              }}
+            />
+
+            {language === currentLanguage && (
+              <ListItemIcon sx={{ minWidth: 0 }}>
+                <CheckRounded color="primary" fontSize="small" />
+              </ListItemIcon>
+            )}
+          </ListItemButton>
+        ))}
+      </List>
+    );
   }
 
   return (
@@ -42,12 +86,22 @@ export function LanguageSwitcher({ sx }) {
           variant="outlined"
           onClick={handleOpen}
           aria-label={t("settings.language.switcherLabel")}
+          endIcon={
+            <ExpandMoreRounded
+              fontSize="small"
+              sx={{
+                transition: "transform 0.2s ease",
+                transform: anchorEl ? "rotate(180deg)" : "rotate(0deg)",
+              }}
+            />
+          }
           sx={{
             minWidth: 0,
             px: 1.25,
             color: "text.primary",
             borderColor: "divider",
             textTransform: "uppercase",
+            flexShrink: 0,
             ...sx,
           }}
         >
@@ -79,5 +133,7 @@ export function LanguageSwitcher({ sx }) {
 }
 
 LanguageSwitcher.propTypes = {
+  variant: PropTypes.oneOf(["compact", "list"]),
+  onSelected: PropTypes.func,
   sx: PropTypes.object,
 };

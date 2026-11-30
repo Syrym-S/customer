@@ -3,6 +3,10 @@
     --safe-bottom: var(--safe-area-inset-bottom, env(safe-area-inset-bottom, 0px));
 }
 
+html {
+    overflow-anchor: none;
+}
+
 body {
     min-width: 300px;
 }
