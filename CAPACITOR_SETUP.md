@@ -17,7 +17,7 @@ Capacitor 8 и восемь плагинов — все подхватывают
 | `@capacitor/browser` | внешние ссылки и подписание (`external-link.js`) |
 | `@capacitor/filesystem` + `@capacitor-community/file-opener` + `@capacitor/share` | сохранение и открытие файлов (`download-file.js`) |
 | `@capacitor/camera` | «Сделать фото» (`pick-files.js`) |
-| `@capacitor/push-notifications` | пуши (`services/firebase.js`, `usePushNavigation`) |
+| `@capacitor-firebase/messaging` | пуши (`services/firebase.js`, `usePushNavigation`) |
 | `@capacitor/preferences` | поставлен заранее под перенос хранилища сессии |
 
 Хелперы раньше читали плагины через `window.Capacitor.Plugins`, потому что

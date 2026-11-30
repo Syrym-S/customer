@@ -8,7 +8,7 @@ import {
 
 import { appBasename } from '../shared/api/api-client';
 import { getPlatform, isNative } from '../shared/config/platform';
-import { PushNotifications } from '@capacitor/push-notifications';
+import { FirebaseMessaging } from '@capacitor-firebase/messaging';
 
 import { addPluginListener } from '../shared/lib/capacitor-plugin';
 
@@ -31,10 +31,8 @@ const VAPID_KEY =
 const SERVICE_WORKER_SCOPE = appBasename === '/' ? '/' : `${appBasename}/`;
 const SERVICE_WORKER_URL = `${SERVICE_WORKER_SCOPE}firebase-messaging-sw.js`;
 
-const NATIVE_TOKEN_TIMEOUT_MS = 15000;
-
 // Без android/app/google-services.json FirebaseApp в приложении не поднимается,
-// и PushNotifications.register() роняет процесс нативным исключением. Флаг
+// и FirebaseMessaging.getToken() роняет процесс нативным исключением. Флаг
 // проставляет vite.config.capacitor.js на момент сборки.
 const isNativePushConfigured =
    import.meta.env.VITE_PUSH_CONFIGURED !== false;
@@ -55,9 +53,9 @@ async function createNotificationChannel() {
    }
 
    try {
-      await PushNotifications.createChannel(NOTIFICATION_CHANNEL);
-   } catch {
-      return;
+      await FirebaseMessaging.createChannel(NOTIFICATION_CHANNEL);
+   } catch (error) {
+      console.error('Push failed to create notification channel', error);
    }
 }
 
@@ -105,75 +103,62 @@ async function resolvePushPermissionRequest() {
    }
 
    try {
-      const result = await PushNotifications.requestPermissions();
+      const result = await FirebaseMessaging.requestPermissions();
 
       return normalizeNativePermission(result?.receive);
-   } catch {
+   } catch (error) {
+      console.error('Push failed to request permission', error);
+
       return 'denied';
    }
 }
 
 async function getNativeRawPermission() {
    try {
-      const result = await PushNotifications.checkPermissions();
+      const result = await FirebaseMessaging.checkPermissions();
 
       return result?.receive || 'denied';
-   } catch {
+   } catch (error) {
+      console.error('Push failed to check permission', error);
+
       return 'denied';
    }
 }
 
 async function getNativePermission() {
    try {
-      const result = await PushNotifications.checkPermissions();
+      const result = await FirebaseMessaging.checkPermissions();
 
       return normalizeNativePermission(result?.receive);
-   } catch {
+   } catch (error) {
+      console.error('Push failed to check permission', error);
+
       return 'denied';
    }
 }
 
-function registerNativeToken() {
-   return new Promise((resolve) => {
-      let removeRegistration = null;
-      let removeError = null;
-      let timeoutId = null;
-      let isSettled = false;
+export function subscribeNativeTokenRefresh(handler) {
+   if (!isNative) {
+      return () => {};
+   }
 
-      function settle(token) {
-         if (isSettled) {
-            return;
-         }
-
-         isSettled = true;
-
-         window.clearTimeout(timeoutId);
-         removeRegistration?.();
-         removeError?.();
-
-         resolve(token);
-      }
-
-      removeRegistration = addPluginListener(
-         PushNotifications,
-         'registration',
-         (event) => {
-            settle(event?.value || null);
-         },
-      );
-
-      removeError = addPluginListener(
-         PushNotifications,
-         'registrationError',
-         () => settle(null),
-      );
-
-      timeoutId = window.setTimeout(() => settle(null), NATIVE_TOKEN_TIMEOUT_MS);
-
-      createNotificationChannel()
-         .then(() => PushNotifications.register())
-         .catch(() => settle(null));
+   return addPluginListener(FirebaseMessaging, 'tokenReceived', (event) => {
+      handler(event?.token || null);
    });
+}
+
+async function registerNativeToken() {
+   await createNotificationChannel();
+
+   try {
+      const result = await FirebaseMessaging.getToken();
+
+      return result?.token || null;
+   } catch (error) {
+      console.error('Push failed to get token, waiting for tokenReceived', error);
+
+      return null;
+   }
 }
 
 export async function isWebPushSupported() {
@@ -254,9 +239,9 @@ export async function deleteWebPushToken() {
 
    if (isNative) {
       try {
-         await PushNotifications.unregister();
-      } catch {
-         return;
+         await FirebaseMessaging.deleteToken();
+      } catch (error) {
+         console.error('Push failed to delete token', error);
       }
 
       return;

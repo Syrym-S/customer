@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 
 import { LocalNotifications } from '@capacitor/local-notifications';
-import { PushNotifications } from '@capacitor/push-notifications';
+import { FirebaseMessaging } from '@capacitor-firebase/messaging';
 
 import i18n from '../../../shared/i18n';
 import { getPlatform, isNative } from '../../../shared/config/platform';
@@ -76,8 +76,8 @@ export function usePushNavigation() {
       }
 
       const removeAction = addPluginListener(
-         PushNotifications,
-         'pushNotificationActionPerformed',
+         FirebaseMessaging,
+         'notificationActionPerformed',
          (event) => {
             requestNotificationLinkNavigation(
                readPushLink(readPushData(event?.notification)),
@@ -86,14 +86,14 @@ export function usePushNavigation() {
       );
 
       const removeReceived = addPluginListener(
-         PushNotifications,
-         'pushNotificationReceived',
+         FirebaseMessaging,
+         'notificationReceived',
          (event) => {
             publishNotificationDomainEvent({
-               type: readPushData(event).type,
+               type: readPushData(event?.notification).type,
             });
 
-            showForegroundNotification(event);
+            showForegroundNotification(event?.notification);
          },
       );
 

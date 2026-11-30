@@ -16,11 +16,13 @@ import {
    refreshWebPushToken,
    requestPushPermission,
    requestWebPushToken,
+   subscribeNativeTokenRefresh,
 } from '../../../services/firebase';
 
 let initPromise = null;
 let registeredLanguage = null;
 let removeLanguageListener = null;
+let removeTokenListener = null;
 
 function detachLanguageListener() {
    if (!removeLanguageListener) {
@@ -29,6 +31,38 @@ function detachLanguageListener() {
 
    removeLanguageListener();
    removeLanguageListener = null;
+}
+
+function detachTokenListener() {
+   if (!removeTokenListener) {
+      return;
+   }
+
+   removeTokenListener();
+   removeTokenListener = null;
+}
+
+function attachTokenListener() {
+   if (removeTokenListener) {
+      return;
+   }
+
+   removeTokenListener = subscribeNativeTokenRefresh(async (token) => {
+      if (!token || token === usePushNotificationsStore.getState().token) {
+         return;
+      }
+
+      try {
+         await savePushTokenApi(token);
+
+         registeredLanguage = getCurrentLanguage();
+         attachLanguageListener();
+
+         usePushNotificationsStore.setState({ token });
+      } catch (error) {
+         console.error('Push token registration failed', error);
+      }
+   });
 }
 
 function attachLanguageListener() {
@@ -71,6 +105,8 @@ function readPushEnabled(profile) {
 }
 
 async function registerToken() {
+   attachTokenListener();
+
    const token = await refreshWebPushToken();
 
    if (!token) {
@@ -153,6 +189,8 @@ export const usePushNotificationsStore = create((set, get) => ({
       set({ isBusy: true });
 
       try {
+         attachTokenListener();
+
          const token = await requestWebPushToken();
 
          set({ permission: await getPushPermission() });
@@ -183,6 +221,7 @@ export const usePushNotificationsStore = create((set, get) => ({
          await updateCustomerProfile({ pushEnabled: false });
          await deleteWebPushToken();
 
+         detachTokenListener();
          detachLanguageListener();
          registeredLanguage = null;
          initPromise = null;
@@ -198,6 +237,7 @@ export const usePushNotificationsStore = create((set, get) => ({
    async unbindCurrentDevice() {
       const token = get().token || (await refreshWebPushToken());
 
+      detachTokenListener();
       detachLanguageListener();
       registeredLanguage = null;
       initPromise = null;
