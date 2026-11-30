@@ -290,6 +290,7 @@
          "manufacturer": "Вытворца",
          "name": "Назва",
          "number": "Нумар",
+         "orderNum": "№ замовы",
          "origin": "Адкуль",
          "packagingType": "Выгляд упакоўкі",
          "participants": "Удзельнікі",
@@ -603,6 +604,7 @@
          "start_driver": "Паездка пачата",
          "start_loading": "Пагрузка",
          "start_unloading": "Разгрузка",
+         "waiting_driver": "У чаканні вадзіцеля",
          "verification_loading": "Пагрузка пацверджана",
          "verification_unloading": "Разгрузка пацверджана"
       },
@@ -786,6 +788,7 @@
    },
    "header": {
       "closeMenu": "Закрыць меню",
+      "openMenu": "Адкрыць меню",
       "logout": {
          "action": "Выйсці",
          "confirm": "Вы ўпэўнены, што хочаце выйсці?",

@@ -4,6 +4,8 @@ export const DEFAULT_LANGUAGE = "ru";
 
 export const RTL_LANGUAGES = ["ar", "ur"];
 
+export const LANGUAGE_ALIASES = { by: "be", kz: "kk", ua: "uk" };
+
 export function getLanguageDirection(language) {
   return RTL_LANGUAGES.includes(language) ? "rtl" : "ltr";
 }
@@ -13,7 +15,8 @@ const STORAGE_KEY = "language";
 export function normalizeLanguage(value) {
   if (!value) return null;
 
-  const code = String(value).toLowerCase().replace("_", "-").split("-")[0];
+  const raw = String(value).toLowerCase().replace("_", "-").split("-")[0];
+  const code = LANGUAGE_ALIASES[raw] || raw;
 
   return SUPPORTED_LANGUAGES.includes(code) ? code : null;
 }

@@ -1,3 +1,4 @@
+import { normalizeLanguage } from "../../shared/i18n/language";
 import { api } from "./client";
 
 export async function getLanguages(role, signal) {
@@ -37,6 +38,8 @@ export async function getLanguages(role, signal) {
       .filter((language) =>
         language && language.is_active !== false && language.code && language.name,
       )
+      .map((language) => ({ ...language, code: normalizeLanguage(language.code) }))
+      .filter((language) => language.code)
       .map((language) => [language.code, language]),
   ).values()];
 }

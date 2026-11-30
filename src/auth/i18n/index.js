@@ -1,5 +1,7 @@
 import i18next from "i18next";
 
+import { normalizeLanguage } from "../../shared/i18n/language";
+
 import ru from "./locales/ru.json";
 import en from "./locales/en.json";
 import kz from "./locales/kz.json";
@@ -17,8 +19,7 @@ import tg from "./locales/tg.json";
 import ur from "./locales/ur.json";
 import be from "./locales/be.json";
 
-const savedLanguage = localStorage.getItem("language");
-const language = savedLanguage === "kz" ? "kk" : savedLanguage;
+const language = normalizeLanguage(localStorage.getItem("language"));
 
 const i18n = i18next.createInstance();
 
