@@ -31,6 +31,8 @@ import {
     openNotificationsRealtimeConnection,
 } from '../lib/notification-transport';
 import { publishNotificationDomainEvent } from '../../../shared/model/notification-domain-events';
+import { useCloseOnRouteChange } from '../../../shared/model/useCloseOnRouteChange';
+import { useChatStore } from '../../chat-widget/model/chat.store';
 import {
     notifyRealtimeNotification,
     REALTIME_NOTIFICATION_TOAST_OPEN_EVENT,
@@ -60,6 +62,8 @@ export function Notifications() {
 
     const notificationWsConnectionRef = useRef(null);
 
+    const isChatOpen = useChatStore((state) => state.isOpen);
+
     const isMenuOpen = Boolean(anchorEl);
 
     const unreadNotificationsCount =
@@ -79,6 +83,23 @@ export function Notifications() {
     function handleCloseNotificationsDrawer() {
         setIsNotificationsDrawerOpen(false);
     }
+
+    useCloseOnRouteChange(() => {
+        setAnchorEl(null);
+        setIsNotificationsDrawerOpen(false);
+        setIsDetailsOpen(false);
+        setSelectedNotification(null);
+        setDetailsError('');
+    });
+
+    useEffect(() => {
+        if (!isChatOpen) {
+            return;
+        }
+
+        setAnchorEl(null);
+        setIsNotificationsDrawerOpen(false);
+    }, [isChatOpen]);
 
     const loadNotifications = useCallback(
         async ({ withLoader = false } = {}) => {

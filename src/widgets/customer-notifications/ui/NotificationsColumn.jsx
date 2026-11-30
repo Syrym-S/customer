@@ -160,8 +160,13 @@ export function NotificationsColumn({
             anchor='right'
             open={open}
             onClose={onClose}
-            sx={{ zIndex: (theme) => theme.zIndex.drawer + 2 }}
+            sx={{ zIndex: 1050 }}
             slotProps={{
+                backdrop: {
+                    sx: {
+                        top: 'calc(var(--safe-top) + 64px)',
+                    },
+                },
                 paper: {
                     sx: {
                         width: {
@@ -169,6 +174,9 @@ export function NotificationsColumn({
                             sm: 460,
                         },
                         maxWidth: '100%',
+                        top: 'calc(var(--safe-top) + 64px)',
+                        height: 'calc(100dvh - var(--safe-top) - 64px)',
+                        borderRadius: 0,
                         bgcolor: 'background.default',
                     },
                 },
