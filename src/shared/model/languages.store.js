@@ -1,7 +1,7 @@
 import { create } from 'zustand';
 
 import { fetchLanguagesApi } from '../api/languages.api';
-import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES } from '../i18n/language';
+import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES, normalizeLanguage } from '../i18n/language';
 import i18n from '../i18n';
 
 export const useLanguagesStore = create((set, get) => ({
@@ -12,9 +12,13 @@ export const useLanguagesStore = create((set, get) => ({
       try {
          const results = await fetchLanguagesApi();
 
-         const codes = results
-            .map((item) => item.code)
-            .filter((code) => SUPPORTED_LANGUAGES.includes(code));
+         const codes = [
+            ...new Set(
+               results
+                  .map((item) => normalizeLanguage(item?.code))
+                  .filter(Boolean),
+            ),
+         ];
 
          const availableLanguages = codes.length ? codes : SUPPORTED_LANGUAGES;
 
