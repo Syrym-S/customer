@@ -196,8 +196,23 @@ export function createAppTheme(direction = 'ltr') {
       },
       MuiDialog: {
          styleOverrides: {
+            container: ({ ownerState }) => ({
+               boxSizing: 'border-box',
+               ...(ownerState?.fullScreen
+                  ? null
+                  : {
+                       paddingTop: 'var(--safe-top)',
+                       paddingBottom: 'var(--safe-bottom)',
+                    }),
+            }),
             paper: {
                borderRadius: RADIUS.lg,
+            },
+            paperFullScreen: {
+               boxSizing: 'border-box',
+               paddingTop: 'var(--safe-top)',
+               paddingBottom: 'var(--safe-bottom)',
+               '--dialog-safe-top': 'var(--safe-top)',
             },
          },
       },

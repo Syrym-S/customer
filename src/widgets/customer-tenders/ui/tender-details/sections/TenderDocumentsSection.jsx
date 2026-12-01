@@ -200,7 +200,7 @@ function TenderDocumentPreviewDialog({ document, onClose }) {
                sx: {
                   borderRadius: 3,
                   width: 'min(1180px, calc(100vw - 32px))',
-                  maxHeight: 'calc(100vh - 32px)',
+                  maxHeight: 'calc(100% - 32px)',
                },
             },
          }}

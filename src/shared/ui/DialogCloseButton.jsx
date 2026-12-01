@@ -33,7 +33,7 @@ export function DialogCloseButton({ onClick, disabled = false }) {
          size="small"
          sx={{
             position: 'absolute',
-            top: 22,
+            top: 'calc(22px + var(--dialog-safe-top, 0px))',
             right: 13,
             zIndex: 1,
             color: 'text.secondary',

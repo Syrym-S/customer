@@ -72,7 +72,7 @@ export function NotificationDetailsModal({
                     sx: {
                         m: 2,
                         width: 'calc(100% - 32px)',
-                        maxHeight: 'calc(100dvh - 32px)',
+                        maxHeight: 'calc(100% - 32px)',
                     },
                 },
             }}
