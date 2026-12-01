@@ -55,7 +55,7 @@ export function ForwardersPage() {
 
     const [selectedForwarder, setSelectedForwarder] = useState(null);
     const [isDetailsOpen, setIsDetailsOpen] = useState(false);
-    const [viewMode, setViewMode] = useState(FORWARDERS_VIEW_MODES.TABLE);
+    const [viewMode, setViewMode] = useState(FORWARDERS_VIEW_MODES.CARDS);
 
     const [isCreateOpen, setIsCreateOpen] = useState(false);
     const [isCreating, setIsCreating] = useState(false);

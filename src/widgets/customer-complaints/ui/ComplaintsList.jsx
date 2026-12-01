@@ -29,7 +29,7 @@ export function ComplaintsList() {
    const { complaints, isLoading, error, setOpenComplaint } =
       useComplaintsContext();
 
-   const [viewMode, setViewMode] = useState(COMPLAINTS_VIEW_MODES.TABLE);
+   const [viewMode, setViewMode] = useState(COMPLAINTS_VIEW_MODES.CARDS);
 
    function handleViewModeChange(_, nextViewMode) {
       if (!nextViewMode) {

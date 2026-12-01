@@ -42,7 +42,7 @@ export function TendersList() {
       setSearch,
    } = useTendersContext();
 
-   const [viewMode, setViewMode] = useState(TENDERS_VIEW_MODES.TABLE);
+   const [viewMode, setViewMode] = useState(TENDERS_VIEW_MODES.CARDS);
 
    const pagesCount = Math.max(1, Math.ceil(count / perPage));
 

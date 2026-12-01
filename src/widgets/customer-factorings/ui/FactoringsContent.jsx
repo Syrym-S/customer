@@ -55,7 +55,7 @@ export function FactoringsContent() {
         cancelFactoring,
     } = useFactoringsContext();
 
-    const [viewMode, setViewMode] = useState(FACTORINGS_VIEW_MODES.TABLE);
+    const [viewMode, setViewMode] = useState(FACTORINGS_VIEW_MODES.CARDS);
 
     function handleViewModeChange(_, nextViewMode) {
         if (!nextViewMode) {

@@ -70,7 +70,7 @@ export function LeadsList() {
       error,
    } = useLeadsContext();
 
-   const [viewMode, setViewMode] = useState(LEADS_VIEW_MODES.TABLE);
+   const [viewMode, setViewMode] = useState(LEADS_VIEW_MODES.CARDS);
    const [selectedStatusValue, setSelectedStatusValue] = useState(
       ALL_STATUSES_VALUE,
    );
