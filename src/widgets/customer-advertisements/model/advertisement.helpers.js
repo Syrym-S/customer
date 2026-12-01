@@ -131,6 +131,18 @@ export function getAdvertisementGracePeriodLabel(value) {
    return i18n.t('common.units.days', { count: days });
 }
 
+export function getAdvertisementTnvedLabel(cargo) {
+   const code = String(cargo?.tnved?.code ?? '').trim();
+
+   if (!code) {
+      return '';
+   }
+
+   const name = String(cargo?.tnved?.name ?? '').trim();
+
+   return name ? `${code} — ${name}` : code;
+}
+
 export function getAdvertisementRouteLabel(lead) {
    const from = lead?.fromLocation || i18n.t('common.empty.notSpecifiedN');
    const to = lead?.toLocation || i18n.t('common.empty.notSpecifiedN');
