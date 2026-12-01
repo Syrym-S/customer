@@ -30,6 +30,8 @@
 	<string>Камера нужна, чтобы сделать фото для профиля или приложить снимок к обращению.</string>
 	<key>NSPhotoLibraryUsageDescription</key>
 	<string>Доступ к медиатеке нужен, чтобы выбрать фото для профиля или приложить снимок к обращению.</string>
+	<key>NSPhotoLibraryAddUsageDescription</key>
+	<string>Доступ нужен, чтобы сохранять сделанные в приложении фотографии в галерею.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
