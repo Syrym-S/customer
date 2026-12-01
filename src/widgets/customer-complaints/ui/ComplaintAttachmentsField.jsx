@@ -220,42 +220,47 @@ export function ComplaintAttachmentsField({ attachments, onChange }) {
    return (
       <Stack spacing={1.25}>
          <Box>
-            <Button
-               variant="outlined"
-               size="small"
-               component="label"
-               startIcon={<AttachFileOutlined />}
-               disabled={attachments.length >= COMPLAINT_ATTACHMENT_MAX_COUNT}
+            <Stack
+               direction="row"
+               spacing={1}
+               useFlexGap
+               sx={{ flexWrap: 'wrap' }}
             >
-               {t("complaints.attachments.attach")}
-               <input
-                  ref={inputRef}
-                  type="file"
-                  multiple
-                  hidden
-                  accept="image/*,video/*,application/pdf,.docx"
-                  onChange={handleFilesSelected}
-               />
-            </Button>
-
-            {isCameraAvailable() && (
                <Button
                   variant="outlined"
                   size="small"
-                  sx={{ ml: 1 }}
-                  startIcon={<PhotoCameraOutlined />}
-                  onClick={handleTakePhoto}
-                  disabled={
-                     attachments.length >= COMPLAINT_ATTACHMENT_MAX_COUNT
-                  }
+                  component="label"
+                  startIcon={<AttachFileOutlined />}
+                  disabled={attachments.length >= COMPLAINT_ATTACHMENT_MAX_COUNT}
                >
-                  {t("common.actions.takePhoto")}
+                  {t("complaints.attachments.attach")}
+                  <input
+                     ref={inputRef}
+                     type="file"
+                     multiple
+                     hidden
+                     accept="image/*,video/*,application/pdf,.docx"
+                     onChange={handleFilesSelected}
+                  />
                </Button>
-            )}
+
+               {isCameraAvailable() && (
+                  <Button
+                     variant="outlined"
+                     size="small"
+                     startIcon={<PhotoCameraOutlined />}
+                     onClick={handleTakePhoto}
+                     disabled={
+                        attachments.length >= COMPLAINT_ATTACHMENT_MAX_COUNT
+                     }
+                  >
+                     {t("common.actions.takePhoto")}
+                  </Button>
+               )}
+            </Stack>
 
             <Typography
-               component="span"
-               sx={{ ml: 1.5, fontSize: 12 }}
+               sx={{ mt: 1, fontSize: 12 }}
                color="text.secondary"
             >
                {t('complaints.attachments.limits', {
