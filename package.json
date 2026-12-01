@@ -12,7 +12,9 @@
       "build:capacitor:staging": "vite build --mode staging --config vite.config.capacitor.js",
       "cap:sync": "npm run build:capacitor && npx cap sync android",
       "cap:sync:dev": "npm run build:capacitor --buildtarget=dev && npx cap sync android",
-      "cap:sync:staging": "npm run build:capacitor:staging --buildtarget=dev && npx cap sync android"
+      "cap:sync:staging": "npm run build:capacitor:staging --buildtarget=dev && npx cap sync android",
+      "cap:sync:ios": "npm run build:capacitor && npx cap sync ios",
+      "cap:sync:ios:staging": "npm run build:capacitor:staging --buildtarget=dev && npx cap sync ios"
    },
    "dependencies": {
       "@aparajita/capacitor-secure-storage": "^8.0.1",
