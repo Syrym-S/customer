@@ -17,7 +17,6 @@ export default defineConfig(({ mode }) => {
 
    const isHardened = mode !== 'staging';
 
-   const isPushConfigured = existsSync('android/app/google-services.json');
 
    return {
       plugins: [
@@ -29,7 +28,12 @@ export default defineConfig(({ mode }) => {
       publicDir: false,
       define: {
          'import.meta.env.VITE_API_MODE': JSON.stringify('api'),
-         'import.meta.env.VITE_PUSH_CONFIGURED': JSON.stringify(isPushConfigured),
+         'import.meta.env.VITE_ANDROID_PUSH_CONFIGURED': JSON.stringify(
+            existsSync('android/app/google-services.json'),
+         ),
+         'import.meta.env.VITE_IOS_PUSH_CONFIGURED': JSON.stringify(
+            existsSync('ios/App/App/GoogleService-Info.plist'),
+         ),
          'import.meta.env.VITE_API_BASE_URL': JSON.stringify(
             API_BASE_URLS[buildTarget],
          ),

@@ -31,11 +31,11 @@ const VAPID_KEY =
 const SERVICE_WORKER_SCOPE = appBasename === '/' ? '/' : `${appBasename}/`;
 const SERVICE_WORKER_URL = `${SERVICE_WORKER_SCOPE}firebase-messaging-sw.js`;
 
-// Без android/app/google-services.json FirebaseApp в приложении не поднимается,
-// и FirebaseMessaging.getToken() роняет процесс нативным исключением. Флаг
-// проставляет vite.config.capacitor.js на момент сборки.
-const isNativePushConfigured =
-   import.meta.env.VITE_PUSH_CONFIGURED !== false;
+// Vite проверяет Firebase-конфигурацию каждой платформы при сборке.
+const nativePushConfigured = {
+   android: import.meta.env.VITE_ANDROID_PUSH_CONFIGURED !== false,
+   ios: import.meta.env.VITE_IOS_PUSH_CONFIGURED !== false,
+};
 
 export const PUSH_CHANNEL_ID = 'customer-notifications';
 
@@ -163,13 +163,14 @@ async function registerNativeToken() {
 
 export async function isWebPushSupported() {
    if (isNative) {
-      if (!isNativePushConfigured) {
-         console.warn(
-            'Push disabled: android/app/google-services.json was missing at build time',
-         );
+      const platform = getPlatform();
+      const isConfigured = nativePushConfigured[platform] === true;
+
+      if (!isConfigured) {
+         console.warn(`Push disabled: Firebase configuration missing for ${platform} at build time`);
       }
 
-      return isNativePushConfigured;
+      return isConfigured;
    }
 
    return (
