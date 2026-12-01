@@ -1,9 +1,23 @@
+import { isValidElement } from 'react';
 import { Box, Typography } from '@mui/material';
 import { useTranslation } from "react-i18next";
 import PropTypes from 'prop-types';
 
+function toRenderableValue(value) {
+   if (typeof value === 'string' || typeof value === 'number') {
+      return value;
+   }
+
+   if (isValidElement(value)) {
+      return value;
+   }
+
+   return '';
+}
+
 export function InfoBadge({ label, value, accent = false }) {
    const { t } = useTranslation();
+   const displayValue = toRenderableValue(value);
 
    return (
       <Box
@@ -36,7 +50,7 @@ export function InfoBadge({ label, value, accent = false }) {
                fontWeight: accent ? 600 : 500,
             }}
          >
-            {value || t("common.empty.notSpecifiedN")}
+            {displayValue || t("common.empty.notSpecifiedN")}
          </Typography>
       </Box>
    );

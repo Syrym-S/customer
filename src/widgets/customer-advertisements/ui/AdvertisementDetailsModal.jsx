@@ -47,6 +47,7 @@ import {
    getAdvertisementGracePeriodLabel,
    getAdvertisementPriceLabel,
    getAdvertisementStatusLabel,
+   getAdvertisementTnvedLabel,
    getAdvertisementVatLabel,
    getAdvertisementVolumeLabel,
    getAdvertisementWeightLabel,
@@ -357,6 +358,7 @@ export function AdvertisementDetailsModal({ advertisement, open, onClose }) {
       cargo?.cargoPrice,
       lead.currency,
    );
+   const tnvedLabel = getAdvertisementTnvedLabel(cargo);
 
    const hasCargoSection = Boolean(
       cargoName ||
@@ -365,7 +367,7 @@ export function AdvertisementDetailsModal({ advertisement, open, onClose }) {
          volumeLabel ||
          cargoPriceLabel ||
          cargo?.type ||
-         cargo?.tnved ||
+         tnvedLabel ||
          cargo?.description,
    );
 
@@ -688,10 +690,10 @@ export function AdvertisementDetailsModal({ advertisement, open, onClose }) {
                                  />
                               )}
 
-                              {cargo?.tnved && (
+                              {tnvedLabel && (
                                  <InfoBadge
                                     label={t('common.fields.tnvedCode')}
-                                    value={cargo.tnved}
+                                    value={tnvedLabel}
                                  />
                               )}
                            </Box>

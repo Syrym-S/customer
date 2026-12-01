@@ -91,6 +91,16 @@ function getFirstCargo(apiLead) {
    return apiLead?.cargo || null;
 }
 
+function normalizeTnvedFromApi(cargo) {
+   const code = String(cargo?.tnved?.code ?? cargo?.tnved_code ?? '').trim();
+
+   if (!code) {
+      return null;
+   }
+
+   return { code, name: String(cargo?.tnved?.name ?? '').trim() };
+}
+
 function mapCargoDetailsFromApi(cargo) {
    if (!cargo) {
       return null;
@@ -106,7 +116,7 @@ function mapCargoDetailsFromApi(cargo) {
       lengthCm: toPositiveNumberOrNull(cargo.length_cm),
       cargoPrice: toPositiveNumberOrNull(cargo.cargo_price),
       volume: toPositiveNumberOrNull(cargo.volume),
-      tnved: cargo.tnved || '',
+      tnved: normalizeTnvedFromApi(cargo),
    };
 }
 

@@ -1,8 +1,21 @@
+import { isValidElement } from 'react';
 import { Box, Typography } from '@mui/material';
 
+function toRenderableValue(value) {
+    if (typeof value === 'string' || typeof value === 'number') {
+        return value;
+    }
+
+    if (isValidElement(value)) {
+        return value;
+    }
+
+    return '';
+}
+
 export function InfoBadge({ label, value, accent, fullWidth }) {
-    const displayValue =
-        value === null || value === undefined || value === '' ? '—' : value;
+    const renderableValue = toRenderableValue(value);
+    const displayValue = renderableValue === '' ? '—' : renderableValue;
 
     return (
         <Box
