@@ -2,10 +2,7 @@ import { Box, Button, DialogActions } from '@mui/material';
 import { useTranslation } from "react-i18next";
 import PropTypes from 'prop-types';
 
-// Ниже 430px четыре кнопки в одну строку уже не влезают: подпись
-// «Сохранить как черновик» ломается переносом и тянет по высоте весь ряд.
-// Там кнопка показывает короткую подпись, а кегль и отступы поджимаются.
-const NARROW_ACTIONS_QUERY = '@media (max-width: 429.95px)';
+const NARROW_ACTIONS_QUERY = '@media (max-width: 499.95px)';
 
 const actionButtonSx = {
    fontSize: {
