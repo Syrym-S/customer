@@ -12,6 +12,7 @@ import { ChatDetailView } from "./ChatDetailView";
 import { isNative } from "../../../shared/config/platform";
 import { useBackHandler } from "../../../shared/model/useBackHandler";
 import { useCloseOnRouteChange } from "../../../shared/model/useCloseOnRouteChange";
+import { BOTTOM_NAV_HEIGHT } from "../../../shared/config/constants";
 
 const UNREAD_CHATS_POLL_INTERVAL_MS = 60 * 1000;
 
@@ -120,7 +121,10 @@ export function ChatWidget() {
             sx={{
               position: "fixed",
               right: 16,
-              bottom: "calc(16px + var(--safe-bottom))",
+              bottom: {
+                xs: `calc(16px + ${BOTTOM_NAV_HEIGHT}px + var(--safe-bottom))`,
+                sm: "calc(16px + var(--safe-bottom))",
+              },
               zIndex: 1300,
             }}
           >
@@ -168,7 +172,10 @@ export function ChatWidget() {
       sx={{
         position: "fixed",
         right: { xs: 16, sm: 24 },
-        bottom: { xs: 16, sm: 24 },
+        bottom: {
+          xs: `calc(16px + ${BOTTOM_NAV_HEIGHT}px + var(--safe-bottom))`,
+          sm: 24,
+        },
         zIndex: (theme) => theme.zIndex.modal - 1,
         display: "flex",
         flexDirection: "column",

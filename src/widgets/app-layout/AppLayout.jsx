@@ -2,6 +2,7 @@ import { useEffect } from "react";
 import { Box, CircularProgress } from "@mui/material";
 import { Outlet } from "react-router-dom";
 import { Header } from "../header/Header";
+import { BottomNav } from "../app-nav/ui/BottomNav";
 import { AppBreadcrumbs } from "../../router/AppBreadcrumbs";
 import { DocumentTitleManager } from "../../router/DocumentTitleManager";
 import { ChatWidget } from "../chat-widget/ui/ChatWidget";
@@ -12,6 +13,7 @@ import { useSessionGuard } from "../../shared/model/useSessionGuard";
 import { useAndroidBackButton } from "../../shared/model/useAndroidBackButton";
 import { useFeatureFlagsStore } from "../../shared/model/feature-flags.store";
 import { loadSupportContacts } from "../../shared/model/support-contacts.store";
+import { BOTTOM_NAV_HEIGHT } from "../../shared/config/constants";
 
 export function AppLayout() {
   const isAuthorized = useSessionGuard();
@@ -77,6 +79,10 @@ export function AppLayout() {
             xs: 0,
             sm: "max(20vw, 220px)",
           },
+          pb: {
+            xs: `calc(${BOTTOM_NAV_HEIGHT}px + var(--safe-bottom))`,
+            sm: 0,
+          },
         }}
       >
         <AppBreadcrumbs />
@@ -85,6 +91,8 @@ export function AppLayout() {
       </Box>
 
       <ChatWidget />
+
+      <BottomNav />
     </Box>
   );
 }

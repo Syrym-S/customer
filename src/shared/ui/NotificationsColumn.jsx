@@ -13,6 +13,7 @@ import {
    useNotificationsStore,
 } from '../model/notifications.store';
 import { EMAIL_VERIFICATION_MODAL_OPEN_EVENT } from '../../widgets/customer-verification/model/email-verification.helpers';
+import { BOTTOM_NAV_HEIGHT } from '../config/constants';
 
 const NOTIFICATION_TITLE_KEYS = {
    error: 'common.severity.error',
@@ -340,7 +341,7 @@ export function NotificationsColumn() {
                   sm: 24,
                },
                bottom: {
-                  xs: 'calc(12px + var(--safe-bottom))',
+                  xs: `calc(12px + ${BOTTOM_NAV_HEIGHT}px + var(--safe-bottom))`,
                   sm: 'calc(24px + var(--safe-bottom))',
                },
                display: 'flex',

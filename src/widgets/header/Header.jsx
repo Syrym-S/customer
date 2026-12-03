@@ -9,7 +9,6 @@ import {
   DialogContentText,
   DialogTitle,
   Drawer,
-  IconButton,
   List,
   ListItemButton,
   ListItemText,
@@ -19,8 +18,6 @@ import {
   Typography,
 } from "@mui/material";
 import logoSrc from "../../assets/logo.png";
-import CloseIcon from "@mui/icons-material/Close";
-import MenuIcon from "@mui/icons-material/Menu";
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { useLocation, useNavigate } from "react-router-dom";
@@ -33,40 +30,18 @@ import { PROFILE_PHOTO_UPDATED_EVENT } from "../customer-profile/model/profile-p
 import { fetchCustomerProfile } from "../../features/profile-edit/profile.api";
 import { isStaging } from "../../shared/api/api-client";
 import { isNative } from "../../shared/config/platform";
-import { useBackHandler } from "../../shared/model/useBackHandler";
-import { CUSTOMER_NAV_WIDTH } from "../../shared/config/constants";
-import { useFeatureFlagsStore } from "../../shared/model/feature-flags.store";
-import DashboardOutlined from "@mui/icons-material/DashboardOutlined";
-import PersonAddAltOutlined from "@mui/icons-material/PersonAddAltOutlined";
-import GavelOutlined from "@mui/icons-material/GavelOutlined";
-import AccountBalanceOutlined from "@mui/icons-material/AccountBalanceOutlined";
-import SwapHorizOutlined from "@mui/icons-material/SwapHorizOutlined";
-import InventoryOutlined from "@mui/icons-material/InventoryOutlined";
-import FactoryOutlined from "@mui/icons-material/FactoryOutlined";
-import ReportProblemOutlined from "@mui/icons-material/ReportProblemOutlined";
-import CampaignOutlined from "@mui/icons-material/CampaignOutlined";
-import SettingsOutlined from "@mui/icons-material/SettingsOutlined";
+import { useAppNavItems } from "../app-nav/model/useAppNavItems";
 import { SupportContacts } from "../../shared/ui/SupportContacts";
 import { LanguageSwitcher } from "../../shared/ui/LanguageSwitcher";
 import { useChatStore } from "../chat-widget/model/chat.store";
 import { AppDialog } from "../../shared/ui/AppDialog";
 
-const BURGER_EASING = "cubic-bezier(0.32, 0.72, 0, 1)";
-
 export function Header() {
   const { t } = useTranslation();
   const openSupportChat = useChatStore((state) => state.openSupportChat);
 
-  const isFactoringEnabled = useFeatureFlagsStore((state) => state.factoring);
-  const isManufacturersEnabled = useFeatureFlagsStore(
-    (state) => state.manufacturer,
-  );
-  const isTenderEnabled = useFeatureFlagsStore((state) => state.tender);
-  const isAdvertisementsEnabled = useFeatureFlagsStore(
-    (state) => state.advertisement_customer,
-  );
+  const menuItems = useAppNavItems();
 
-  const [isBurgerOpen, setIsBurgerOpen] = useState(false);
   const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
   const [profileAnchorEl, setProfileAnchorEl] = useState(null);
   const [isLogoutLoading, setIsLogoutLoading] = useState(false);
@@ -76,29 +51,16 @@ export function Header() {
   const navigate = useNavigate();
 
   const isProfileMenuOpen = Boolean(profileAnchorEl);
-  const isDashboardPage = location.pathname === "/customer/dashboard";
-  const isLeadsPage = location.pathname === "/customer";
-  const isTenderPage = location.pathname === "/customer/tenders";
-  const isFactoringsPage = location.pathname === "/customer/factorings";
-  const isForwardersPage = location.pathname === "/customer/forwarders";
-  const isManufacturersPage = location.pathname === "/customer/manufacturers";
-  const isTnvedPage = location.pathname === "/customer/tnved";
-  const isAdvertisementsPage =
-    location.pathname === "/customer/advertisements";
-  const isComplaintsPage = location.pathname === "/customer/complaints";
-  const isSettingsPage = location.pathname === "/customer/settings";
   const userEmail = window?.APP_DATA?.user_email || t("header.user");
   const userEmailLabel = getCompactEmail(userEmail);
   const [profilePhoto, setProfilePhoto] = useState("");
 
   function handleNavigate(path) {
     if (location.pathname === path) {
-      handleCloseBurger();
       return;
     }
 
     navigate(path);
-    handleCloseBurger();
   }
 
   function handleNavigateProfile() {
@@ -121,14 +83,6 @@ export function Header() {
   function handleCloseProfileMenu() {
     blurActiveElement();
     setProfileAnchorEl(null);
-  }
-
-  function handleToggleBurger(event) {
-    event.currentTarget.blur();
-
-    requestAnimationFrame(() => {
-      setIsBurgerOpen((isOpen) => !isOpen);
-    });
   }
 
   function handleOpenLogoutModal() {
@@ -154,13 +108,6 @@ export function Header() {
     blurActiveElement();
     setLogoutError(null);
     setIsLogoutModalOpen(false);
-  }
-
-  useBackHandler(isBurgerOpen ? () => setIsBurgerOpen(false) : null);
-
-  function handleCloseBurger() {
-    blurActiveElement();
-    setIsBurgerOpen(false);
   }
 
   async function handleConfirmLogout() {
@@ -240,99 +187,7 @@ export function Header() {
     };
   }, []);
 
-  function renderDrawerContent({ showCloseButton = false } = {}) {
-    const menuItems = [
-      {
-        label: t("nav.dashboard"),
-        path: "/customer/dashboard",
-        selected: isDashboardPage,
-        icon: <DashboardOutlined />,
-        tooltip: t("nav.tooltips.dashboard"),
-      },
-      {
-        label: t("nav.leads"),
-        path: "/customer",
-        selected: isLeadsPage,
-        icon: <PersonAddAltOutlined />,
-        tooltip: t("nav.tooltips.leads"),
-      },
-      ...(isTenderEnabled
-        ? [
-            {
-              label: t("nav.tenders"),
-              path: "/customer/tenders",
-              selected: isTenderPage,
-              icon: <GavelOutlined />,
-              tooltip: t("nav.tooltips.tenders"),
-            },
-          ]
-        : []),
-      // Разделы, выключенные флагом в window.APP_DATA.features, не попадают
-      // в меню вовсе — пункт не просто недоступен, его не видно. Роут при
-      // этом остаётся и редиректит на дашборд (см. router.jsx).
-      ...(isFactoringEnabled
-        ? [
-            {
-              label: t("nav.factoring"),
-              path: "/customer/factorings",
-              selected: isFactoringsPage,
-              icon: <AccountBalanceOutlined />,
-              tooltip: t("nav.tooltips.factorings"),
-            },
-          ]
-        : []),
-      {
-        label: t("nav.forwarders"),
-        path: "/customer/forwarders",
-        selected: isForwardersPage,
-        icon: <SwapHorizOutlined />,
-        tooltip: t("nav.tooltips.forwarders"),
-      },
-      ...(isManufacturersEnabled
-        ? [
-            {
-              label: t("nav.manufacturers"),
-              path: "/customer/manufacturers",
-              selected: isManufacturersPage,
-              icon: <FactoryOutlined />,
-              tooltip: t("nav.tooltips.manufacturers"),
-            },
-          ]
-        : []),
-      {
-        label: t("nav.tnved"),
-        path: "/customer/tnved",
-        selected: isTnvedPage,
-        icon: <InventoryOutlined />,
-        tooltip: t("nav.tooltips.tnved"),
-      },
-      ...(isAdvertisementsEnabled
-        ? [
-            {
-              label: t("nav.advertisements"),
-              path: "/customer/advertisements",
-              selected: isAdvertisementsPage,
-              icon: <CampaignOutlined />,
-              tooltip: t("nav.tooltips.advertisements"),
-            },
-          ]
-        : []),
-      {
-        label: t("nav.complaints"),
-        path: "/customer/complaints",
-        selected: isComplaintsPage,
-        icon: <ReportProblemOutlined />,
-        tooltip: t("nav.tooltips.complaints"),
-      },
-      {
-        label: t("nav.settings"),
-        path: "/customer/settings",
-        selected: isSettingsPage,
-        icon: <SettingsOutlined />,
-        tooltip: t("nav.tooltips.settings"),
-      },
-    ];
-
+  function renderDrawerContent() {
     return (
       <Box
         sx={{
@@ -347,28 +202,12 @@ export function Header() {
           overflowY: "auto",
         }}
       >
-        {showCloseButton && (
-          <Box
-            sx={{
-              position: "absolute",
-              right: 1,
-              top: 1,
-              mb: 2,
-            }}
-          >
-            <IconButton onClick={handleCloseBurger} aria-label={t("header.closeMenu")}>
-              <CloseIcon />
-            </IconButton>
-          </Box>
-        )}
-
         <List
           sx={{
             display: "flex",
             flexDirection: "column",
             gap: 0.5,
             p: 0,
-            mt: showCloseButton ? 5 : 0,
             flexShrink: 0,
           }}
         >
@@ -382,14 +221,7 @@ export function Header() {
             >
               <ListItemButton
                 selected={item.selected}
-                onClick={() => {
-                  if (item.selected) {
-                    handleCloseBurger();
-                    return;
-                  }
-
-                  handleNavigate(item.path);
-                }}
+                onClick={() => handleNavigate(item.path)}
                 sx={(theme) => ({
                   display: "flex",
                   alignItems: "center",
@@ -456,12 +288,7 @@ export function Header() {
               py: 1,
             }}
           >
-            <SupportContacts
-              onOpenChat={() => {
-                handleCloseBurger();
-                openSupportChat();
-              }}
-            />
+            <SupportContacts onOpenChat={openSupportChat} />
           </Box>
         </Box>
       </Box>
@@ -496,54 +323,6 @@ export function Header() {
           boxSizing: "border-box",
         }}
       >
-        <IconButton
-          onClick={handleToggleBurger}
-          aria-label={isBurgerOpen ? t("header.closeMenu") : t("header.openMenu")}
-          sx={{
-            display: {
-              xs: "inline-flex",
-              sm: "none",
-            },
-          }}
-        >
-          <Box
-            sx={{
-              position: "relative",
-              width: 24,
-              height: 24,
-
-              "& .MuiSvgIcon-root": {
-                position: "absolute",
-                inset: 0,
-                transition: `opacity 200ms ${BURGER_EASING}, transform 320ms ${BURGER_EASING}`,
-              },
-
-              "@media (prefers-reduced-motion: reduce)": {
-                "& .MuiSvgIcon-root": {
-                  transition: "none",
-                },
-              },
-            }}
-          >
-            <MenuIcon
-              sx={{
-                opacity: isBurgerOpen ? 0 : 1,
-                transform: isBurgerOpen
-                  ? "rotate(-90deg) scale(0.6)"
-                  : "rotate(0deg) scale(1)",
-              }}
-            />
-            <CloseIcon
-              sx={{
-                opacity: isBurgerOpen ? 1 : 0,
-                transform: isBurgerOpen
-                  ? "rotate(0deg) scale(1)"
-                  : "rotate(90deg) scale(0.6)",
-              }}
-            />
-          </Box>
-        </IconButton>
-
         <Box
           component="img"
           src={logoSrc}
@@ -660,64 +439,29 @@ export function Header() {
         </Box>
       </Box>
 
-      <>
-        <Drawer
-          variant="permanent"
-          open
-          sx={{
-            display: {
-              xs: "none",
-              sm: "block",
-            },
-            "& .MuiDrawer-paper": {
-              width: "20vw",
-              minWidth: 220,
-              boxSizing: "border-box",
-              top: "calc(var(--safe-top) + 64px)",
-              height: "calc(100dvh - var(--safe-top) - 64px)",
-              borderRight: "1px solid",
-              borderColor: "divider",
-              borderRadius: 0,
-            },
-          }}
-        >
-          {renderDrawerContent({ showCloseButton: false })}
-        </Drawer>
+      <Drawer
+        variant="permanent"
+        open
+        sx={{
+          display: {
+            xs: "none",
+            sm: "block",
+          },
+          "& .MuiDrawer-paper": {
+            width: "20vw",
+            minWidth: 220,
+            boxSizing: "border-box",
+            top: "calc(var(--safe-top) + 64px)",
+            height: "calc(100dvh - var(--safe-top) - 64px)",
+            borderRight: "1px solid",
+            borderColor: "divider",
+            borderRadius: 0,
+          },
+        }}
+      >
+        {renderDrawerContent()}
+      </Drawer>
 
-        <Drawer
-          variant="temporary"
-          open={isBurgerOpen}
-          onClose={handleCloseBurger}
-          disableEnforceFocus
-          slotProps={{
-            backdrop: {
-              sx: {
-                top: "calc(var(--safe-top) + 64px)",
-              },
-            },
-            paper: {
-              sx: {
-                width: {
-                  xs: "100%",
-                  sm: CUSTOMER_NAV_WIDTH,
-                },
-                top: "calc(var(--safe-top) + 64px)",
-                height: "calc(100dvh - var(--safe-top) - 64px)",
-                borderRadius: 0,
-              },
-            },
-          }}
-          sx={{
-            display: {
-              xs: "block",
-              sm: "none",
-            },
-            zIndex: 1050,
-          }}
-        >
-          {renderDrawerContent({ showCloseButton: false })}
-        </Drawer>
-      </>
       <Menu
         anchorEl={profileAnchorEl}
         open={isProfileMenuOpen}
