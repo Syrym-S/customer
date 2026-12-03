@@ -12,9 +12,17 @@ const caches = {
   rtl: createCache({ key: "auth-rtl", stylisPlugins: [prefixer, rtlPlugin] }),
 };
 
+const components = {
+  MuiInputBase: {
+    styleOverrides: {
+      input: { fontSize: 16 },
+    },
+  },
+};
+
 const themes = {
-  ltr: createTheme({ direction: "ltr" }),
-  rtl: createTheme({ direction: "rtl" }),
+  ltr: createTheme({ direction: "ltr", components }),
+  rtl: createTheme({ direction: "rtl", components }),
 };
 
 export default function AuthDirectionProvider({ children }) {
