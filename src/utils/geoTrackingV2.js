@@ -1,15 +1,7 @@
-import Echo from 'laravel-echo';
-import Pusher from 'pusher-js';
-
 import { fetchLeadGeoWsToken, normalizeGeoPoints } from './geologic';
+import { createReverbEcho } from '../shared/lib/realtime/create-reverb-echo';
 import { getSessionGeoWsConfig } from '../shared/model/session.store';
 import { decodeRoutePolyline } from '../widgets/customer-leads/lib/route-polyline.helpers';
-
-window.Pusher = Pusher;
-
-const REVERB_WSS_PORT = 443;
-const REVERB_FORCE_TLS = true;
-const REVERB_ENABLED_TRANSPORTS = ['ws', 'wss'];
 
 // Injected per environment by the backend, like window.APP_DATA, but only
 // after this bundle loads — so read it on use, not at module level.
@@ -18,7 +10,7 @@ function getGeoWsConfig() {
 
    return {
       appKey: config.key || config.reverb_key || null,
-      wsHost: config.ws || config.reverb_host || 'geo.v2.360logistics.kz',
+      wsHost: config.reverb_host || config.ws || 'geo.v2.360logistics.kz',
    };
 }
 
@@ -71,15 +63,11 @@ function subscribeGeoTrackingChannel({ token, routeData, onCoordinate, onError }
       return null;
    }
 
-   const echo = new Echo({
-      broadcaster: 'reverb',
+   const echo = createReverbEcho({
       key: appKey,
       wsHost,
-      wssPort: REVERB_WSS_PORT,
-      forceTLS: REVERB_FORCE_TLS,
-      enabledTransports: REVERB_ENABLED_TRANSPORTS,
       authEndpoint: auth_endpoint,
-      auth: { headers: { Authorization: `Bearer ${token}` } },
+      token,
    });
 
    echo.connector?.pusher?.connection?.bind?.('error', (wsError) => {
