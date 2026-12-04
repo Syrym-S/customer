@@ -15,7 +15,7 @@ import { useLeadDetailsGeoTracking } from './hooks/useLeadDetailsGeoTracking';
 import { useLeadDetailsDocuments } from './hooks/useLeadDetailsDocuments';
 import { AppDialog } from '../../../../shared/ui/AppDialog';
 
-export function LeadDetailsReadOnlyModal({ lead, onClose }) {
+export function LeadDetailsReadOnlyModal({ open, lead, onClose }) {
    const map = useCustomerMap();
 
    const { leadDetails, isLeadDetailsLoading, leadDetailsError } =
@@ -39,7 +39,7 @@ export function LeadDetailsReadOnlyModal({ lead, onClose }) {
       handleDeleteDocument,
    } = useLeadDetailsDocuments(currentLead?.id);
 
-   if (!lead || !currentLead) {
+   if (!currentLead) {
       return null;
    }
 
@@ -54,7 +54,7 @@ export function LeadDetailsReadOnlyModal({ lead, onClose }) {
 
    return (
       <AppDialog
-         open={Boolean(lead)}
+         open={open}
          onClose={onClose}
          fullWidth
          maxWidth="md"
@@ -115,6 +115,7 @@ export function LeadDetailsReadOnlyModal({ lead, onClose }) {
 }
 
 LeadDetailsReadOnlyModal.propTypes = {
+   open: PropTypes.bool,
    lead: PropTypes.object,
    onClose: PropTypes.func.isRequired,
 };

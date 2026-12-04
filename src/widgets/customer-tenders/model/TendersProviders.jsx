@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { TendersContext } from "./TendersContext";
 import PropTypes from "prop-types";
@@ -36,6 +36,15 @@ export function TendersProvider({
 
   const [tenders, setTenders] = useState([]);
   const [openTender, setOpenTender] = useState(null);
+
+  const activeTenderIdRef = useRef(null);
+
+  const isTenderDetailsActive = useCallback(
+    (tenderId) =>
+      activeTenderIdRef.current !== null &&
+      String(activeTenderIdRef.current) === String(tenderId),
+    [],
+  );
 
   const [page, setPage] = useState(1);
   const [perPage, setPerPage] = useState(initialPerPage);
@@ -129,11 +138,13 @@ export function TendersProvider({
       const response = await loadTenderDetailsWithFiles(tenderId);
       const mappedTender = mapTenderFromApi(response);
 
-      setOpenTender(mappedTender);
+      if (isTenderDetailsActive(tenderId)) {
+        setOpenTender(mappedTender);
+      }
 
       return mappedTender;
     },
-    [loadTenderDetailsWithFiles],
+    [loadTenderDetailsWithFiles, isTenderDetailsActive],
   );
 
   const createTender = useCallback(async (payload) => {
@@ -170,6 +181,8 @@ export function TendersProvider({
         return;
       }
 
+      activeTenderIdRef.current = tender.id;
+
       try {
         setOpenTender(tender);
         setIsDetailsLoading(true);
@@ -178,23 +191,36 @@ export function TendersProvider({
         const response = await loadTenderDetailsWithFiles(tender.id);
         const mappedTender = mapTenderFromApi(response);
 
+        if (!isTenderDetailsActive(tender.id)) {
+          return;
+        }
+
         setOpenTender(mappedTender);
       } catch (error) {
+        if (!isTenderDetailsActive(tender.id)) {
+          return;
+        }
+
         setDetailsError(
           error.response?.data?.message ||
             error.message ||
             t("tenders.details.loadFailed"),
         );
       } finally {
-        setIsDetailsLoading(false);
+        if (isTenderDetailsActive(tender.id)) {
+          setIsDetailsLoading(false);
+        }
       }
     },
-    [loadTenderDetailsWithFiles, t],
+    [loadTenderDetailsWithFiles, isTenderDetailsActive, t],
   );
 
   const closeTenderDetails = useCallback(async () => {
+    activeTenderIdRef.current = null;
+
     setOpenTender(null);
     setDetailsError("");
+    setIsDetailsLoading(false);
   }, []);
 
   const cancelTender = useCallback(
@@ -204,10 +230,13 @@ export function TendersProvider({
       const response = await fetchCustomerTenderById(tenderId);
       const mappedTender = mapTenderFromApi(response);
 
-      setOpenTender(mappedTender);
+      if (isTenderDetailsActive(tenderId)) {
+        setOpenTender(mappedTender);
+      }
+
       await loadTenders();
     },
-    [loadTenders],
+    [loadTenders, isTenderDetailsActive],
   );
 
   const startTender = useCallback(

@@ -12,6 +12,10 @@ import {
   HEADER_HEIGHT,
 } from "../../../shared/config/constants";
 import {
+  PANEL_TRANSITION_DURATION,
+  PANEL_TRANSITION_EASING,
+} from "../../../shared/config/transitions";
+import {
   BOTTOM_NAV_VISIBLE_COUNT,
   useAppNavItems,
 } from "../model/useAppNavItems";
@@ -164,7 +168,20 @@ export function BottomNav() {
         </Box>
       </Box>
 
-      <Slide in={isMoreOpen} direction="up" mountOnEnter unmountOnExit>
+      <Slide
+        in={isMoreOpen}
+        direction="up"
+        mountOnEnter
+        unmountOnExit
+        timeout={{
+          enter: PANEL_TRANSITION_DURATION.enter,
+          exit: PANEL_TRANSITION_DURATION.exit,
+        }}
+        easing={{
+          enter: PANEL_TRANSITION_EASING.enter,
+          exit: PANEL_TRANSITION_EASING.exit,
+        }}
+      >
         <Box
           role="menu"
           aria-label={t("nav.more")}

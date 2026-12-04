@@ -1,6 +1,7 @@
 import PropTypes from 'prop-types';
 import { Dialog } from '@mui/material';
 import { useBackHandler } from '../model/useBackHandler';
+import { DialogExitFreeze } from './DialogExitFreeze';
 
 // Единая обёртка над MUI Dialog с правилом закрытия модальных окон:
 //
@@ -64,7 +65,9 @@ export function AppDialog({ onClose, slotProps, children, ...rest }) {
             },
          }}
       >
-         {children}
+         <DialogExitFreeze isOpen={Boolean(rest.open)}>
+            {children}
+         </DialogExitFreeze>
       </Dialog>
    );
 }

@@ -9,6 +9,7 @@ import { ForwarderLeadsColumn } from './forwarder-details/ForwarderLeadsColumn';
 import { getForwarderId } from '../model/forwarders.helpers';
 import { useForwarderDetails } from '../model/useForwarderDetails';
 import { AppDialog } from '../../../shared/ui/AppDialog';
+import { useRetainedWhileClosing } from '../../../shared/model/useRetainedWhileClosing';
 
 export function ForwarderDetailsModal({ open, forwarder: listForwarder, onClose }) {
     const {
@@ -27,6 +28,8 @@ export function ForwarderDetailsModal({ open, forwarder: listForwarder, onClose 
     });
 
     const [openLead, setOpenLead] = useState(null);
+
+    const retainedLead = useRetainedWhileClosing(openLead);
 
     useEffect(() => {
         if (!open) {
@@ -184,9 +187,10 @@ export function ForwarderDetailsModal({ open, forwarder: listForwarder, onClose 
                 </DialogContent>
             </AppDialog>
 
-            {openLead && (
+            {retainedLead && (
                 <LeadDetailsReadOnlyModal
-                    lead={openLead}
+                    open={Boolean(openLead)}
+                    lead={retainedLead}
                     onClose={() => setOpenLead(null)}
                 />
             )}

@@ -97,6 +97,7 @@ ManufacturerDataTable.propTypes = {
 };
 
 export function ManufacturerDetailsModal({
+   open,
    manufacturer,
    leads,
    isSubmitting = false,
@@ -141,7 +142,7 @@ export function ManufacturerDetailsModal({
 
    return (
       <AppDialog
-         open
+         open={open}
          onClose={isSubmitting ? undefined : onClose}
          fullWidth
          maxWidth="md"
@@ -240,21 +241,20 @@ export function ManufacturerDetailsModal({
             </Button>
          </DialogActions>
 
-         {isAttachLeadsOpen && (
-            <AttachLeadsModal
-               open
-               manufacturerName={getManufacturerName(manufacturer)}
-               leads={freeLeads}
-               isSubmitting={isSubmitting}
-               onClose={() => setIsAttachLeadsOpen(false)}
-               onSubmit={handleAttach}
-            />
-         )}
+         <AttachLeadsModal
+            open={isAttachLeadsOpen}
+            manufacturerName={getManufacturerName(manufacturer)}
+            leads={freeLeads}
+            isSubmitting={isSubmitting}
+            onClose={() => setIsAttachLeadsOpen(false)}
+            onSubmit={handleAttach}
+         />
       </AppDialog>
    );
 }
 
 ManufacturerDetailsModal.propTypes = {
+   open: PropTypes.bool,
    manufacturer: PropTypes.object.isRequired,
    leads: PropTypes.array.isRequired,
    isSubmitting: PropTypes.bool,

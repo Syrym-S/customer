@@ -39,6 +39,7 @@ import {
 import { useManufacturerLinkActions } from '../model/useManufacturerLinkActions';
 import { ManufacturerLeadsTable } from './ManufacturerLeadsTable';
 import { ManufacturerLeadDetailsModal } from './ManufacturerLeadDetailsModal';
+import { useRetainedWhileClosing } from '../../../shared/model/useRetainedWhileClosing';
 import { AttachManufacturerModal } from './AttachManufacturerModal';
 
 const ALL_STATUSES_VALUE = 'all';
@@ -112,6 +113,7 @@ export function ManufacturerLeadsTab({
    );
 
    const openLead = leads.find((lead) => lead.id === openLeadId) ?? null;
+   const retainedLead = useRetainedWhileClosing(openLead);
 
    const attachTargetLead =
       attachTargetIds.length === 1
@@ -305,9 +307,10 @@ export function ManufacturerLeadsTab({
             </Typography>
          )}
 
-         {openLead && (
+         {retainedLead && (
             <ManufacturerLeadDetailsModal
-               lead={openLead}
+               open={Boolean(openLead)}
+               lead={retainedLead}
                isSubmitting={isSubmitting}
                onClose={() => setOpenLeadId(null)}
                onAttach={(lead) => handleOpenAttachModal([lead.id])}

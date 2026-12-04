@@ -40,6 +40,7 @@ import { useManufacturerLinkActions } from '../model/useManufacturerLinkActions'
 import { useManufacturerRequests } from '../model/useManufacturerRequests';
 import { ManufacturersTable } from './ManufacturersTable';
 import { ManufacturerDetailsModal } from './ManufacturerDetailsModal';
+import { useRetainedWhileClosing } from '../../../shared/model/useRetainedWhileClosing';
 import { AddManufacturerModal } from './AddManufacturerModal';
 
 export function ManufacturerLinksTab({
@@ -126,6 +127,8 @@ export function ManufacturerLinksTab({
       manufacturers.find(
          (manufacturer) => getManufacturerId(manufacturer) === selectedId,
       ) ?? null;
+
+   const retainedManufacturer = useRetainedWhileClosing(selectedManufacturer);
 
    async function handleRemoveManufacturer(manufacturer) {
       const manufacturerId = getManufacturerId(manufacturer);
@@ -279,9 +282,10 @@ export function ManufacturerLinksTab({
             isLoading={isLoading || isRequestsLoading}
          />
 
-         {selectedManufacturer && (
+         {retainedManufacturer && (
             <ManufacturerDetailsModal
-               manufacturer={selectedManufacturer}
+               open={Boolean(selectedManufacturer)}
+               manufacturer={retainedManufacturer}
                leads={leads}
                isSubmitting={isSubmitting}
                onClose={() => setSelectedId(null)}

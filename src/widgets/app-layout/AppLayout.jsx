@@ -4,6 +4,7 @@ import { Outlet } from "react-router-dom";
 import { Header } from "../header/Header";
 import { BottomNav } from "../app-nav/ui/BottomNav";
 import { AppBreadcrumbs } from "../../router/AppBreadcrumbs";
+import { PageTransition } from "../../router/PageTransition";
 import { DocumentTitleManager } from "../../router/DocumentTitleManager";
 import { ChatWidget } from "../chat-widget/ui/ChatWidget";
 import { usePushNavigation } from "../customer-notifications/model/usePushNavigation";
@@ -87,7 +88,9 @@ export function AppLayout() {
       >
         <AppBreadcrumbs />
 
-        <Outlet />
+        <PageTransition>
+          <Outlet />
+        </PageTransition>
       </Box>
 
       <ChatWidget />

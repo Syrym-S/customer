@@ -19,13 +19,18 @@ import { ComplaintTargetSection } from './complaints-details/sections/ComplaintT
 import { ComplaintResponseSection } from './complaints-details/sections/ComplaintResponseSection';
 import { ComplaintFilesSection } from './complaints-details/sections/ComplaintFilesSection';
 import { AppDialog } from '../../../shared/ui/AppDialog';
+import { useRetainedWhileClosing } from '../../../shared/model/useRetainedWhileClosing';
 
 export function ComplaintDetailsModal() {
    const { t } = useTranslation();
 
    const navigate = useNavigate();
    const { complaintId } = useParams();
-   const { openComplaint, setOpenComplaint } = useComplaintsContext();
+   const { openComplaint: liveComplaint, setOpenComplaint } =
+      useComplaintsContext();
+
+   const isDialogOpen = Boolean(liveComplaint);
+   const openComplaint = useRetainedWhileClosing(liveComplaint);
 
    function handleClose() {
       setOpenComplaint(null);
@@ -41,7 +46,7 @@ export function ComplaintDetailsModal() {
 
    return (
       <AppDialog
-         open={Boolean(openComplaint)}
+         open={isDialogOpen}
          onClose={handleClose}
          fullWidth
          maxWidth="md"

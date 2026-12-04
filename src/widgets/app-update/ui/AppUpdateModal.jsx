@@ -11,6 +11,7 @@ import {
 
 import { useAppVersionCheck } from '../model/useAppVersionCheck';
 import { openStoreLink } from '../model/open-store-link';
+import { useRetainedWhileClosing } from '../../../shared/model/useRetainedWhileClosing';
 
 export function AppUpdateModal() {
    const { t } = useTranslation();
@@ -18,30 +19,37 @@ export function AppUpdateModal() {
    const { updateInfo } = useAppVersionCheck();
    const [isDismissed, setIsDismissed] = useState(false);
 
-   if (!updateInfo || isDismissed) {
+   const isDialogOpen = Boolean(updateInfo) && !isDismissed;
+   const currentUpdateInfo = useRetainedWhileClosing(
+      isDialogOpen ? updateInfo : null,
+   );
+
+   if (!currentUpdateInfo) {
       return null;
    }
 
-   const isForced = updateInfo.isForced;
+   const isForced = currentUpdateInfo.isForced;
 
    async function handleUpdate() {
-      await openStoreLink(updateInfo.updateUrl);
+      await openStoreLink(currentUpdateInfo.updateUrl);
    }
 
    return (
       <Dialog
-         open
+         open={isDialogOpen}
          onClose={isForced ? undefined : () => setIsDismissed(true)}
          disableEscapeKeyDown={isForced}
       >
          <DialogTitle>
-            {updateInfo.shortDescription || t('appUpdate.title')}
+            {currentUpdateInfo.shortDescription || t('appUpdate.title')}
          </DialogTitle>
 
          <DialogContent>
             <DialogContentText sx={{ whiteSpace: 'pre-line' }}>
-               {updateInfo.description ||
-                  t('appUpdate.available', { version: updateInfo.latestVersion })}
+               {currentUpdateInfo.description ||
+                  t('appUpdate.available', {
+                     version: currentUpdateInfo.latestVersion,
+                  })}
                {isForced && t('appUpdate.mandatory')}
             </DialogContentText>
          </DialogContent>

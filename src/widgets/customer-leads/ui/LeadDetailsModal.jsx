@@ -26,6 +26,7 @@ import { useLeadDetailsGeoTracking } from './lead-details/hooks/useLeadDetailsGe
 import { useLeadDetailsMutations } from './lead-details/hooks/useLeadDetailsMutations';
 import { DialogCloseButton } from '../../../shared/ui/DialogCloseButton';
 import { AppDialog } from '../../../shared/ui/AppDialog';
+import { useRetainedWhileClosing } from '../../../shared/model/useRetainedWhileClosing';
 
 export function LeadDetailsModal() {
    const { t } = useTranslation();
@@ -45,7 +46,10 @@ export function LeadDetailsModal() {
       resetLeadDetails,
    } = useLeadDetailsData(openLead);
 
-   const currentLead = leadDetails ?? openLead;
+   const liveLead = leadDetails ?? openLead;
+
+   const isDialogOpen = Boolean(openLead) && Boolean(liveLead);
+   const currentLead = useRetainedWhileClosing(liveLead);
 
    const { route, routePoints, isRouteLoading, resetRoute } =
       useLeadDetailsRoute(leadDetails);
@@ -127,13 +131,13 @@ export function LeadDetailsModal() {
       }
    }
 
-   if (!openLead || !currentLead) {
+   if (!currentLead) {
       return null;
    }
 
    return (
       <AppDialog
-         open={Boolean(openLead)}
+         open={isDialogOpen}
          onClose={handleClose}
          fullWidth
          maxWidth="md"

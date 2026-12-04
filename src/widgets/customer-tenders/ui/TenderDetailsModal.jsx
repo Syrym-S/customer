@@ -30,6 +30,7 @@ import { TenderDetailsActions } from './tender-details/TenderDetailsActions';
 import { useNavigate, useParams } from 'react-router-dom';
 import { DialogCloseButton } from '../../../shared/ui/DialogCloseButton';
 import { AppDialog } from '../../../shared/ui/AppDialog';
+import { useRetainedWhileClosing } from '../../../shared/model/useRetainedWhileClosing';
 
 function getTenderRouteKey(lead) {
     if (!lead?.id) {
@@ -52,7 +53,7 @@ export function TenderDetailsModal() {
 
     const map = useCustomerMap();
     const {
-        openTender,
+        openTender: liveTender,
         closeTenderDetails,
         isDetailsLoading,
         detailsError,
@@ -63,6 +64,9 @@ export function TenderDetailsModal() {
         updateTender,
         addParticipantsToTender,
     } = useTendersContext();
+
+    const isDialogOpen = Boolean(liveTender);
+    const openTender = useRetainedWhileClosing(liveTender);
 
     const [isEditing, setIsEditing] = useState(false);
     const [isSavingEdit, setIsSavingEdit] = useState(false);
@@ -382,7 +386,7 @@ export function TenderDetailsModal() {
 
     return (
         <AppDialog
-            open={Boolean(openTender)}
+            open={isDialogOpen}
             onClose={handleClose}
             fullWidth
             maxWidth="md"

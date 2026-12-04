@@ -111,25 +111,6 @@ export function TenderDetailsHeader({ tender }) {
                   </Typography>
                )}
             </Stack>
-         </Box>
-
-         <Stack
-            direction='row'
-            spacing={1}
-            useFlexGap
-            sx={{
-               flexWrap: 'wrap',
-               justifyContent: {
-                  xs: 'flex-start',
-                  sm: 'flex-end',
-               },
-            }}
-         >
-            {shouldShowTimeLeft && (
-               <TimeLeftBadge
-                  value={getTimeLeft(tender.endDateTime, tender.status)}
-               />
-            )}
 
             <StatusDot
                label={getTenderStatusLabel(tender.status) || tender.status}
@@ -137,8 +118,28 @@ export function TenderDetailsHeader({ tender }) {
                   (tenderStatusStyles[tender.status] ||
                      tenderStatusStyles.new).color
                }
+               sx={{ mt: 1 }}
             />
-         </Stack>
+         </Box>
+
+         {shouldShowTimeLeft && (
+            <Stack
+               direction='row'
+               spacing={1}
+               useFlexGap
+               sx={{
+                  flexWrap: 'wrap',
+                  justifyContent: {
+                     xs: 'flex-start',
+                     sm: 'flex-end',
+                  },
+               }}
+            >
+               <TimeLeftBadge
+                  value={getTimeLeft(tender.endDateTime, tender.status)}
+               />
+            </Stack>
+         )}
       </Box>
    );
 }

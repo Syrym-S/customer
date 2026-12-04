@@ -33,6 +33,7 @@ import {
 import { AppDialog } from '../../../shared/ui/AppDialog';
 
 export function ManufacturerLeadDetailsModal({
+   open,
    lead,
    isSubmitting = false,
    onClose,
@@ -62,7 +63,7 @@ export function ManufacturerLeadDetailsModal({
       handleDeleteDocument,
    } = useLeadDetailsDocuments(currentLead?.id);
 
-   if (!lead || !currentLead) {
+   if (!currentLead) {
       return null;
    }
 
@@ -77,7 +78,7 @@ export function ManufacturerLeadDetailsModal({
 
    return (
       <AppDialog
-         open={Boolean(lead)}
+         open={open}
          onClose={onClose}
          fullWidth
          maxWidth="md"
@@ -211,6 +212,7 @@ export function ManufacturerLeadDetailsModal({
 }
 
 ManufacturerLeadDetailsModal.propTypes = {
+   open: PropTypes.bool,
    lead: PropTypes.object,
    isSubmitting: PropTypes.bool,
    onClose: PropTypes.func.isRequired,

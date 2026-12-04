@@ -6,6 +6,8 @@ import { createTheme, ThemeProvider } from "@mui/material/styles";
 import rtlPlugin from "@mui/stylis-plugin-rtl";
 import { prefixer } from "stylis";
 import i18n from "./index";
+import { SlideUpTransition } from "../../shared/ui/SlideUpTransition";
+import { MODAL_TRANSITION_DURATION } from "../../shared/config/transitions";
 
 const caches = {
   ltr: createCache({ key: "auth-ltr" }),
@@ -16,6 +18,14 @@ const components = {
   MuiInputBase: {
     styleOverrides: {
       input: { fontSize: 16 },
+    },
+  },
+  MuiDialog: {
+    defaultProps: {
+      slots: {
+        transition: SlideUpTransition,
+      },
+      transitionDuration: MODAL_TRANSITION_DURATION,
     },
   },
 };

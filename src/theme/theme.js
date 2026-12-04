@@ -1,5 +1,8 @@
 import { alpha, createTheme } from '@mui/material';
 
+import { SlideUpTransition } from '../shared/ui/SlideUpTransition';
+import { MODAL_TRANSITION_DURATION } from '../shared/config/transitions';
+
 // Three-step radius scale, applied with intent rather than one blanket value:
 // sm = small inline tiles (InfoBadge-style elements), md = buttons/inputs/small
 // containers, lg = cards/dialogs/major containers. Status/id chips keep the
@@ -195,6 +198,12 @@ export function createAppTheme(direction = 'ltr') {
          },
       },
       MuiDialog: {
+         defaultProps: {
+            slots: {
+               transition: SlideUpTransition,
+            },
+            transitionDuration: MODAL_TRANSITION_DURATION,
+         },
          styleOverrides: {
             container: ({ ownerState }) => ({
                boxSizing: 'border-box',

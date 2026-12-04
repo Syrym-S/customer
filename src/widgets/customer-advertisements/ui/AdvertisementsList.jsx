@@ -16,6 +16,7 @@ import { LeadsPagination } from '../../customer-leads/ui/LeadsPagination';
 import { useAdvertisementsContext } from '../model/useAdvertisementsContext';
 import { AdvertisementCard } from './AdvertisementCard';
 import { AdvertisementDetailsModal } from './AdvertisementDetailsModal';
+import { useRetainedWhileClosing } from '../../../shared/model/useRetainedWhileClosing';
 import { AdvertisementsTable } from './AdvertisementsTable';
 import { CreateAdvertisementButton } from './CreateAdvertisementButton';
 
@@ -32,6 +33,8 @@ export function AdvertisementsList() {
 
    const [viewMode, setViewMode] = useState(ADVERTISEMENTS_VIEW_MODES.CARDS);
    const [openedAdvertisement, setOpenedAdvertisement] = useState(null);
+
+   const retainedAdvertisement = useRetainedWhileClosing(openedAdvertisement);
 
    function handleViewModeChange(_, nextViewMode) {
       if (!nextViewMode) {
@@ -154,7 +157,7 @@ export function AdvertisementsList() {
          </Stack>
 
          <AdvertisementDetailsModal
-            advertisement={openedAdvertisement}
+            advertisement={retainedAdvertisement}
             open={Boolean(openedAdvertisement)}
             onClose={handleCloseAdvertisement}
          />
