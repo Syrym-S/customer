@@ -8,6 +8,7 @@ import { useLeadsContext } from '../model/useLeadsContext';
 import {
    getDisplayLeadStatusLabel,
    getDisplayLeadStatusStyles,
+   getLeadForwarderLabel,
    isDraftLead,
 } from '../model/lead.helpers';
 import {
@@ -29,8 +30,8 @@ function getLocationLabel(location) {
    return location.address || location.name || location.title || i18n.t("common.empty.invalidData");
 }
 
-function getForwarderLabel(forwarder) {
-   return forwarder?.fullName || forwarder?.companyName || '-';
+function getForwarderLabel(lead) {
+   return getLeadForwarderLabel(lead, '-');
 }
 
 function getLocationSortValue(location) {
@@ -142,9 +143,9 @@ export function LeadsTable({ leads, isLoading = false }) {
          flex: 1,
          minWidth: 180,
          valueGetter: (_, row) =>
-            toSortString(getForwarderLabel(row?.forwarder), '-', t("common.empty.notSpecifiedM")),
+            toSortString(getForwarderLabel(row), '-', t("common.empty.notSpecifiedM")),
          renderCell: ({ row }) => {
-            return <Box>{getForwarderLabel(row.forwarder)}</Box>;
+            return <Box>{getForwarderLabel(row)}</Box>;
          },
       },
       {
