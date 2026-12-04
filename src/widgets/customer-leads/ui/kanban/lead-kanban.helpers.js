@@ -5,6 +5,7 @@ import {
 import i18n from '../../../../shared/i18n';
 import { formatAmount } from '../../../../shared/helpers/currency-format.helpers';
 import { getDriverVehicleNumber } from '../../../../shared/helpers/vehicle-number.helpers';
+import { getLeadForwarderLabel } from '../../model/lead.helpers';
 
 export function getLeadStatus(lead) {
    return lead?.status || UNKNOWN_LEAD_STATUS;
@@ -45,26 +46,7 @@ export function getLocationLabel(location) {
 }
 
 export function getLeadForwarderName(lead) {
-   const forwarder = lead?.forwarder;
-
-   if (!forwarder) {
-      return i18n.t("leads.forwarder.notAssigned");
-   }
-
-   if (typeof forwarder === 'string') {
-      return forwarder;
-   }
-
-   return (
-      forwarder.companyName ||
-      forwarder.company_name ||
-      forwarder.fullName ||
-      forwarder.full_name ||
-      forwarder.fio ||
-      forwarder.name ||
-      forwarder.title ||
-      i18n.t("leads.forwarder.notAssigned")
-   );
+   return getLeadForwarderLabel(lead, i18n.t("leads.forwarder.notAssigned"));
 }
 
 export function getLeadRouteLabel(lead) {

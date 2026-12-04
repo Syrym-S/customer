@@ -11,6 +11,7 @@ import {
    formatLeadDate,
    getDisplayLeadStatusLabel,
    getDisplayLeadStatusStyles,
+   getLeadForwarderLabel,
    getLeadStatusLabel,
    getLeadStatusStyles,
    isDraftLead,
@@ -102,8 +103,7 @@ export function LeadCard({ lead }) {
       return value !== null && value !== undefined && value !== '';
    }
 
-   const forwarderLabel =
-      lead.forwarder?.fullName || lead.forwarder?.companyName || t("common.empty.notSpecifiedM");
+   const forwarderLabel = getLeadForwarderLabel(lead, t("common.empty.notSpecifiedM"));
 
    const fromFullLabel = normalizeLocationValue(lead.from_location);
    const toFullLabel = normalizeLocationValue(lead.to_location);

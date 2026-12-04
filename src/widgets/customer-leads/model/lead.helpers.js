@@ -284,6 +284,38 @@ export function isDraftPublishable(lead) {
    return hasFromLocation && hasToLocation && hasCargo;
 }
 
+export function getLeadForwarderLabel(
+   lead,
+   fallback = i18n.t('common.empty.notSpecifiedM'),
+) {
+   const forwarder = lead?.forwarder;
+
+   if (!forwarder) {
+      return fallback;
+   }
+
+   if (typeof forwarder === 'string') {
+      return forwarder.trim() || fallback;
+   }
+
+   const companyName =
+      forwarder.companyName ||
+      forwarder.company_name ||
+      forwarder.company?.name ||
+      forwarder.name ||
+      forwarder.title ||
+      '';
+
+   if (String(companyName).trim()) {
+      return String(companyName).trim();
+   }
+
+   const personName =
+      forwarder.fullName || forwarder.full_name || forwarder.fio || '';
+
+   return String(personName).trim() || fallback;
+}
+
 export function formatLeadDate(value) {
    if (!value) {
       return i18n.t("common.empty.notSpecifiedN");
