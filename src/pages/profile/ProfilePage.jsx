@@ -1,5 +1,6 @@
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
+import { useNavigate } from "react-router-dom";
 import { FormSkeleton } from '../../shared/ui/skeletons/FormSkeleton';
 
 import {
@@ -41,6 +42,10 @@ import {
 import { notifySuccess } from "../../shared/model/notifications.store";
 import { useContractStore } from "../../shared/model/contract.store";
 import { isStaging } from "../../shared/api/api-client";
+import { isNative } from "../../shared/config/platform";
+import { useSessionStore } from "../../shared/model/session.store";
+import { useFeatureFlagsStore } from "../../shared/model/feature-flags.store";
+import { clearRouteHistory } from "../../features/create-lead/model/route-history.storage";
 import {
   getAvatarFromUploadResponse,
   notifyProfilePhotoUpdated,
@@ -56,6 +61,7 @@ import { AppDialog } from "../../shared/ui/AppDialog";
 
 export function ProfilePage() {
   const { t } = useTranslation();
+  const navigate = useNavigate();
 
   const [form, setForm] = useState(initialProfileForm);
   const [errors, setErrors] = useState({});
@@ -402,6 +408,17 @@ export function ProfilePage() {
       setDeletePasswordError("");
 
       await deleteCustomerAccount(deletePassword);
+
+      clearRouteHistory();
+
+      if (isNative) {
+        useSessionStore.getState().clearSession();
+        useFeatureFlagsStore.getState().reset();
+        setIsDeleteConfirmOpen(false);
+        navigate("/auth/login", { replace: true });
+
+        return;
+      }
 
       window.location.replace(
         isStaging ? "/staging/auth/login" : "/auth/login",
