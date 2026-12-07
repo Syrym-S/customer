@@ -3,14 +3,14 @@ workflows:
     name: 360Logistics Customer iOS
     instance_type: mac_mini_m2
     max_build_duration: 60
+    integrations:
+      app_store_connect: "360Logistics CodeMagic"
     environment:
       node: 24.12.0
       xcode: latest
       ios_signing:
         distribution_type: app_store
         bundle_identifier: kz.logistics.customer
-      integrations:
-        app_store_connect: "360Logistics CodeMagic"
     scripts:
       - name: Install npm dependencies
         script: npm ci
