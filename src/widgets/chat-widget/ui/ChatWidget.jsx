@@ -7,7 +7,7 @@ import RefreshRoundedIcon from "@mui/icons-material/RefreshRounded";
 import { useChatStore } from "../model/chat.store";
 import { getTotalUnreadCount } from "../model/chat.helpers";
 import { ChatListView } from "./ChatListView";
-import { ChatListSkeleton } from '../../../shared/ui/skeletons/ChatListSkeleton';
+import { ChatDetailSkeleton } from "../../../shared/ui/skeletons/ChatDetailSkeleton";
 import { ChatDetailView } from "./ChatDetailView";
 import { isNative } from "../../../shared/config/platform";
 import { useBackHandler } from "../../../shared/model/useBackHandler";
@@ -91,9 +91,7 @@ export function ChatWidget() {
       {activeChat ? (
         <ChatDetailView chat={activeChat} />
       ) : isLoadingSingleLeadChat ? (
-        // Пока тянется чат конкретной сделки, показываем форму
-        // строк списка вместо спиннера на всю панель.
-        <ChatListSkeleton />
+        <ChatDetailSkeleton />
       ) : (
         <ChatListView />
       )}
