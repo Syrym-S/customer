@@ -2,7 +2,6 @@ import { useState } from "react";
 import PropTypes from "prop-types";
 import {
   Box,
-  Button,
   Dialog,
   DialogActions,
   DialogContent,
@@ -11,6 +10,7 @@ import {
 } from "@mui/material";
 
 import { useAuthTranslation } from "../i18n/useAuthTranslation";
+import FormButton from "./FormButton";
 import { UserAgreementDocument } from "../../shared/ui/UserAgreementDocument";
 import {
   USER_AGREEMENT_RENDER_MODE,
@@ -60,13 +60,15 @@ export function AgreementDocumentDialog({ open, onClose, onAccept }) {
         </Box>
       </DialogContent>
 
-      <DialogActions>
-        <Button onClick={onClose}>{t("Закрыть")}</Button>
+      <DialogActions sx={{ px: 3, pb: 2, gap: 1 }}>
+        <FormButton variant="outlined" onClick={onClose}>
+          {t("Закрыть")}
+        </FormButton>
 
         {onAccept && (
-          <Button variant="contained" onClick={onAccept}>
+          <FormButton variant="contained" onClick={onAccept}>
             {t("Принимаю")}
-          </Button>
+          </FormButton>
         )}
       </DialogActions>
     </Dialog>
