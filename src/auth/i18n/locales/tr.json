@@ -146,5 +146,15 @@
   "Удалить файл": "Dosyayı kaldır",
   "Загрузка языков...": "Diller yükleniyor...",
   "Не удалось загрузить языки": "Diller yüklenemedi",
-  "Нет доступных языков": "Kullanılabilir dil yok"
+  "Нет доступных языков": "Kullanılabilir dil yok",
+  "Ознакомлен с": "Okudum:",
+  "Пользовательским соглашением": "Kullanıcı sözleşmesi",
+  "Пользовательское соглашение": "Kullanıcı sözleşmesi",
+  "Не удалось загрузить документ": "Belge yüklenemedi",
+  "Открыть документ в браузере": "Belgeyi tarayıcıda aç",
+  "Показать обычным документом": "Düz belge olarak göster",
+  "Показать во фрейме": "Çerçevede göster",
+  "Закрыть": "Kapat",
+  "Принимаю": "Kabul ediyorum",
+  "Подтвердите ознакомление с пользовательским соглашением": "Kullanıcı sözleşmesini okuduğunuzu onaylayın"
 }

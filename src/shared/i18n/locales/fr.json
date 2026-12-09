@@ -1492,6 +1492,24 @@
       "searchPlaceholder": "Rechercher par code ou par nom",
       "title": "Code SH"
    },
+   "userAgreement": {
+      "title": "Contrat d'utilisation",
+      "gateTitle": "Le contrat d'utilisation a été mis à jour",
+      "gateDescription": "Pour continuer, veuillez lire le contrat d'utilisation et accepter ses conditions.",
+      "consent": "J'ai lu et j'accepte les conditions du contrat d'utilisation",
+      "accept": "Accepter",
+      "accepting": "Acceptation...",
+      "acceptFailed": "Impossible d'accepter le contrat, réessayez plus tard",
+      "versionChanged": "La version du contrat a changé, veuillez lire la version actuelle",
+      "logout": "Se déconnecter",
+      "loadFailed": "Impossible de charger le document.",
+      "openInBrowser": "Ouvrir le document dans le navigateur",
+      "switchToHtml": "Afficher comme document simple",
+      "switchToFrame": "Afficher dans un cadre",
+      "version": "Version {{version}}",
+      "acceptedAt": "Accepté le {{date}}",
+      "notAccepted": "Le contrat n'a pas été accepté"
+   },
    "validation": {
       "bik": "Le BIK doit contenir 8 caractères",
       "bin": "Le BIN doit contenir 12 chiffres",

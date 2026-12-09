@@ -146,5 +146,15 @@
   "Удалить файл": "Faylni oʻchirish",
   "Загрузка языков...": "Tillar yuklanmoqda...",
   "Не удалось загрузить языки": "Tillarni yuklab boʻlmadi",
-  "Нет доступных языков": "Mavjud tillar yoʻq"
+  "Нет доступных языков": "Mavjud tillar yoʻq",
+  "Ознакомлен с": "Tanishib chiqdim:",
+  "Пользовательским соглашением": "Foydalanuvchi shartnomasi",
+  "Пользовательское соглашение": "Foydalanuvchi shartnomasi",
+  "Не удалось загрузить документ": "Hujjatni yuklab bo'lmadi",
+  "Открыть документ в браузере": "Hujjatni brauzerda ochish",
+  "Показать обычным документом": "Oddiy hujjat sifatida ko'rsatish",
+  "Показать во фрейме": "Freymda ko'rsatish",
+  "Закрыть": "Yopish",
+  "Принимаю": "Qabul qilaman",
+  "Подтвердите ознакомление с пользовательским соглашением": "Foydalanuvchi shartnomasi bilan tanishganingizni tasdiqlang"
 }

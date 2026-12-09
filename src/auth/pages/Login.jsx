@@ -7,11 +7,12 @@ import { Link, useNavigate } from "react-router-dom";
 import AuthLayout from "../components/AuthLayout";
 import { useState } from "react";
 import { loginRequest } from "../api/auth";
-import { useForm } from "react-hook-form";
+import { useForm, Controller } from "react-hook-form";
 import { isStaging } from "../api/client";
 import { getLoginErrorMessage } from "../shared/login-error.helpers";
 import { NotRegisteredModal } from "../shared/NotRegisteredModal";
 import { EcpLoginButton } from "../shared/EcpLoginButton";
+import { AgreementConsentField } from "../shared/AgreementConsentField";
 import {
   getEcpRedirectErrorMessage,
   isEcpPendingRegistration,
@@ -41,13 +42,18 @@ export default function Login() {
   const {
     register,
     handleSubmit,
+    watch,
+    control,
     formState: { errors, isSubmitting },
   } = useForm({
     defaultValues: {
       email: "",
       password: "",
+      agreement_accepted: false,
     },
   });
+
+  const isAgreementAccepted = watch("agreement_accepted");
 
   const onSubmit = async (data) => {
     setError("");
@@ -145,6 +151,22 @@ export default function Login() {
           })}
         />
 
+        <Controller
+          name="agreement_accepted"
+          control={control}
+          rules={{
+            required: "Подтвердите ознакомление с пользовательским соглашением",
+          }}
+          render={({ field }) => (
+            <AgreementConsentField
+              checked={Boolean(field.value)}
+              onChange={field.onChange}
+              error={errors.agreement_accepted?.message}
+              disabled={isSubmitting}
+            />
+          )}
+        />
+
         <Box sx={{ display: "flex", justifyContent: "flex-end", mt: 1 }}>
           <FormButton
             variant="text"
@@ -173,7 +195,7 @@ export default function Login() {
 
         <EcpLoginButton
           onError={setError}
-          disabled={isSubmitting}
+          disabled={isSubmitting || !isAgreementAccepted}
           sx={{ mb: 2 }}
         />
 

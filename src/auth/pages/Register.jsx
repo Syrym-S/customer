@@ -19,6 +19,7 @@ import { getSelectedFile } from "../shared/document-upload-file.helpers";
 import { normalizeBackendParams } from "../shared/backend-validation-error.helpers";
 import { useState, useEffect } from "react";
 import { getClaimInfoApi, registerRequest } from "../api/auth";
+import { getActiveUserAgreementRequest } from "../api/user-agreement";
 import { useRegister } from "../context/InviteContext";
 import { useForm, Controller } from "react-hook-form";
 import { useLocation } from "react-router-dom";
@@ -26,6 +27,7 @@ import { isStaging } from "../api/client";
 import { formatPhoneInput } from "../shared/phone-format.helpers";
 import { passwordPatternRule } from "../shared/password-validation.helpers";
 import { NotRegisteredModal } from "../shared/NotRegisteredModal";
+import { AgreementConsentField } from "../shared/AgreementConsentField";
 import {
   getVerifyRegistered,
   getSupportContacts,
@@ -68,6 +70,7 @@ export default function Register() {
     registration_document: 0,
     signer_authority_document: 0,
   });
+  const [agreementVersionId, setAgreementVersionId] = useState(null);
 
   const {
     register,
@@ -99,6 +102,7 @@ export default function Register() {
       password: "",
       password_confirm: "",
       language: i18n.language,
+      agreement_accepted: false,
     },
   });
 
@@ -199,6 +203,11 @@ export default function Register() {
       payload.append("language", data.language);
       payload.append("password", data.password);
       payload.append("password_confirm", data.password_confirm);
+      payload.append("agreement_accepted", data.agreement_accepted ? "1" : "0");
+
+      if (agreementVersionId !== null) {
+        payload.append("agreement_version_id", agreementVersionId);
+      }
 
       if (invite) {
         payload.append("invite", invite);
@@ -391,6 +400,7 @@ export default function Register() {
         password: "",
         password_confirm: "",
         language: i18n.language,
+        agreement_accepted: false,
       });
     } catch (e) {
       setErrorMessage(
@@ -407,6 +417,22 @@ export default function Register() {
   useEffect(() => {
     fetchClaimInfo();
   }, [claimCode]);
+
+  useEffect(() => {
+    let isCancelled = false;
+
+    getActiveUserAgreementRequest()
+      .then((version) => {
+        if (!isCancelled) {
+          setAgreementVersionId(version?.id ?? null);
+        }
+      })
+      .catch(() => {});
+
+    return () => {
+      isCancelled = true;
+    };
+  }, []);
 
   return (
     <AuthLayout>
@@ -726,6 +752,22 @@ export default function Register() {
             required: "Подтвердите пароль",
             validate: (value) => value === password || "Пароли не совпадают",
           })}
+        />
+
+        <Controller
+          name="agreement_accepted"
+          control={control}
+          rules={{
+            required: "Подтвердите ознакомление с пользовательским соглашением",
+          }}
+          render={({ field }) => (
+            <AgreementConsentField
+              checked={Boolean(field.value)}
+              onChange={field.onChange}
+              error={errors.agreement_accepted?.message}
+              disabled={isSubmitting}
+            />
+          )}
         />
 
         <FormButton

@@ -146,5 +146,15 @@
   "Удалить файл": "Remover ficheiro",
   "Загрузка языков...": "A carregar idiomas...",
   "Не удалось загрузить языки": "Não foi possível carregar os idiomas",
-  "Нет доступных языков": "Não há idiomas disponíveis"
+  "Нет доступных языков": "Não há idiomas disponíveis",
+  "Ознакомлен с": "Li o",
+  "Пользовательским соглашением": "Acordo do usuário",
+  "Пользовательское соглашение": "Acordo do usuário",
+  "Не удалось загрузить документ": "Não foi possível carregar o documento",
+  "Открыть документ в браузере": "Abrir o documento no navegador",
+  "Показать обычным документом": "Mostrar como documento simples",
+  "Показать во фрейме": "Mostrar em um frame",
+  "Закрыть": "Fechar",
+  "Принимаю": "Aceito",
+  "Подтвердите ознакомление с пользовательским соглашением": "Confirme que leu o acordo do usuário"
 }

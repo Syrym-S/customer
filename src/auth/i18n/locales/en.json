@@ -146,5 +146,15 @@
   "Удалить файл": "Remove file",
   "Загрузка языков...": "Loading languages...",
   "Не удалось загрузить языки": "Could not load languages",
-  "Нет доступных языков": "No languages available"
+  "Нет доступных языков": "No languages available",
+  "Ознакомлен с": "I have read the",
+  "Пользовательским соглашением": "User agreement",
+  "Пользовательское соглашение": "User agreement",
+  "Не удалось загрузить документ": "Could not load the document",
+  "Открыть документ в браузере": "Open the document in a browser",
+  "Показать обычным документом": "Show as a plain document",
+  "Показать во фрейме": "Show in a frame",
+  "Закрыть": "Close",
+  "Принимаю": "I accept",
+  "Подтвердите ознакомление с пользовательским соглашением": "Please confirm that you have read the user agreement"
 }

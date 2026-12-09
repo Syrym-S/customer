@@ -146,5 +146,15 @@
   "Удалить файл": "Supprimer le fichier",
   "Загрузка языков...": "Chargement des langues...",
   "Не удалось загрузить языки": "Impossible de charger les langues",
-  "Нет доступных языков": "Aucune langue disponible"
+  "Нет доступных языков": "Aucune langue disponible",
+  "Ознакомлен с": "J'ai lu le",
+  "Пользовательским соглашением": "Contrat d'utilisation",
+  "Пользовательское соглашение": "Contrat d'utilisation",
+  "Не удалось загрузить документ": "Impossible de charger le document",
+  "Открыть документ в браузере": "Ouvrir le document dans le navigateur",
+  "Показать обычным документом": "Afficher comme document simple",
+  "Показать во фрейме": "Afficher dans un cadre",
+  "Закрыть": "Fermer",
+  "Принимаю": "J'accepte",
+  "Подтвердите ознакомление с пользовательским соглашением": "Veuillez confirmer que vous avez lu le contrat d'utilisation"
 }

@@ -1,5 +1,6 @@
 import axios from "axios";
 import { useContractStore } from "../model/contract.store";
+import { getUserAgreementGateState } from "../model/user-agreement.store";
 import i18n from "../i18n";
 import { API_BASE_URL } from "../config/api.config";
 import { isNative } from "../config/platform";
@@ -55,6 +56,14 @@ export class ContractGateBlockedError extends Error {
   }
 }
 
+export class UserAgreementGateBlockedError extends Error {
+  constructor() {
+    super("Request blocked: user agreement is not accepted");
+    this.name = "UserAgreementGateBlockedError";
+    this.code = "USER_AGREEMENT_GATE_BLOCKED";
+  }
+}
+
 apiClient.interceptors.request.use((config) => {
   config.headers.set(
     "Accept-Language",
@@ -94,6 +103,20 @@ apiClient.interceptors.request.use((config) => {
 
   if (isContractGateEnabled && hasValidContract === false && !contractGateSuspendedForProfile) {
     return Promise.reject(new ContractGateBlockedError());
+  }
+
+  return config;
+});
+
+apiClient.interceptors.request.use((config) => {
+  if (config.skipUserAgreementGate) {
+    return config;
+  }
+
+  const { isGateEnabled, isActual } = getUserAgreementGateState();
+
+  if (isGateEnabled && isActual === false) {
+    return Promise.reject(new UserAgreementGateBlockedError());
   }
 
   return config;

@@ -11,6 +11,7 @@ import { apiClient } from './api-client';
 export async function checkContractStatus() {
    const response = await apiClient.get('/customer/contract/v1/status', {
       skipContractGate: true,
+      skipUserAgreementGate: true,
    });
 
    return {
@@ -29,7 +30,7 @@ export async function initiateContractSigning() {
    const response = await apiClient.post(
       '/customer/contract/v1/sign',
       null,
-      { skipContractGate: true },
+      { skipContractGate: true, skipUserAgreementGate: true },
    );
 
    return response.data;
@@ -42,6 +43,7 @@ export async function initiateContractSigning() {
 export async function fetchFeatureFlags() {
    const response = await apiClient.get('/customer/v1/features', {
       skipContractGate: true,
+      skipUserAgreementGate: true,
    });
 
    return response.data;

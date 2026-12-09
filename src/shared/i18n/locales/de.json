@@ -1492,6 +1492,24 @@
       "searchPlaceholder": "Suche nach Code oder Bezeichnung",
       "title": "HS-Codes"
    },
+   "userAgreement": {
+      "title": "Nutzungsvereinbarung",
+      "gateTitle": "Die Nutzungsvereinbarung wurde aktualisiert",
+      "gateDescription": "Um weiterzuarbeiten, lesen Sie die Nutzungsvereinbarung und akzeptieren Sie ihre Bedingungen.",
+      "consent": "Ich habe die Nutzungsvereinbarung gelesen und akzeptiere ihre Bedingungen",
+      "accept": "Akzeptieren",
+      "accepting": "Wird akzeptiert...",
+      "acceptFailed": "Die Vereinbarung konnte nicht akzeptiert werden, versuchen Sie es später",
+      "versionChanged": "Die Version der Vereinbarung hat sich geändert, lesen Sie die aktuelle Fassung",
+      "logout": "Abmelden",
+      "loadFailed": "Das Dokument konnte nicht geladen werden.",
+      "openInBrowser": "Dokument im Browser öffnen",
+      "switchToHtml": "Als einfaches Dokument anzeigen",
+      "switchToFrame": "Im Frame anzeigen",
+      "version": "Version {{version}}",
+      "acceptedAt": "Akzeptiert am {{date}}",
+      "notAccepted": "Die Vereinbarung wurde nicht akzeptiert"
+   },
    "validation": {
       "bik": "Der BIC muss 8 Zeichen enthalten",
       "bin": "Die BIN muss 12 Ziffern enthalten",
