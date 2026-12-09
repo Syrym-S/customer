@@ -4,6 +4,8 @@ export const USER_AGREEMENT_ROLE = "customer";
 
 export const USER_AGREEMENT_API_PATH = `/${USER_AGREEMENT_ROLE}/user-agreement`;
 
+export const USER_AGREEMENT_ACCEPT_PATH = "/user-agreement/accept";
+
 export const USER_AGREEMENT_RENDER_MODE_FRAME = "frame";
 export const USER_AGREEMENT_RENDER_MODE_HTML = "html";
 

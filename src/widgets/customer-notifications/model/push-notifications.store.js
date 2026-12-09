@@ -135,7 +135,7 @@ async function resolveInitPush() {
       return;
    }
 
-   const profile = await fetchCustomerProfile();
+   const profile = await fetchCustomerProfile({ skipUserAgreementGate: true });
    const isEnabled = readPushEnabled(profile);
 
    usePushNotificationsStore.setState({ isEnabled });

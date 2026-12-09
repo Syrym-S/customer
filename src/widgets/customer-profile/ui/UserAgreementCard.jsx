@@ -90,14 +90,22 @@ export function UserAgreementCard() {
           {t("userAgreement.title")}
         </Typography>
 
-        <Typography variant="caption" color="text.secondary" display="block">
+        <Typography
+          variant="caption"
+          color="text.secondary"
+          sx={{ display: "block" }}
+        >
           {versionName
             ? t("userAgreement.version", { version: versionName })
             : t("userAgreement.notAccepted")}
         </Typography>
 
         {acceptedDate && (
-          <Typography variant="caption" color="text.secondary" display="block">
+          <Typography
+            variant="caption"
+            color="text.secondary"
+            sx={{ display: "block" }}
+          >
             {t("userAgreement.acceptedAt", { date: acceptedDate })}
           </Typography>
         )}
