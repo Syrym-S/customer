@@ -1481,6 +1481,24 @@
       "searchPlaceholder": "Kod yoki nomi bo'yicha qidirish",
       "title": "TIF TN kodlari"
    },
+   "userAgreement": {
+      "title": "Foydalanuvchi shartnomasi",
+      "gateTitle": "Foydalanuvchi shartnomasi yangilandi",
+      "gateDescription": "Ishni davom ettirish uchun foydalanuvchi shartnomasini o'qing va shartlarini qabul qiling.",
+      "consent": "Foydalanuvchi shartnomasi shartlari bilan tanishdim va qabul qilaman",
+      "accept": "Qabul qilish",
+      "accepting": "Qabul qilinmoqda...",
+      "acceptFailed": "Shartnomani qabul qilish imkonsiz, keyinroq urinib ko'ring",
+      "versionChanged": "Shartnoma versiyasi o'zgardi, amaldagi tahriri bilan tanishing",
+      "logout": "Chiqish",
+      "loadFailed": "Hujjatni yuklab bo'lmadi.",
+      "openInBrowser": "Hujjatni brauzerda ochish",
+      "switchToHtml": "Oddiy hujjat sifatida ko'rsatish",
+      "switchToFrame": "Freymda ko'rsatish",
+      "version": "{{version}} versiyasi",
+      "acceptedAt": "{{date}} da qabul qilingan",
+      "notAccepted": "Shartnoma qabul qilinmagan"
+   },
    "validation": {
       "bik": "BIK 8 belgidan iborat bo'lishi kerak",
       "bin": "BIN 12 raqamdan iborat bo'lishi kerak",

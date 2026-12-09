@@ -1490,6 +1490,24 @@
       "searchPlaceholder": "Search by code or name",
       "title": "HS codes"
    },
+   "userAgreement": {
+      "title": "User agreement",
+      "gateTitle": "The user agreement has been updated",
+      "gateDescription": "To continue working, please read the user agreement and accept its terms.",
+      "consent": "I have read and accept the terms of the user agreement",
+      "accept": "Accept",
+      "accepting": "Accepting...",
+      "acceptFailed": "Could not accept the agreement, please try again later",
+      "versionChanged": "The agreement version has changed, please read the current revision",
+      "logout": "Sign out",
+      "loadFailed": "Could not load the document.",
+      "openInBrowser": "Open the document in a browser",
+      "switchToHtml": "Show as a plain document",
+      "switchToFrame": "Show in a frame",
+      "version": "Version {{version}}",
+      "acceptedAt": "Accepted on {{date}}",
+      "notAccepted": "The agreement has not been accepted"
+   },
    "validation": {
       "bik": "The BIC must contain 8 characters",
       "bin": "The BIN must contain 12 digits",

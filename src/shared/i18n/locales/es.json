@@ -1481,6 +1481,24 @@
       "searchPlaceholder": "Buscar por código o nombre",
       "title": "TN VED"
    },
+   "userAgreement": {
+      "title": "Acuerdo de usuario",
+      "gateTitle": "El acuerdo de usuario se ha actualizado",
+      "gateDescription": "Para continuar trabajando, lea el acuerdo de usuario y acepte sus condiciones.",
+      "consent": "He leído y acepto las condiciones del acuerdo de usuario",
+      "accept": "Aceptar",
+      "accepting": "Aceptando...",
+      "acceptFailed": "No se pudo aceptar el acuerdo, inténtelo más tarde",
+      "versionChanged": "La versión del acuerdo ha cambiado, lea la revisión actual",
+      "logout": "Cerrar sesión",
+      "loadFailed": "No se pudo cargar el documento.",
+      "openInBrowser": "Abrir el documento en el navegador",
+      "switchToHtml": "Mostrar como documento simple",
+      "switchToFrame": "Mostrar en un marco",
+      "version": "Versión {{version}}",
+      "acceptedAt": "Aceptado el {{date}}",
+      "notAccepted": "El acuerdo no ha sido aceptado"
+   },
    "validation": {
       "bik": "El BIK debe contener 8 caracteres",
       "bin": "El BIN debe contener 12 dígitos",

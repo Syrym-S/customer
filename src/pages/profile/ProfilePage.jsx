@@ -51,6 +51,7 @@ import { EmailVerificationStatus } from "../../widgets/customer-verification/ui/
 // import { getCurrentUserId } from "../../shared/helpers/current-user.helpers";
 import { ProfileDocumentUpdateField } from "../../widgets/customer-profile/ui/ProfileDocumentUpdateField";
 import { ContractDocumentCard } from "../../widgets/customer-profile/ui/ContractDocumentCard";
+import { UserAgreementCard } from "../../widgets/customer-profile/ui/UserAgreementCard";
 import { PageContainer } from "../../shared/ui/PageContainer";
 import { AppDialog } from "../../shared/ui/AppDialog";
 
@@ -765,6 +766,8 @@ export function ProfilePage() {
                   />
 
                   <ContractDocumentCard documents={legalDocuments} />
+
+                  <UserAgreementCard />
                 </Box>
               </Stack>
             </>

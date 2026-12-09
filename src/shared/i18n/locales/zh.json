@@ -1473,6 +1473,24 @@
       "searchPlaceholder": "按编码或名称搜索",
       "title": "海关商品编码"
    },
+   "userAgreement": {
+      "title": "用户协议",
+      "gateTitle": "用户协议已更新",
+      "gateDescription": "要继续使用，请阅读用户协议并接受其条款。",
+      "consent": "我已阅读并接受用户协议的条款",
+      "accept": "接受",
+      "accepting": "正在接受...",
+      "acceptFailed": "无法接受协议，请稍后再试",
+      "versionChanged": "协议版本已更改，请阅读最新版本",
+      "logout": "退出",
+      "loadFailed": "无法加载文档。",
+      "openInBrowser": "在浏览器中打开文档",
+      "switchToHtml": "以普通文档显示",
+      "switchToFrame": "在框架中显示",
+      "version": "版本 {{version}}",
+      "acceptedAt": "于 {{date}} 接受",
+      "notAccepted": "协议未接受"
+   },
    "validation": {
       "bik": "银行识别代码（BIK）须为 8 位字符",
       "bin": "商业识别号须为 12 位数字",

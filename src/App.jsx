@@ -8,8 +8,11 @@ import { getLanguageDirection } from "./shared/i18n/language";
 import { NotificationsColumn } from "./shared/ui/NotificationsColumn";
 import { MobileViewportModal } from "./shared/ui/MobileViewportModal";
 import { ContractGateModal } from "./shared/ui/ContractGateModal";
+import { UserAgreementGateModal } from "./shared/ui/UserAgreementGateModal";
 import { useContractGate } from "./shared/model/useContractGate";
 import { useContractStore } from "./shared/model/contract.store";
+import { useUserAgreementGate } from "./shared/model/useUserAgreementGate";
+import { useUserAgreementStore } from "./shared/model/user-agreement.store";
 import { useLanguagesStore } from "./shared/model/languages.store";
 import { router } from "./router/router";
 import { RouterProvider } from "react-router-dom";
@@ -39,11 +42,17 @@ function App() {
   // and going stale.
   const isContractGateEnabled = useContractStore((state) => state.isContractGateEnabled);
 
+  const isUserAgreementActual = useUserAgreementGate();
+  const isUserAgreementGateEnabled = useUserAgreementStore(
+    (state) => state.isGateEnabled,
+  );
+
   return (
     <CacheProvider value={emotionCache}>
       <ThemeProvider theme={theme}>
         <CssBaseline />
-        {isContractGateEnabled && hasValidContract === null ? (
+        {(isContractGateEnabled && hasValidContract === null) ||
+        (isUserAgreementGateEnabled && isUserAgreementActual === null) ? (
           <Box
             sx={{
               display: "flex",
@@ -60,6 +69,7 @@ function App() {
             <NotificationsColumn />
             <MobileViewportModal />
             <ContractGateModal />
+            <UserAgreementGateModal />
           </>
         )}
       </ThemeProvider>

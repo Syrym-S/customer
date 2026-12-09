@@ -1481,6 +1481,24 @@
       "searchPlaceholder": "Koda veya adına göre ara",
       "title": "GTİP"
    },
+   "userAgreement": {
+      "title": "Kullanıcı sözleşmesi",
+      "gateTitle": "Kullanıcı sözleşmesi güncellendi",
+      "gateDescription": "Çalışmaya devam etmek için kullanıcı sözleşmesini okuyun ve koşullarını kabul edin.",
+      "consent": "Kullanıcı sözleşmesinin koşullarını okudum ve kabul ediyorum",
+      "accept": "Kabul et",
+      "accepting": "Kabul ediliyor...",
+      "acceptFailed": "Sözleşme kabul edilemedi, daha sonra tekrar deneyin",
+      "versionChanged": "Sözleşme sürümü değişti, güncel metni okuyun",
+      "logout": "Çıkış yap",
+      "loadFailed": "Belge yüklenemedi.",
+      "openInBrowser": "Belgeyi tarayıcıda aç",
+      "switchToHtml": "Düz belge olarak göster",
+      "switchToFrame": "Çerçevede göster",
+      "version": "Sürüm {{version}}",
+      "acceptedAt": "{{date}} tarihinde kabul edildi",
+      "notAccepted": "Sözleşme kabul edilmedi"
+   },
    "validation": {
       "bik": "BIK 8 karakter içermelidir",
       "bin": "BIN 12 basamak içermelidir",

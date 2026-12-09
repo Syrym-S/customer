@@ -1481,6 +1481,24 @@
       "searchPlaceholder": "Buscar por código ou nome",
       "title": "Códigos HS"
    },
+   "userAgreement": {
+      "title": "Acordo do usuário",
+      "gateTitle": "O acordo do usuário foi atualizado",
+      "gateDescription": "Para continuar trabalhando, leia o acordo do usuário e aceite os seus termos.",
+      "consent": "Li e aceito os termos do acordo do usuário",
+      "accept": "Aceitar",
+      "accepting": "Aceitando...",
+      "acceptFailed": "Não foi possível aceitar o acordo, tente mais tarde",
+      "versionChanged": "A versão do acordo mudou, leia a revisão atual",
+      "logout": "Sair",
+      "loadFailed": "Não foi possível carregar o documento.",
+      "openInBrowser": "Abrir o documento no navegador",
+      "switchToHtml": "Mostrar como documento simples",
+      "switchToFrame": "Mostrar em um frame",
+      "version": "Versão {{version}}",
+      "acceptedAt": "Aceito em {{date}}",
+      "notAccepted": "O acordo não foi aceito"
+   },
    "validation": {
       "bik": "O BIC deve conter 8 caracteres",
       "bin": "O BIN deve conter 12 dígitos",
