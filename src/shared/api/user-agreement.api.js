@@ -1,4 +1,5 @@
 import { apiClient } from "./api-client";
+import { USER_AGREEMENT_API_PATH } from "../config/user-agreement.config";
 
 const GATE_EXEMPT_CONFIG = {
   skipContractGate: true,
@@ -108,7 +109,7 @@ export function extractProfileUserAgreement(payload) {
 }
 
 export async function fetchActiveUserAgreement() {
-  const response = await apiClient.get("/user-agreement/", GATE_EXEMPT_CONFIG);
+  const response = await apiClient.get(USER_AGREEMENT_API_PATH, GATE_EXEMPT_CONFIG);
 
   return normalizeUserAgreementVersion(response.data);
 }
@@ -124,7 +125,7 @@ export async function fetchUserAgreementState() {
 
 export async function acceptUserAgreement(versionId) {
   const response = await apiClient.post(
-    "/user-agreement/accept",
+    `${USER_AGREEMENT_API_PATH}/accept`,
     versionId === null || versionId === undefined
       ? {}
       : { agreement_version_id: versionId },
