@@ -36,7 +36,7 @@ export const usePushNotificationsStore = create((set, get) => ({
          return;
       }
 
-      const profile = await fetchCustomerProfile();
+      const profile = await fetchCustomerProfile({ skipUserAgreementGate: true });
       const isEnabled = readPushEnabled(profile);
 
       set({ isEnabled });

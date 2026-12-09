@@ -1,8 +1,8 @@
 import { apiClient } from "../../shared/api/api-client";
 import i18n from "../../shared/i18n";
 
-export async function fetchCustomerProfile() {
-  const response = await apiClient.get("/customer/profile/v1/get");
+export async function fetchCustomerProfile(config) {
+  const response = await apiClient.get("/customer/profile/v1/get", config);
 
   return response.data;
 }
