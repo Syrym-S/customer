@@ -108,7 +108,7 @@ export function extractProfileUserAgreement(payload) {
 }
 
 export async function fetchActiveUserAgreement() {
-  const response = await apiClient.get("/user-agreement", GATE_EXEMPT_CONFIG);
+  const response = await apiClient.get("/user-agreement/", GATE_EXEMPT_CONFIG);
 
   return normalizeUserAgreementVersion(response.data);
 }
@@ -127,14 +127,14 @@ export async function acceptUserAgreement(versionId) {
     "/user-agreement/accept",
     versionId === null || versionId === undefined
       ? {}
-      : { version_id: versionId },
+      : { agreement_version_id: versionId },
     GATE_EXEMPT_CONFIG,
   );
 
   const data = response.data?.data ?? response.data ?? {};
 
   return {
-    versionId: pickFirst(data.version_id, data.versionId, data.id, versionId),
+    versionId: pickFirst(data.agreement_version_id, data.version_id, versionId),
     acceptedAt: pickFirst(data.accepted_at, data.acceptedAt),
   };
 }

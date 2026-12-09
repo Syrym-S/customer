@@ -2,12 +2,7 @@ import { useState } from "react";
 import PropTypes from "prop-types";
 import {
   Box,
-  Button,
   Checkbox,
-  Dialog,
-  DialogActions,
-  DialogContent,
-  DialogTitle,
   FormControlLabel,
   FormHelperText,
   Link as MuiLink,
@@ -15,12 +10,7 @@ import {
 } from "@mui/material";
 
 import { useAuthTranslation } from "../i18n/useAuthTranslation";
-import { UserAgreementDocument } from "../../shared/ui/UserAgreementDocument";
-import {
-  USER_AGREEMENT_RENDER_MODE_FRAME,
-  USER_AGREEMENT_RENDER_MODE_HTML,
-  USER_AGREEMENT_RENDER_MODE,
-} from "../../shared/config/user-agreement.config";
+import { AgreementDocumentDialog } from "./AgreementDocumentDialog";
 
 export function AgreementConsentField({
   checked,
@@ -28,16 +18,15 @@ export function AgreementConsentField({
   error,
   disabled = false,
 }) {
-  const { t, i18n } = useAuthTranslation();
+  const { t } = useAuthTranslation();
 
   const [isDocumentOpen, setIsDocumentOpen] = useState(false);
-  const [renderMode, setRenderMode] = useState(USER_AGREEMENT_RENDER_MODE);
 
-  const documentLabels = {
-    title: t("Пользовательское соглашение"),
-    loadFailed: t("Не удалось загрузить документ"),
-    openInBrowser: t("Открыть документ в браузере"),
-  };
+  function openDocument(event) {
+    event.preventDefault();
+    event.stopPropagation();
+    setIsDocumentOpen(true);
+  }
 
   return (
     <Box sx={{ mt: 2 }}>
@@ -58,16 +47,10 @@ export function AgreementConsentField({
               component="span"
               role="button"
               tabIndex={0}
-              onClick={(event) => {
-                event.preventDefault();
-                event.stopPropagation();
-                setIsDocumentOpen(true);
-              }}
+              onClick={openDocument}
               onKeyDown={(event) => {
                 if (event.key === "Enter" || event.key === " ") {
-                  event.preventDefault();
-                  event.stopPropagation();
-                  setIsDocumentOpen(true);
+                  openDocument(event);
                 }
               }}
               sx={{ cursor: "pointer" }}
@@ -80,59 +63,18 @@ export function AgreementConsentField({
 
       {error && <FormHelperText error>{t(error)}</FormHelperText>}
 
-      <Dialog
+      <AgreementDocumentDialog
         open={isDocumentOpen}
         onClose={() => setIsDocumentOpen(false)}
-        fullWidth
-        maxWidth="md"
-      >
-        <DialogTitle>{t("Пользовательское соглашение")}</DialogTitle>
-
-        <DialogContent>
-          <UserAgreementDocument
-            language={i18n.resolvedLanguage || i18n.language}
-            mode={renderMode}
-            height="60vh"
-            labels={documentLabels}
-          />
-
-          <Box sx={{ mt: 1 }}>
-            <MuiLink
-              component="button"
-              type="button"
-              onClick={() =>
-                setRenderMode(
-                  renderMode === USER_AGREEMENT_RENDER_MODE_FRAME
-                    ? USER_AGREEMENT_RENDER_MODE_HTML
-                    : USER_AGREEMENT_RENDER_MODE_FRAME,
-                )
-              }
-            >
-              {renderMode === USER_AGREEMENT_RENDER_MODE_FRAME
-                ? t("Показать обычным документом")
-                : t("Показать во фрейме")}
-            </MuiLink>
-          </Box>
-        </DialogContent>
-
-        <DialogActions>
-          <Button onClick={() => setIsDocumentOpen(false)}>
-            {t("Закрыть")}
-          </Button>
-
-          {!checked && (
-            <Button
-              variant="contained"
-              onClick={() => {
+        onAccept={
+          checked
+            ? undefined
+            : () => {
                 onChange(true);
                 setIsDocumentOpen(false);
-              }}
-            >
-              {t("Принимаю")}
-            </Button>
-          )}
-        </DialogActions>
-      </Dialog>
+              }
+        }
+      />
     </Box>
   );
 }

@@ -105,6 +105,8 @@ export const useUserAgreementStore = create((set, get) => ({
         acceptedVersionName: activeVersion?.publicVersionName ?? "",
         acceptedAt: result.acceptedAt ?? new Date().toISOString(),
       });
+
+      await get().checkUserAgreement().catch(() => {});
     } finally {
       set({ isAccepting: false });
     }

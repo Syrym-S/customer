@@ -12,7 +12,7 @@ function formatDate(value) {
     return "";
   }
 
-  const date = new Date(value);
+  const date = new Date(String(value).replace(" ", "T"));
 
   if (Number.isNaN(date.getTime())) {
     return "";

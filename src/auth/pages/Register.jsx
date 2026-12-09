@@ -203,7 +203,10 @@ export default function Register() {
       payload.append("language", data.language);
       payload.append("password", data.password);
       payload.append("password_confirm", data.password_confirm);
-      payload.append("agreement_accepted", data.agreement_accepted ? "1" : "0");
+      payload.append(
+        "agreement_accepted",
+        data.agreement_accepted ? "true" : "false",
+      );
 
       if (agreementVersionId !== null) {
         payload.append("agreement_version_id", agreementVersionId);
