@@ -2,6 +2,8 @@ import { DEFAULT_LANGUAGE, normalizeLanguage } from "../i18n/language";
 
 export const USER_AGREEMENT_ROLE = "customer";
 
+export const USER_AGREEMENT_API_PATH = `/${USER_AGREEMENT_ROLE}/user-agreement`;
+
 export const USER_AGREEMENT_RENDER_MODE_FRAME = "frame";
 export const USER_AGREEMENT_RENDER_MODE_HTML = "html";
 
