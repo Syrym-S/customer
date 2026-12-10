@@ -6,6 +6,7 @@ import { DataGrid } from '@mui/x-data-grid';
 import { StatusDot } from '../../../shared/ui/StatusDot';
 import { formatDate } from '../../customer-factorings/model/factorings.helpers';
 import {
+   CLICKABLE_GRID_SX,
    getZebraRowClassName,
    toSortString,
    toTimestamp,
@@ -144,9 +145,10 @@ export function ComplaintsTable({ complaints, isLoading = false }) {
             getRowId={(row) => row.id}
             columns={columns}
             getRowClassName={getZebraRowClassName}
+            onRowDoubleClick={({ row }) => setOpenComplaint(row)}
             hideFooter
             localeText={{ noRowsLabel: t("complaints.notFound") }}
-            sx={{ border: 0 }}
+            sx={CLICKABLE_GRID_SX}
          />
       </Paper>
    );

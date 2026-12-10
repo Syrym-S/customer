@@ -7,10 +7,12 @@ import LinkRoundedIcon from '@mui/icons-material/LinkRounded';
 import LinkOffRoundedIcon from '@mui/icons-material/LinkOffRounded';
 
 import {
+   CLICKABLE_GRID_SX,
    getZebraRowClassName,
    toSortString,
 } from '../../../shared/helpers/data-grid.helpers';
 import { StatusDot } from '../../../shared/ui/StatusDot';
+import { useCoarsePointer } from '../../../shared/lib/useCoarsePointer';
 import {
    getDisplayLeadStatusLabel,
    getDisplayLeadStatusStyles,
@@ -44,6 +46,8 @@ export function ManufacturerLeadsTable({
 }) {
    const { t } = useTranslation();
 
+   const isCoarsePointer = useCoarsePointer();
+
    const columns = [
       {
          field: 'num',
@@ -52,6 +56,7 @@ export function ManufacturerLeadsTable({
          renderCell: ({ row }) => (
             <Tooltip title={row.num ?? row.id}>
                <Box
+                  onClick={() => onOpenLead(row)}
                   sx={{
                      color: 'primary.main',
                      cursor: 'pointer',
@@ -160,7 +165,7 @@ export function ManufacturerLeadsTable({
       },
    ];
 
-   function handleCellClick({ field, row }) {
+   function handleCellActivate({ field, row }) {
       if (
          field === GRID_CHECKBOX_SELECTION_COL_DEF.field ||
          field === 'actions'
@@ -192,11 +197,12 @@ export function ManufacturerLeadsTable({
             keepNonExistentRowsSelected
             rowSelectionModel={selectionModel}
             onRowSelectionModelChange={onSelectionModelChange}
-            onCellClick={handleCellClick}
+            onCellClick={isCoarsePointer ? handleCellActivate : undefined}
+            onCellDoubleClick={handleCellActivate}
             getRowClassName={getZebraRowClassName}
             hideFooter
             localeText={{ noRowsLabel: t("manufacturers.shipments.notFound") }}
-            sx={{ border: 0 }}
+            sx={CLICKABLE_GRID_SX}
          />
       </Paper>
    );

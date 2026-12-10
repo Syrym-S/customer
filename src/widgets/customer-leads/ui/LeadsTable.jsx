@@ -12,6 +12,7 @@ import {
    isDraftLead,
 } from '../model/lead.helpers';
 import {
+   CLICKABLE_GRID_SX,
    getShortLocationLabel,
    getZebraRowClassName,
    toSortString,
@@ -180,9 +181,10 @@ export function LeadsTable({ leads, isLoading = false }) {
             getRowId={(row) => row.id}
             columns={columns}
             getRowClassName={getLeadRowClassName}
+            onRowDoubleClick={({ row }) => setOpenLead(row)}
             hideFooter
             localeText={{ noRowsLabel: t("leads.notFound") }}
-            sx={{ border: 0 }}
+            sx={CLICKABLE_GRID_SX}
          />
       </Paper>
    );

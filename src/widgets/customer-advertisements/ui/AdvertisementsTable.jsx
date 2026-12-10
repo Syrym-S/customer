@@ -4,7 +4,9 @@ import { Box, Paper, Tooltip } from '@mui/material';
 import { DataGrid } from '@mui/x-data-grid';
 
 import { StatusDot } from '../../../shared/ui/StatusDot';
+import { useCoarsePointer } from '../../../shared/lib/useCoarsePointer';
 import {
+   CLICKABLE_GRID_SX,
    getZebraRowClassName,
    toSortString,
    toTimestamp,
@@ -25,6 +27,8 @@ export function AdvertisementsTable({
 }) {
    const { t } = useTranslation();
 
+   const isCoarsePointer = useCoarsePointer();
+
    const columns = [
       {
          field: 'num',
@@ -32,7 +36,17 @@ export function AdvertisementsTable({
          width: 110,
          valueGetter: (_, row) => Number(row?.lead?.num) || 0,
          renderCell: ({ row }) => (
-            <Box sx={{ fontWeight: 600 }}>
+            <Box
+               onClick={() => onOpen?.(row)}
+               sx={{
+                  color: 'primary.main',
+                  cursor: 'pointer',
+                  fontWeight: 600,
+                  textDecoration: 'underline',
+                  textUnderlineOffset: 2,
+                  width: 'fit-content',
+               }}
+            >
                {getAdvertisementLeadNumberLabel(row.lead) || '—'}
             </Box>
          ),
@@ -127,13 +141,13 @@ export function AdvertisementsTable({
             getRowId={(row) => row.id}
             columns={columns}
             getRowClassName={getZebraRowClassName}
-            onRowClick={({ row }) => onOpen?.(row)}
+            onRowClick={
+               isCoarsePointer ? ({ row }) => onOpen?.(row) : undefined
+            }
+            onRowDoubleClick={({ row }) => onOpen?.(row)}
             hideFooter
             localeText={{ noRowsLabel: t('advertisements.notFound') }}
-            sx={{
-               border: 0,
-               '& .MuiDataGrid-row': { cursor: 'pointer' },
-            }}
+            sx={CLICKABLE_GRID_SX}
          />
       </Paper>
    );

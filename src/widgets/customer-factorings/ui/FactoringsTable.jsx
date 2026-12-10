@@ -4,6 +4,7 @@ import { useTranslation } from "react-i18next";
 import { DataGrid } from '@mui/x-data-grid';
 
 import {
+   CLICKABLE_GRID_SX,
    getZebraRowClassName,
    toNumberOrNull,
    toSortString,
@@ -220,9 +221,10 @@ export function FactoringsTable({ factorings, onOpenDetails, isLoading = false }
             getRowId={(row) => row.id ?? row.index}
             columns={columns}
             getRowClassName={getZebraRowClassName}
+            onRowDoubleClick={({ row }) => onOpenDetails?.(row)}
             hideFooter
             localeText={{ noRowsLabel: t("factorings.notFound") }}
-            sx={{ border: 0 }}
+            sx={CLICKABLE_GRID_SX}
          />
       </Paper>
    );

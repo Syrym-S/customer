@@ -8,10 +8,12 @@ import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 import UndoRoundedIcon from '@mui/icons-material/UndoRounded';
 
 import {
+   CLICKABLE_GRID_SX,
    getZebraRowClassName,
    toSortString,
    toTimestamp,
 } from '../../../shared/helpers/data-grid.helpers';
+import { useCoarsePointer } from '../../../shared/lib/useCoarsePointer';
 import { formatLeadDate } from '../../customer-leads/model/lead.helpers';
 import {
    MANUFACTURER_ROW_STATUSES,
@@ -39,6 +41,8 @@ export function ManufacturersTable({
    isLoading = false,
 }) {
    const { t } = useTranslation();
+
+   const isCoarsePointer = useCoarsePointer();
 
    const columns = [
       {
@@ -205,7 +209,7 @@ export function ManufacturersTable({
       },
    ];
 
-   function handleCellClick({ field, row }) {
+   function handleCellActivate({ field, row }) {
       if (
          field === GRID_CHECKBOX_SELECTION_COL_DEF.field ||
          field === 'actions' ||
@@ -240,11 +244,12 @@ export function ManufacturersTable({
             keepNonExistentRowsSelected
             rowSelectionModel={selectionModel}
             onRowSelectionModelChange={onSelectionModelChange}
-            onCellClick={handleCellClick}
+            onCellClick={isCoarsePointer ? handleCellActivate : undefined}
+            onCellDoubleClick={handleCellActivate}
             getRowClassName={getZebraRowClassName}
             hideFooter
             localeText={{ noRowsLabel: t("manufacturers.notFound") }}
-            sx={{ border: 0 }}
+            sx={CLICKABLE_GRID_SX}
          />
       </Paper>
    );

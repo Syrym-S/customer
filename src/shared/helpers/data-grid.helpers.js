@@ -110,3 +110,8 @@ export function getSelectedRowIds(selectionModel, rows, getRowId = (row) => row.
 
    return rows.map(getRowId).filter((rowId) => !ids.includes(rowId));
 }
+
+export const CLICKABLE_GRID_SX = {
+   border: 0,
+   '& .MuiDataGrid-row': { cursor: 'pointer' },
+};

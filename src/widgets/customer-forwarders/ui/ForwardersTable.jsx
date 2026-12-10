@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { DataGrid } from '@mui/x-data-grid';
 
 import {
+    CLICKABLE_GRID_SX,
     getZebraRowClassName,
     toSortString,
     truncateId,
@@ -180,11 +181,12 @@ export function ForwardersTable({ forwarders, onOpenDetails, isLoading = false }
                 getRowId={(row) => getForwarderId(row)}
                 columns={columns}
                 getRowClassName={getZebraRowClassName}
+                onRowDoubleClick={({ row }) => onOpenDetails?.(row)}
                 hideFooter
                 localeText={{
                     noRowsLabel: t("forwarders.notFound"),
                 }}
-                sx={{ border: 0 }}
+                sx={CLICKABLE_GRID_SX}
             />
         </Paper>
     );

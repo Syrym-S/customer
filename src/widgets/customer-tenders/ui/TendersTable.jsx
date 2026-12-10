@@ -5,6 +5,7 @@ import { useTranslation } from "react-i18next";
 import { DataGrid } from '@mui/x-data-grid';
 import { useTendersContext } from '../model/useTendersContext';
 import {
+   CLICKABLE_GRID_SX,
    getShortLocationLabel,
    getZebraRowClassName,
    toNumberOrNull,
@@ -281,9 +282,10 @@ export function TendersTable({ tenders, isLoading = false }) {
             getRowId={(row) => row.id}
             columns={columns}
             getRowClassName={getZebraRowClassName}
+            onRowDoubleClick={({ row }) => openTenderDetails(row)}
             hideFooter
             localeText={{ noRowsLabel: t("tenders.notFound") }}
-            sx={{ border: 0 }}
+            sx={CLICKABLE_GRID_SX}
          />
       </Paper>
    );
