@@ -4,10 +4,12 @@ import {
     Alert,
     Box,
     Button,
+    CircularProgress,
     DialogActions,
     DialogContent,
     DialogTitle,
     Divider,
+    MenuItem,
     Stack,
     TextField,
     Typography,
@@ -15,9 +17,12 @@ import {
 
 import {
     createForwarderInviteInitialForm,
+    getFirstForwarderInviteError,
     mapForwarderInviteFormToApi,
     validateForwarderInviteForm,
 } from '../model/create-forwarder-invite.helpers';
+import { DOCUMENT_ISSUED_BY_OPTIONS } from '../../../features/profile-edit/profile-form.helpers';
+import { getTodayDateInputValue } from '../../../features/create-lead/lib/point-schedule.helpers';
 import { formatPhoneInput } from '../../../shared/helpers/phone-format.helpers';
 import { AppDialog } from '../../../shared/ui/AppDialog';
 
@@ -33,7 +38,21 @@ export function CreateForwarderInviteModal({
 
     const [form, setForm] = useState(() => createForwarderInviteInitialForm());
     const [validationError, setValidationError] = useState('');
+    const [fieldErrors, setFieldErrors] = useState({});
     const [isCopied, setIsCopied] = useState(false);
+
+    function clearFieldError(field) {
+        setFieldErrors((prevFieldErrors) => {
+            if (!prevFieldErrors[field]) {
+                return prevFieldErrors;
+            }
+
+            const nextFieldErrors = { ...prevFieldErrors };
+            delete nextFieldErrors[field];
+
+            return nextFieldErrors;
+        });
+    }
 
     function handleFieldChange(event) {
         const { name, value } = event.target;
@@ -44,6 +63,7 @@ export function CreateForwarderInviteModal({
         }));
 
         setValidationError('');
+        clearFieldError(name);
     }
 
     function handlePhoneChange(event) {
@@ -55,17 +75,21 @@ export function CreateForwarderInviteModal({
         }));
 
         setValidationError('');
+        clearFieldError('phone');
     }
 
     async function handleSubmit(event) {
         event.preventDefault();
 
-        const nextValidationError = validateForwarderInviteForm(form);
+        const nextFieldErrors = validateForwarderInviteForm(form);
 
-        if (nextValidationError) {
-            setValidationError(nextValidationError);
+        if (Object.keys(nextFieldErrors).length > 0) {
+            setFieldErrors(nextFieldErrors);
+            setValidationError(getFirstForwarderInviteError(nextFieldErrors));
             return;
         }
+
+        setFieldErrors({});
 
         await onSubmit(mapForwarderInviteFormToApi(form));
     }
@@ -86,6 +110,7 @@ export function CreateForwarderInviteModal({
 
         setForm(createForwarderInviteInitialForm());
         setValidationError('');
+        setFieldErrors({});
         setIsCopied(false);
         onClose();
     }
@@ -99,6 +124,7 @@ export function CreateForwarderInviteModal({
             slotProps={{
                 paper: {
                     sx: {
+                        position: 'relative',
                         m: { xs: 1, sm: 4 },
                         width: { xs: 'calc(100% - 16px)', sm: 'calc(100% - 64px)' },
                         maxHeight: {
@@ -109,6 +135,36 @@ export function CreateForwarderInviteModal({
                 },
             }}
         >
+            {loading && (
+                <Box
+                    sx={{
+                        position: 'absolute',
+                        inset: 0,
+                        zIndex: 2,
+                        display: 'flex',
+                        flexDirection: 'column',
+                        alignItems: 'center',
+                        justifyContent: 'center',
+                        gap: 1.5,
+                        backgroundColor: 'rgba(255, 255, 255, 0.72)',
+                        backdropFilter: 'blur(1px)',
+                        pointerEvents: 'auto',
+                    }}
+                >
+                    <CircularProgress size={28} />
+
+                    <Typography
+                        color="text.secondary"
+                        sx={{
+                            fontSize: 13,
+                            fontWeight: 500,
+                        }}
+                    >
+                        {t("common.actions.creating")}
+                    </Typography>
+                </Box>
+            )}
+
             <DialogTitle>
                 {createdInvite
                     ? t("forwarders.invite.created")
@@ -168,6 +224,8 @@ export function CreateForwarderInviteModal({
                                     fullWidth
                                     size="small"
                                     required
+                                    error={Boolean(fieldErrors.fio)}
+                                    helperText={fieldErrors.fio || ''}
                                 />
 
                                 <TextField
@@ -178,6 +236,8 @@ export function CreateForwarderInviteModal({
                                     fullWidth
                                     size="small"
                                     required
+                                    error={Boolean(fieldErrors.phone)}
+                                    helperText={fieldErrors.phone || ''}
                                 />
 
                                 <TextField
@@ -188,6 +248,8 @@ export function CreateForwarderInviteModal({
                                     fullWidth
                                     size="small"
                                     required
+                                    error={Boolean(fieldErrors.iin)}
+                                    helperText={fieldErrors.iin || ''}
                                 />
 
                                 <TextField
@@ -198,6 +260,8 @@ export function CreateForwarderInviteModal({
                                     fullWidth
                                     size="small"
                                     required
+                                    error={Boolean(fieldErrors.email)}
+                                    helperText={fieldErrors.email || ''}
                                 />
 
                                 <TextField
@@ -218,6 +282,40 @@ export function CreateForwarderInviteModal({
                                     size="small"
                                 />
 
+                                <TextField
+                                    name="document_issue_date"
+                                    label={t("profile.documents.issuedAt")}
+                                    type="date"
+                                    value={form.document_issue_date}
+                                    onChange={handleFieldChange}
+                                    fullWidth
+                                    size="small"
+                                    error={Boolean(fieldErrors.document_issue_date)}
+                                    helperText={fieldErrors.document_issue_date || ''}
+                                    slotProps={{
+                                        inputLabel: { shrink: true },
+                                        htmlInput: { max: getTodayDateInputValue() },
+                                    }}
+                                />
+
+                                <TextField
+                                    select
+                                    name="document_issued_by"
+                                    label={t("profile.documents.issuedBy")}
+                                    value={form.document_issued_by}
+                                    onChange={handleFieldChange}
+                                    fullWidth
+                                    size="small"
+                                    error={Boolean(fieldErrors.document_issued_by)}
+                                    helperText={fieldErrors.document_issued_by || ''}
+                                >
+                                    {DOCUMENT_ISSUED_BY_OPTIONS.map((option) => (
+                                        <MenuItem key={option} value={option}>
+                                            {option}
+                                        </MenuItem>
+                                    ))}
+                                </TextField>
+
                                 <Divider />
 
                                 <Typography
@@ -234,7 +332,8 @@ export function CreateForwarderInviteModal({
                                     onChange={handleFieldChange}
                                     fullWidth
                                     size="small"
-                                    required
+                                    error={Boolean(fieldErrors.company_name)}
+                                    helperText={fieldErrors.company_name || ''}
                                 />
 
                                 <TextField
@@ -244,7 +343,8 @@ export function CreateForwarderInviteModal({
                                     onChange={handleFieldChange}
                                     fullWidth
                                     size="small"
-                                    required
+                                    error={Boolean(fieldErrors.company_bin)}
+                                    helperText={fieldErrors.company_bin || ''}
                                 />
 
                                 <TextField
@@ -254,6 +354,8 @@ export function CreateForwarderInviteModal({
                                     onChange={handleFieldChange}
                                     fullWidth
                                     size="small"
+                                    error={Boolean(fieldErrors.company_account)}
+                                    helperText={fieldErrors.company_account || ''}
                                 />
 
                                 <TextField
@@ -263,6 +365,8 @@ export function CreateForwarderInviteModal({
                                     onChange={handleFieldChange}
                                     fullWidth
                                     size="small"
+                                    error={Boolean(fieldErrors.company_bik)}
+                                    helperText={fieldErrors.company_bik || ''}
                                 />
 
                                 <TextField
@@ -274,6 +378,8 @@ export function CreateForwarderInviteModal({
                                     size="small"
                                     multiline
                                     minRows={2}
+                                    error={Boolean(fieldErrors.company_address)}
+                                    helperText={fieldErrors.company_address || ''}
                                 />
                             </>
                         )}

@@ -162,6 +162,7 @@ export function ForwardersPage() {
             const response = await createForwarderApi(payload);
 
             setCreatedInvite(response);
+            setIsCreating(false);
 
             await loadForwarders();
         } catch (requestError) {
