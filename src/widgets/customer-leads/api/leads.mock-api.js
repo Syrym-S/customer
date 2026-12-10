@@ -43,8 +43,14 @@ export async function fetchCustomerLeadsMock({
       );
    }
 
-   if (status) {
-      filteredLeads = filteredLeads.filter((lead) => lead.status === status);
+   const statuses = (Array.isArray(status) ? status : [status])
+      .map((value) => String(value ?? '').trim())
+      .filter(Boolean);
+
+   if (statuses.length > 0) {
+      filteredLeads = filteredLeads.filter((lead) =>
+         statuses.includes(lead.status),
+      );
    }
 
    const normalizedSearch = String(search ?? '').trim().toLowerCase();

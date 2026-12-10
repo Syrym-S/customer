@@ -5,10 +5,12 @@ import {
    Alert,
    Box,
    Button,
+   Checkbox,
    Chip,
    FormControl,
    InputAdornment,
    InputLabel,
+   ListItemText,
    MenuItem,
    Pagination,
    Select,
@@ -60,7 +62,7 @@ export function ManufacturerLeadsTab({
    const isSmallMobile = useMediaQuery('(max-width:375px)');
 
    const [search, setSearch] = useState('');
-   const [statusValue, setStatusValue] = useState(ALL_STATUSES_VALUE);
+   const [statusValues, setStatusValues] = useState([]);
    const [linkState, setLinkState] = useState(MANUFACTURER_LINK_FILTERS.ALL);
    const [selectionModel, setSelectionModel] = useState(EMPTY_ROW_SELECTION);
    const [page, setPage] = useState(1);
@@ -78,16 +80,37 @@ export function ManufacturerLeadsTab({
       });
 
       const byStatus =
-         statusValue === ALL_STATUSES_VALUE
+         statusValues.length === 0
             ? byManufacturer
-            : byManufacturer.filter((lead) => lead.status === statusValue);
+            : byManufacturer.filter((lead) => statusValues.includes(lead.status));
 
       return searchLeads(byStatus, search);
-   }, [leads, linkState, manufacturerFilter, search, statusValue]);
+   }, [leads, linkState, manufacturerFilter, search, statusValues]);
 
    useEffect(() => {
       setPage(1);
-   }, [search, statusValue, linkState, manufacturerFilter]);
+   }, [search, statusValues, linkState, manufacturerFilter]);
+
+   const statusRenderValue = useMemo(() => {
+      if (statusValues.length === 0) {
+         return t("enums.leadStatusFilter.all");
+      }
+
+      return statusFilterOptions
+         .filter((option) => statusValues.includes(option.value))
+         .map((option) => option.label)
+         .join(', ');
+   }, [statusFilterOptions, statusValues, t]);
+
+   function handleStatusValuesChange(event) {
+      const nextValues = event.target.value;
+
+      setStatusValues(
+         nextValues.includes(ALL_STATUSES_VALUE)
+            ? []
+            : nextValues,
+      );
+   }
 
    async function handleMutationSuccess() {
       setSelectionModel(EMPTY_ROW_SELECTION);
@@ -172,14 +195,31 @@ export function ManufacturerLeadsTab({
                <Select
                   labelId="manufacturer-leads-status-label"
                   label={t("common.fields.status")}
-                  value={statusValue}
-                  onChange={(event) => setStatusValue(event.target.value)}
+                  multiple
+                  displayEmpty
+                  value={statusValues}
+                  onChange={handleStatusValuesChange}
+                  renderValue={() => statusRenderValue}
                >
-                  <MenuItem value={ALL_STATUSES_VALUE}>{t("enums.leadStatusFilter.all")}</MenuItem>
+                  <MenuItem value={ALL_STATUSES_VALUE}>
+                     <Checkbox
+                        size="small"
+                        checked={statusValues.length === 0}
+                        sx={{ mr: 1, p: 0 }}
+                     />
+
+                     <ListItemText primary={t("enums.leadStatusFilter.all")} />
+                  </MenuItem>
 
                   {statusFilterOptions.map((option) => (
                      <MenuItem key={option.value} value={option.value}>
-                        {option.label}
+                        <Checkbox
+                           size="small"
+                           checked={statusValues.includes(option.value)}
+                           sx={{ mr: 1, p: 0 }}
+                        />
+
+                        <ListItemText primary={option.label} />
                      </MenuItem>
                   ))}
                </Select>

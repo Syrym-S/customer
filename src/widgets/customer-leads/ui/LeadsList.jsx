@@ -3,11 +3,8 @@ import {
    Alert,
    Box,
    Button,
-   FormControl,
+   Chip,
    InputAdornment,
-   InputLabel,
-   MenuItem,
-   Select,
    Stack,
    TextField,
    ToggleButton,
@@ -20,6 +17,7 @@ import GridViewRoundedIcon from '@mui/icons-material/GridViewRounded';
 import ViewKanbanRoundedIcon from '@mui/icons-material/ViewKanbanRounded';
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
+import CancelRoundedIcon from '@mui/icons-material/CancelRounded';
 
 import { useLeadsContext } from '../model/useLeadsContext';
 import {
@@ -71,9 +69,7 @@ export function LeadsList() {
    } = useLeadsContext();
 
    const [viewMode, setViewMode] = useState(LEADS_VIEW_MODES.CARDS);
-   const [selectedStatusValue, setSelectedStatusValue] = useState(
-      ALL_STATUSES_VALUE,
-   );
+   const [selectedStatuses, setSelectedStatuses] = useState([]);
 
    const statusFilterOptions = useMemo(
       () =>
@@ -81,6 +77,17 @@ export function LeadsList() {
             ? getActiveLeadStatusFilterOptions()
             : getLeadStatusFilterOptions(),
       [scope],
+   );
+
+   const statusChipOptions = useMemo(
+      () => [
+         {
+            value: ALL_STATUSES_VALUE,
+            label: t('enums.leadStatusFilter.all'),
+         },
+         ...statusFilterOptions,
+      ],
+      [statusFilterOptions, t],
    );
 
    const isTotalScope = scope === leadsScopes.ALL;
@@ -108,22 +115,37 @@ export function LeadsList() {
 
       // A terminal status cannot survive the switch to the active list: keep it
       // selected and the list would always come back empty.
-      if (
-         nextScope === leadsScopes.ACTIVE &&
-         isArchivedLeadStatus(selectedStatusValue)
-      ) {
-         setSelectedStatusValue(ALL_STATUSES_VALUE);
-         setStatusFilter('');
+      if (nextScope === leadsScopes.ACTIVE) {
+         const survivingStatuses = selectedStatuses.filter(
+            (value) => !isArchivedLeadStatus(value),
+         );
+
+         if (survivingStatuses.length !== selectedStatuses.length) {
+            setSelectedStatuses(survivingStatuses);
+            setStatusFilter(survivingStatuses);
+         }
       }
 
       setScopeFilter(nextScope);
    }
 
-   function handleStatusFilterChange(event) {
-      const nextValue = event.target.value;
+   function applyStatuses(nextStatuses) {
+      setSelectedStatuses(nextStatuses);
+      setStatusFilter(nextStatuses);
+   }
 
-      setSelectedStatusValue(nextValue);
-      setStatusFilter(nextValue === ALL_STATUSES_VALUE ? '' : nextValue);
+   function handleStatusToggle(nextValue) {
+      if (nextValue === ALL_STATUSES_VALUE) {
+         applyStatuses([]);
+
+         return;
+      }
+
+      applyStatuses(
+         selectedStatuses.includes(nextValue)
+            ? selectedStatuses.filter((value) => value !== nextValue)
+            : [...selectedStatuses, nextValue],
+      );
    }
 
    function handleSearchChange(event) {
@@ -218,41 +240,6 @@ export function LeadsList() {
                      </ToggleButton>
                   </ToggleButtonGroup>
 
-                  <FormControl
-                     size="small"
-                     sx={{
-                        minWidth: 160,
-                        flexGrow: {
-                           xs: 1,
-                           md: 0,
-                        },
-                        width: {
-                           md: 200,
-                        },
-                     }}
-                  >
-                     <InputLabel id="leads-status-filter-label">
-                        {t("common.fields.status")}
-                     </InputLabel>
-
-                     <Select
-                        labelId="leads-status-filter-label"
-                        label={t("common.fields.status")}
-                        value={selectedStatusValue}
-                        onChange={handleStatusFilterChange}
-                     >
-                        <MenuItem value={ALL_STATUSES_VALUE}>
-                           {t("enums.leadStatusFilter.all")}
-                        </MenuItem>
-
-                        {statusFilterOptions.map((option) => (
-                           <MenuItem key={option.value} value={option.value}>
-                              {option.label}
-                           </MenuItem>
-                        ))}
-                     </Select>
-                  </FormControl>
-
                   <ToggleButtonGroup
                      value={viewMode}
                      exclusive
@@ -300,6 +287,68 @@ export function LeadsList() {
             </Box>
 
             <Stack spacing={1.5}>
+               <Box
+                  role="group"
+                  aria-label={t("common.fields.status")}
+                  sx={{
+                     display: 'flex',
+                     gap: 1,
+                     overflowX: 'auto',
+                     pb: 0.5,
+                     mx: {
+                        xs: -2,
+                        md: 0,
+                     },
+                     px: {
+                        xs: 2,
+                        md: 0,
+                     },
+                     scrollbarWidth: 'none',
+                     '&::-webkit-scrollbar': {
+                        display: 'none',
+                     },
+                  }}
+               >
+                  {statusChipOptions.map((option) => {
+                     const isAllOption = option.value === ALL_STATUSES_VALUE;
+                     const isSelected = isAllOption
+                        ? selectedStatuses.length === 0
+                        : selectedStatuses.includes(option.value);
+
+                     return (
+                        <Chip
+                           key={option.value}
+                           label={option.label}
+                           clickable
+                           size="small"
+                           color={isSelected ? 'primary' : 'default'}
+                           variant={isSelected ? 'filled' : 'outlined'}
+                           aria-pressed={isSelected}
+                           onClick={() => handleStatusToggle(option.value)}
+                           onDelete={
+                              isSelected && !isAllOption
+                                 ? () => handleStatusToggle(option.value)
+                                 : undefined
+                           }
+                           deleteIcon={
+                              <CancelRoundedIcon
+                                 aria-label={t("common.actions.clear")}
+                              />
+                           }
+                           sx={{
+                              flexShrink: 0,
+                              height: 32,
+                              borderRadius: 1,
+                              fontWeight: isSelected ? 600 : 400,
+                              '& .MuiChip-deleteIcon': {
+                                 fontSize: 16,
+                              },
+                           }}
+                        />
+                     );
+                  })}
+               </Box>
+
                <Stack
                   direction={{
                      xs: 'column',

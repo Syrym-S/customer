@@ -35,7 +35,7 @@ export function LeadsProvider({ children, initialScope = leadsScopes.ALL }) {
    const [page, setPage] = useState(1);
    const [perPage, setPerPage] = useState(DEFAULT_PER_PAGE);
    const [count, setCount] = useState(0);
-   const [status, setStatus] = useState('');
+   const [statuses, setStatuses] = useState([]);
    const [scope, setScope] = useState(initialScope);
 
    const [search, setSearch] = useState('');
@@ -66,7 +66,7 @@ export function LeadsProvider({ children, initialScope = leadsScopes.ALL }) {
             const response = await fetchCustomerLeads({
                page,
                perPage,
-               status,
+               status: statuses,
                search: debouncedSearch,
                num: debouncedNum,
                dateFrom: appliedDateFrom,
@@ -89,7 +89,7 @@ export function LeadsProvider({ children, initialScope = leadsScopes.ALL }) {
       [
          page,
          perPage,
-         status,
+         statuses,
          debouncedSearch,
          debouncedNum,
          appliedDateFrom,
@@ -99,8 +99,8 @@ export function LeadsProvider({ children, initialScope = leadsScopes.ALL }) {
       ],
    );
 
-   const setStatusFilter = useCallback((nextStatus) => {
-      setStatus(nextStatus);
+   const setStatusFilter = useCallback((nextStatuses) => {
+      setStatuses(Array.isArray(nextStatuses) ? nextStatuses : []);
       setPage(1);
    }, []);
 
@@ -205,7 +205,7 @@ export function LeadsProvider({ children, initialScope = leadsScopes.ALL }) {
          perPage,
          setPerPage,
          count,
-         status,
+         statuses,
          setStatusFilter,
 
          scope,
@@ -237,7 +237,7 @@ export function LeadsProvider({ children, initialScope = leadsScopes.ALL }) {
          page,
          perPage,
          count,
-         status,
+         statuses,
          setStatusFilter,
          scope,
          setScopeFilter,

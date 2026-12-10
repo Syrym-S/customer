@@ -31,8 +31,12 @@ export async function fetchCustomerLeadsApi({
       per_page: perPage,
    };
 
-   if (status) {
-      params.status = status;
+   const normalizedStatuses = (Array.isArray(status) ? status : [status])
+      .map((value) => String(value ?? '').trim())
+      .filter(Boolean);
+
+   if (normalizedStatuses.length > 0) {
+      params.status = normalizedStatuses;
    }
 
    if (isDraft) {
