@@ -19,8 +19,13 @@ import { DashboardAnalyticsCurrencyCards } from './DashboardAnalyticsCurrencyCar
 import { DashboardAnalyticsChart } from './DashboardAnalyticsChart';
 import { DashboardAnalyticsLeadsTable } from './DashboardAnalyticsLeadsTable';
 import { DashboardStatsViewToggle, STATS_VIEW_MODE_COUNT } from './DashboardStatsViewToggle';
+import { DashboardSectionLink } from './DashboardSectionLink';
+import { leadsScopes } from '../../customer-leads/model/leads-scope.constants';
+import { buildLeadsPath } from '../../customer-leads/model/leads-url-params';
 
 const PER_PAGE = 10;
+
+const ALL_LEADS_PATH = buildLeadsPath({ scope: leadsScopes.ALL });
 
 function getPeriodLabel(value) {
    if (isCustomAnalyticsPeriod(value)) {
@@ -97,7 +102,11 @@ export function DashboardAnalyticsSection() {
                mb: 1.5,
             }}
          >
-            <Typography variant="h6">{t("common.fields.shipments")}</Typography>
+            <Box sx={{ display: 'flex', alignItems: 'center', gap: 0.5, minWidth: 0 }}>
+               <Typography variant="h6">{t("common.fields.shipments")}</Typography>
+
+               <DashboardSectionLink to={ALL_LEADS_PATH} />
+            </Box>
 
             <Box
                sx={{
