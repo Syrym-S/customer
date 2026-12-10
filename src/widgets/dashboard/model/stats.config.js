@@ -1,3 +1,6 @@
+import { leadsScopes } from '../../customer-leads/model/leads-scope.constants';
+import { buildLeadsPath } from '../../customer-leads/model/leads-url-params';
+import { buildTendersPath } from '../../customer-tenders/model/tenders-url-params';
 import { fetchCustomerStats } from '../api/stats.repository';
 import { mapStatsResponseFromApi } from './stats.adapter';
 
@@ -58,7 +61,7 @@ const CUSTOMER_STATS_GROUPS = [
                sectionKey: 'factoringsPeriod',
                labelKey: 'dashboard.stats.factoringSales',
                periodSelectorLabelKey: 'dashboard.stats.factoringSalesPeriod',
-               countKey: 'dashboard.saleCount',
+               unitKey: 'dashboard.saleUnit',
                showSums: true,
             },
          ],
@@ -72,21 +75,23 @@ const CUSTOMER_STATS_GROUPS = [
                id: 'leads-active',
                sectionKey: 'leadsActive',
                labelKey: 'dashboard.stats.activeShipments',
-               countKey: 'common.shipmentCount',
+               unitKey: 'common.shipmentUnit',
                showSums: true,
+               linkTo: buildLeadsPath({ scope: leadsScopes.ACTIVE }),
             },
             {
                id: 'tenders-active',
                sectionKey: 'tendersActive',
                labelKey: 'dashboard.stats.activeTenders',
-               countKey: 'dashboard.tenderCount',
+               unitKey: 'dashboard.tenderUnit',
                showSums: false,
+               linkTo: buildTendersPath({ status: 'active' }),
             },
             {
                id: 'factorings-active',
                sectionKey: 'factoringsActive',
                labelKey: 'dashboard.stats.activeFactoringSales',
-               countKey: 'dashboard.saleCount',
+               unitKey: 'dashboard.saleUnit',
                showSums: true,
             },
          ],

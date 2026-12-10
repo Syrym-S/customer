@@ -1,7 +1,7 @@
 import { formatAmount } from '../../../shared/helpers/currency-format.helpers';
 import i18n from '../../../shared/i18n';
 
-const TENDER_STATUS_LABEL_KEYS = {
+export const TENDER_STATUS_LABEL_KEYS = {
    new: 'enums.tenderStatus.new',
    active: 'enums.tenderStatus.active',
    closed: 'enums.tenderStatus.closed',

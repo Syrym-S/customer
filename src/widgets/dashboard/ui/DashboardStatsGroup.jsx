@@ -56,13 +56,15 @@ export function DashboardStatsGroup({
                   <DashboardStatCard
                      key={card.id}
                      label={t(card.labelKey)}
-                     countKey={card.countKey}
+                     unitKey={card.unitKey}
                      showSums={card.showSums}
                      viewMode={viewMode}
                      section={data?.[card.sectionKey]}
                      loading={loading}
                      refreshing={Boolean(refreshingSections?.[card.sectionKey])}
                      action={renderCardAction?.(card)}
+                     linkTo={card.linkTo}
+                     linkLabel={t("common.actions.goTo")}
                      sx={
                         spanLastCard && isLast
                            ? { gridColumn: { xs: 'auto', sm: '1 / -1', lg: 'auto' } }

@@ -53,6 +53,7 @@ export function LeadsList() {
       setPage,
       perPage,
       count,
+      status,
       setStatusFilter,
       scope,
       setScopeFilter,
@@ -72,7 +73,7 @@ export function LeadsList() {
 
    const [viewMode, setViewMode] = useState(LEADS_VIEW_MODES.CARDS);
    const [selectedStatusValue, setSelectedStatusValue] = useState(
-      ALL_STATUSES_VALUE,
+      status || ALL_STATUSES_VALUE,
    );
 
    const statusFilterOptions = useMemo(

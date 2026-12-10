@@ -1,23 +1,29 @@
 import PropTypes from 'prop-types';
 import { Box, Paper, Skeleton, Typography } from '@mui/material';
 
+import { DashboardSectionLink } from './DashboardSectionLink';
+
 import { useTranslation } from 'react-i18next';
 import { formatAmount } from '../../../shared/helpers/currency-format.helpers';
 import { STATS_VIEW_MODE_SUM } from './DashboardStatsViewToggle';
 import { DashboardStatCurrencies } from './DashboardStatCurrencies';
 
-const CARD_HEIGHT = 140;
-const HEADER_HEIGHT = 24;
+const CARD_HEIGHT = 156;
+const HEADER_HEIGHT = 40;
+const LABEL_LINE_HEIGHT = 20;
+const LABEL_MAX_LINES = 2;
 
 export function DashboardStatCard({
    label,
-   countKey,
+   unitKey,
    section,
    showSums,
    viewMode,
    loading,
    refreshing,
    action,
+   linkTo,
+   linkLabel,
    sx,
 }) {
    const { t } = useTranslation();
@@ -32,7 +38,7 @@ export function DashboardStatCard({
    const headlineValue = primaryCurrency ? primaryCurrency.sum : count;
    const headlineCaption = primaryCurrency
       ? primaryCurrency.currency
-      : t(countKey, { count });
+      : t(unitKey, { count });
 
    return (
       <Paper
@@ -55,7 +61,7 @@ export function DashboardStatCard({
             <Box
                sx={{
                   display: 'flex',
-                  alignItems: 'center',
+                  alignItems: 'flex-start',
                   justifyContent: 'space-between',
                   gap: 1,
                   minHeight: HEADER_HEIGHT,
@@ -63,9 +69,18 @@ export function DashboardStatCard({
                }}
             >
                <Typography
-                  noWrap
                   color="text.secondary"
-                  sx={{ fontSize: 13, fontWeight: 500, lineHeight: '18px' }}
+                  sx={{
+                     fontSize: 14,
+                     fontWeight: 600,
+                     lineHeight: `${LABEL_LINE_HEIGHT}px`,
+                     display: '-webkit-box',
+                     WebkitBoxOrient: 'vertical',
+                     WebkitLineClamp: LABEL_MAX_LINES,
+                     overflow: 'hidden',
+                     overflowWrap: 'anywhere',
+                     minWidth: 0,
+                  }}
                   title={label}
                >
                   {label}
@@ -114,16 +129,34 @@ export function DashboardStatCard({
             )}
          </Box>
 
-         <Box sx={{ minHeight: 40 }}>
-            {showSums &&
-               (loading ? (
-                  <>
-                     <Skeleton variant="text" width="70%" height={20} />
-                     <Skeleton variant="text" width="50%" height={20} />
-                  </>
-               ) : (
-                  <DashboardStatCurrencies currencies={currencies} />
-               ))}
+         <Box
+            sx={{
+               display: 'flex',
+               alignItems: 'flex-end',
+               justifyContent: 'space-between',
+               gap: 1,
+               minHeight: 40,
+            }}
+         >
+            <Box sx={{ flexGrow: 1, minWidth: 0 }}>
+               {showSums &&
+                  (loading ? (
+                     <>
+                        <Skeleton variant="text" width="70%" height={20} />
+                        <Skeleton variant="text" width="50%" height={20} />
+                     </>
+                  ) : (
+                     <DashboardStatCurrencies currencies={currencies} />
+                  ))}
+            </Box>
+
+            {linkTo && (
+               <DashboardSectionLink
+                  to={linkTo}
+                  label={linkLabel}
+                  variant="fab"
+               />
+            )}
          </Box>
       </Paper>
    );
@@ -131,7 +164,7 @@ export function DashboardStatCard({
 
 DashboardStatCard.propTypes = {
    label: PropTypes.string.isRequired,
-   countKey: PropTypes.string.isRequired,
+   unitKey: PropTypes.string.isRequired,
    section: PropTypes.shape({
       count: PropTypes.number,
       currencies: PropTypes.array,
@@ -141,5 +174,7 @@ DashboardStatCard.propTypes = {
    loading: PropTypes.bool,
    refreshing: PropTypes.bool,
    action: PropTypes.node,
+   linkTo: PropTypes.string,
+   linkLabel: PropTypes.string,
    sx: PropTypes.object,
 };

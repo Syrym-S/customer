@@ -23,6 +23,7 @@ import {
   notificationDomainEventNames,
   subscribeToNotificationDomainEvent,
 } from "../../../shared/model/notification-domain-events";
+import { ALL_TENDER_STATUSES_VALUE } from "./tenders-url-params";
 
 const DEFAULT_PER_PAGE = 10;
 const SEARCH_DEBOUNCE_MS = 450;
@@ -31,6 +32,7 @@ export function TendersProvider({
   children,
   initialPublicationType = "all",
   initialPerPage = DEFAULT_PER_PAGE,
+  initialStatus = ALL_TENDER_STATUSES_VALUE,
 }) {
   const { t } = useTranslation();
 
@@ -48,7 +50,7 @@ export function TendersProvider({
 
   const [page, setPage] = useState(1);
   const [perPage, setPerPage] = useState(initialPerPage);
-  const [status, setStatus] = useState("all");
+  const [status, setStatus] = useState(initialStatus);
   const [publicationType, setPublicationType] = useState(
     initialPublicationType,
   );
@@ -388,4 +390,5 @@ TendersProvider.propTypes = {
   children: PropTypes.node.isRequired,
   initialPublicationType: PropTypes.string,
   initialPerPage: PropTypes.number,
+  initialStatus: PropTypes.string,
 };

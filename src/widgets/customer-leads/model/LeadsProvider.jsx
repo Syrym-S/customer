@@ -26,7 +26,11 @@ function sortLeadsWithDraftsFirst(leads) {
 // The orders page opens on the full list, while the dashboard shows an
 // "active orders" block — hence the scope is the mount's choice, not a default
 // baked into the provider.
-export function LeadsProvider({ children, initialScope = leadsScopes.ALL }) {
+export function LeadsProvider({
+   children,
+   initialScope = leadsScopes.ALL,
+   initialStatus = '',
+}) {
    const { t } = useTranslation();
 
    const [leads, setLeads] = useState([]);
@@ -35,7 +39,7 @@ export function LeadsProvider({ children, initialScope = leadsScopes.ALL }) {
    const [page, setPage] = useState(1);
    const [perPage, setPerPage] = useState(DEFAULT_PER_PAGE);
    const [count, setCount] = useState(0);
-   const [status, setStatus] = useState('');
+   const [status, setStatus] = useState(initialStatus);
    const [scope, setScope] = useState(initialScope);
 
    const [search, setSearch] = useState('');
@@ -264,4 +268,5 @@ export function LeadsProvider({ children, initialScope = leadsScopes.ALL }) {
 LeadsProvider.propTypes = {
    children: PropTypes.node.isRequired,
    initialScope: PropTypes.oneOf(Object.values(leadsScopes)),
+   initialStatus: PropTypes.string,
 };

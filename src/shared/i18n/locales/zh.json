@@ -352,6 +352,7 @@
          "warning": "警告"
       },
       "shipmentCount_other": "{{count}} 笔运输",
+      "shipmentUnit_other": "笔运输",
       "signing": {
          "keepPageOpen": "请勿关闭此页面——签署窗口已在新标签页中打开，状态将自动更新。",
          "opening": "正在打开签署页面…",
@@ -522,11 +523,12 @@
          "year": "年"
       },
       "saleCount_other": "{{count}} 笔销售",
+      "saleUnit_other": "笔销售",
       "stats": {
          "active": "进行中",
-         "activeFactoringSales": "进行中的保理销售",
-         "activeShipments": "进行中的运输单",
-         "activeTenders": "进行中的竞标",
+         "activeFactoringSales": "保理销售",
+         "activeShipments": "订单",
+         "activeTenders": "竞标",
          "amounts": "金额",
          "factoringSales": "保理销售",
          "factoringSalesPeriod": "保理销售周期",
@@ -539,6 +541,7 @@
          "viewMode": "统计显示模式"
       },
       "tenderCount_other": "{{count}} 个竞标",
+      "tenderUnit_other": "个竞标",
       "tenders": {
          "bids": "出价数：{{count}}",
          "loading": "正在加载竞标…",
