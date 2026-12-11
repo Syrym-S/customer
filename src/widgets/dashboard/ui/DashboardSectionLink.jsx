@@ -22,7 +22,28 @@ export function DashboardSectionLink({ to, label, variant = 'icon' }) {
             size="small"
             aria-label={title}
             title={title}
-            sx={{ flexShrink: 0 }}
+            sx={(theme) => ({
+               flexShrink: 0,
+               borderRadius: 1.5,
+               border: `1px solid ${theme.palette.primary.main}`,
+               backgroundColor: 'rgba(33, 150, 243, 0.1)',
+               color: theme.palette.primary.main,
+               boxShadow: 'none',
+               transition: theme.transitions.create([
+                  'background-color',
+                  'border-color',
+                  'box-shadow',
+                  'color',
+               ]),
+               '&:hover': {
+                  backgroundColor: theme.palette.primary.main,
+                  borderColor: theme.palette.primary.main,
+                  color: theme.palette.primary.contrastText,
+               },
+               '&:active': {
+                  boxShadow: 'none',
+               },
+            })}
          >
             <ArrowForwardRoundedIcon fontSize="small" sx={arrowSx} />
          </Fab>
