@@ -118,6 +118,7 @@ export function ForwardersTable({ forwarders, onOpenDetails, isLoading = false }
             width: 170,
             sortable: false,
             filterable: false,
+            display: 'flex',
             renderCell: ({ row }) => (
                 <ForwarderInviteLink forwarder={row} compact />
             ),

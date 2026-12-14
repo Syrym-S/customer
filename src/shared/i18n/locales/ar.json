@@ -343,7 +343,9 @@
          "byDirection": "البحث بالاتجاه",
          "byName": "البحث بالاسم",
          "byNumOrName": "البحث بالرقم أو الاسم",
-         "minChars": "أدخل حرفين على الأقل"
+         "minChars": "أدخل حرفين على الأقل",
+         "recent": "عمليات البحث الأخيرة",
+         "removeFromHistory": "إزالة من السجل"
       },
       "severity": {
          "error": "خطأ",
@@ -1495,6 +1497,7 @@
    "tnved": {
       "code": "الرمز",
       "codeNotFound": "الرمز غير موجود",
+      "recentCodes": "الرموز الأخيرة",
       "searchPlaceholder": "البحث بالرمز أو الاسم",
       "title": "رموز التصنيف الجمركي"
    },

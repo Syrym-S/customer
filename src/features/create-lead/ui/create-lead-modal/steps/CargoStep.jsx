@@ -29,6 +29,8 @@ import {
 } from '../../../../../widgets/customer-leads/api/cargo-types.api';
 import { CurrencyAutocomplete } from '../components/CurrencyAutocomplete';
 import { TnvedCodeAutocomplete } from '../../../../../widgets/customer-tnved/ui/TnvedCodeAutocomplete';
+import { SearchHistoryField } from '../../../../../shared/ui/SearchHistoryField';
+import { searchHistoryBuckets } from '../../../../../shared/lib/search-history.storage';
 import { computeCargoVolumeM3 } from '../../../../../widgets/customer-leads/model/lead-transportation.helpers';
 import { useLeadParamsOptions } from '../../../../../widgets/customer-leads/model/lead-params.store';
 import { NumericTextField } from '../../../../../shared/ui/NumericTextField';
@@ -244,11 +246,15 @@ export function CargoStep({ control, errors, setValue, getValues }) {
                               required: t("createLead.cargo.validation.nameRequired"),
                            }}
                            render={({ field }) => (
-                              <TextField
-                                 {...field}
+                              <SearchHistoryField
+                                 bucket={searchHistoryBuckets.CARGO_NAME}
                                  label={t("common.fields.cargoName")}
+                                 value={field.value || ''}
+                                 onChange={field.onChange}
+                                 onBlur={field.onBlur}
                                  fullWidth
-                                 size="small"
+                                 showSearchIcon={false}
+                                 commitOnBlur={false}
                                  error={Boolean(cargoErrors.name)}
                                  helperText={cargoErrors.name?.message}
                               />

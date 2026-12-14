@@ -146,6 +146,7 @@ export function ManufacturersTable({
          width: 240,
          sortable: false,
          filterable: false,
+         display: 'flex',
          renderCell: ({ row }) => {
             const status = getManufacturerRowStatus(row);
             const manufacturerId = getManufacturerId(row);

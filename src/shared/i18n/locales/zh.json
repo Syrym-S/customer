@@ -342,7 +342,9 @@
          "byDirection": "按方向搜索",
          "byName": "按名称搜索",
          "byNumOrName": "按编号或名称搜索",
-         "minChars": "请至少输入 2 个字符"
+         "minChars": "请至少输入 2 个字符",
+         "recent": "最近搜索",
+         "removeFromHistory": "从历史记录中移除"
       },
       "severity": {
          "error": "错误",
@@ -1484,6 +1486,7 @@
    "tnved": {
       "code": "编码",
       "codeNotFound": "未找到该编码",
+      "recentCodes": "最近使用的编码",
       "searchPlaceholder": "按编码或名称搜索",
       "title": "海关商品编码"
    },

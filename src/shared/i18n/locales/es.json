@@ -343,7 +343,9 @@
          "byDirection": "Buscar por dirección",
          "byName": "Buscar por nombre",
          "byNumOrName": "Buscar por número o título",
-         "minChars": "Ingrese al menos 2 caracteres"
+         "minChars": "Ingrese al menos 2 caracteres",
+         "recent": "Búsquedas recientes",
+         "removeFromHistory": "Eliminar del historial"
       },
       "severity": {
          "error": "Error",
@@ -1495,6 +1497,7 @@
    "tnved": {
       "code": "Código",
       "codeNotFound": "Código no encontrado",
+      "recentCodes": "Códigos recientes",
       "searchPlaceholder": "Buscar por código o nombre",
       "title": "TN VED"
    },

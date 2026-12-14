@@ -1,4 +1,5 @@
-import { Box, Button, Chip, Paper, Stack, Typography } from '@mui/material';
+import { Box, Chip, Paper, Stack, Typography } from '@mui/material';
+import PropTypes from 'prop-types';
 import { useTranslation } from "react-i18next";
 import {
     getForwarderAccount,
@@ -127,7 +128,10 @@ export function ForwarderCard({ forwarder, onOpenDetails }) {
                         value={getForwarderPhone(forwarder)}
                     />
 
-                    <InfoBadge label={t("common.fields.bik")} value={getForwarderBik(forwarder)} />
+                    <InfoBadge
+                        label={t("common.fields.bik")}
+                        value={getForwarderBik(forwarder)}
+                    />
 
                     <InfoBadge
                         label={t("common.fields.settlementAccount")}
@@ -170,6 +174,11 @@ export function ForwarderCard({ forwarder, onOpenDetails }) {
     );
 }
 
+ForwarderCard.propTypes = {
+    forwarder: PropTypes.object.isRequired,
+    onOpenDetails: PropTypes.func.isRequired,
+};
+
 function InfoBadge({ label, value, sx, multiline = false }) {
     return (
         <Box
@@ -210,3 +219,10 @@ function InfoBadge({ label, value, sx, multiline = false }) {
         </Box>
     );
 }
+
+InfoBadge.propTypes = {
+    label: PropTypes.string.isRequired,
+    value: PropTypes.node,
+    sx: PropTypes.object,
+    multiline: PropTypes.bool,
+};

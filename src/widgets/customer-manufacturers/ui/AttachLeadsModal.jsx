@@ -6,12 +6,9 @@ import {
    DialogActions,
    DialogContent,
    DialogTitle,
-   InputAdornment,
    Stack,
-   TextField,
    Typography,
 } from '@mui/material';
-import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 
 import {
    EMPTY_ROW_SELECTION,
@@ -20,6 +17,8 @@ import {
 import { searchLeads } from '../model/manufacturers.helpers';
 import { CompactLeadsGrid } from './CompactLeadsGrid';
 import { AppDialog } from '../../../shared/ui/AppDialog';
+import { SearchHistoryField } from '../../../shared/ui/SearchHistoryField';
+import { searchHistoryBuckets } from '../../../shared/lib/search-history.storage';
 
 export function AttachLeadsModal({
    open,
@@ -63,21 +62,12 @@ export function AttachLeadsModal({
                   {t("manufacturers.link.freeShipmentsHint", { name: manufacturerName })}
                </Typography>
 
-               <TextField
+               <SearchHistoryField
+                  bucket={searchHistoryBuckets.ATTACH_LEADS_SEARCH}
                   value={search}
-                  onChange={(event) => setSearch(event.target.value)}
+                  onChange={setSearch}
                   placeholder={t("manufacturers.shipments.searchByNumber")}
                   fullWidth
-                  size="small"
-                  slotProps={{
-                     input: {
-                        startAdornment: (
-                           <InputAdornment position="start">
-                              <SearchRoundedIcon color="action" fontSize="small" />
-                           </InputAdornment>
-                        ),
-                     },
-                  }}
                />
 
                <CompactLeadsGrid

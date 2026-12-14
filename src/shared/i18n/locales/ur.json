@@ -343,7 +343,9 @@
          "byDirection": "سمت کے مطابق تلاش کریں",
          "byName": "نام کے مطابق تلاش کریں",
          "byNumOrName": "نمبر یا نام سے تلاش کریں",
-         "minChars": "کم از کم 2 حروف درج کریں"
+         "minChars": "کم از کم 2 حروف درج کریں",
+         "recent": "حالیہ تلاشیں",
+         "removeFromHistory": "تاریخ سے ہٹائیں"
       },
       "severity": {
          "error": "خرابی",
@@ -1495,6 +1497,7 @@
    "tnved": {
       "code": "کوڈ",
       "codeNotFound": "کوڈ نہیں ملا",
+      "recentCodes": "حالیہ کوڈز",
       "searchPlaceholder": "کوڈ یا نام کے مطابق تلاش کریں",
       "title": "ٹی این ویڈ"
    },

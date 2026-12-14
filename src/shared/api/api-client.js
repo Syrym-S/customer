@@ -3,7 +3,11 @@ import { useContractStore } from "../model/contract.store";
 import i18n from "../i18n";
 import { API_BASE_URL } from "../config/api.config";
 import { isNative } from "../config/platform";
-import { isSessionExpiredResponse } from "./session-expiry.helpers";
+import { clearUserHistory } from "../lib/user-history";
+import {
+  isNonceExpiredResponse,
+  isSessionExpiredResponse,
+} from "./session-expiry.helpers";
 import {
   getSessionRestUrl,
   getSessionToken,
@@ -102,8 +106,12 @@ apiClient.interceptors.request.use((config) => {
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (isNative && isSessionExpiredResponse(error)) {
-      useSessionStore.getState().expireSession();
+    if (isNative) {
+      if (isSessionExpiredResponse(error)) {
+        useSessionStore.getState().expireSession();
+      }
+    } else if (isNonceExpiredResponse(error)) {
+      clearUserHistory();
     }
 
     return Promise.reject(error);

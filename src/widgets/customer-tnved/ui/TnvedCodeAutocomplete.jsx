@@ -10,6 +10,13 @@ import {
 import PropTypes from 'prop-types';
 
 import { searchTnvedCodes } from '../api/tnved.repository';
+import {
+   getTnvedHistoryEntryKey,
+   pushTnvedHistoryEntry,
+   readTnvedHistory,
+   removeTnvedHistoryEntry,
+} from '../../../shared/lib/tnved-history.storage';
+import { HistoryOption } from '../../../shared/ui/HistoryOption';
 
 export function TnvedCodeAutocomplete({
    value,
@@ -25,15 +32,23 @@ export function TnvedCodeAutocomplete({
    const [options, setOptions] = useState([]);
    const [search, setSearch] = useState('');
    const [isLoading, setIsLoading] = useState(false);
+   const [history, setHistory] = useState(() => readTnvedHistory());
+
+   const query = search.trim();
+   const isHistoryVisible = !query && history.length > 0;
 
    useEffect(() => {
+      if (isHistoryVisible) {
+         return undefined;
+      }
+
       let isCancelled = false;
 
       async function loadOptions() {
          try {
             setIsLoading(true);
 
-            const response = await searchTnvedCodes(search.trim());
+            const response = await searchTnvedCodes(query);
 
             if (!isCancelled) {
                setOptions(response);
@@ -51,7 +66,11 @@ export function TnvedCodeAutocomplete({
          isCancelled = true;
          window.clearTimeout(timeoutId);
       };
-   }, [search]);
+   }, [query, isHistoryVisible]);
+
+   function handleRemoveHistoryEntry(entry) {
+      setHistory(removeTnvedHistoryEntry(entry));
+   }
 
    const selectedOption = useMemo(() => {
       if (!value?.code) {
@@ -63,7 +82,8 @@ export function TnvedCodeAutocomplete({
 
    return (
       <Autocomplete
-         options={options}
+         openOnFocus
+         options={isHistoryVisible ? history : options}
          value={selectedOption}
          loading={isLoading}
          getOptionLabel={(option) =>
@@ -72,17 +92,48 @@ export function TnvedCodeAutocomplete({
          isOptionEqualToValue={(option, selected) =>
             option?.code === selected?.code
          }
+         groupBy={isHistoryVisible ? () => t("tnved.recentCodes") : undefined}
+         onOpen={() => setHistory(readTnvedHistory())}
          onInputChange={(_, nextValue, reason) => {
             if (reason === 'input') {
                setSearch(nextValue);
             }
          }}
          onChange={(_, option) => {
+            if (option) {
+               setHistory(
+                  pushTnvedHistoryEntry({
+                     code: option.code,
+                     name: option.name,
+                  }),
+               );
+            }
+
             onChange(option ? { code: option.code, name: option.name } : null);
          }}
          noOptionsText={t("tnved.codeNotFound")}
          renderOption={(optionProps, option) => {
             const { key, ...listItemProps } = optionProps;
+
+            const codeLabel = (
+               <Box sx={{ minWidth: 0, textAlign: 'left' }}>
+                  <Typography fontWeight={600}>{option.code}</Typography>
+                  <Typography fontSize={12} color="text.secondary" noWrap>
+                     {option.name}
+                  </Typography>
+               </Box>
+            );
+
+            if (isHistoryVisible) {
+               return (
+                  <HistoryOption
+                     key={getTnvedHistoryEntryKey(option) || key}
+                     optionProps={optionProps}
+                     label={codeLabel}
+                     onRemove={() => handleRemoveHistoryEntry(option)}
+                  />
+               );
+            }
 
             return (
                <li key={key} {...listItemProps}>

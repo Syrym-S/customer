@@ -45,7 +45,7 @@ import { isStaging } from "../../shared/api/api-client";
 import { isNative } from "../../shared/config/platform";
 import { useSessionStore } from "../../shared/model/session.store";
 import { useFeatureFlagsStore } from "../../shared/model/feature-flags.store";
-import { clearRouteHistory } from "../../features/create-lead/model/route-history.storage";
+import { clearUserHistory } from "../../shared/lib/user-history";
 import {
   getAvatarFromUploadResponse,
   notifyProfilePhotoUpdated,
@@ -409,7 +409,7 @@ export function ProfilePage() {
 
       await deleteCustomerAccount(deletePassword);
 
-      clearRouteHistory();
+      clearUserHistory();
 
       if (isNative) {
         useSessionStore.getState().clearSession();

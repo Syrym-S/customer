@@ -1,9 +1,7 @@
 import {
    Alert,
    Box,
-   InputAdornment,
    Stack,
-   TextField,
    ToggleButton,
    ToggleButtonGroup,
    Typography,
@@ -11,8 +9,9 @@ import {
 import { useTranslation } from "react-i18next";
 import ViewListRoundedIcon from '@mui/icons-material/ViewListRounded';
 import GridViewRoundedIcon from '@mui/icons-material/GridViewRounded';
-import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 
+import { SearchHistoryField } from '../../../shared/ui/SearchHistoryField';
+import { searchHistoryBuckets } from '../../../shared/lib/search-history.storage';
 import { TenderCard } from './TenderCard';
 import { CardsListSkeleton } from '../../../shared/ui/skeletons/CardsListSkeleton';
 import { TenderDetailsModal } from './TenderDetailsModal';
@@ -48,10 +47,6 @@ export function TendersList() {
 
    function handlePageChange(_, value) {
       setPage(value);
-   }
-
-   function handleSearchChange(event) {
-      setSearch(event.target.value);
    }
 
    function handleViewModeChange(_, nextViewMode) {
@@ -157,21 +152,12 @@ export function TendersList() {
                </Box>
             </Stack>
 
-            <TextField
+            <SearchHistoryField
+               bucket={searchHistoryBuckets.TENDERS_SEARCH}
                value={search}
-               onChange={handleSearchChange}
+               onChange={setSearch}
                placeholder={t("common.search.byNumOrName")}
                fullWidth
-               size="small"
-               slotProps={{
-                  input: {
-                     startAdornment: (
-                        <InputAdornment position="start">
-                           <SearchRoundedIcon color="action" fontSize="small" />
-                        </InputAdornment>
-                     ),
-                  },
-               }}
             />
 
             {error && <Alert severity="error">{error}</Alert>}

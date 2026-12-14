@@ -27,6 +27,8 @@ import {
 } from "../../../api/cargo-types.api";
 import { CurrencyAutocomplete } from "../../../../../features/create-lead/ui/create-lead-modal/components/CurrencyAutocomplete";
 import { TnvedCodeAutocomplete } from "../../../../customer-tnved/ui/TnvedCodeAutocomplete";
+import { SearchHistoryField } from "../../../../../shared/ui/SearchHistoryField";
+import { searchHistoryBuckets } from "../../../../../shared/lib/search-history.storage";
 import {
   isFinishedLead,
   isCancelledLead,
@@ -323,14 +325,16 @@ export function LeadCargoSection({
                     gap: 1,
                   }}
                 >
-                  <TextField
+                  <SearchHistoryField
+                    bucket={searchHistoryBuckets.CARGO_NAME}
                     label={t("common.fields.cargoName")}
                     value={cargo.name || ""}
-                    onChange={(event) =>
-                      handleCargoChange(index, "name", event.target.value)
+                    onChange={(nextName) =>
+                      handleCargoChange(index, "name", nextName)
                     }
                     fullWidth
-                    size="small"
+                    showSearchIcon={false}
+                    commitOnBlur={false}
                   />
 
                   <Autocomplete

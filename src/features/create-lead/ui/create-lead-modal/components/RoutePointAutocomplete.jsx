@@ -2,11 +2,8 @@ import {
     Autocomplete,
     Box,
     CircularProgress,
-    IconButton,
     TextField,
 } from '@mui/material';
-import ClearRoundedIcon from '@mui/icons-material/ClearRounded';
-import HistoryRoundedIcon from '@mui/icons-material/HistoryRounded';
 import PropTypes from 'prop-types';
 import { useEffect, useRef, useState } from 'react';
 import { Controller } from 'react-hook-form';
@@ -17,7 +14,8 @@ import {
     getRouteHistoryEntryKey,
     readRouteHistoryPoint,
     removeRouteHistoryEntry,
-} from '../../../model/route-history.storage';
+} from '../../../../../shared/lib/route-history.storage';
+import { HistoryOption } from '../../../../../shared/ui/HistoryOption';
 
 const MIN_SEARCH_LENGTH = 2;
 const SEARCH_DEBOUNCE_MS = 300;
@@ -183,47 +181,14 @@ export function RoutePointAutocomplete({
                         }
 
                         return (
-                            <Box
-                                component="li"
+                            <HistoryOption
                                 key={getRouteHistoryEntryKey(option) || key}
-                                {...restOptionProps}
-                                sx={{
-                                    display: 'flex',
-                                    alignItems: 'center',
-                                    gap: 1,
-                                }}
-                            >
-                                <HistoryRoundedIcon
-                                    fontSize="small"
-                                    color="disabled"
-                                />
-
-                                <Box
-                                    sx={{
-                                        flex: 1,
-                                        minWidth: 0,
-                                        overflow: 'hidden',
-                                        textOverflow: 'ellipsis',
-                                    }}
-                                >
-                                    {optionLabel}
-                                </Box>
-
-                                <IconButton
-                                    size="small"
-                                    aria-label={t('route.history.remove')}
-                                    title={t('route.history.remove')}
-                                    onMouseDown={(event) =>
-                                        event.preventDefault()
-                                    }
-                                    onClick={(event) => {
-                                        event.stopPropagation();
-                                        handleRemoveHistoryEntry(option);
-                                    }}
-                                >
-                                    <ClearRoundedIcon fontSize="inherit" />
-                                </IconButton>
-                            </Box>
+                                optionProps={optionProps}
+                                label={optionLabel}
+                                onRemove={() =>
+                                    handleRemoveHistoryEntry(option)
+                                }
+                            />
                         );
                     }}
                     renderInput={(params) => {

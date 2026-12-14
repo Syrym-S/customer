@@ -12,6 +12,24 @@ const SESSION_EXPIRED_CODES = new Set([
 const SESSION_EXPIRED_MESSAGE_PATTERN =
    /(token|токен|expired|истёк|истек|не авторизован|unauthorized)/i;
 
+const NONCE_EXPIRED_CODES = new Set([
+   'rest_cookie_invalid_nonce',
+   'rest_not_logged_in',
+   'invalid_nonce',
+]);
+
+export function isNonceExpiredResponse(error) {
+   const status = error?.response?.status;
+
+   if (status !== 401 && status !== 403) {
+      return false;
+   }
+
+   const code = error?.response?.data?.code;
+
+   return typeof code === 'string' && NONCE_EXPIRED_CODES.has(code);
+}
+
 export function isSessionExpiredResponse(error) {
    const status = error?.response?.status;
 

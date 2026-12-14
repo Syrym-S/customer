@@ -1,4 +1,5 @@
 import { Box, Paper, Stack, Typography } from '@mui/material';
+import PropTypes from 'prop-types';
 import { useTranslation } from "react-i18next";
 import { ForwarderCard } from './ForwarderCard';
 import { getForwarderId } from '../model/forwarders.helpers';
@@ -43,3 +44,8 @@ export function ForwardersCardsList({ forwarders, onOpenDetails }) {
         </Box>
     );
 }
+
+ForwardersCardsList.propTypes = {
+    forwarders: PropTypes.array.isRequired,
+    onOpenDetails: PropTypes.func.isRequired,
+};

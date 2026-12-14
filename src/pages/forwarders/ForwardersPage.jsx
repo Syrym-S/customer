@@ -5,15 +5,12 @@ import {
     Alert,
     Box,
     Button,
-    InputAdornment,
     Pagination,
     Stack,
-    TextField,
     ToggleButton,
     ToggleButtonGroup,
     Typography,
 } from '@mui/material';
-import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 
 import {
     createForwarderApi,
@@ -33,6 +30,8 @@ import { ForwardersCardsList } from '../../widgets/customer-forwarders/ui/Forwar
 import { CardsListSkeleton } from '../../shared/ui/skeletons/CardsListSkeleton';
 import { CreateForwarderInviteModal } from '../../widgets/customer-forwarders/ui/CreateForwarderInviteModal';
 import { PageContainer } from '../../shared/ui/PageContainer';
+import { SearchHistoryField } from '../../shared/ui/SearchHistoryField';
+import { searchHistoryBuckets } from '../../shared/lib/search-history.storage';
 
 const FORWARDERS_VIEW_MODES = {
     TABLE: 'table',
@@ -115,10 +114,6 @@ export function ForwardersPage() {
             setIsLoading(false);
         }
     }, [debouncedSearch, isSearchMode, page, t]);
-
-    function handleSearchChange(event) {
-        setSearch(event.target.value);
-    }
 
     function handlePageChange(_, nextPage) {
         setPage(nextPage);
@@ -270,21 +265,12 @@ export function ForwardersPage() {
                     </Button>
                 </Stack>
 
-                <TextField
+                <SearchHistoryField
+                    bucket={searchHistoryBuckets.FORWARDERS_SEARCH}
                     value={search}
-                    onChange={handleSearchChange}
+                    onChange={setSearch}
                     placeholder={t("forwarders.searchPlaceholder")}
                     fullWidth
-                    size="small"
-                    slotProps={{
-                        input: {
-                            startAdornment: (
-                                <InputAdornment position="start">
-                                    <SearchRoundedIcon color="action" fontSize="small" />
-                                </InputAdornment>
-                            ),
-                        },
-                    }}
                 />
 
                 {error && <Alert severity="error">{error}</Alert>}

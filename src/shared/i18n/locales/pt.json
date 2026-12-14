@@ -343,7 +343,9 @@
          "byDirection": "Buscar por direção",
          "byName": "Buscar por nome",
          "byNumOrName": "Pesquisar por número ou título",
-         "minChars": "Digite pelo menos 2 caracteres"
+         "minChars": "Digite pelo menos 2 caracteres",
+         "recent": "Buscas recentes",
+         "removeFromHistory": "Remover do histórico"
       },
       "severity": {
          "error": "Erro",
@@ -1495,6 +1497,7 @@
    "tnved": {
       "code": "Código",
       "codeNotFound": "Código não encontrado",
+      "recentCodes": "Códigos recentes",
       "searchPlaceholder": "Buscar por código ou nome",
       "title": "Códigos HS"
    },
