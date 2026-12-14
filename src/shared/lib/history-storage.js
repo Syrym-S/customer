@@ -1,4 +1,10 @@
 import { getCurrentUserId } from '../helpers/current-user.helpers';
+import {
+   loadHistoryRaw,
+   readHistoryRaw,
+   removeHistoryRaw,
+   writeHistoryRaw,
+} from './history-backend';
 
 const GUEST_SCOPE = 'guest';
 const DEFAULT_LIMIT = 8;
@@ -112,7 +118,7 @@ export function createHistoryStore({
 
    function read() {
       try {
-         const raw = window.localStorage.getItem(getStorageKey());
+         const raw = readHistoryRaw(getStorageKey());
 
          if (!raw) {
             return createEmptyState();
@@ -136,7 +142,7 @@ export function createHistoryStore({
 
    function write(state) {
       try {
-         window.localStorage.setItem(getStorageKey(), JSON.stringify(state));
+         writeHistoryRaw(getStorageKey(), JSON.stringify(state));
       } catch {
          return;
       }
@@ -208,10 +214,14 @@ export function createHistoryStore({
 
    function clear() {
       try {
-         window.localStorage.removeItem(getStorageKey());
+         removeHistoryRaw(getStorageKey());
       } catch {
          return;
       }
+   }
+
+   async function hydrate() {
+      await loadHistoryRaw(getStorageKey());
    }
 
    const store = {
@@ -219,6 +229,7 @@ export function createHistoryStore({
       push,
       remove,
       clear,
+      hydrate,
       getEntryKey,
       buckets: supportedBuckets,
    };
@@ -232,4 +243,8 @@ export function clearAllHistoryStores() {
    registeredStores.forEach((store) => {
       store.clear();
    });
+}
+
+export async function hydrateAllHistoryStores() {
+   await Promise.all([...registeredStores].map((store) => store.hydrate()));
 }

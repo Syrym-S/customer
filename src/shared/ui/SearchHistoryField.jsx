@@ -6,7 +6,7 @@ import {
 } from '@mui/material';
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 import PropTypes from 'prop-types';
-import { useMemo } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 
 import { filterSearchHistory } from '../lib/search-history.storage';
@@ -32,6 +32,13 @@ export function SearchHistoryField({
    sx,
 }) {
    const { t } = useTranslation();
+
+   const fieldRef = useRef(null);
+   const [isInsideDialog, setIsInsideDialog] = useState(false);
+
+   useEffect(() => {
+      setIsInsideDialog(Boolean(fieldRef.current?.closest('[role="dialog"]')));
+   }, []);
 
    const { history, refreshHistory, commitHistoryEntry, removeHistoryEntry } =
       useSearchHistory(bucket);
@@ -65,6 +72,15 @@ export function SearchHistoryField({
          size={size}
          fullWidth={fullWidth}
          sx={sx}
+         slotProps={{
+            popper: {
+               sx: (theme) => ({
+                  zIndex: isInsideDialog
+                     ? theme.zIndex.modal
+                     : theme.zIndex.appBar - 1,
+               }),
+            },
+         }}
          filterOptions={(items) => items}
          getOptionLabel={(option) =>
             typeof option === 'string' ? option : ''
@@ -100,6 +116,7 @@ export function SearchHistoryField({
             return (
                <TextField
                   {...params}
+                  ref={fieldRef}
                   label={label}
                   placeholder={placeholder}
                   autoFocus={autoFocus}

@@ -108,6 +108,7 @@ apiClient.interceptors.response.use(
   (error) => {
     if (isNative) {
       if (isSessionExpiredResponse(error)) {
+        clearUserHistory();
         useSessionStore.getState().expireSession();
       }
     } else if (isNonceExpiredResponse(error)) {

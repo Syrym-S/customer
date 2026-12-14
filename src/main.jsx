@@ -6,6 +6,7 @@ import './shared/i18n';
 import App from './App.jsx';
 import './index.css';
 import { hydrateSession } from './shared/model/session.store';
+import { hydrateUserHistory } from './shared/lib/user-history';
 
 function mount() {
    createRoot(document.getElementById('root')).render(
@@ -17,6 +18,7 @@ function mount() {
 
 async function bootstrap() {
    await hydrateSession();
+   await hydrateUserHistory();
 
    if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', mount);
