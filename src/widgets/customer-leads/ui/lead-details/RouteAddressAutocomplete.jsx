@@ -1,7 +1,19 @@
-import { Autocomplete, CircularProgress, TextField } from '@mui/material';
+import { Autocomplete, Box, CircularProgress, TextField } from '@mui/material';
+import PropTypes from 'prop-types';
+import { useEffect, useState } from 'react';
 import { useTranslation } from "react-i18next";
 
+import {
+   getRouteHistoryEntryKey,
+   readRouteHistoryPoint,
+   removeRouteHistoryEntry,
+} from '../../../../shared/lib/route-history.storage';
+import { HistoryOption } from '../../../../shared/ui/HistoryOption';
+
+const MIN_SEARCH_LENGTH = 2;
+
 export function RouteAddressAutocomplete({
+   point,
    label,
    value,
    inputValue,
@@ -12,14 +24,33 @@ export function RouteAddressAutocomplete({
 }) {
    const { t } = useTranslation();
 
+   const [history, setHistory] = useState([]);
+
+   const query = String(inputValue ?? '').trim();
+   const isHistoryVisible = query.length < MIN_SEARCH_LENGTH;
+   const visibleOptions = isHistoryVisible ? history : options;
+
+   useEffect(() => {
+      setHistory(readRouteHistoryPoint(point));
+   }, [point]);
+
+   function handleRemoveHistoryEntry(entry) {
+      setHistory(removeRouteHistoryEntry(point, entry));
+   }
+
    return (
       <Autocomplete
          freeSolo
+         openOnFocus
          value={value || ''}
          inputValue={inputValue || value || ''}
-         options={options}
+         options={visibleOptions}
          loading={isLoading}
          filterOptions={(items) => items}
+         groupBy={
+            isHistoryVisible ? () => t('route.history.recent') : undefined
+         }
+         onOpen={() => setHistory(readRouteHistoryPoint(point))}
          getOptionLabel={(option) => {
             if (typeof option === 'string') {
                return option;
@@ -52,11 +83,42 @@ export function RouteAddressAutocomplete({
             onSelect(selectedOption);
          }}
          noOptionsText={
-            inputValue.trim().length < 2
+            isHistoryVisible
                ? t("common.search.minChars")
                : t("route.addressNotFound")
          }
          loadingText={t("route.addressSearching")}
+         renderOption={(optionProps, option) => {
+            const optionLabel =
+               typeof option === 'string'
+                  ? option
+                  : option?.label || option?.address || '';
+
+            if (!isHistoryVisible) {
+               const restOptionProps = { ...optionProps };
+
+               delete restOptionProps.key;
+
+               return (
+                  <Box
+                     component="li"
+                     key={optionProps.key}
+                     {...restOptionProps}
+                  >
+                     {optionLabel}
+                  </Box>
+               );
+            }
+
+            return (
+               <HistoryOption
+                  key={getRouteHistoryEntryKey(option) || optionProps.key}
+                  optionProps={optionProps}
+                  label={optionLabel}
+                  onRemove={() => handleRemoveHistoryEntry(option)}
+               />
+            );
+         }}
          renderInput={(params) => {
             const inputProps = params.InputProps || {};
 
@@ -84,3 +146,14 @@ export function RouteAddressAutocomplete({
       />
    );
 }
+
+RouteAddressAutocomplete.propTypes = {
+   point: PropTypes.oneOf(['from', 'to']).isRequired,
+   label: PropTypes.string.isRequired,
+   value: PropTypes.string,
+   inputValue: PropTypes.string,
+   options: PropTypes.array,
+   isLoading: PropTypes.bool,
+   onInputChange: PropTypes.func.isRequired,
+   onSelect: PropTypes.func.isRequired,
+};

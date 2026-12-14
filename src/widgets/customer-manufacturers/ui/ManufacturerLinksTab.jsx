@@ -7,19 +7,18 @@ import {
    Button,
    Chip,
    FormControl,
-   InputAdornment,
    InputLabel,
    MenuItem,
    Select,
    Stack,
-   TextField,
 } from '@mui/material';
-import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 import SendRoundedIcon from '@mui/icons-material/SendRounded';
 import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 import UndoRoundedIcon from '@mui/icons-material/UndoRounded';
 
+import { SearchHistoryField } from '../../../shared/ui/SearchHistoryField';
+import { searchHistoryBuckets } from '../../../shared/lib/search-history.storage';
 import {
    EMPTY_ROW_SELECTION,
    getSelectedRowIds,
@@ -155,21 +154,12 @@ export function ManufacturerLinksTab({
 
    return (
       <Stack spacing={2}>
-         <TextField
+         <SearchHistoryField
+            bucket={searchHistoryBuckets.MANUFACTURER_LINKS_SEARCH}
             value={search}
-            onChange={(event) => setSearch(event.target.value)}
+            onChange={setSearch}
             placeholder={t("manufacturers.add.searchHint")}
             fullWidth
-            size="small"
-            slotProps={{
-               input: {
-                  startAdornment: (
-                     <InputAdornment position="start">
-                        <SearchRoundedIcon color="action" fontSize="small" />
-                     </InputAdornment>
-                  ),
-               },
-            }}
          />
 
          <Stack

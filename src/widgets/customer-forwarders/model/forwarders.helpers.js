@@ -27,7 +27,12 @@ export function getForwarderCompanyName(forwarder) {
 }
 
 export function getForwarderBin(forwarder) {
-    return forwarder?.company_bin || i18n.t("common.empty.notSpecifiedM");
+    return (
+        forwarder?.company_bin ||
+        forwarder?.companyBin ||
+        forwarder?.bin ||
+        i18n.t("common.empty.notSpecifiedM")
+    );
 }
 
 export function getForwarderIin(forwarder) {

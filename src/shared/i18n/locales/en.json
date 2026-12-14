@@ -334,7 +334,9 @@
       "search": {
          "byDirection": "Search by direction",
          "byName": "Search by title",
-         "minChars": "Enter at least 2 characters"
+         "minChars": "Enter at least 2 characters",
+         "recent": "Recent searches",
+         "removeFromHistory": "Remove from history"
       },
       "severity": {
          "error": "Error",
@@ -1494,6 +1496,7 @@
    "tnved": {
       "code": "Code",
       "codeNotFound": "Code not found",
+      "recentCodes": "Recently used codes",
       "searchPlaceholder": "Search by code or name",
       "title": "HS codes"
    },

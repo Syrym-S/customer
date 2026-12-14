@@ -21,6 +21,7 @@ import {
    validateStartAtChain,
 } from '../../../../features/create-lead/lib/point-schedule.helpers';
 import { isInternationalRoute } from '../../../../features/create-lead/lib/route-international.helpers';
+import { routeHistoryPoints } from '../../../../shared/lib/route-history.storage';
 import { useRouteAddressSearch } from './hooks/useRouteAddressSearch';
 import { RoutePointButtons } from './RoutePointButtons';
 import { LeadRouteEditorMap } from './LeadRouteEditorMap';
@@ -180,6 +181,7 @@ export function LeadRouteEditor({ form, setValue, control, errors, trigger }) {
             }}
          >
             <RouteAddressAutocomplete
+               point={routeHistoryPoints.FROM}
                label={t("common.fields.origin")}
                value={form.fromLocation || ''}
                inputValue={fromInputValue || form.fromLocation || ''}
@@ -288,6 +290,7 @@ export function LeadRouteEditor({ form, setValue, control, errors, trigger }) {
             />
 
             <RouteAddressAutocomplete
+               point={routeHistoryPoints.TO}
                label={t("common.fields.destination")}
                value={form.toLocation || ''}
                inputValue={toInputValue || form.toLocation || ''}

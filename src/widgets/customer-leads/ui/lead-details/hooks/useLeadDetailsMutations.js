@@ -13,6 +13,11 @@ import {
 import { deleteLeadCargoApi } from '../../../api/leads.api';
 import { mapLeadDetailsResponseFromApi } from '../../../model/lead.adapter';
 import { notifyError } from '../../../../../shared/model/notifications.store';
+import { pushRouteHistoryFromForm } from '../../../../../shared/lib/route-history.storage';
+import {
+   pushSearchHistoryEntries,
+   searchHistoryBuckets,
+} from '../../../../../shared/lib/search-history.storage';
 
 function setValueByPath(source, path, value) {
    const keys = String(path).split('.');
@@ -220,6 +225,14 @@ export function useLeadDetailsMutations({
          setSaveEditError(null);
 
          await updateCustomerLead(currentLead.id, payload);
+
+         pushRouteHistoryFromForm(editForm);
+
+         pushSearchHistoryEntries(
+            searchHistoryBuckets.CARGO_NAME,
+            (editForm.cargos ?? []).map((cargo) => cargo?.name),
+         );
+
          await reloadCurrentLead();
 
          await reloadLeads?.({ withLoader: false });

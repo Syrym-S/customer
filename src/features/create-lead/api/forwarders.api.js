@@ -1,5 +1,5 @@
 import { apiClient } from '../../../shared/api/api-client';
-import { mapForwardersResponseFromApi } from '../model/forwarders.adapter';
+import { normalizeForwardersSearchResponse } from '../model/forwarders.adapter';
 
 export async function searchForwardersApi(query) {
     const normalizedQuery = String(query ?? '').trim();
@@ -14,7 +14,7 @@ export async function searchForwardersApi(query) {
         },
     });
 
-    return mapForwardersResponseFromApi(response.data);
+    return normalizeForwardersSearchResponse(response.data);
 }
 
 export async function fetchForwarderById(forwarderId, { page, perPage } = {}) {

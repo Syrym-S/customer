@@ -336,7 +336,9 @@
       "search": {
          "byDirection": "Поиск по направлению",
          "byName": "Поиск по названию",
-         "minChars": "Введите минимум 2 символа"
+         "minChars": "Введите минимум 2 символа",
+         "recent": "Недавние запросы",
+         "removeFromHistory": "Удалить из истории"
       },
       "severity": {
          "error": "Ошибка",
@@ -1516,6 +1518,7 @@
    "tnved": {
       "code": "Код",
       "codeNotFound": "Код не найден",
+      "recentCodes": "Недавние коды",
       "searchPlaceholder": "Поиск по коду или наименованию",
       "title": "ТН ВЭД"
    },

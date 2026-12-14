@@ -22,7 +22,11 @@ import { createLead } from '../api/create-lead.repository';
 import { DocumentsStep } from './create-lead-modal/steps/DocumentsStep';
 import { uploadLeadDocument } from '../../../widgets/customer-leads/api/lead-documents.api';
 import { buildPointScheduleFields } from '../lib/point-schedule.helpers';
-import { pushRouteHistoryFromForm } from '../model/route-history.storage';
+import { pushRouteHistoryFromForm } from '../../../shared/lib/route-history.storage';
+import {
+    pushSearchHistoryEntries,
+    searchHistoryBuckets,
+} from '../../../shared/lib/search-history.storage';
 import { AppDialog } from '../../../shared/ui/AppDialog';
 
 const STEP_DEFINITIONS = [
@@ -334,6 +338,11 @@ export function CreateLeadModal({
             const createdLeadId = getCreatedLeadId(response);
 
             pushRouteHistoryFromForm(data);
+
+            pushSearchHistoryEntries(
+                searchHistoryBuckets.CARGO_NAME,
+                (data.cargos ?? []).map((cargo) => cargo?.name),
+            );
 
             let documentsUploadFailed = false;
 

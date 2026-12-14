@@ -336,7 +336,9 @@
       "search": {
          "byDirection": "Пошук за напрямком",
          "byName": "Пошук за назвою",
-         "minChars": "Введіть мінімум 2 символи"
+         "minChars": "Введіть мінімум 2 символи",
+         "recent": "Нещодавні запити",
+         "removeFromHistory": "Видалити з історії"
       },
       "severity": {
          "error": "Помилка",
@@ -1516,6 +1518,7 @@
    "tnved": {
       "code": "Код",
       "codeNotFound": "Код не знайдено",
+      "recentCodes": "Нещодавні коди",
       "searchPlaceholder": "Пошук за кодом або найменуванням",
       "title": "ТН ЗЕД"
    },

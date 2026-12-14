@@ -334,7 +334,9 @@
       "search": {
          "byDirection": "Rechercher par direction",
          "byName": "Rechercher par nom",
-         "minChars": "Saisissez au moins 2 caractères"
+         "minChars": "Saisissez au moins 2 caractères",
+         "recent": "Recherches récentes",
+         "removeFromHistory": "Supprimer de l'historique"
       },
       "severity": {
          "error": "Erreur",
@@ -1485,6 +1487,7 @@
    "tnved": {
       "code": "Code",
       "codeNotFound": "Code non trouvé",
+      "recentCodes": "Codes récents",
       "searchPlaceholder": "Rechercher par code ou par nom",
       "title": "Code SH"
    },

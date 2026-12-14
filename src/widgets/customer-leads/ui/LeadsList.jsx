@@ -4,7 +4,6 @@ import {
    Box,
    Button,
    FormControl,
-   InputAdornment,
    InputLabel,
    MenuItem,
    Select,
@@ -18,9 +17,10 @@ import { useTranslation } from "react-i18next";
 import ViewListRoundedIcon from '@mui/icons-material/ViewListRounded';
 import GridViewRoundedIcon from '@mui/icons-material/GridViewRounded';
 import ViewKanbanRoundedIcon from '@mui/icons-material/ViewKanbanRounded';
-import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 
+import { SearchHistoryField } from '../../../shared/ui/SearchHistoryField';
+import { searchHistoryBuckets } from '../../../shared/lib/search-history.storage';
 import { useLeadsContext } from '../model/useLeadsContext';
 import {
    getActiveLeadStatusFilterOptions,
@@ -125,14 +125,6 @@ export function LeadsList() {
 
       setSelectedStatusValue(nextValue);
       setStatusFilter(nextValue === ALL_STATUSES_VALUE ? '' : nextValue);
-   }
-
-   function handleSearchChange(event) {
-      setSearch(event.target.value);
-   }
-
-   function handleNumChange(event) {
-      setNum(event.target.value);
    }
 
    function handleDateFromChange(event) {
@@ -314,41 +306,28 @@ export function LeadsList() {
                      },
                   }}
                >
-                  <TextField
+                  <SearchHistoryField
+                     bucket={searchHistoryBuckets.LEADS_SEARCH}
                      value={search}
-                     onChange={handleSearchChange}
+                     onChange={setSearch}
                      placeholder={t("common.search.byDirection")}
-                     size="small"
                      sx={{ flexGrow: 1 }}
-                     slotProps={{
-                        input: {
-                           startAdornment: (
-                              <InputAdornment position="start">
-                                 <SearchRoundedIcon
-                                    color="action"
-                                    fontSize="small"
-                                 />
-                              </InputAdornment>
-                           ),
-                        },
-                     }}
                   />
 
                   {isTotalScope && (
                      <>
-                        <TextField
+                        <SearchHistoryField
+                           bucket={searchHistoryBuckets.LEADS_NUM}
                            label={t("common.fields.number")}
                            value={num}
-                           onChange={handleNumChange}
-                           size="small"
+                           onChange={setNum}
+                           showSearchIcon={false}
+                           shrinkLabel
                            sx={{
                               width: {
                                  xs: '100%',
                                  md: 140,
                               },
-                           }}
-                           slotProps={{
-                              inputLabel: { shrink: true },
                            }}
                         />
 
@@ -389,25 +368,38 @@ export function LeadsList() {
                         />
                      </>
                   )}
+               </Stack>
 
-                  {hasActiveFilters && (
+               {hasActiveFilters && (
+                  <Box
+                     sx={{
+                        display: 'flex',
+                        justifyContent: 'flex-end',
+                     }}
+                  >
                      <Button
                         onClick={resetFilters}
                         size="small"
                         color="inherit"
+                        variant="outlined"
                         startIcon={<CloseRoundedIcon fontSize="small" />}
-                        sx={{
+                        sx={(theme) => ({
                            whiteSpace: 'nowrap',
-                           alignSelf: {
-                              xs: 'stretch',
-                              md: 'center',
+                           color: theme.palette.text.secondary,
+                           borderColor: theme.palette.divider,
+                           '&:hover': {
+                              borderColor: theme.palette.text.disabled,
+                              backgroundColor: alpha(
+                                 theme.palette.text.primary,
+                                 0.04,
+                              ),
                            },
-                        }}
+                        })}
                      >
                         {t("common.actions.clear")}
                      </Button>
-                  )}
-               </Stack>
+                  </Box>
+               )}
 
                {!isDateRangeValid && (
                   <Alert severity="warning">

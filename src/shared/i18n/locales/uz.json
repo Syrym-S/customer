@@ -334,7 +334,9 @@
       "search": {
          "byDirection": "Yo'nalish bo'yicha qidirish",
          "byName": "Nomi bo'yicha qidirish",
-         "minChars": "Kamida 2 belgi kiriting"
+         "minChars": "Kamida 2 belgi kiriting",
+         "recent": "So'nggi qidiruvlar",
+         "removeFromHistory": "Tarixdan o'chirish"
       },
       "severity": {
          "error": "Xato",
@@ -1485,6 +1487,7 @@
    "tnved": {
       "code": "Kod",
       "codeNotFound": "Kod topilmadi",
+      "recentCodes": "So'nggi kodlar",
       "searchPlaceholder": "Kod yoki nomi bo'yicha qidirish",
       "title": "TIF TN kodlari"
    },

@@ -10,15 +10,12 @@ import {
    DialogActions,
    DialogContent,
    DialogTitle,
-   InputAdornment,
    List,
    ListItemButton,
    ListItemText,
    Stack,
-   TextField,
    Typography,
 } from '@mui/material';
-import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
 
 import {
    getManufacturerBin,
@@ -26,6 +23,8 @@ import {
    getManufacturerName,
 } from '../model/manufacturers.helpers';
 import { useManufacturersSearch } from '../model/useManufacturers';
+import { SearchHistoryField } from '../../../shared/ui/SearchHistoryField';
+import { searchHistoryBuckets } from '../../../shared/lib/search-history.storage';
 import { AppDialog } from '../../../shared/ui/AppDialog';
 
 export function AddManufacturerModal({
@@ -84,22 +83,14 @@ export function AddManufacturerModal({
 
          <DialogContent>
             <Stack spacing={2} sx={{ pt: 1 }}>
-               <TextField
+               <SearchHistoryField
+                  bucket={searchHistoryBuckets.MANUFACTURERS_SEARCH}
                   value={query}
-                  onChange={(event) => setQuery(event.target.value)}
+                  onChange={setQuery}
                   placeholder={t("manufacturers.add.searchHint")}
                   fullWidth
-                  size="small"
                   autoFocus
-                  slotProps={{
-                     input: {
-                        startAdornment: (
-                           <InputAdornment position="start">
-                              <SearchRoundedIcon color="action" fontSize="small" />
-                           </InputAdornment>
-                        ),
-                     },
-                  }}
+                  isLoading={isLoading}
                />
 
                {error && <Alert severity="error">{error}</Alert>}

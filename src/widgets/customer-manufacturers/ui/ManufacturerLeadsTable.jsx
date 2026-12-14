@@ -134,6 +134,7 @@ export function ManufacturerLeadsTable({
          width: 190,
          sortable: false,
          filterable: false,
+         display: 'flex',
          renderCell: ({ row }) => (
             <Stack direction="row" spacing={0.5} sx={{ alignItems: 'center' }}>
                <Button

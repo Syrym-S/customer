@@ -334,7 +334,9 @@
       "search": {
          "byDirection": "Бағыты бойынша іздеу",
          "byName": "Атауы бойынша іздеу",
-         "minChars": "Кемінде 2 таңба енгізіңіз"
+         "minChars": "Кемінде 2 таңба енгізіңіз",
+         "recent": "Соңғы сұраулар",
+         "removeFromHistory": "Тарихтан жою"
       },
       "severity": {
          "error": "Қате",
@@ -1494,6 +1496,7 @@
    "tnved": {
       "code": "Коды",
       "codeNotFound": "Код табылмады",
+      "recentCodes": "Соңғы кодтар",
       "searchPlaceholder": "Код немесе атауы бойынша іздеу",
       "title": "СЭҚ ТН"
    },

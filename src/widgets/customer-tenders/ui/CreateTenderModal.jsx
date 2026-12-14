@@ -20,6 +20,9 @@ import PropTypes from "prop-types";
 import { useTendersContext } from "../model/useTendersContext";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { searchTenderLeadsApi } from "../api/tender.api";
+import { HistoryOption } from "../../../shared/ui/HistoryOption";
+import { searchHistoryBuckets } from "../../../shared/lib/search-history.storage";
+import { useSearchHistory } from "../../../shared/lib/useSearchHistory";
 import { formatDateToTenderApiDateTime } from "../model/tender.helpers";
 import { fetchForwardersApi } from "../../../features/create-lead/api/forwarders.api";
 import { FORWARDERS_PER_PAGE } from "../../customer-forwarders/model/forwarders.helpers";
@@ -32,6 +35,8 @@ import { AppDialog } from "../../../shared/ui/AppDialog";
 // hitting submit, which previously could trip the backend's "must be in the
 // present or future" (Almaty-time) validation on a near-miss.
 const PUBLICATION_LEAD_TIME_MS = 5 * 60 * 1000;
+
+const MIN_LEAD_QUERY_LENGTH = 2;
 
 // "Дата окончания" must be at least this far after "Дата публикации".
 const MIN_GAP_AFTER_PUBLICATION_MS = 30 * 60 * 1000;
@@ -233,13 +238,27 @@ export function CreateTenderModal({ open, onClose }) {
   const [submitError, setSubmitError] = useState("");
   const [isSubmitting, setIsSubmitting] = useState(false);
 
+  const {
+    history: leadHistory,
+    refreshHistory: refreshLeadHistory,
+    commitHistoryEntry: commitLeadHistoryEntry,
+    removeHistoryEntry: removeLeadHistoryEntry,
+  } = useSearchHistory(searchHistoryBuckets.LEAD_PICKER);
+
+  const isLeadHistoryVisible =
+    leadInputValue.trim().length < MIN_LEAD_QUERY_LENGTH;
+
   const leadOptions = useMemo(() => {
+    if (isLeadHistoryVisible) {
+      return leadHistory.map((query) => ({ historyQuery: query }));
+    }
+
     if (selectedLead && !leads.some((lead) => lead.id === selectedLead.id)) {
       return [selectedLead, ...leads];
     }
 
     return leads;
-  }, [leads, selectedLead]);
+  }, [isLeadHistoryVisible, leadHistory, leads, selectedLead]);
 
   const loadForwarders = useCallback(async () => {
     if (form.isPublic || isForwardersLoaded || isForwardersLoading) {
@@ -272,6 +291,11 @@ export function CreateTenderModal({ open, onClose }) {
   }, [form.isPublic, isForwardersLoaded, isForwardersLoading, t]);
 
   function handleRequestLeadChange(_, newValue, reason) {
+    if (newValue?.historyQuery) {
+      setLeadInputValue(newValue.historyQuery);
+      return;
+    }
+
     if (reason === "clear" || !newValue) {
       setPendingLead(null);
       setIsLeadConfirmOpen(false);
@@ -289,6 +313,7 @@ export function CreateTenderModal({ open, onClose }) {
       document.activeElement.blur();
     }
 
+    commitLeadHistoryEntry(leadInputValue);
     setPendingLead(newValue);
     setLeadInputValue(getLeadOptionLabel(newValue));
     setIsLeadConfirmOpen(true);
@@ -466,7 +491,7 @@ export function CreateTenderModal({ open, onClose }) {
       return;
     }
 
-    if (query.length < 2) {
+    if (query.length < MIN_LEAD_QUERY_LENGTH) {
       setLeads([]);
       setLeadsSearchError("");
       return;
@@ -612,17 +637,26 @@ export function CreateTenderModal({ open, onClose }) {
               {submitError && <Alert severity="error">{submitError}</Alert>}
 
               <Autocomplete
+                openOnFocus
                 value={selectedLead}
                 inputValue={leadInputValue}
                 options={leadOptions}
                 loading={isLeadsLoading}
                 filterOptions={(items) => items}
-                getOptionLabel={getLeadOptionLabel}
+                getOptionLabel={(option) =>
+                  option?.historyQuery ?? getLeadOptionLabel(option)
+                }
                 isOptionEqualToValue={(option, value) =>
                   option?.id === value?.id
                 }
+                groupBy={
+                  isLeadHistoryVisible
+                    ? () => t("common.search.recent")
+                    : undefined
+                }
+                onOpen={refreshLeadHistory}
                 noOptionsText={
-                  leadInputValue.trim().length < 2
+                  isLeadHistoryVisible
                     ? t("common.search.minChars")
                     : t("tenders.leadPicker.notFound")
                 }
@@ -653,6 +687,19 @@ export function CreateTenderModal({ open, onClose }) {
                 onChange={handleRequestLeadChange}
                 renderOption={(optionProps, option) => {
                   const { key, ...listItemProps } = optionProps;
+
+                  if (option?.historyQuery) {
+                    return (
+                      <HistoryOption
+                        key={key}
+                        optionProps={optionProps}
+                        label={option.historyQuery}
+                        onRemove={() =>
+                          removeLeadHistoryEntry(option.historyQuery)
+                        }
+                      />
+                    );
+                  }
 
                   return (
                     <Box

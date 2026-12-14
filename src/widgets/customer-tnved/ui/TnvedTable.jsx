@@ -2,8 +2,6 @@ import { cloneElement, useEffect, useRef, useState } from 'react';
 import { useTranslation } from "react-i18next";
 import {
    Box,
-   Button,
-   InputAdornment,
    Paper,
    Table,
    TableBody,
@@ -11,11 +9,10 @@ import {
    TableContainer,
    TableHead,
    TableRow,
-   TextField,
 } from '@mui/material';
-import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
-import ClearRoundedIcon from '@mui/icons-material/ClearRounded';
 
+import { SearchHistoryField } from '../../../shared/ui/SearchHistoryField';
+import { searchHistoryBuckets } from '../../../shared/lib/search-history.storage';
 import { TnvedRow } from './TnvedRow';
 import { LeadsPagination } from '../../customer-leads/ui/LeadsPagination';
 import { TableRowsSkeleton } from '../../../shared/ui/skeletons/TableRowsSkeleton';
@@ -125,10 +122,6 @@ export function TnvedTable() {
       };
    }, [appliedQuery, page]);
 
-   function handleReset() {
-      setSearchInput('');
-   }
-
    const pageCount = Math.max(1, Math.ceil(count / PAGE_SIZE));
    const normalizedQuery = appliedQuery.trim().toLowerCase();
 
@@ -140,31 +133,13 @@ export function TnvedTable() {
 
    return (
       <Box sx={{ display: 'grid', gap: 2 }}>
-         <Box sx={{ display: 'flex', gap: 1, flexWrap: 'wrap' }}>
-            <TextField
-               value={searchInput}
-               onChange={(event) => setSearchInput(event.target.value)}
-               placeholder={t("tnved.searchPlaceholder")}
-               size="small"
-               sx={{ flex: 1, minWidth: 260 }}
-               InputProps={{
-                  startAdornment: (
-                     <InputAdornment position="start">
-                        <SearchRoundedIcon fontSize="small" />
-                     </InputAdornment>
-                  ),
-               }}
-            />
-
-            <Button
-               variant="outlined"
-               startIcon={<ClearRoundedIcon />}
-               onClick={handleReset}
-               disabled={!searchInput}
-            >
-               {t("common.actions.clear")}
-            </Button>
-         </Box>
+         <SearchHistoryField
+            bucket={searchHistoryBuckets.TNVED_SEARCH}
+            value={searchInput}
+            onChange={setSearchInput}
+            placeholder={t("tnved.searchPlaceholder")}
+            fullWidth
+         />
 
          <Paper sx={{ overflow: 'hidden' }}>
             <TableContainer sx={{ maxHeight: '65vh' }}>

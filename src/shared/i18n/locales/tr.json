@@ -334,7 +334,9 @@
       "search": {
          "byDirection": "Yöne göre ara",
          "byName": "Ada göre ara",
-         "minChars": "En az 2 karakter girin"
+         "minChars": "En az 2 karakter girin",
+         "recent": "Son aramalar",
+         "removeFromHistory": "Geçmişten kaldır"
       },
       "severity": {
          "error": "Hata",
@@ -1485,6 +1487,7 @@
    "tnved": {
       "code": "Kod",
       "codeNotFound": "Kod bulunamadı",
+      "recentCodes": "Son kullanılan kodlar",
       "searchPlaceholder": "Koda veya adına göre ara",
       "title": "GTİP"
    },

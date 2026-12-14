@@ -334,7 +334,9 @@
       "search": {
          "byDirection": "Suche nach Richtung",
          "byName": "Suche nach Bezeichnung",
-         "minChars": "Mindestens 2 Zeichen eingeben"
+         "minChars": "Mindestens 2 Zeichen eingeben",
+         "recent": "Letzte Suchanfragen",
+         "removeFromHistory": "Aus dem Verlauf entfernen"
       },
       "severity": {
          "error": "Fehler",
@@ -1485,6 +1487,7 @@
    "tnved": {
       "code": "Code",
       "codeNotFound": "Code nicht gefunden",
+      "recentCodes": "Zuletzt verwendete Codes",
       "searchPlaceholder": "Suche nach Code oder Bezeichnung",
       "title": "HS-Codes"
    },

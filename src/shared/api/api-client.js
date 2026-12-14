@@ -1,6 +1,7 @@
 import axios from "axios";
 import { useContractStore } from "../model/contract.store";
 import i18n from "../i18n";
+import { clearUserHistory } from "../lib/user-history";
 
 const DEFAULT_BASE_URL = "https://customer.360logistics.kz/wp-json/";
 
@@ -37,6 +38,24 @@ export const apiClient = axios.create({
   },
 });
 
+const EXPIRED_SESSION_CODES = [
+  "rest_cookie_invalid_nonce",
+  "rest_not_logged_in",
+  "invalid_nonce",
+];
+
+function isExpiredSessionError(error) {
+  const status = error?.response?.status;
+
+  if (status !== 401 && status !== 403) {
+    return false;
+  }
+
+  const code = error?.response?.data?.code;
+
+  return typeof code === "string" && EXPIRED_SESSION_CODES.includes(code);
+}
+
 export class ContractGateBlockedError extends Error {
   constructor() {
     super("Request blocked: no valid contract on file");
@@ -53,6 +72,17 @@ apiClient.interceptors.request.use((config) => {
 
   return config;
 });
+
+apiClient.interceptors.response.use(
+  (response) => response,
+  (error) => {
+    if (isExpiredSessionError(error)) {
+      clearUserHistory();
+    }
+
+    return Promise.reject(error);
+  },
+);
 
 apiClient.interceptors.request.use((config) => {
   if (config.skipContractGate) {
