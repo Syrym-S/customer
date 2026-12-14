@@ -16,6 +16,7 @@ import {
     removeRouteHistoryEntry,
 } from '../../../../../shared/lib/route-history.storage';
 import { HistoryOption } from '../../../../../shared/ui/HistoryOption';
+import { renderHistoryGroup } from '../../../../../shared/ui/renderHistoryGroup';
 
 const MIN_SEARCH_LENGTH = 2;
 const SEARCH_DEBOUNCE_MS = 300;
@@ -121,11 +122,10 @@ export function RoutePointAutocomplete({
                     loading={isLoading}
                     filterOptions={(items) => items}
                     getOptionLabel={getOptionLabel}
-                    groupBy={
-                        isHistoryVisible
-                            ? () => t('route.history.recent')
-                            : undefined
+                    groupBy={() =>
+                        isHistoryVisible ? t('route.history.recent') : ''
                     }
+                    renderGroup={renderHistoryGroup}
                     isOptionEqualToValue={(option, value) => {
                         if (typeof value === 'string') {
                             return (

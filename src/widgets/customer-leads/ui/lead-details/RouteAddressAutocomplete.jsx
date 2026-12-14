@@ -9,6 +9,7 @@ import {
    removeRouteHistoryEntry,
 } from '../../../../shared/lib/route-history.storage';
 import { HistoryOption } from '../../../../shared/ui/HistoryOption';
+import { renderHistoryGroup } from '../../../../shared/ui/renderHistoryGroup';
 
 const MIN_SEARCH_LENGTH = 2;
 
@@ -47,9 +48,8 @@ export function RouteAddressAutocomplete({
          options={visibleOptions}
          loading={isLoading}
          filterOptions={(items) => items}
-         groupBy={
-            isHistoryVisible ? () => t('route.history.recent') : undefined
-         }
+         groupBy={() => (isHistoryVisible ? t('route.history.recent') : '')}
+         renderGroup={renderHistoryGroup}
          onOpen={() => setHistory(readRouteHistoryPoint(point))}
          getOptionLabel={(option) => {
             if (typeof option === 'string') {

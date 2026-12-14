@@ -17,6 +17,7 @@ import {
    removeTnvedHistoryEntry,
 } from '../../../shared/lib/tnved-history.storage';
 import { HistoryOption } from '../../../shared/ui/HistoryOption';
+import { renderHistoryGroup } from '../../../shared/ui/renderHistoryGroup';
 
 export function TnvedCodeAutocomplete({
    value,
@@ -92,7 +93,8 @@ export function TnvedCodeAutocomplete({
          isOptionEqualToValue={(option, selected) =>
             option?.code === selected?.code
          }
-         groupBy={isHistoryVisible ? () => t("tnved.recentCodes") : undefined}
+         groupBy={() => (isHistoryVisible ? t("tnved.recentCodes") : '')}
+         renderGroup={renderHistoryGroup}
          onOpen={() => setHistory(readTnvedHistory())}
          onInputChange={(_, nextValue, reason) => {
             if (reason === 'input') {
