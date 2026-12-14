@@ -21,6 +21,7 @@ import { useTendersContext } from "../model/useTendersContext";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { searchTenderLeadsApi } from "../api/tender.api";
 import { HistoryOption } from "../../../shared/ui/HistoryOption";
+import { renderHistoryGroup } from "../../../shared/ui/renderHistoryGroup";
 import { searchHistoryBuckets } from "../../../shared/lib/search-history.storage";
 import { useSearchHistory } from "../../../shared/lib/useSearchHistory";
 import { formatDateToTenderApiDateTime } from "../model/tender.helpers";
@@ -649,11 +650,10 @@ export function CreateTenderModal({ open, onClose }) {
                 isOptionEqualToValue={(option, value) =>
                   option?.id === value?.id
                 }
-                groupBy={
-                  isLeadHistoryVisible
-                    ? () => t("common.search.recent")
-                    : undefined
+                groupBy={() =>
+                  isLeadHistoryVisible ? t("common.search.recent") : ""
                 }
+                renderGroup={renderHistoryGroup}
                 onOpen={refreshLeadHistory}
                 noOptionsText={
                   isLeadHistoryVisible
