@@ -37,6 +37,7 @@ import {
   isAdvertisementsEnabled,
   isFactoringEnabled,
   isManufacturersEnabled,
+  isPartnerContractsEnabled,
   isTenderEnabled,
 } from "../../shared/config/feature-flags";
 import DashboardOutlined from "@mui/icons-material/DashboardOutlined";
@@ -756,9 +757,11 @@ export function Header() {
       >
         <MenuItem onClick={handleNavigateProfile}>{t("nav.profile")}</MenuItem>
 
-        <MenuItem onClick={handleNavigatePartnerContracts}>
-          {t("nav.partnerContracts")}
-        </MenuItem>
+        {isPartnerContractsEnabled && (
+          <MenuItem onClick={handleNavigatePartnerContracts}>
+            {t("nav.partnerContracts")}
+          </MenuItem>
+        )}
 
         <MenuItem onClick={handleNavigateSettings}>
           {t("header.settings")}

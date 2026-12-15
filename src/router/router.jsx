@@ -19,6 +19,7 @@ import {
   isAdvertisementsEnabled,
   isFactoringEnabled,
   isManufacturersEnabled,
+  isPartnerContractsEnabled,
   isTenderEnabled,
 } from "../shared/config/feature-flags";
 
@@ -74,7 +75,11 @@ export const router = createBrowserRouter(
         },
         {
           path: "customer/contracts",
-          element: <PartnerContractsPage />,
+          element: isPartnerContractsEnabled ? (
+            <PartnerContractsPage />
+          ) : (
+            HIDDEN_SECTION_ELEMENT
+          ),
           handle: {
             breadcrumb: "nav.partnerContracts",
             title: "nav.partnerContracts",
@@ -82,7 +87,11 @@ export const router = createBrowserRouter(
         },
         {
           path: "customer/contracts/:contractId",
-          element: <PartnerContractsPage />,
+          element: isPartnerContractsEnabled ? (
+            <PartnerContractsPage />
+          ) : (
+            HIDDEN_SECTION_ELEMENT
+          ),
           handle: {
             breadcrumb: "nav.partnerContracts",
             title: "nav.partnerContracts",
