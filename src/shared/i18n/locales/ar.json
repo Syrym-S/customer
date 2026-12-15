@@ -1032,6 +1032,7 @@
       "forwarders": "الوسطاء اللوجستيون",
       "leads": "الطلبات",
       "manufacturers": "الشركات المصنّعة",
+      "partnerContracts": "العقود",
       "profile": "الملف الشخصي",
       "settings": "الإعدادات",
       "tenders": "المزادات",
@@ -1209,6 +1210,95 @@
          }
       },
       "viewAll": "عرض جميع الإشعارات"
+   },
+   "partnerContracts": {
+      "title": "العقود",
+      "subtitle": "العقود مع وكلاء الشحن والأطراف الأخرى",
+      "empty": "لا توجد عقود بعد",
+      "loadFailed": "تعذّر تحميل العقود",
+      "detailsFailed": "تعذّر تحميل العقد",
+      "status": {
+         "pending": "بانتظار التأكيد",
+         "active": "نشط",
+         "denied": "مرفوض",
+         "inactive": "منتهٍ"
+      },
+      "participantStatus": {
+         "pending": "بانتظار الرد",
+         "accepted": "أكّد",
+         "denied": "رفض"
+      },
+      "participants": {
+         "subtitle": "المشاركون: {{count}}",
+         "you": "أنت",
+         "owner": "المرسل",
+         "ownerNote": "تم إرسال العقد، في انتظار رد الطرف الآخر",
+         "roleCustomer": "العميل",
+         "roleForwarder": "وكيل الشحن",
+         "roleOther": "مشارك",
+         "actionAt": "تم استلام الرد"
+      },
+      "card": {
+         "uploadedAt": "تم الرفع في {{date}}",
+         "participants": "المشاركون: {{count}}",
+         "closed": "تم إنهاء العقد"
+      },
+      "details": {
+         "title": "العقد"
+      },
+      "document": {
+         "empty": "لم يتم رفع أي مستند بعد",
+         "loadFailed": "تعذر تحميل ملف العقد"
+      },
+      "upload": {
+         "action": "رفع",
+         "uploading": "جارٍ الرفع...",
+         "limits": "ملفات PDF فقط، بحد أقصى {{size}} ميجابايت",
+         "pdfOnly": "يُسمح بملفات بصيغة PDF فقط",
+         "maxSize": "حجم الملف يتجاوز {{size}} ميجابايت",
+         "fileRequired": "أرفق ملف العقد",
+         "resendOnly": "يمكن للمرسل وحده استبدال الملف، وقبل تأكيد الطرفين فقط"
+      },
+      "respond": {
+         "confirm": "تأكيد",
+         "confirming": "جارٍ التأكيد...",
+         "reject": "رفض",
+         "rejecting": "جارٍ إرسال الرفض...",
+         "confirmTitle": "تأكيد العقد",
+         "rejectTitle": "رفض العقد",
+         "confirmQuestion": "هل تؤكّد هذا العقد باسمك؟",
+         "rejectQuestion": "هل ترفض العقد؟ سيرى المشاركون الآخرون قرارك.",
+         "failed": "تعذّر إرسال قرارك"
+      },
+      "resend": {
+         "title": "إعادة إرسال العقد",
+         "questionWithFile": "سيتم استبدال ملف العقد بـ «{{name}}» وستتم إعادة تعيين ردود المشاركين.",
+         "failed": "تعذرت إعادة إرسال العقد"
+      },
+      "leave": {
+         "action": "الخروج من العقد",
+         "leaving": "جارٍ الخروج...",
+         "title": "الخروج من العقد",
+         "question": "سيتم إنهاء العقد لجميع المشاركين. بعد ذلك يمكنك رفع عقد جديد مع هذا الطرف.",
+         "failed": "تعذر الخروج من العقد",
+         "closedNote": "تم إنهاء العقد، لا تتوفر أي إجراءات"
+      },
+      "counterparties": {
+         "label": "الطرف المقابل",
+         "placeholder": "الاسم أو رقم BIN",
+         "empty": "لم يتم العثور على أطراف مطابقة",
+         "loadFailed": "تعذر تحميل قائمة الأطراف",
+         "required": "اختر الطرف المقابل"
+      },
+      "create": {
+         "action": "إنشاء",
+         "title": "عقد جديد",
+         "subtitle": "أضف المشاركين وارفع المستند",
+         "participantsHint": "ستتم إضافتك تلقائيًا بصفتك المرسل",
+         "documentHint": "اختر ملف PDF الخاص بالعقد",
+         "documentPlaceholder": "ستظهر هنا معاينة المستند",
+         "failed": "تعذّر إنشاء العقد"
+      }
    },
    "profile": {
       "avatar": {

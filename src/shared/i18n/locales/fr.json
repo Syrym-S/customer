@@ -1032,6 +1032,7 @@
       "forwarders": "Transporteurs",
       "leads": "Commandes",
       "manufacturers": "Fabricants",
+      "partnerContracts": "Contrats",
       "profile": "Profil",
       "settings": "Paramètres",
       "tenders": "Enchères",
@@ -1209,6 +1210,95 @@
          }
       },
       "viewAll": "Voir toutes les notifications"
+   },
+   "partnerContracts": {
+      "title": "Contrats",
+      "subtitle": "Contrats avec les transitaires et les autres parties",
+      "empty": "Aucun contrat pour le moment",
+      "loadFailed": "Impossible de charger les contrats",
+      "detailsFailed": "Impossible de charger le contrat",
+      "status": {
+         "pending": "En attente de confirmation",
+         "active": "Actif",
+         "denied": "Refusé",
+         "inactive": "Résilié"
+      },
+      "participantStatus": {
+         "pending": "En attente de réponse",
+         "accepted": "Confirmé",
+         "denied": "Refusé"
+      },
+      "participants": {
+         "subtitle": "Participants : {{count}}",
+         "you": "Vous",
+         "owner": "Expéditeur",
+         "ownerNote": "Le contrat a été envoyé, nous attendons la réponse de l'autre partie",
+         "roleCustomer": "Client",
+         "roleForwarder": "Transitaire",
+         "roleOther": "Participant",
+         "actionAt": "Réponse reçue"
+      },
+      "card": {
+         "uploadedAt": "Téléversé le {{date}}",
+         "participants": "Participants : {{count}}",
+         "closed": "Contrat résilié"
+      },
+      "details": {
+         "title": "Contrat"
+      },
+      "document": {
+         "empty": "Aucun document téléversé pour l'instant",
+         "loadFailed": "Impossible de charger le fichier du contrat"
+      },
+      "upload": {
+         "action": "Téléverser",
+         "uploading": "Téléversement...",
+         "limits": "PDF uniquement, jusqu'à {{size}} Mo",
+         "pdfOnly": "Seuls les fichiers au format PDF sont autorisés",
+         "maxSize": "Le fichier dépasse {{size}} Mo",
+         "fileRequired": "Joignez le fichier du contrat",
+         "resendOnly": "Seul l'expéditeur peut remplacer le fichier, et uniquement avant la confirmation des deux parties"
+      },
+      "respond": {
+         "confirm": "Confirmer",
+         "confirming": "Confirmation...",
+         "reject": "Refuser",
+         "rejecting": "Envoi du refus...",
+         "confirmTitle": "Confirmation du contrat",
+         "rejectTitle": "Refus du contrat",
+         "confirmQuestion": "Confirmer ce contrat en votre nom ?",
+         "rejectQuestion": "Refuser ce contrat ? Les autres participants verront votre décision.",
+         "failed": "Impossible d'envoyer votre décision"
+      },
+      "resend": {
+         "title": "Renvoyer le contrat",
+         "questionWithFile": "Le fichier du contrat sera remplacé par « {{name}} » et les réponses des participants seront réinitialisées.",
+         "failed": "Impossible de renvoyer le contrat"
+      },
+      "leave": {
+         "action": "Quitter le contrat",
+         "leaving": "Sortie en cours...",
+         "title": "Quitter le contrat",
+         "question": "Le contrat sera résilié pour tous les participants. Vous pourrez ensuite téléverser un nouveau contrat avec ce partenaire.",
+         "failed": "Impossible de quitter le contrat",
+         "closedNote": "Le contrat est résilié, aucune action disponible"
+      },
+      "counterparties": {
+         "label": "Contrepartie",
+         "placeholder": "Nom ou BIN",
+         "empty": "Aucune contrepartie correspondante",
+         "loadFailed": "Impossible de charger la liste des contreparties",
+         "required": "Sélectionnez une contrepartie"
+      },
+      "create": {
+         "action": "Créer",
+         "title": "Nouveau contrat",
+         "subtitle": "Ajoutez les participants et téléversez le document",
+         "participantsHint": "Vous serez ajouté automatiquement comme expéditeur",
+         "documentHint": "Choisissez le fichier PDF du contrat",
+         "documentPlaceholder": "L'aperçu du document apparaîtra ici",
+         "failed": "Impossible de créer le contrat"
+      }
    },
    "profile": {
       "avatar": {
