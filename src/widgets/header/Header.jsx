@@ -34,6 +34,7 @@ import { useAppNavItems } from "../app-nav/model/useAppNavItems";
 import { SupportContacts } from "../../shared/ui/SupportContacts";
 import { LanguageSwitcher } from "../../shared/ui/LanguageSwitcher";
 import { useChatStore } from "../chat-widget/model/chat.store";
+import { useFeatureFlagsStore } from "../../shared/model/feature-flags.store";
 import { AppDialog } from "../../shared/ui/AppDialog";
 
 export function Header() {
@@ -41,6 +42,10 @@ export function Header() {
   const openSupportChat = useChatStore((state) => state.openSupportChat);
 
   const menuItems = useAppNavItems();
+
+  const isPartnerContractsEnabled = useFeatureFlagsStore(
+    (state) => state.agreements_required,
+  );
 
   const [isLogoutModalOpen, setIsLogoutModalOpen] = useState(false);
   const [profileAnchorEl, setProfileAnchorEl] = useState(null);
@@ -520,9 +525,11 @@ export function Header() {
       >
         <MenuItem onClick={handleNavigateProfile}>{t("nav.profile")}</MenuItem>
 
-        <MenuItem onClick={handleNavigatePartnerContracts}>
-          {t("nav.partnerContracts")}
-        </MenuItem>
+        {isPartnerContractsEnabled && (
+          <MenuItem onClick={handleNavigatePartnerContracts}>
+            {t("nav.partnerContracts")}
+          </MenuItem>
+        )}
 
         <MenuItem onClick={handleNavigateSettings}>
           {t("header.settings")}

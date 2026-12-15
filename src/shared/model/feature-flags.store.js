@@ -11,6 +11,7 @@ function normalizeFlags(features) {
       manufacturer: source.manufacturer ?? true,
       tender: source.tender ?? true,
       advertisement_customer: source.advertisement_customer ?? true,
+      agreements_required: source.agreements_required ?? true,
       login_ecp: source.login_ecp === true,
    };
 }
@@ -47,14 +48,21 @@ export const useFeatureFlagsStore = create((set, get) => ({
 }));
 
 export function getFeatureFlags() {
-   const { factoring, manufacturer, tender, advertisement_customer, login_ecp } =
-      useFeatureFlagsStore.getState();
+   const {
+      factoring,
+      manufacturer,
+      tender,
+      advertisement_customer,
+      agreements_required,
+      login_ecp,
+   } = useFeatureFlagsStore.getState();
 
    return {
       factoring,
       manufacturer,
       tender,
       advertisement_customer,
+      agreements_required,
       login_ecp,
    };
 }

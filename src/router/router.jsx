@@ -77,7 +77,11 @@ const appRoutes = [
         },
         {
           path: "customer/contracts",
-          element: <PartnerContractsPage />,
+          element: (
+            <FeatureRoute flag="agreements_required">
+              <PartnerContractsPage />
+            </FeatureRoute>
+          ),
           handle: {
             breadcrumb: "nav.partnerContracts",
             title: "nav.partnerContracts",
@@ -85,7 +89,11 @@ const appRoutes = [
         },
         {
           path: "customer/contracts/:contractId",
-          element: <PartnerContractsPage />,
+          element: (
+            <FeatureRoute flag="agreements_required">
+              <PartnerContractsPage />
+            </FeatureRoute>
+          ),
           handle: {
             breadcrumb: "nav.partnerContracts",
             title: "nav.partnerContracts",
