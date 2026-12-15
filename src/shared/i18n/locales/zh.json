@@ -1033,6 +1033,7 @@
       "leads": "订单",
       "manufacturers": "生产商",
       "more": "更多",
+      "partnerContracts": "合同",
       "profile": "个人资料",
       "settings": "设置",
       "tenders": "竞标",
@@ -1210,6 +1211,95 @@
          }
       },
       "viewAll": "查看全部通知"
+   },
+   "partnerContracts": {
+      "title": "合同",
+      "subtitle": "与货运代理及其他参与方的合同",
+      "empty": "暂无合同",
+      "loadFailed": "无法加载合同",
+      "detailsFailed": "无法加载该合同",
+      "status": {
+         "pending": "待确认",
+         "active": "生效",
+         "denied": "已拒绝",
+         "inactive": "已终止"
+      },
+      "participantStatus": {
+         "pending": "等待回复",
+         "accepted": "已确认",
+         "denied": "已拒绝"
+      },
+      "participants": {
+         "subtitle": "参与方：{{count}}",
+         "you": "您",
+         "owner": "发起方",
+         "ownerNote": "合同已发送，正在等待对方回复",
+         "roleCustomer": "客户",
+         "roleForwarder": "货运代理",
+         "roleOther": "参与方",
+         "actionAt": "已收到回复"
+      },
+      "card": {
+         "uploadedAt": "上传于 {{date}}",
+         "participants": "参与方：{{count}}",
+         "closed": "合同已终止"
+      },
+      "details": {
+         "title": "合同"
+      },
+      "document": {
+         "empty": "尚未上传文件",
+         "loadFailed": "无法加载合同文件"
+      },
+      "upload": {
+         "action": "上传",
+         "uploading": "上传中...",
+         "limits": "仅限 PDF，不超过 {{size}} MB",
+         "pdfOnly": "仅允许 PDF 格式的文件",
+         "maxSize": "文件超过 {{size}} MB",
+         "fileRequired": "请附上合同文件",
+         "resendOnly": "只有发起方可以替换文件，且仅在双方确认之前"
+      },
+      "respond": {
+         "confirm": "确认",
+         "confirming": "确认中...",
+         "reject": "拒绝",
+         "rejecting": "正在发送拒绝...",
+         "confirmTitle": "确认合同",
+         "rejectTitle": "拒绝合同",
+         "confirmQuestion": "以您的名义确认该合同？",
+         "rejectQuestion": "拒绝该合同？其他参与方将看到您的决定。",
+         "failed": "无法提交您的决定"
+      },
+      "resend": {
+         "title": "重新发送合同",
+         "questionWithFile": "合同文件将被替换为「{{name}}」，参与方的回复将被清除。",
+         "failed": "无法重新发送合同"
+      },
+      "leave": {
+         "action": "退出合同",
+         "leaving": "正在退出...",
+         "title": "退出合同",
+         "question": "合同将对所有参与方终止。之后可以与该对方上传新的合同。",
+         "failed": "无法退出合同",
+         "closedNote": "合同已终止，无法进行操作"
+      },
+      "counterparties": {
+         "label": "对方",
+         "placeholder": "名称或 BIN",
+         "empty": "未找到匹配的对方",
+         "loadFailed": "无法加载对方列表",
+         "required": "请选择对方"
+      },
+      "create": {
+         "action": "创建",
+         "title": "新建合同",
+         "subtitle": "添加参与方并上传文件",
+         "participantsHint": "您将被自动添加为发起方",
+         "documentHint": "选择合同的 PDF 文件",
+         "documentPlaceholder": "此处将显示文件预览",
+         "failed": "无法创建合同"
+      }
    },
    "profile": {
       "avatar": {

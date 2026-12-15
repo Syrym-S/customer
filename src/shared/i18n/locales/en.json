@@ -1042,6 +1042,7 @@
       "leads": "Orders",
       "manufacturers": "Manufacturers",
       "more": "More",
+      "partnerContracts": "Contracts",
       "profile": "Profile",
       "settings": "Settings",
       "tenders": "Auctions",
@@ -1219,6 +1220,95 @@
          }
       },
       "viewAll": "View all notifications"
+   },
+   "partnerContracts": {
+      "title": "Contracts",
+      "subtitle": "Contracts with forwarders and other parties",
+      "empty": "No contracts yet",
+      "loadFailed": "Failed to load contracts",
+      "detailsFailed": "Failed to load the contract",
+      "status": {
+         "pending": "Awaiting confirmation",
+         "active": "Active",
+         "denied": "Rejected",
+         "inactive": "Terminated"
+      },
+      "participantStatus": {
+         "pending": "Awaiting response",
+         "accepted": "Confirmed",
+         "denied": "Rejected"
+      },
+      "participants": {
+         "subtitle": "Participants: {{count}}",
+         "you": "You",
+         "owner": "Sender",
+         "ownerNote": "The contract has been sent, waiting for the other party",
+         "roleCustomer": "Customer",
+         "roleForwarder": "Forwarder",
+         "roleOther": "Participant",
+         "actionAt": "Responded"
+      },
+      "card": {
+         "uploadedAt": "Uploaded {{date}}",
+         "participants": "Participants: {{count}}",
+         "closed": "Contract terminated"
+      },
+      "details": {
+         "title": "Contract"
+      },
+      "document": {
+         "empty": "No document uploaded yet",
+         "loadFailed": "Could not load the contract file"
+      },
+      "upload": {
+         "action": "Upload",
+         "uploading": "Uploading...",
+         "limits": "PDF only, up to {{size}} MB",
+         "pdfOnly": "Only PDF files are allowed",
+         "maxSize": "The file is larger than {{size}} MB",
+         "fileRequired": "Attach the contract file",
+         "resendOnly": "Only the sender can replace the file, and only before both parties confirm"
+      },
+      "respond": {
+         "confirm": "Confirm",
+         "confirming": "Confirming...",
+         "reject": "Reject",
+         "rejecting": "Sending rejection...",
+         "confirmTitle": "Contract confirmation",
+         "rejectTitle": "Contract rejection",
+         "confirmQuestion": "Confirm this contract on your behalf?",
+         "rejectQuestion": "Reject this contract? The other participants will see your decision.",
+         "failed": "Failed to submit your decision"
+      },
+      "resend": {
+         "title": "Send the contract again",
+         "questionWithFile": "The contract file will be replaced with \"{{name}}\" and participant responses will be reset.",
+         "failed": "Could not send the contract again"
+      },
+      "leave": {
+         "action": "Leave the contract",
+         "leaving": "Leaving...",
+         "title": "Leaving the contract",
+         "question": "The contract will be terminated for all participants. After that you can upload a new contract with this counterparty.",
+         "failed": "Could not leave the contract",
+         "closedNote": "The contract is terminated, no actions available"
+      },
+      "counterparties": {
+         "label": "Counterparty",
+         "placeholder": "Name or BIN",
+         "empty": "No matching counterparties found",
+         "loadFailed": "Could not load the counterparty list",
+         "required": "Select a counterparty"
+      },
+      "create": {
+         "action": "Create",
+         "title": "New contract",
+         "subtitle": "Add participants and upload the document",
+         "participantsHint": "You will be added as the sender automatically",
+         "documentHint": "Choose the contract PDF file",
+         "documentPlaceholder": "The document preview will appear here",
+         "failed": "Failed to create the contract"
+      }
    },
    "profile": {
       "avatar": {

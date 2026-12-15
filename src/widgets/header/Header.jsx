@@ -73,6 +73,11 @@ export function Header() {
     handleNavigate("/customer/settings");
   }
 
+  function handleNavigatePartnerContracts() {
+    handleCloseProfileMenu();
+    handleNavigate("/customer/contracts");
+  }
+
   function handleOpenProfileMenu(event) {
     const anchorElement = event.currentTarget;
 
@@ -514,6 +519,10 @@ export function Header() {
         }}
       >
         <MenuItem onClick={handleNavigateProfile}>{t("nav.profile")}</MenuItem>
+
+        <MenuItem onClick={handleNavigatePartnerContracts}>
+          {t("nav.partnerContracts")}
+        </MenuItem>
 
         <MenuItem onClick={handleNavigateSettings}>
           {t("header.settings")}

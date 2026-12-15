@@ -1042,6 +1042,7 @@
       "leads": "Aufträge",
       "manufacturers": "Hersteller",
       "more": "Mehr",
+      "partnerContracts": "Verträge",
       "profile": "Profil",
       "settings": "Einstellungen",
       "tenders": "Auktionen",
@@ -1219,6 +1220,95 @@
          }
       },
       "viewAll": "Alle Benachrichtigungen ansehen"
+   },
+   "partnerContracts": {
+      "title": "Verträge",
+      "subtitle": "Verträge mit Spediteuren und weiteren Beteiligten",
+      "empty": "Noch keine Verträge",
+      "loadFailed": "Verträge konnten nicht geladen werden",
+      "detailsFailed": "Der Vertrag konnte nicht geladen werden",
+      "status": {
+         "pending": "Wartet auf Bestätigung",
+         "active": "Aktiv",
+         "denied": "Abgelehnt",
+         "inactive": "Beendet"
+      },
+      "participantStatus": {
+         "pending": "Wartet auf Antwort",
+         "accepted": "Bestätigt",
+         "denied": "Abgelehnt"
+      },
+      "participants": {
+         "subtitle": "Beteiligte: {{count}}",
+         "you": "Sie",
+         "owner": "Absender",
+         "ownerNote": "Der Vertrag wurde gesendet, wir warten auf die Antwort der Gegenseite",
+         "roleCustomer": "Auftraggeber",
+         "roleForwarder": "Spediteur",
+         "roleOther": "Beteiligter",
+         "actionAt": "Antwort erhalten"
+      },
+      "card": {
+         "uploadedAt": "Hochgeladen am {{date}}",
+         "participants": "Beteiligte: {{count}}",
+         "closed": "Vertrag beendet"
+      },
+      "details": {
+         "title": "Vertrag"
+      },
+      "document": {
+         "empty": "Noch kein Dokument hochgeladen",
+         "loadFailed": "Die Vertragsdatei konnte nicht geladen werden"
+      },
+      "upload": {
+         "action": "Hochladen",
+         "uploading": "Wird hochgeladen...",
+         "limits": "Nur PDF, maximal {{size}} MB",
+         "pdfOnly": "Es sind nur Dateien im PDF-Format zulässig",
+         "maxSize": "Die Datei ist größer als {{size}} MB",
+         "fileRequired": "Fügen Sie die Vertragsdatei bei",
+         "resendOnly": "Nur der Absender kann die Datei ersetzen, und nur bevor beide Seiten bestätigt haben"
+      },
+      "respond": {
+         "confirm": "Bestätigen",
+         "confirming": "Wird bestätigt...",
+         "reject": "Ablehnen",
+         "rejecting": "Ablehnung wird gesendet...",
+         "confirmTitle": "Vertragsbestätigung",
+         "rejectTitle": "Vertragsablehnung",
+         "confirmQuestion": "Diesen Vertrag in Ihrem Namen bestätigen?",
+         "rejectQuestion": "Vertrag ablehnen? Die anderen Beteiligten sehen Ihre Entscheidung.",
+         "failed": "Ihre Entscheidung konnte nicht gesendet werden"
+      },
+      "resend": {
+         "title": "Vertrag erneut senden",
+         "questionWithFile": "Die Vertragsdatei wird durch „{{name}}“ ersetzt und die Antworten der Teilnehmer werden zurückgesetzt.",
+         "failed": "Der Vertrag konnte nicht erneut gesendet werden"
+      },
+      "leave": {
+         "action": "Vertrag verlassen",
+         "leaving": "Wird verlassen...",
+         "title": "Vertrag verlassen",
+         "question": "Der Vertrag wird für alle Teilnehmer beendet. Danach können Sie mit diesem Partner einen neuen Vertrag hochladen.",
+         "failed": "Der Vertrag konnte nicht verlassen werden",
+         "closedNote": "Der Vertrag ist beendet, keine Aktionen verfügbar"
+      },
+      "counterparties": {
+         "label": "Vertragspartner",
+         "placeholder": "Name oder BIN",
+         "empty": "Keine passenden Vertragspartner gefunden",
+         "loadFailed": "Die Liste der Vertragspartner konnte nicht geladen werden",
+         "required": "Wählen Sie einen Vertragspartner aus"
+      },
+      "create": {
+         "action": "Erstellen",
+         "title": "Neuer Vertrag",
+         "subtitle": "Fügen Sie Beteiligte hinzu und laden Sie das Dokument hoch",
+         "participantsHint": "Sie werden automatisch als Absender hinzugefügt",
+         "documentHint": "Wählen Sie die PDF-Datei des Vertrags",
+         "documentPlaceholder": "Hier erscheint die Dokumentvorschau",
+         "failed": "Der Vertrag konnte nicht erstellt werden"
+      }
    },
    "profile": {
       "avatar": {

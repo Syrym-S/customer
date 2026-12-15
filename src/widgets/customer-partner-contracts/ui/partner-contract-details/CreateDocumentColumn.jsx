@@ -1,0 +1,123 @@
+import { useEffect, useState } from 'react';
+import PropTypes from 'prop-types';
+import { useTranslation } from 'react-i18next';
+import { Alert, Box, Button, Stack, Typography } from '@mui/material';
+import FileUploadOutlinedIcon from '@mui/icons-material/FileUploadOutlined';
+
+import { DocumentFrame, DocumentPlaceholder } from './DocumentFrame';
+import {
+   PARTNER_CONTRACT_FILE_ACCEPT,
+   PARTNER_CONTRACT_FILE_MAX_SIZE_MB,
+   formatFileSize,
+   validatePartnerContractFile,
+} from '../../model/partner-contracts.helpers';
+
+export function CreateDocumentColumn({ file, disabled, fileError, onFileChange }) {
+   const { t } = useTranslation();
+
+   const [previewUrl, setPreviewUrl] = useState(null);
+   const [localError, setLocalError] = useState('');
+
+   useEffect(() => {
+      if (!file) {
+         setPreviewUrl(null);
+         return undefined;
+      }
+
+      const url = URL.createObjectURL(file);
+
+      setPreviewUrl(url);
+
+      return () => {
+         URL.revokeObjectURL(url);
+      };
+   }, [file]);
+
+   function handleFileSelected(event) {
+      const selectedFile = event.target.files?.[0];
+
+      event.target.value = '';
+
+      if (!selectedFile) {
+         return;
+      }
+
+      const validationError = validatePartnerContractFile(selectedFile);
+
+      if (validationError) {
+         setLocalError(validationError);
+         onFileChange(null);
+         return;
+      }
+
+      setLocalError('');
+      onFileChange(selectedFile);
+   }
+
+   return (
+      <Stack spacing={2} sx={{ height: '100%', minHeight: 0 }}>
+         <Box
+            sx={{
+               display: 'flex',
+               alignItems: 'flex-start',
+               justifyContent: 'space-between',
+               gap: 2,
+               flexWrap: 'wrap',
+            }}
+         >
+            <Stack spacing={0.25} sx={{ minWidth: 0 }}>
+               <Typography sx={{ fontSize: 15, fontWeight: 600 }}>
+                  {t('common.fields.document')}
+               </Typography>
+
+               <Typography sx={{ fontSize: 13, color: 'text.secondary' }}>
+                  {file
+                     ? `${file.name} · ${formatFileSize(file.size)}`
+                     : t('partnerContracts.create.documentHint')}
+               </Typography>
+            </Stack>
+
+            <Button
+               variant="contained"
+               size="small"
+               component="label"
+               startIcon={<FileUploadOutlinedIcon />}
+               disabled={disabled}
+               sx={{ flexShrink: 0 }}
+            >
+               {t('partnerContracts.upload.action')}
+
+               <input
+                  type="file"
+                  hidden
+                  accept={PARTNER_CONTRACT_FILE_ACCEPT}
+                  onChange={handleFileSelected}
+               />
+            </Button>
+         </Box>
+
+         {(localError || fileError) && (
+            <Alert severity="error">{localError || fileError}</Alert>
+         )}
+
+         {previewUrl ? (
+            <DocumentFrame src={previewUrl} title={file?.name} />
+         ) : (
+            <DocumentPlaceholder text={t('partnerContracts.create.documentPlaceholder')} />
+         )}
+
+         <Typography sx={{ fontSize: 12, color: 'text.secondary' }}>
+            {t('partnerContracts.upload.limits', {
+               size: PARTNER_CONTRACT_FILE_MAX_SIZE_MB,
+            })}
+         </Typography>
+      </Stack>
+   );
+}
+
+CreateDocumentColumn.propTypes = {
+   file: PropTypes.instanceOf(File),
+   disabled: PropTypes.bool,
+   fileError: PropTypes.string,
+   onFileChange: PropTypes.func.isRequired,
+};

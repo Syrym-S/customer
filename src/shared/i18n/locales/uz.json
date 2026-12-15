@@ -1042,6 +1042,7 @@
       "leads": "Buyurtmalar",
       "manufacturers": "Ishlab chiqaruvchilar",
       "more": "Yana",
+      "partnerContracts": "Shartnomalar",
       "profile": "Profil",
       "settings": "Sozlamalar",
       "tenders": "Auktsionlar",
@@ -1219,6 +1220,95 @@
          }
       },
       "viewAll": "Barcha bildirishnomalarni ko'rish"
+   },
+   "partnerContracts": {
+      "title": "Shartnomalar",
+      "subtitle": "Ekspeditorlar va boshqa ishtirokchilar bilan shartnomalar",
+      "empty": "Hozircha shartnomalar yo'q",
+      "loadFailed": "Shartnomalarni yuklab bo'lmadi",
+      "detailsFailed": "Shartnomani yuklab bo'lmadi",
+      "status": {
+         "pending": "Tasdiqlanmoqda",
+         "active": "Faol",
+         "denied": "Rad etilgan",
+         "inactive": "To'xtatilgan"
+      },
+      "participantStatus": {
+         "pending": "Javob kutilmoqda",
+         "accepted": "Tasdiqladi",
+         "denied": "Rad etdi"
+      },
+      "participants": {
+         "subtitle": "Ishtirokchilar: {{count}}",
+         "you": "Siz",
+         "owner": "Yuboruvchi",
+         "ownerNote": "Shartnoma yuborildi, ikkinchi tomonning javobini kutmoqdamiz",
+         "roleCustomer": "Buyurtmachi",
+         "roleForwarder": "Ekspeditor",
+         "roleOther": "Ishtirokchi",
+         "actionAt": "Javob olindi"
+      },
+      "card": {
+         "uploadedAt": "{{date}} yuklandi",
+         "participants": "Ishtirokchilar: {{count}}",
+         "closed": "Shartnoma to'xtatildi"
+      },
+      "details": {
+         "title": "Shartnoma"
+      },
+      "document": {
+         "empty": "Hujjat hali yuklanmagan",
+         "loadFailed": "Shartnoma faylini yuklab bo'lmadi"
+      },
+      "upload": {
+         "action": "Yuklash",
+         "uploading": "Yuklanmoqda...",
+         "limits": "Faqat PDF, {{size}} MB gacha",
+         "pdfOnly": "Faqat PDF formatidagi faylga ruxsat beriladi",
+         "maxSize": "Fayl {{size}} MB dan katta",
+         "fileRequired": "Shartnoma faylini biriktiring",
+         "resendOnly": "Faylni faqat yuboruvchi va faqat ikkala tomon tasdiqlagunga qadar almashtira oladi"
+      },
+      "respond": {
+         "confirm": "Tasdiqlash",
+         "confirming": "Tasdiqlanmoqda...",
+         "reject": "Rad etish",
+         "rejecting": "Rad etish yuborilmoqda...",
+         "confirmTitle": "Shartnomani tasdiqlash",
+         "rejectTitle": "Shartnomani rad etish",
+         "confirmQuestion": "Shartnomani o'z nomingizdan tasdiqlaysizmi?",
+         "rejectQuestion": "Shartnomani rad etasizmi? Qaroringizni boshqa ishtirokchilar ko'radi.",
+         "failed": "Qarorni yuborib bo'lmadi"
+      },
+      "resend": {
+         "title": "Shartnomani qayta yuborish",
+         "questionWithFile": "Shartnoma fayli «{{name}}» fayliga almashtiriladi, ishtirokchilarning javoblari bekor qilinadi.",
+         "failed": "Shartnomani qayta yuborib bo'lmadi"
+      },
+      "leave": {
+         "action": "Shartnomadan chiqish",
+         "leaving": "Chiqilmoqda...",
+         "title": "Shartnomadan chiqish",
+         "question": "Shartnoma barcha ishtirokchilar uchun to'xtatiladi. Shundan so'ng kontragent bilan yangi shartnoma yuklash mumkin bo'ladi.",
+         "failed": "Shartnomadan chiqib bo'lmadi",
+         "closedNote": "Shartnoma to'xtatildi, amallar mavjud emas"
+      },
+      "counterparties": {
+         "label": "Kontragent",
+         "placeholder": "Nomi yoki BIN",
+         "empty": "Mos kontragentlar topilmadi",
+         "loadFailed": "Kontragentlar ro'yxatini yuklab bo'lmadi",
+         "required": "Kontragentni tanlang"
+      },
+      "create": {
+         "action": "Yaratish",
+         "title": "Yangi shartnoma",
+         "subtitle": "Ishtirokchilarni qo'shing va hujjatni yuklang",
+         "participantsHint": "Siz yuboruvchi sifatida avtomatik qo'shilasiz",
+         "documentHint": "Shartnomaning PDF faylini tanlang",
+         "documentPlaceholder": "Bu yerda hujjatning oldindan ko'rinishi paydo bo'ladi",
+         "failed": "Shartnomani yaratib bo'lmadi"
+      }
    },
    "profile": {
       "avatar": {

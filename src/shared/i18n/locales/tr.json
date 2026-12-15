@@ -1042,6 +1042,7 @@
       "leads": "Siparişler",
       "manufacturers": "Üreticiler",
       "more": "Daha fazla",
+      "partnerContracts": "Sözleşmeler",
       "profile": "Profil",
       "settings": "Ayarlar",
       "tenders": "İhaleler",
@@ -1219,6 +1220,95 @@
          }
       },
       "viewAll": "Tüm bildirimleri görüntüle"
+   },
+   "partnerContracts": {
+      "title": "Sözleşmeler",
+      "subtitle": "Nakliyeciler ve diğer taraflarla sözleşmeler",
+      "empty": "Henüz sözleşme yok",
+      "loadFailed": "Sözleşmeler yüklenemedi",
+      "detailsFailed": "Sözleşme yüklenemedi",
+      "status": {
+         "pending": "Onay bekliyor",
+         "active": "Aktif",
+         "denied": "Reddedildi",
+         "inactive": "Sonlandırıldı"
+      },
+      "participantStatus": {
+         "pending": "Yanıt bekleniyor",
+         "accepted": "Onayladı",
+         "denied": "Reddetti"
+      },
+      "participants": {
+         "subtitle": "Katılımcı sayısı: {{count}}",
+         "you": "Siz",
+         "owner": "Gönderen",
+         "ownerNote": "Sözleşme gönderildi, karşı tarafın yanıtını bekliyoruz",
+         "roleCustomer": "Müşteri",
+         "roleForwarder": "Nakliyeci",
+         "roleOther": "Katılımcı",
+         "actionAt": "Yanıt alındı"
+      },
+      "card": {
+         "uploadedAt": "{{date}} tarihinde yüklendi",
+         "participants": "Katılımcı sayısı: {{count}}",
+         "closed": "Sözleşme sonlandırıldı"
+      },
+      "details": {
+         "title": "Sözleşme"
+      },
+      "document": {
+         "empty": "Henüz belge yüklenmedi",
+         "loadFailed": "Sözleşme dosyası yüklenemedi"
+      },
+      "upload": {
+         "action": "Yükle",
+         "uploading": "Yükleniyor...",
+         "limits": "Yalnızca PDF, en fazla {{size}} MB",
+         "pdfOnly": "Yalnızca PDF biçimindeki dosyalara izin verilir",
+         "maxSize": "Dosya {{size}} MB sınırını aşıyor",
+         "fileRequired": "Sözleşme dosyasını ekleyin",
+         "resendOnly": "Dosyayı yalnızca gönderen ve yalnızca iki taraf onaylamadan önce değiştirebilir"
+      },
+      "respond": {
+         "confirm": "Onayla",
+         "confirming": "Onaylanıyor...",
+         "reject": "Reddet",
+         "rejecting": "Ret gönderiliyor...",
+         "confirmTitle": "Sözleşme onayı",
+         "rejectTitle": "Sözleşmenin reddi",
+         "confirmQuestion": "Bu sözleşmeyi kendi adınıza onaylıyor musunuz?",
+         "rejectQuestion": "Sözleşmeyi reddetmek istiyor musunuz? Kararınızı diğer katılımcılar görecek.",
+         "failed": "Kararınız gönderilemedi"
+      },
+      "resend": {
+         "title": "Sözleşmeyi yeniden gönder",
+         "questionWithFile": "Sözleşme dosyası «{{name}}» ile değiştirilecek ve katılımcıların yanıtları sıfırlanacak.",
+         "failed": "Sözleşme yeniden gönderilemedi"
+      },
+      "leave": {
+         "action": "Sözleşmeden çık",
+         "leaving": "Çıkılıyor...",
+         "title": "Sözleşmeden çıkış",
+         "question": "Sözleşme tüm katılımcılar için sonlandırılacak. Bundan sonra bu taraf ile yeni bir sözleşme yükleyebilirsiniz.",
+         "failed": "Sözleşmeden çıkılamadı",
+         "closedNote": "Sözleşme sonlandırıldı, işlem yapılamaz"
+      },
+      "counterparties": {
+         "label": "Karşı taraf",
+         "placeholder": "Ad veya BIN",
+         "empty": "Uygun karşı taraf bulunamadı",
+         "loadFailed": "Karşı taraf listesi yüklenemedi",
+         "required": "Bir karşı taraf seçin"
+      },
+      "create": {
+         "action": "Oluştur",
+         "title": "Yeni sözleşme",
+         "subtitle": "Katılımcıları ekleyin ve belgeyi yükleyin",
+         "participantsHint": "Gönderen olarak otomatik eklenirsiniz",
+         "documentHint": "Sözleşmenin PDF dosyasını seçin",
+         "documentPlaceholder": "Belge önizlemesi burada görünecek",
+         "failed": "Sözleşme oluşturulamadı"
+      }
    },
    "profile": {
       "avatar": {

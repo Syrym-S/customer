@@ -1042,6 +1042,7 @@
       "leads": "Pedidos",
       "manufacturers": "Fabricantes",
       "more": "Más",
+      "partnerContracts": "Contratos",
       "profile": "Perfil",
       "settings": "Configuración",
       "tenders": "Subastas",
@@ -1219,6 +1220,95 @@
          }
       },
       "viewAll": "Ver todas las notificaciones"
+   },
+   "partnerContracts": {
+      "title": "Contratos",
+      "subtitle": "Contratos con transitarios y otras partes",
+      "empty": "Aún no hay contratos",
+      "loadFailed": "No se pudieron cargar los contratos",
+      "detailsFailed": "No se pudo cargar el contrato",
+      "status": {
+         "pending": "Pendiente de confirmación",
+         "active": "Activo",
+         "denied": "Rechazado",
+         "inactive": "Rescindido"
+      },
+      "participantStatus": {
+         "pending": "Esperando respuesta",
+         "accepted": "Confirmado",
+         "denied": "Rechazado"
+      },
+      "participants": {
+         "subtitle": "Participantes: {{count}}",
+         "you": "Usted",
+         "owner": "Remitente",
+         "ownerNote": "El contrato fue enviado, esperamos la respuesta de la otra parte",
+         "roleCustomer": "Cliente",
+         "roleForwarder": "Transitario",
+         "roleOther": "Participante",
+         "actionAt": "Respuesta recibida"
+      },
+      "card": {
+         "uploadedAt": "Subido el {{date}}",
+         "participants": "Participantes: {{count}}",
+         "closed": "Contrato rescindido"
+      },
+      "details": {
+         "title": "Contrato"
+      },
+      "document": {
+         "empty": "Todavía no se ha subido ningún documento",
+         "loadFailed": "No se pudo cargar el archivo del contrato"
+      },
+      "upload": {
+         "action": "Subir",
+         "uploading": "Subiendo...",
+         "limits": "Solo PDF, hasta {{size}} MB",
+         "pdfOnly": "Solo se permiten archivos en formato PDF",
+         "maxSize": "El archivo supera los {{size}} MB",
+         "fileRequired": "Adjunte el archivo del contrato",
+         "resendOnly": "Solo el remitente puede reemplazar el archivo, y solo antes de que ambas partes lo confirmen"
+      },
+      "respond": {
+         "confirm": "Confirmar",
+         "confirming": "Confirmando...",
+         "reject": "Rechazar",
+         "rejecting": "Enviando el rechazo...",
+         "confirmTitle": "Confirmación del contrato",
+         "rejectTitle": "Rechazo del contrato",
+         "confirmQuestion": "¿Confirmar este contrato en su nombre?",
+         "rejectQuestion": "¿Rechazar el contrato? Los demás participantes verán su decisión.",
+         "failed": "No se pudo enviar su decisión"
+      },
+      "resend": {
+         "title": "Enviar el contrato de nuevo",
+         "questionWithFile": "El archivo del contrato se reemplazará por «{{name}}» y las respuestas de los participantes se restablecerán.",
+         "failed": "No se pudo enviar el contrato de nuevo"
+      },
+      "leave": {
+         "action": "Salir del contrato",
+         "leaving": "Saliendo...",
+         "title": "Salir del contrato",
+         "question": "El contrato se rescindirá para todos los participantes. Después podrá subir un nuevo contrato con esta contraparte.",
+         "failed": "No se pudo salir del contrato",
+         "closedNote": "El contrato está rescindido, no hay acciones disponibles"
+      },
+      "counterparties": {
+         "label": "Contraparte",
+         "placeholder": "Nombre o BIN",
+         "empty": "No se encontraron contrapartes",
+         "loadFailed": "No se pudo cargar la lista de contrapartes",
+         "required": "Seleccione una contraparte"
+      },
+      "create": {
+         "action": "Crear",
+         "title": "Nuevo contrato",
+         "subtitle": "Añada participantes y suba el documento",
+         "participantsHint": "Usted se agregará automáticamente como remitente",
+         "documentHint": "Elija el archivo PDF del contrato",
+         "documentPlaceholder": "Aquí aparecerá la vista previa del documento",
+         "failed": "No se pudo crear el contrato"
+      }
    },
    "profile": {
       "avatar": {

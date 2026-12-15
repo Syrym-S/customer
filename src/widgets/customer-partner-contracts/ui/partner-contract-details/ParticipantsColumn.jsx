@@ -1,0 +1,178 @@
+import { useState } from 'react';
+import PropTypes from 'prop-types';
+import { useTranslation } from 'react-i18next';
+import { Alert, Button, Skeleton, Stack, Typography } from '@mui/material';
+import LogoutOutlinedIcon from '@mui/icons-material/LogoutOutlined';
+
+import { ParticipantCard } from './ParticipantCard';
+import { ParticipantResponseActions } from './ParticipantResponseActions';
+import { ConfirmActionDialog } from './ConfirmActionDialog';
+import {
+   PARTNER_CONTRACT_ACTION,
+   PARTNER_CONTRACT_STATUS,
+   canLeavePartnerContract,
+   canRespondToPartnerContract,
+   getCurrentParticipant,
+   getOtherParticipants,
+   getParticipantId,
+   getPartnerContractStatusKey,
+   isParticipantOwner,
+} from '../../model/partner-contracts.helpers';
+
+function GroupLabel({ title, caption }) {
+   return (
+      <Stack spacing={0.25}>
+         <Typography sx={{ fontSize: 15, fontWeight: 600 }}>{title}</Typography>
+
+         {caption && (
+            <Typography sx={{ fontSize: 13, color: 'text.secondary' }}>
+               {caption}
+            </Typography>
+         )}
+      </Stack>
+   );
+}
+
+GroupLabel.propTypes = {
+   title: PropTypes.string.isRequired,
+   caption: PropTypes.string,
+};
+
+export function ParticipantsColumn({
+   contract,
+   loading,
+   pendingAction,
+   actionError,
+   onRespond,
+   onLeave,
+}) {
+   const { t } = useTranslation();
+
+   const [isLeaveOpen, setIsLeaveOpen] = useState(false);
+
+   const currentParticipant = getCurrentParticipant(contract);
+   const otherParticipants = getOtherParticipants(contract);
+   const statusKey = getPartnerContractStatusKey(contract);
+
+   const canRespond = canRespondToPartnerContract(contract);
+   const canLeave = canLeavePartnerContract(contract);
+   const isBusy = Boolean(pendingAction);
+
+   const isOwnerWaiting =
+      Boolean(currentParticipant) &&
+      isParticipantOwner(currentParticipant) &&
+      statusKey === PARTNER_CONTRACT_STATUS.PENDING;
+
+   function handleCloseLeave() {
+      if (document.activeElement instanceof HTMLElement) {
+         document.activeElement.blur();
+      }
+
+      setIsLeaveOpen(false);
+   }
+
+   async function handleConfirmLeave() {
+      const succeeded = await onLeave();
+
+      if (succeeded) {
+         setIsLeaveOpen(false);
+      }
+   }
+
+   return (
+      <Stack spacing={3}>
+         {actionError && <Alert severity="error">{actionError}</Alert>}
+
+         {isOwnerWaiting && (
+            <Alert severity="info">{t('partnerContracts.participants.ownerNote')}</Alert>
+         )}
+
+         {loading && !currentParticipant && otherParticipants.length === 0 && (
+            <Stack spacing={2}>
+               {Array.from({ length: 2 }, (_, index) => (
+                  <Skeleton
+                     key={index}
+                     variant="rounded"
+                     height={160}
+                     sx={(theme) => ({ borderRadius: `${theme.radius.lg}px` })}
+                  />
+               ))}
+            </Stack>
+         )}
+
+         {currentParticipant && (
+            <Stack spacing={1.5}>
+               <GroupLabel title={t('partnerContracts.participants.you')} />
+
+               <ParticipantCard
+                  participant={currentParticipant}
+                  actions={
+                     canRespond ? (
+                        <ParticipantResponseActions
+                           pendingAction={pendingAction}
+                           onRespond={onRespond}
+                        />
+                     ) : null
+                  }
+               />
+            </Stack>
+         )}
+
+         {otherParticipants.length > 0 && (
+            <Stack spacing={1.5}>
+               <GroupLabel
+                  title={t('common.fields.participants')}
+                  caption={t('partnerContracts.participants.subtitle', {
+                     count: otherParticipants.length,
+                  })}
+               />
+
+               {otherParticipants.map((participant, index) => (
+                  <ParticipantCard
+                     key={getParticipantId(participant, index)}
+                     participant={participant}
+                  />
+               ))}
+            </Stack>
+         )}
+
+         {canLeave && (
+            <Button
+               size="small"
+               color="error"
+               variant="text"
+               startIcon={<LogoutOutlinedIcon />}
+               disabled={isBusy}
+               onClick={(event) => {
+                  event.currentTarget.blur();
+                  setIsLeaveOpen(true);
+               }}
+               sx={{ alignSelf: 'flex-start' }}
+            >
+               {pendingAction === PARTNER_CONTRACT_ACTION.LEAVE
+                  ? t('partnerContracts.leave.leaving')
+                  : t('partnerContracts.leave.action')}
+            </Button>
+         )}
+
+         <ConfirmActionDialog
+            open={isLeaveOpen}
+            busy={isBusy}
+            title={t('partnerContracts.leave.title')}
+            question={t('partnerContracts.leave.question')}
+            confirmColor="error"
+            onClose={handleCloseLeave}
+            onConfirm={handleConfirmLeave}
+         />
+      </Stack>
+   );
+}
+
+ParticipantsColumn.propTypes = {
+   contract: PropTypes.object,
+   loading: PropTypes.bool,
+   pendingAction: PropTypes.string,
+   actionError: PropTypes.string,
+   onRespond: PropTypes.func.isRequired,
+   onLeave: PropTypes.func.isRequired,
+};
