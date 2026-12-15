@@ -1257,6 +1257,9 @@
          "title": "Contrato"
       },
       "document": {
+         "openAction": "Abrir el documento",
+         "opening": "Abriendo...",
+         "openFailed": "No se pudo abrir el documento",
          "empty": "Todavía no se ha subido ningún documento",
          "loadFailed": "No se pudo cargar el archivo del contrato"
       },

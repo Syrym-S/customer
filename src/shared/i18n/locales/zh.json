@@ -1248,6 +1248,9 @@
          "title": "合同"
       },
       "document": {
+         "openAction": "打开文档",
+         "opening": "正在打开...",
+         "openFailed": "无法打开文档",
          "empty": "尚未上传文件",
          "loadFailed": "无法加载合同文件"
       },

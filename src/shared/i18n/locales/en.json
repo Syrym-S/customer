@@ -1257,6 +1257,9 @@
          "title": "Contract"
       },
       "document": {
+         "openAction": "Open the document",
+         "opening": "Opening...",
+         "openFailed": "Could not open the document",
          "empty": "No document uploaded yet",
          "loadFailed": "Could not load the contract file"
       },

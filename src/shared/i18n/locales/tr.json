@@ -1257,6 +1257,9 @@
          "title": "Sözleşme"
       },
       "document": {
+         "openAction": "Belgeyi aç",
+         "opening": "Açılıyor...",
+         "openFailed": "Belge açılamadı",
          "empty": "Henüz belge yüklenmedi",
          "loadFailed": "Sözleşme dosyası yüklenemedi"
       },
