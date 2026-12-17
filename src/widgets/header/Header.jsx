@@ -47,9 +47,7 @@ import AccountBalanceOutlined from "@mui/icons-material/AccountBalanceOutlined";
 import SwapHorizOutlined from "@mui/icons-material/SwapHorizOutlined";
 import InventoryOutlined from "@mui/icons-material/InventoryOutlined";
 import FactoryOutlined from "@mui/icons-material/FactoryOutlined";
-import ReportProblemOutlined from "@mui/icons-material/ReportProblemOutlined";
 import CampaignOutlined from "@mui/icons-material/CampaignOutlined";
-import SettingsOutlined from "@mui/icons-material/SettingsOutlined";
 import { SupportContacts } from "../../shared/ui/SupportContacts";
 import { LanguageSwitcher } from "../../shared/ui/LanguageSwitcher";
 import { useChatStore } from "../chat-widget/model/chat.store";
@@ -79,8 +77,6 @@ export function Header() {
   const isTnvedPage = location.pathname === "/customer/tnved";
   const isAdvertisementsPage =
     location.pathname === "/customer/advertisements";
-  const isComplaintsPage = location.pathname === "/customer/complaints";
-  const isSettingsPage = location.pathname === "/customer/settings";
   const userEmail = window?.APP_DATA?.user_email || t("header.user");
   const userEmailLabel = getCompactEmail(userEmail);
   const [profilePhoto, setProfilePhoto] = useState("");
@@ -103,6 +99,11 @@ export function Header() {
   function handleNavigateSettings() {
     handleCloseProfileMenu();
     handleNavigate("/customer/settings");
+  }
+
+  function handleNavigateComplaints() {
+    handleCloseProfileMenu();
+    handleNavigate("/customer/complaints");
   }
 
   function handleNavigatePartnerContracts() {
@@ -305,20 +306,6 @@ export function Header() {
             },
           ]
         : []),
-      {
-        label: t("nav.complaints"),
-        path: "/customer/complaints",
-        selected: isComplaintsPage,
-        icon: <ReportProblemOutlined />,
-        tooltip: t("nav.tooltips.complaints"),
-      },
-      {
-        label: t("nav.settings"),
-        path: "/customer/settings",
-        selected: isSettingsPage,
-        icon: <SettingsOutlined />,
-        tooltip: t("nav.tooltips.settings"),
-      },
     ];
 
     return (
@@ -762,6 +749,10 @@ export function Header() {
             {t("nav.partnerContracts")}
           </MenuItem>
         )}
+
+        <MenuItem onClick={handleNavigateComplaints}>
+          {t("nav.complaints")}
+        </MenuItem>
 
         <MenuItem onClick={handleNavigateSettings}>
           {t("header.settings")}
