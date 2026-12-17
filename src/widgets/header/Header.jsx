@@ -78,6 +78,11 @@ export function Header() {
     handleNavigate("/customer/settings");
   }
 
+  function handleNavigateComplaints() {
+    handleCloseProfileMenu();
+    handleNavigate("/customer/complaints");
+  }
+
   function handleNavigatePartnerContracts() {
     handleCloseProfileMenu();
     handleNavigate("/customer/contracts");
@@ -530,6 +535,10 @@ export function Header() {
             {t("nav.partnerContracts")}
           </MenuItem>
         )}
+
+        <MenuItem onClick={handleNavigateComplaints}>
+          {t("nav.complaints")}
+        </MenuItem>
 
         <MenuItem onClick={handleNavigateSettings}>
           {t("header.settings")}

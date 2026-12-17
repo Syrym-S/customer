@@ -7,9 +7,7 @@ import AccountBalanceOutlined from "@mui/icons-material/AccountBalanceOutlined";
 import SwapHorizOutlined from "@mui/icons-material/SwapHorizOutlined";
 import InventoryOutlined from "@mui/icons-material/InventoryOutlined";
 import FactoryOutlined from "@mui/icons-material/FactoryOutlined";
-import ReportProblemOutlined from "@mui/icons-material/ReportProblemOutlined";
 import CampaignOutlined from "@mui/icons-material/CampaignOutlined";
-import SettingsOutlined from "@mui/icons-material/SettingsOutlined";
 import { useFeatureFlagsStore } from "../../../shared/model/feature-flags.store";
 
 export const BOTTOM_NAV_VISIBLE_COUNT = 4;
@@ -92,17 +90,5 @@ export function useAppNavItems() {
           },
         ]
       : []),
-    {
-      label: t("nav.complaints"),
-      path: "/customer/complaints",
-      icon: <ReportProblemOutlined />,
-      tooltip: t("nav.tooltips.complaints"),
-    },
-    {
-      label: t("nav.settings"),
-      path: "/customer/settings",
-      icon: <SettingsOutlined />,
-      tooltip: t("nav.tooltips.settings"),
-    },
   ].map((item) => ({ ...item, selected: location.pathname === item.path }));
 }
