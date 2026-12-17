@@ -1068,6 +1068,24 @@
       "subtitleDot": "Derniers événements liés à vos demandes et enchères.",
       "title": "Notifications",
       "types": {
+         "agreement": {
+            "accepted": {
+               "message": "Le transporteur {{name}} a confirmé le contrat",
+               "theme": "Contrat confirmé"
+            },
+            "created": {
+               "message": "Le transporteur {{name}} vous a envoyé un contrat",
+               "theme": "Nouveau contrat"
+            },
+            "denied": {
+               "message": "Le transporteur {{name}} a refusé le contrat",
+               "theme": "Contrat refusé"
+            },
+            "resent": {
+               "message": "Le transporteur {{name}} a envoyé le contrat à nouveau",
+               "theme": "Contrat envoyé à nouveau"
+            }
+         },
          "factor": {
             "cancelled_by_factor": {
                "message": "Le factor a annulé l'affacturage",
@@ -1100,6 +1118,9 @@
             "signed_by_forwarder": {
                "message": "Le transporteur a signé le contrat d'affacturage",
                "theme": "Contrat d'affacturage signé"
+            },
+            "status_changed_by_admin": {
+               "theme": "Statut de l'affacturage modifié"
             },
             "updated_by_factor": {
                "message": "Le factor a mis à jour l'affacturage",
@@ -1157,6 +1178,9 @@
                "message": "Le trajet a été annulé",
                "theme": "Trajet annulé"
             },
+            "status_changed_by_admin": {
+               "theme": "Statut du trajet modifié"
+            },
             "updated_by_forwarder": {
                "message": "Le trajet a été mis à jour",
                "theme": "Trajet mis à jour"
@@ -1206,6 +1230,9 @@
             "bet_placed": {
                "message": "Un participant a fait une offre sur votre enchère.",
                "theme": "Nouvelle offre sur l'enchère"
+            },
+            "status_changed_by_admin": {
+               "theme": "Statut de l'enchère modifié"
             }
          }
       },

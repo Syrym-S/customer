@@ -1068,6 +1068,24 @@
       "subtitleDot": "Letzte Ereignisse zu Ihren Anfragen und Auktionen.",
       "title": "Benachrichtigungen",
       "types": {
+         "agreement": {
+            "accepted": {
+               "message": "Spediteur {{name}} hat den Vertrag bestätigt",
+               "theme": "Vertrag bestätigt"
+            },
+            "created": {
+               "message": "Spediteur {{name}} hat Ihnen einen Vertrag gesendet",
+               "theme": "Neuer Vertrag"
+            },
+            "denied": {
+               "message": "Spediteur {{name}} hat den Vertrag abgelehnt",
+               "theme": "Vertrag abgelehnt"
+            },
+            "resent": {
+               "message": "Spediteur {{name}} hat den Vertrag erneut gesendet",
+               "theme": "Vertrag erneut gesendet"
+            }
+         },
          "factor": {
             "cancelled_by_factor": {
                "message": "Der Factor hat das Factoring abgebrochen",
@@ -1100,6 +1118,9 @@
             "signed_by_forwarder": {
                "message": "Der Spediteur hat den Factoring-Vertrag unterschrieben",
                "theme": "Factoring-Vertrag unterschrieben"
+            },
+            "status_changed_by_admin": {
+               "theme": "Factoring-Status geändert"
             },
             "updated_by_factor": {
                "message": "Der Factor hat das Factoring aktualisiert",
@@ -1157,6 +1178,9 @@
                "message": "Die Fahrt wurde abgebrochen",
                "theme": "Fahrt abgebrochen"
             },
+            "status_changed_by_admin": {
+               "theme": "Fahrtstatus geändert"
+            },
             "updated_by_forwarder": {
                "message": "Die Fahrt wurde aktualisiert",
                "theme": "Fahrt aktualisiert"
@@ -1206,6 +1230,9 @@
             "bet_placed": {
                "message": "Ein Teilnehmer hat ein Gebot für Ihre Auktion abgegeben.",
                "theme": "Neues Gebot auf die Auktion"
+            },
+            "status_changed_by_admin": {
+               "theme": "Auktionsstatus geändert"
             }
          }
       },

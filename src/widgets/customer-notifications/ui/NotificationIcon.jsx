@@ -5,6 +5,7 @@ import RouteOutlinedIcon from '@mui/icons-material/RouteOutlined';
 import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
 import ContentPasteOutlinedIcon from '@mui/icons-material/ContentPasteOutlined';
 import FactoryOutlinedIcon from '@mui/icons-material/FactoryOutlined';
+import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
 
 import { resolveNotificationType } from '../lib/notification-payload';
 
@@ -15,6 +16,7 @@ const DOMAIN_ICONS = {
     shipping: LocalShippingOutlinedIcon,
     tender: ContentPasteOutlinedIcon,
     factor: FactoryOutlinedIcon,
+    agreement: DescriptionOutlinedIcon,
 };
 
 export function NotificationIcon({ notification }) {

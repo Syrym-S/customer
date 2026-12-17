@@ -1068,6 +1068,24 @@
       "subtitleDot": "Últimos eventos de sus solicitudes y subastas.",
       "title": "Notificaciones",
       "types": {
+         "agreement": {
+            "accepted": {
+               "message": "El transportista {{name}} confirmó el contrato",
+               "theme": "Contrato confirmado"
+            },
+            "created": {
+               "message": "El transportista {{name}} le envió un contrato",
+               "theme": "Nuevo contrato"
+            },
+            "denied": {
+               "message": "El transportista {{name}} rechazó el contrato",
+               "theme": "Contrato rechazado"
+            },
+            "resent": {
+               "message": "El transportista {{name}} envió el contrato de nuevo",
+               "theme": "Contrato enviado de nuevo"
+            }
+         },
          "factor": {
             "cancelled_by_factor": {
                "message": "El factor canceló el factoring",
@@ -1100,6 +1118,9 @@
             "signed_by_forwarder": {
                "message": "El transportista firmó el contrato de factoring",
                "theme": "Contrato de factoring firmado"
+            },
+            "status_changed_by_admin": {
+               "theme": "Estado del factoring modificado"
             },
             "updated_by_factor": {
                "message": "El factor actualizó el factoring",
@@ -1157,6 +1178,9 @@
                "message": "El viaje fue cancelado",
                "theme": "Viaje cancelado"
             },
+            "status_changed_by_admin": {
+               "theme": "Estado del viaje modificado"
+            },
             "updated_by_forwarder": {
                "message": "El viaje fue actualizado",
                "theme": "Viaje actualizado"
@@ -1206,6 +1230,9 @@
             "bet_placed": {
                "message": "Un participante hizo una oferta en su subasta.",
                "theme": "Nueva oferta en la subasta"
+            },
+            "status_changed_by_admin": {
+               "theme": "Estado de la subasta modificado"
             }
          }
       },
