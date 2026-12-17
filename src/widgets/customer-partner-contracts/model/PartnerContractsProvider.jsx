@@ -13,6 +13,10 @@ import {
 } from '../api/partner-contracts.api';
 import { PartnerContractsContext } from './PartnerContractsContext';
 import {
+   notificationDomainEventNames,
+   subscribeToNotificationDomainEvent,
+} from '../../../shared/model/notification-domain-events';
+import {
    PARTICIPANT_STATUS,
    PARTNER_CONTRACT_ACTION,
    getPartnerContractId,
@@ -147,6 +151,34 @@ export function PartnerContractsProvider({ children }) {
       setIsCreateOpen(false);
       setCreateError('');
    }, []);
+
+   const selectedContractId = getPartnerContractId(selectedContract);
+
+   useEffect(
+      () =>
+         subscribeToNotificationDomainEvent(
+            notificationDomainEventNames.agreementsChanged,
+            () => {
+               loadContracts({ withLoader: false, targetPage: page });
+
+               if (!isDetailsOpen || !selectedContractId) {
+                  return;
+               }
+
+               fetchPartnerContract(selectedContractId)
+                  .then((response) => {
+                     setSelectedContract(unwrapPartnerContract(response));
+                  })
+                  .catch((error) => {
+                     console.error(
+                        'Не удалось обновить детали договора после уведомления:',
+                        error,
+                     );
+                  });
+            },
+         ),
+      [isDetailsOpen, loadContracts, page, selectedContractId],
+   );
 
    const submitContract = useCallback(
       async ({ file, participants }) => {

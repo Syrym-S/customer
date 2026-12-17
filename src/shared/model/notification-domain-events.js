@@ -2,6 +2,7 @@ const NOTIFICATION_DOMAIN_EVENTS = {
     lead: 'leads:changed',
     tender: 'tenders:changed',
     factor: 'factorings:changed',
+    agreement: 'agreements:changed',
     shipping: 'shipping:changed',
 };
 
@@ -57,5 +58,6 @@ export const notificationDomainEventNames = {
     leadsChanged: NOTIFICATION_DOMAIN_EVENTS.lead,
     tendersChanged: NOTIFICATION_DOMAIN_EVENTS.tender,
     factoringsChanged: NOTIFICATION_DOMAIN_EVENTS.factor,
+    agreementsChanged: NOTIFICATION_DOMAIN_EVENTS.agreement,
     shippingChanged: NOTIFICATION_DOMAIN_EVENTS.shipping,
 };

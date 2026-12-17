@@ -1,4 +1,5 @@
 import i18n from '../../../shared/i18n';
+import { appBasename } from '../../../shared/api/api-client';
 
 import {
     getNotificationMessageText,
@@ -95,24 +96,50 @@ function getDateLocale() {
     return DATE_LOCALE_BY_LANGUAGE[language] || DATE_LOCALE_BY_LANGUAGE.ru;
 }
 
-const CUSTOMER_ENTITY_PATH_SEGMENTS = ['leads', 'tenders', 'factorings'];
+const CUSTOMER_ENTITY_PATH_SEGMENTS = {
+    leads: 'leads',
+    tenders: 'tenders',
+    factorings: 'factorings',
+    factoring: 'factorings',
+    agreements: 'contracts',
+    agreement: 'contracts',
+    contracts: 'contracts',
+};
 
 const CUSTOMER_PATH_PREFIX = '/customer';
 
+function stripAppBasename(pathname) {
+    if (appBasename === '/' || !appBasename) {
+        return pathname;
+    }
+
+    if (pathname === appBasename) {
+        return '/';
+    }
+
+    return pathname.startsWith(`${appBasename}/`)
+        ? pathname.slice(appBasename.length)
+        : pathname;
+}
+
 export function resolveCustomerNotificationAppPath(pathname) {
-    const normalizedPathname = String(pathname || '');
+    const normalizedPathname = stripAppBasename(String(pathname || ''));
 
-    for (const segment of CUSTOMER_ENTITY_PATH_SEGMENTS) {
-        if (
-            normalizedPathname.startsWith(
-                `${CUSTOMER_PATH_PREFIX}/${segment}/`,
-            )
-        ) {
-            return normalizedPathname;
-        }
+    for (const [segment, appSegment] of Object.entries(
+        CUSTOMER_ENTITY_PATH_SEGMENTS,
+    )) {
+        for (const prefix of [`${CUSTOMER_PATH_PREFIX}/${segment}/`, `/${segment}/`]) {
+            if (!normalizedPathname.startsWith(prefix)) {
+                continue;
+            }
 
-        if (normalizedPathname.startsWith(`/${segment}/`)) {
-            return `${CUSTOMER_PATH_PREFIX}${normalizedPathname}`;
+            const entityPath = normalizedPathname.slice(prefix.length);
+
+            if (!entityPath) {
+                continue;
+            }
+
+            return `${CUSTOMER_PATH_PREFIX}/${appSegment}/${entityPath}`;
         }
     }
 

@@ -98,6 +98,18 @@ export const router = createBrowserRouter(
           },
         },
         {
+          path: "customer/agreements/:contractId",
+          element: isPartnerContractsEnabled ? (
+            <PartnerContractsPage />
+          ) : (
+            HIDDEN_SECTION_ELEMENT
+          ),
+          handle: {
+            breadcrumb: "nav.partnerContracts",
+            title: "nav.partnerContracts",
+          },
+        },
+        {
           path: "customer/tenders",
           element: isTenderEnabled ? <TenderPage /> : HIDDEN_SECTION_ELEMENT,
           handle: {
