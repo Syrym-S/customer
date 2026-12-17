@@ -1251,6 +1251,7 @@
          "inactive": "Rescindido"
       },
       "participantStatus": {
+         "signed": "Assinado",
          "pending": "Aguardando resposta",
          "accepted": "Confirmou",
          "denied": "Recusou"
@@ -1297,9 +1298,19 @@
          "rejectQuestion": "Recusar o contrato? Os restantes participantes verão a sua decisão.",
          "failed": "Não foi possível enviar a sua decisão"
       },
+      "sign": {
+         "action": "Assinar",
+         "actionAt": "Data da assinatura",
+         "awaiting": "Aguardando assinatura",
+         "note": "Este contrato é assinado com certificado digital: ambas as partes o assinam na página de assinatura",
+         "signed": "Assinado",
+         "signedAt": "Assinado em {{date}}",
+         "unavailable": "O link de assinatura ainda não está disponível. Atualize a página mais tarde"
+      },
       "resend": {
          "title": "Enviar o contrato novamente",
          "questionWithFile": "O arquivo do contrato será substituído por «{{name}}» e as respostas dos participantes serão redefinidas.",
+         "questionWithFileSignable": "O arquivo do contrato será substituído por \"{{name}}\" e as assinaturas das partes serão redefinidas — será necessário assinar novamente.",
          "failed": "Não foi possível enviar o contrato novamente"
       },
       "leave": {

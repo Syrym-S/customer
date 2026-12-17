@@ -1251,6 +1251,7 @@
          "inactive": "Résilié"
       },
       "participantStatus": {
+         "signed": "Signé",
          "pending": "En attente de réponse",
          "accepted": "Confirmé",
          "denied": "Refusé"
@@ -1297,9 +1298,19 @@
          "rejectQuestion": "Refuser ce contrat ? Les autres participants verront votre décision.",
          "failed": "Impossible d'envoyer votre décision"
       },
+      "sign": {
+         "action": "Signer",
+         "actionAt": "Date de signature",
+         "awaiting": "En attente de signature",
+         "note": "Ce contrat est signé avec une signature électronique : les deux parties le signent sur la page de signature",
+         "signed": "Signé",
+         "signedAt": "Signé le {{date}}",
+         "unavailable": "Le lien de signature n'est pas encore disponible. Actualisez la page plus tard"
+      },
       "resend": {
          "title": "Renvoyer le contrat",
          "questionWithFile": "Le fichier du contrat sera remplacé par « {{name}} » et les réponses des participants seront réinitialisées.",
+         "questionWithFileSignable": "Le fichier du contrat sera remplacé par « {{name}} » et les signatures des parties seront réinitialisées : il faudra signer à nouveau.",
          "failed": "Impossible de renvoyer le contrat"
       },
       "leave": {

@@ -1251,6 +1251,7 @@
          "inactive": "Sonlandırıldı"
       },
       "participantStatus": {
+         "signed": "İmzalandı",
          "pending": "Yanıt bekleniyor",
          "accepted": "Onayladı",
          "denied": "Reddetti"
@@ -1297,9 +1298,19 @@
          "rejectQuestion": "Sözleşmeyi reddetmek istiyor musunuz? Kararınızı diğer katılımcılar görecek.",
          "failed": "Kararınız gönderilemedi"
       },
+      "sign": {
+         "action": "İmzala",
+         "actionAt": "İmza zamanı",
+         "awaiting": "İmza bekleniyor",
+         "note": "Bu sözleşme elektronik imza ile imzalanır: her iki taraf da imza sayfasında imzalar",
+         "signed": "İmzalandı",
+         "signedAt": "{{date}} tarihinde imzalandı",
+         "unavailable": "İmza bağlantısı henüz hazır değil. Sayfayı daha sonra yenileyin"
+      },
       "resend": {
          "title": "Sözleşmeyi yeniden gönder",
          "questionWithFile": "Sözleşme dosyası «{{name}}» ile değiştirilecek ve katılımcıların yanıtları sıfırlanacak.",
+         "questionWithFileSignable": "Sözleşme dosyası «{{name}}» ile değiştirilecek ve tarafların imzaları sıfırlanacak — yeniden imzalanması gerekecek.",
          "failed": "Sözleşme yeniden gönderilemedi"
       },
       "leave": {

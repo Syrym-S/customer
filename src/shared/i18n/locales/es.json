@@ -1251,6 +1251,7 @@
          "inactive": "Rescindido"
       },
       "participantStatus": {
+         "signed": "Firmado",
          "pending": "Esperando respuesta",
          "accepted": "Confirmado",
          "denied": "Rechazado"
@@ -1297,9 +1298,19 @@
          "rejectQuestion": "¿Rechazar el contrato? Los demás participantes verán su decisión.",
          "failed": "No se pudo enviar su decisión"
       },
+      "sign": {
+         "action": "Firmar",
+         "actionAt": "Fecha de la firma",
+         "awaiting": "Pendiente de firma",
+         "note": "Este contrato se firma con firma electrónica: ambas partes lo firman en la página de firma",
+         "signed": "Firmado",
+         "signedAt": "Firmado el {{date}}",
+         "unavailable": "El enlace de firma aún no está disponible. Actualice la página más tarde"
+      },
       "resend": {
          "title": "Enviar el contrato de nuevo",
          "questionWithFile": "El archivo del contrato se reemplazará por «{{name}}» y las respuestas de los participantes se restablecerán.",
+         "questionWithFileSignable": "El archivo del contrato se sustituirá por «{{name}}» y las firmas de las partes se restablecerán: habrá que firmar de nuevo.",
          "failed": "No se pudo enviar el contrato de nuevo"
       },
       "leave": {

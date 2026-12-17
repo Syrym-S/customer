@@ -13,6 +13,7 @@ import {
    PARTNER_CONTRACT_FILE_MAX_SIZE_MB,
    canResendPartnerContract,
    formatDateTime,
+   isPartnerContractSignable,
    getPartnerContractId,
    getPartnerContractName,
    validatePartnerContractFile,
@@ -222,9 +223,12 @@ export function ContractDocumentColumn({ contract, loading, pendingAction, onRes
             open={isResendOpen}
             busy={isBusy}
             title={t('partnerContracts.resend.title')}
-            question={t('partnerContracts.resend.questionWithFile', {
-               name: selectedFile?.name,
-            })}
+            question={t(
+               isPartnerContractSignable(contract)
+                  ? 'partnerContracts.resend.questionWithFileSignable'
+                  : 'partnerContracts.resend.questionWithFile',
+               { name: selectedFile?.name },
+            )}
             confirmLabel={t('common.actions.send')}
             onClose={handleCloseResend}
             onConfirm={handleConfirmResend}

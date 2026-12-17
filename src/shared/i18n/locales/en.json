@@ -1251,6 +1251,7 @@
          "inactive": "Terminated"
       },
       "participantStatus": {
+         "signed": "Signed",
          "pending": "Awaiting response",
          "accepted": "Confirmed",
          "denied": "Rejected"
@@ -1297,9 +1298,19 @@
          "rejectQuestion": "Reject this contract? The other participants will see your decision.",
          "failed": "Failed to submit your decision"
       },
+      "sign": {
+         "action": "Sign",
+         "actionAt": "Signed at",
+         "awaiting": "Awaiting signature",
+         "note": "This contract is signed with an electronic signature: both parties sign it on the signing page",
+         "signed": "Signed",
+         "signedAt": "Signed on {{date}}",
+         "unavailable": "The signing link is not available yet. Refresh the page later"
+      },
       "resend": {
          "title": "Send the contract again",
          "questionWithFile": "The contract file will be replaced with \"{{name}}\" and participant responses will be reset.",
+         "questionWithFileSignable": "The contract file will be replaced with \"{{name}}\" and both signatures will be reset — the contract will have to be signed again.",
          "failed": "Could not send the contract again"
       },
       "leave": {

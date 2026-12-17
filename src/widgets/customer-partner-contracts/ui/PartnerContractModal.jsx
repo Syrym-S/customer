@@ -105,6 +105,7 @@ export function PartnerContractModal({
       await onSubmit({
          file,
          participants: counterparties.map(getCounterpartyId),
+         isSignable: signWithEds,
       });
    }
 

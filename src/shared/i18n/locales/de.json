@@ -1251,6 +1251,7 @@
          "inactive": "Beendet"
       },
       "participantStatus": {
+         "signed": "Unterschrieben",
          "pending": "Wartet auf Antwort",
          "accepted": "Bestätigt",
          "denied": "Abgelehnt"
@@ -1297,9 +1298,19 @@
          "rejectQuestion": "Vertrag ablehnen? Die anderen Beteiligten sehen Ihre Entscheidung.",
          "failed": "Ihre Entscheidung konnte nicht gesendet werden"
       },
+      "sign": {
+         "action": "Unterschreiben",
+         "actionAt": "Zeitpunkt der Unterschrift",
+         "awaiting": "Wartet auf Unterschrift",
+         "note": "Dieser Vertrag wird mit elektronischer Signatur unterschrieben: beide Seiten unterschreiben ihn auf der Signaturseite",
+         "signed": "Unterschrieben",
+         "signedAt": "Unterschrieben am {{date}}",
+         "unavailable": "Der Signaturlink ist noch nicht verfügbar. Aktualisieren Sie die Seite später"
+      },
       "resend": {
          "title": "Vertrag erneut senden",
          "questionWithFile": "Die Vertragsdatei wird durch „{{name}}“ ersetzt und die Antworten der Teilnehmer werden zurückgesetzt.",
+         "questionWithFileSignable": "Die Vertragsdatei wird durch „{{name}}“ ersetzt, die Unterschriften werden zurückgesetzt – der Vertrag muss erneut unterschrieben werden.",
          "failed": "Der Vertrag konnte nicht erneut gesendet werden"
       },
       "leave": {

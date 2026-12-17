@@ -1251,6 +1251,7 @@
          "inactive": "To'xtatilgan"
       },
       "participantStatus": {
+         "signed": "Imzolangan",
          "pending": "Javob kutilmoqda",
          "accepted": "Tasdiqladi",
          "denied": "Rad etdi"
@@ -1297,9 +1298,19 @@
          "rejectQuestion": "Shartnomani rad etasizmi? Qaroringizni boshqa ishtirokchilar ko'radi.",
          "failed": "Qarorni yuborib bo'lmadi"
       },
+      "sign": {
+         "action": "Imzolash",
+         "actionAt": "Imzo vaqti",
+         "awaiting": "Imzo kutilmoqda",
+         "note": "Shartnoma elektron imzo bilan imzolanadi: ikkala tomon ham uni imzolash sahifasida imzolaydi",
+         "signed": "Imzolangan",
+         "signedAt": "{{date}} da imzolangan",
+         "unavailable": "Imzolash havolasi hozircha mavjud emas. Sahifani keyinroq yangilang"
+      },
       "resend": {
          "title": "Shartnomani qayta yuborish",
          "questionWithFile": "Shartnoma fayli «{{name}}» fayliga almashtiriladi, ishtirokchilarning javoblari bekor qilinadi.",
+         "questionWithFileSignable": "Shartnoma fayli «{{name}}» bilan almashtiriladi, tomonlarning imzolari bekor qilinadi — qaytadan imzolash kerak bo'ladi.",
          "failed": "Shartnomani qayta yuborib bo'lmadi"
       },
       "leave": {

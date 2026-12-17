@@ -6,16 +6,20 @@ import LogoutOutlinedIcon from '@mui/icons-material/LogoutOutlined';
 
 import { ParticipantCard } from './ParticipantCard';
 import { ParticipantResponseActions } from './ParticipantResponseActions';
+import { ParticipantSignAction } from './ParticipantSignAction';
 import { ConfirmActionDialog } from './ConfirmActionDialog';
 import {
    PARTNER_CONTRACT_ACTION,
    PARTNER_CONTRACT_STATUS,
    canLeavePartnerContract,
    canRespondToPartnerContract,
+   canSignPartnerContract,
    getCurrentParticipant,
    getOtherParticipants,
    getParticipantId,
+   getPartnerContractSignUrl,
    getPartnerContractStatusKey,
+   isPartnerContractSignable,
    isParticipantOwner,
 } from '../../model/partner-contracts.helpers';
 
@@ -54,11 +58,16 @@ export function ParticipantsColumn({
    const otherParticipants = getOtherParticipants(contract);
    const statusKey = getPartnerContractStatusKey(contract);
 
+   const isSignable = isPartnerContractSignable(contract);
+   const signUrl = getPartnerContractSignUrl(contract);
+
    const canRespond = canRespondToPartnerContract(contract);
+   const canSign = canSignPartnerContract(contract);
    const canLeave = canLeavePartnerContract(contract);
    const isBusy = Boolean(pendingAction);
 
    const isOwnerWaiting =
+      !isSignable &&
       Boolean(currentParticipant) &&
       isParticipantOwner(currentParticipant) &&
       statusKey === PARTNER_CONTRACT_STATUS.PENDING;
@@ -87,6 +96,8 @@ export function ParticipantsColumn({
             <Alert severity="info">{t('partnerContracts.participants.ownerNote')}</Alert>
          )}
 
+         {isSignable && <Alert severity="info">{t('partnerContracts.sign.note')}</Alert>}
+
          {loading && !currentParticipant && otherParticipants.length === 0 && (
             <Stack spacing={2}>
                {Array.from({ length: 2 }, (_, index) => (
@@ -106,8 +117,14 @@ export function ParticipantsColumn({
 
                <ParticipantCard
                   participant={currentParticipant}
+                  signable={isSignable}
                   actions={
-                     canRespond ? (
+                     canSign ? (
+                        <ParticipantSignAction
+                           participant={currentParticipant}
+                           signUrl={signUrl}
+                        />
+                     ) : canRespond ? (
                         <ParticipantResponseActions
                            pendingAction={pendingAction}
                            onRespond={onRespond}
@@ -131,6 +148,7 @@ export function ParticipantsColumn({
                   <ParticipantCard
                      key={getParticipantId(participant, index)}
                      participant={participant}
+                     signable={isSignable}
                   />
                ))}
             </Stack>
