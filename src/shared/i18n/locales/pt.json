@@ -1337,6 +1337,7 @@
          "participantsHint": "Você será adicionado automaticamente como remetente",
          "documentHint": "Escolha o ficheiro PDF do contrato",
          "documentPlaceholder": "A pré-visualização do documento aparecerá aqui",
+         "edsSigning": "Assinar com certificado digital",
          "failed": "Não foi possível criar o contrato"
       }
    },

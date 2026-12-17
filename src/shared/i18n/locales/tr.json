@@ -1337,6 +1337,7 @@
          "participantsHint": "Gönderen olarak otomatik eklenirsiniz",
          "documentHint": "Sözleşmenin PDF dosyasını seçin",
          "documentPlaceholder": "Belge önizlemesi burada görünecek",
+         "edsSigning": "Elektronik imza ile imzalama",
          "failed": "Sözleşme oluşturulamadı"
       }
    },

@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
-import { Alert, Box, Button, Stack, Typography } from '@mui/material';
+import { Alert, Box, Button, Stack, Switch, Typography } from '@mui/material';
 import FileUploadOutlinedIcon from '@mui/icons-material/FileUploadOutlined';
 
 import { DocumentFrame, DocumentPlaceholder } from './DocumentFrame';
@@ -12,7 +12,14 @@ import {
    validatePartnerContractFile,
 } from '../../model/partner-contracts.helpers';
 
-export function CreateDocumentColumn({ file, disabled, fileError, onFileChange }) {
+export function CreateDocumentColumn({
+   file,
+   disabled,
+   fileError,
+   signWithEds,
+   onFileChange,
+   onSignWithEdsChange,
+}) {
    const { t } = useTranslation();
 
    const [previewUrl, setPreviewUrl] = useState(null);
@@ -96,6 +103,28 @@ export function CreateDocumentColumn({ file, disabled, fileError, onFileChange }
             </Button>
          </Box>
 
+         <Box
+            sx={{
+               display: 'flex',
+               alignItems: 'center',
+               justifyContent: 'space-between',
+               gap: 2,
+            }}
+         >
+            <Typography sx={{ fontSize: 13, fontWeight: 500, minWidth: 0 }}>
+               {t('partnerContracts.create.edsSigning')}
+            </Typography>
+
+            <Switch
+               size="small"
+               checked={Boolean(signWithEds)}
+               disabled={disabled}
+               onChange={(event) => onSignWithEdsChange(event.target.checked)}
+               inputProps={{ 'aria-label': t('partnerContracts.create.edsSigning') }}
+               sx={{ flexShrink: 0 }}
+            />
+         </Box>
+
          {(localError || fileError) && (
             <Alert severity="error">{localError || fileError}</Alert>
          )}
@@ -119,5 +148,7 @@ CreateDocumentColumn.propTypes = {
    file: PropTypes.instanceOf(File),
    disabled: PropTypes.bool,
    fileError: PropTypes.string,
+   signWithEds: PropTypes.bool,
    onFileChange: PropTypes.func.isRequired,
+   onSignWithEdsChange: PropTypes.func.isRequired,
 };

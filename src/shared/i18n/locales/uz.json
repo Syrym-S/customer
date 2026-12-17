@@ -1337,6 +1337,7 @@
          "participantsHint": "Siz yuboruvchi sifatida avtomatik qo'shilasiz",
          "documentHint": "Shartnomaning PDF faylini tanlang",
          "documentPlaceholder": "Bu yerda hujjatning oldindan ko'rinishi paydo bo'ladi",
+         "edsSigning": "Elektron imzo orqali imzolash",
          "failed": "Shartnomani yaratib bo'lmadi"
       }
    },

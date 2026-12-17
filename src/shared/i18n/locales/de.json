@@ -1337,6 +1337,7 @@
          "participantsHint": "Sie werden automatisch als Absender hinzugefügt",
          "documentHint": "Wählen Sie die PDF-Datei des Vertrags",
          "documentPlaceholder": "Hier erscheint die Dokumentvorschau",
+         "edsSigning": "Mit elektronischer Signatur signieren",
          "failed": "Der Vertrag konnte nicht erstellt werden"
       }
    },

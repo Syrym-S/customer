@@ -1337,6 +1337,7 @@
          "participantsHint": "You will be added as the sender automatically",
          "documentHint": "Choose the contract PDF file",
          "documentPlaceholder": "The document preview will appear here",
+         "edsSigning": "Sign with electronic signature",
          "failed": "Failed to create the contract"
       }
    },

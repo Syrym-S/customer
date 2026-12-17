@@ -56,6 +56,7 @@ export function PartnerContractModal({
 
    const [counterparties, setCounterparties] = useState([]);
    const [file, setFile] = useState(null);
+   const [signWithEds, setSignWithEds] = useState(false);
    const [draftError, setDraftError] = useState('');
 
    useEffect(() => {
@@ -65,6 +66,7 @@ export function PartnerContractModal({
 
       setCounterparties([]);
       setFile(null);
+      setSignWithEds(false);
       setDraftError('');
    }, [open, isCreateMode]);
 
@@ -258,7 +260,9 @@ export function PartnerContractModal({
                      <CreateDocumentColumn
                         file={file}
                         disabled={Boolean(submitting)}
+                        signWithEds={signWithEds}
                         onFileChange={setFile}
+                        onSignWithEdsChange={setSignWithEds}
                      />
                   ) : (
                      <ContractDocumentColumn

@@ -1328,6 +1328,7 @@
          "participantsHint": "您将被自动添加为发起方",
          "documentHint": "选择合同的 PDF 文件",
          "documentPlaceholder": "此处将显示文件预览",
+         "edsSigning": "使用电子签名签署",
          "failed": "无法创建合同"
       }
    },
