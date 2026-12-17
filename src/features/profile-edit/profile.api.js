@@ -13,6 +13,16 @@ export async function updateCustomerProfile(payload) {
   return response.data;
 }
 
+export async function updateCustomerProfileLanguage(language) {
+  const response = await apiClient.post(
+    "/customer/profile/v1/update",
+    { language },
+    { skipContractGate: true },
+  );
+
+  return response.data;
+}
+
 export async function uploadCustomerAvatar(file) {
   const formData = new FormData();
 
