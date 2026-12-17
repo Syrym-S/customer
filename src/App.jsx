@@ -12,6 +12,7 @@ import { AppUpdateModal } from "./widgets/app-update/ui/AppUpdateModal";
 import { useContractGate } from "./shared/model/useContractGate";
 import { useContractStore } from "./shared/model/contract.store";
 import { useLanguagesStore } from "./shared/model/languages.store";
+import { subscribeProfileLanguageSync } from "./shared/model/profile-language.sync";
 import { router } from "./router/router";
 import { RouterProvider } from "react-router-dom";
 import { appBasename } from "./shared/api/api-client";
@@ -50,6 +51,8 @@ function App() {
   useEffect(() => {
     useLanguagesStore.getState().loadLanguages();
   }, []);
+
+  useEffect(() => subscribeProfileLanguageSync(), []);
 
   // Holds off mounting the router (and the data-fetching effects of the
   // tenders/factorings/leads/profile/notifications providers it renders)
