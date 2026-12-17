@@ -1,0 +1,102 @@
+import { create } from 'zustand';
+
+import {
+   fetchCustomerProfile,
+   updateCustomerMailSettings,
+} from '../../../features/profile-edit/profile.api';
+
+export const MAIL_NOTIFICATION_CATEGORIES = [
+   'lead',
+   'shipping',
+   'tender',
+   'factor',
+   'agreement',
+   'advertisement',
+];
+
+const KNOWN_CATEGORIES = new Set(MAIL_NOTIFICATION_CATEGORIES);
+
+function readProfileData(profile) {
+   return profile?.data && typeof profile.data === 'object' ? profile.data : profile;
+}
+
+function normalizeCategories(value) {
+   if (!Array.isArray(value)) {
+      return [];
+   }
+
+   const selected = new Set(
+      value
+         .map((item) => String(item || '').trim())
+         .filter((item) => KNOWN_CATEGORIES.has(item)),
+   );
+
+   return MAIL_NOTIFICATION_CATEGORIES.filter((category) => selected.has(category));
+}
+
+export const useMailNotificationsStore = create((set, get) => ({
+   isLoaded: false,
+   isLoading: false,
+   isSaving: false,
+   isEnabled: false,
+   categories: [],
+
+   async load() {
+      if (get().isLoading) {
+         return;
+      }
+
+      set({ isLoading: true });
+
+      try {
+         const profile = readProfileData(await fetchCustomerProfile());
+
+         set({
+            isEnabled: Boolean(profile?.mailEnabled),
+            categories: normalizeCategories(profile?.mailCategories),
+            isLoaded: true,
+         });
+      } finally {
+         set({ isLoading: false });
+      }
+   },
+
+   async setEnabled(isEnabled) {
+      const previousEnabled = get().isEnabled;
+
+      set({ isEnabled, isSaving: true });
+
+      try {
+         await updateCustomerMailSettings({ mailEnabled: isEnabled });
+      } catch (error) {
+         set({ isEnabled: previousEnabled });
+
+         throw error;
+      } finally {
+         set({ isSaving: false });
+      }
+   },
+
+   async setCategory(category, isSelected) {
+      if (!KNOWN_CATEGORIES.has(category)) {
+         return;
+      }
+
+      const previousCategories = get().categories;
+      const nextCategories = MAIL_NOTIFICATION_CATEGORIES.filter((item) =>
+         item === category ? isSelected : previousCategories.includes(item),
+      );
+
+      set({ categories: nextCategories, isSaving: true });
+
+      try {
+         await updateCustomerMailSettings({ mailCategories: nextCategories });
+      } catch (error) {
+         set({ categories: previousCategories });
+
+         throw error;
+      } finally {
+         set({ isSaving: false });
+      }
+   },
+}));

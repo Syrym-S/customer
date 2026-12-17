@@ -1473,6 +1473,34 @@
          "uz": "O'zbekcha",
          "zh": "中文"
       },
+      "mail": {
+         "categories": {
+            "advertisement": "Anzeigen",
+            "agreement": "Verträge",
+            "factor": "Factoring",
+            "lead": "Aufträge",
+            "shipping": "Transporte",
+            "tender": "Auktionen"
+         },
+         "categoriesHint": "E-Mails kommen nur zu den ausgewählten Bereichen.",
+         "categoriesRequired": "Wählen Sie mindestens eine Kategorie, sonst werden keine E-Mails versendet.",
+         "categoriesTitle": "Benachrichtigungskategorien",
+         "description": "E-Mails zu Ereignissen in Ihren Geschäften erhalten.",
+         "disabled": "E-Mail-Benachrichtigungen deaktiviert",
+         "enabled": "E-Mail-Benachrichtigungen aktiviert",
+         "loadFailed": "E-Mail-Einstellungen konnten nicht geladen werden",
+         "saveFailed": "E-Mail-Einstellungen konnten nicht gespeichert werden",
+         "title": "E-Mail-Benachrichtigungen"
+      },
+      "push": {
+         "blocked": "Benachrichtigungen sind in den Browsereinstellungen blockiert. Erlauben Sie sie für diese Website und versuchen Sie es erneut.",
+         "description": "Browser-Benachrichtigungen erhalten, auch wenn der Tab geschlossen ist.",
+         "disabled": "Push-Benachrichtigungen deaktiviert",
+         "enabled": "Push-Benachrichtigungen aktiviert",
+         "failed": "Die Einstellung für Push-Benachrichtigungen konnte nicht geändert werden",
+         "title": "Push-Benachrichtigungen",
+         "unsupported": "Dieser Browser unterstützt keine Push-Benachrichtigungen. In Safari auf dem iPhone funktionieren sie nur, wenn die Website zum Home-Bildschirm hinzugefügt wurde."
+      },
       "title": "Einstellungen"
    },
    "sharedLead": {

@@ -1473,6 +1473,34 @@
          "uz": "O'zbekcha",
          "zh": "中文"
       },
+      "mail": {
+         "categories": {
+            "advertisement": "E'lonlar",
+            "agreement": "Shartnomalar",
+            "factor": "Faktoring",
+            "lead": "Buyurtmalar",
+            "shipping": "Tashishlar",
+            "tender": "Auktsionlar"
+         },
+         "categoriesHint": "Xatlar faqat tanlangan bo'limlar bo'yicha keladi.",
+         "categoriesRequired": "Kamida bitta toifani tanlang, aks holda xatlar kelmaydi.",
+         "categoriesTitle": "Xabarnoma toifalari",
+         "description": "Bitimlaringiz bo'yicha hodisalar haqida xat olish.",
+         "disabled": "Email xabarnomalar o'chirildi",
+         "enabled": "Email xabarnomalar yoqildi",
+         "loadFailed": "Email sozlamalarini yuklab bo'lmadi",
+         "saveFailed": "Email sozlamalarini saqlab bo'lmadi",
+         "title": "Email xabarnomalar"
+      },
+      "push": {
+         "blocked": "Bildirishnomalar brauzer sozlamalarida bloklangan. Ushbu sayt uchun ularga ruxsat bering va qayta urinib ko'ring.",
+         "description": "Varaq yopiq bo'lsa ham, brauzerda bildirishnomalar olish.",
+         "disabled": "Push-bildirishnomalar o'chirildi",
+         "enabled": "Push-bildirishnomalar yoqildi",
+         "failed": "Push-bildirishnomalar sozlamasini o'zgartirib bo'lmadi",
+         "title": "Push-bildirishnomalar",
+         "unsupported": "Brauzer push-bildirishnomalarni qo'llab-quvvatlamaydi. iPhone'dagi Safari'da ular faqat sayt «Bosh ekran»ga qo'shilgan bo'lsa ishlaydi."
+      },
       "title": "Sozlamalar"
    },
    "sharedLead": {

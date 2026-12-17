@@ -1473,6 +1473,34 @@
          "uz": "O'zbekcha",
          "zh": "中文"
       },
+      "mail": {
+         "categories": {
+            "advertisement": "İlanlar",
+            "agreement": "Sözleşmeler",
+            "factor": "Faktoringler",
+            "lead": "Siparişler",
+            "shipping": "Taşımalar",
+            "tender": "İhaleler"
+         },
+         "categoriesHint": "E-postalar yalnızca seçili bölümler için gelir.",
+         "categoriesRequired": "En az bir kategori seçin, aksi halde e-posta gönderilmez.",
+         "categoriesTitle": "Bildirim kategorileri",
+         "description": "İşlemlerinizdeki olaylar hakkında e-posta alın.",
+         "disabled": "E-posta bildirimleri kapatıldı",
+         "enabled": "E-posta bildirimleri açıldı",
+         "loadFailed": "E-posta ayarları yüklenemedi",
+         "saveFailed": "E-posta ayarları kaydedilemedi",
+         "title": "E-posta bildirimleri"
+      },
+      "push": {
+         "blocked": "Bildirimler tarayıcı ayarlarında engellenmiş. Bu site için izin verin ve tekrar deneyin.",
+         "description": "Sekme kapalıyken bile tarayıcıda bildirim alın.",
+         "disabled": "Push bildirimleri kapatıldı",
+         "enabled": "Push bildirimleri açıldı",
+         "failed": "Push bildirim ayarı değiştirilemedi",
+         "title": "Push bildirimleri",
+         "unsupported": "Bu tarayıcı push bildirimlerini desteklemiyor. iPhone'da Safari'de yalnızca site Ana Ekran'a eklendiyse çalışır."
+      },
       "title": "Ayarlar"
    },
    "sharedLead": {

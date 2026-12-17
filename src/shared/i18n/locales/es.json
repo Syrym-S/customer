@@ -1473,6 +1473,34 @@
          "uz": "O'zbekcha",
          "zh": "中文"
       },
+      "mail": {
+         "categories": {
+            "advertisement": "Anuncios",
+            "agreement": "Contratos",
+            "factor": "Factorings",
+            "lead": "Pedidos",
+            "shipping": "Transportes",
+            "tender": "Subastas"
+         },
+         "categoriesHint": "Los correos llegan solo de las secciones seleccionadas.",
+         "categoriesRequired": "Seleccione al menos una categoría; de lo contrario, no se enviarán correos.",
+         "categoriesTitle": "Categorías de notificaciones",
+         "description": "Recibir correos sobre los eventos de sus operaciones.",
+         "disabled": "Notificaciones por correo desactivadas",
+         "enabled": "Notificaciones por correo activadas",
+         "loadFailed": "No se pudieron cargar los ajustes de correo",
+         "saveFailed": "No se pudieron guardar los ajustes de correo",
+         "title": "Notificaciones por correo"
+      },
+      "push": {
+         "blocked": "Las notificaciones están bloqueadas en los ajustes del navegador. Permítalas para este sitio e inténtelo de nuevo.",
+         "description": "Recibir notificaciones en el navegador incluso cuando la pestaña está cerrada.",
+         "disabled": "Notificaciones push desactivadas",
+         "enabled": "Notificaciones push activadas",
+         "failed": "No se pudo cambiar el ajuste de notificaciones push",
+         "title": "Notificaciones push",
+         "unsupported": "Este navegador no admite notificaciones push. En Safari en iPhone funcionan solo si el sitio se añade a la pantalla de inicio."
+      },
       "title": "Configuración"
    },
    "sharedLead": {

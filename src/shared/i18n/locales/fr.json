@@ -1473,6 +1473,34 @@
          "uz": "O'zbekcha",
          "zh": "中文"
       },
+      "mail": {
+         "categories": {
+            "advertisement": "Annonces",
+            "agreement": "Contrats",
+            "factor": "Affacturages",
+            "lead": "Commandes",
+            "shipping": "Transports",
+            "tender": "Enchères"
+         },
+         "categoriesHint": "Les e-mails ne concernent que les sections sélectionnées.",
+         "categoriesRequired": "Sélectionnez au moins une catégorie, sinon aucun e-mail ne sera envoyé.",
+         "categoriesTitle": "Catégories de notifications",
+         "description": "Recevoir des e-mails sur les événements de vos opérations.",
+         "disabled": "Notifications par e-mail désactivées",
+         "enabled": "Notifications par e-mail activées",
+         "loadFailed": "Impossible de charger les paramètres d'e-mail",
+         "saveFailed": "Impossible d'enregistrer les paramètres d'e-mail",
+         "title": "Notifications par e-mail"
+      },
+      "push": {
+         "blocked": "Les notifications sont bloquées dans les paramètres du navigateur. Autorisez-les pour ce site et réessayez.",
+         "description": "Recevoir des notifications dans le navigateur même lorsque l'onglet est fermé.",
+         "disabled": "Notifications push désactivées",
+         "enabled": "Notifications push activées",
+         "failed": "Impossible de modifier le paramètre des notifications push",
+         "title": "Notifications push",
+         "unsupported": "Ce navigateur ne prend pas en charge les notifications push. Dans Safari sur iPhone, elles fonctionnent uniquement si le site est ajouté à l'écran d'accueil."
+      },
       "title": "Paramètres"
    },
    "sharedLead": {
