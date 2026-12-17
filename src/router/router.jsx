@@ -100,6 +100,18 @@ const appRoutes = [
           },
         },
         {
+          path: "customer/agreements/:contractId",
+          element: (
+            <FeatureRoute flag="agreements_required">
+              <PartnerContractsPage />
+            </FeatureRoute>
+          ),
+          handle: {
+            breadcrumb: "nav.partnerContracts",
+            title: "nav.partnerContracts",
+          },
+        },
+        {
           path: "customer/tenders",
           element: (
             <FeatureRoute flag="tender">

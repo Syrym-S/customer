@@ -4,7 +4,9 @@ import { useParams } from 'react-router-dom';
 import { usePartnerContractsContext } from '../model/usePartnerContractsContext';
 
 function getContractIdFromPathname(pathname) {
-   const match = String(pathname).match(/\/customer\/contracts\/([^/?#]+)/);
+   const match = String(pathname).match(
+      /\/customer\/(?:contracts|agreements)\/([^/?#]+)/,
+   );
 
    return match?.[1] ? decodeURIComponent(match[1]) : null;
 }

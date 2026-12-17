@@ -1,4 +1,5 @@
 import { useTranslation } from 'react-i18next';
+import { useNavigate, useParams } from 'react-router-dom';
 import { Alert, Box, Button, Pagination, Stack, Typography } from '@mui/material';
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
 
@@ -10,6 +11,9 @@ import { usePartnerContractsContext } from '../model/usePartnerContractsContext'
 
 export function PartnerContractsList() {
    const { t } = useTranslation();
+
+   const navigate = useNavigate();
+   const { contractId: routeContractId } = useParams();
 
    const {
       contracts,
@@ -41,6 +45,14 @@ export function PartnerContractsList() {
       resendContract,
       leaveContract,
    } = usePartnerContractsContext();
+
+   function handleCloseDetails() {
+      closeContractDetails();
+
+      if (routeContractId) {
+         navigate('/customer/contracts', { replace: true });
+      }
+   }
 
    return (
       <PageContainer>
@@ -108,7 +120,7 @@ export function PartnerContractsList() {
             error={detailsError}
             pendingAction={pendingAction}
             actionError={actionError}
-            onClose={closeContractDetails}
+            onClose={handleCloseDetails}
             onRespond={respondToContract}
             onResend={resendContract}
             onLeave={leaveContract}
