@@ -1477,6 +1477,34 @@
          "uz": "O'zbekcha",
          "zh": "中文"
       },
+      "mail": {
+         "categories": {
+            "advertisement": "运输公告",
+            "agreement": "合同",
+            "factor": "保理",
+            "lead": "订单",
+            "shipping": "运输单",
+            "tender": "竞标"
+         },
+         "categoriesHint": "仅发送所选板块的邮件。",
+         "categoriesRequired": "请至少选择一个类别，否则不会发送任何邮件。",
+         "categoriesTitle": "通知类别",
+         "description": "接收有关您交易动态的邮件。",
+         "disabled": "已关闭邮件通知",
+         "enabled": "已开启邮件通知",
+         "loadFailed": "无法加载邮件设置",
+         "saveFailed": "无法保存邮件设置",
+         "title": "邮件通知"
+      },
+      "push": {
+         "blocked": "通知已在浏览器设置中被阻止。请为本站点允许通知后重试。",
+         "description": "即使标签页已关闭，也在浏览器中接收通知。",
+         "disabled": "已关闭推送通知",
+         "enabled": "已开启推送通知",
+         "failed": "无法修改推送通知设置",
+         "title": "推送通知",
+         "unsupported": "此浏览器不支持推送通知。在 iPhone 的 Safari 中，仅当网站已添加到主屏幕时才可用。"
+      },
       "title": "设置"
    },
    "sharedLead": {

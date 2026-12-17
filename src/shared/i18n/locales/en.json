@@ -1486,6 +1486,25 @@
          "uz": "O'zbekcha",
          "zh": "中文"
       },
+      "mail": {
+         "categories": {
+            "advertisement": "Advertisements",
+            "agreement": "Contracts",
+            "factor": "Factoring",
+            "lead": "Orders",
+            "shipping": "Shipments",
+            "tender": "Auctions"
+         },
+         "categoriesHint": "Emails are sent only for the selected sections.",
+         "categoriesRequired": "Select at least one category, otherwise no emails will be sent.",
+         "categoriesTitle": "Notification categories",
+         "description": "Receive emails about events in your deals.",
+         "disabled": "Email notifications disabled",
+         "enabled": "Email notifications enabled",
+         "loadFailed": "Failed to load email settings",
+         "saveFailed": "Failed to save email settings",
+         "title": "Email notifications"
+      },
       "push": {
          "blocked": "Notifications are blocked in your browser settings. Allow them for this site and try again.",
          "description": "Receive browser notifications even when the tab is closed.",

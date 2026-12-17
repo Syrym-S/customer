@@ -1486,6 +1486,34 @@
          "uz": "O'zbekcha",
          "zh": "中文"
       },
+      "mail": {
+         "categories": {
+            "advertisement": "Anúncios",
+            "agreement": "Contratos",
+            "factor": "Factoring",
+            "lead": "Pedidos",
+            "shipping": "Transportes",
+            "tender": "Leilões"
+         },
+         "categoriesHint": "Os e-mails chegam apenas para as seções selecionadas.",
+         "categoriesRequired": "Selecione pelo menos uma categoria, caso contrário nenhum e-mail será enviado.",
+         "categoriesTitle": "Categorias de notificações",
+         "description": "Receber e-mails sobre eventos nos seus negócios.",
+         "disabled": "Notificações por e-mail desativadas",
+         "enabled": "Notificações por e-mail ativadas",
+         "loadFailed": "Não foi possível carregar as configurações de e-mail",
+         "saveFailed": "Não foi possível salvar as configurações de e-mail",
+         "title": "Notificações por e-mail"
+      },
+      "push": {
+         "blocked": "As notificações estão bloqueadas nas configurações do navegador. Permita-as para este site e tente novamente.",
+         "description": "Receber notificações no navegador mesmo quando a aba estiver fechada.",
+         "disabled": "Notificações push desativadas",
+         "enabled": "Notificações push ativadas",
+         "failed": "Não foi possível alterar a configuração de notificações push",
+         "title": "Notificações push",
+         "unsupported": "Este navegador não suporta notificações push. No Safari no iPhone elas funcionam apenas se o site for adicionado à Tela de Início."
+      },
       "title": "Configurações"
    },
    "sharedLead": {
