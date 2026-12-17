@@ -1078,6 +1078,24 @@
       "subtitleDot": "آخر الأحداث المتعلقة بطلباتك ومزاداتك.",
       "title": "الإشعارات",
       "types": {
+         "agreement": {
+            "accepted": {
+               "message": "أكّد الوسيط اللوجستي {{name}} العقد",
+               "theme": "تم تأكيد العقد"
+            },
+            "created": {
+               "message": "أرسل إليك الوسيط اللوجستي {{name}} عقدًا",
+               "theme": "عقد جديد"
+            },
+            "denied": {
+               "message": "رفض الوسيط اللوجستي {{name}} العقد",
+               "theme": "تم رفض العقد"
+            },
+            "resent": {
+               "message": "أرسل الوسيط اللوجستي {{name}} العقد من جديد",
+               "theme": "تم إرسال العقد من جديد"
+            }
+         },
          "factor": {
             "cancelled_by_factor": {
                "message": "ألغى المموّل التخصيم",
@@ -1110,6 +1128,9 @@
             "signed_by_forwarder": {
                "message": "وقّع الوسيط اللوجستي على عقد التخصيم",
                "theme": "تم توقيع عقد التخصيم"
+            },
+            "status_changed_by_admin": {
+               "theme": "تم تغيير حالة التخصيم"
             },
             "updated_by_factor": {
                "message": "حدّث المموّل التخصيم",
@@ -1167,6 +1188,9 @@
                "message": "تم إلغاء الرحلة",
                "theme": "تم إلغاء الرحلة"
             },
+            "status_changed_by_admin": {
+               "theme": "تم تغيير حالة الرحلة"
+            },
             "updated_by_forwarder": {
                "message": "تم تحديث الرحلة",
                "theme": "تم تحديث الرحلة"
@@ -1216,6 +1240,9 @@
             "bet_placed": {
                "message": "قدّم مشارك عرضًا في مزادك.",
                "theme": "عرض جديد في المزاد"
+            },
+            "status_changed_by_admin": {
+               "theme": "تم تغيير حالة المزاد"
             }
          }
       },

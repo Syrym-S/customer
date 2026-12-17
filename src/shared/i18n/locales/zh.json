@@ -1069,6 +1069,24 @@
       "subtitleDot": "您的申请与竞标的最新动态。",
       "title": "通知",
       "types": {
+         "agreement": {
+            "accepted": {
+               "message": "货运代理 {{name}} 已确认合同",
+               "theme": "合同已确认"
+            },
+            "created": {
+               "message": "货运代理 {{name}} 向您发送了合同",
+               "theme": "新合同"
+            },
+            "denied": {
+               "message": "货运代理 {{name}} 已拒绝合同",
+               "theme": "合同已拒绝"
+            },
+            "resent": {
+               "message": "货运代理 {{name}} 已重新发送合同",
+               "theme": "合同已重新发送"
+            }
+         },
          "factor": {
             "cancelled_by_factor": {
                "message": "保理商已取消该保理",
@@ -1101,6 +1119,9 @@
             "signed_by_forwarder": {
                "message": "货运代理已签署保理合同",
                "theme": "保理合同已签署"
+            },
+            "status_changed_by_admin": {
+               "theme": "保理状态已变更"
             },
             "updated_by_factor": {
                "message": "保理商已更新该保理",
@@ -1158,6 +1179,9 @@
                "message": "该行程已被取消",
                "theme": "行程已取消"
             },
+            "status_changed_by_admin": {
+               "theme": "行程状态已变更"
+            },
             "updated_by_forwarder": {
                "message": "该行程已更新",
                "theme": "行程已更新"
@@ -1207,6 +1231,9 @@
             "bet_placed": {
                "message": "有参与者在您的竞标中出价。",
                "theme": "竞标出现新出价"
+            },
+            "status_changed_by_admin": {
+               "theme": "竞标状态已变更"
             }
          }
       },

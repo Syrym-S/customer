@@ -1078,6 +1078,24 @@
       "subtitleDot": "Arizalaringiz va auktsionlaringiz bo'yicha so'nggi voqealar.",
       "title": "Bildirishnomalar",
       "types": {
+         "agreement": {
+            "accepted": {
+               "message": "{{name}} ekspeditori shartnomani tasdiqladi",
+               "theme": "Shartnoma tasdiqlandi"
+            },
+            "created": {
+               "message": "{{name}} ekspeditori sizga shartnoma yubordi",
+               "theme": "Yangi shartnoma"
+            },
+            "denied": {
+               "message": "{{name}} ekspeditori shartnomadan rad etdi",
+               "theme": "Shartnomadan rad etildi"
+            },
+            "resent": {
+               "message": "{{name}} ekspeditori shartnomani qayta yubordi",
+               "theme": "Shartnoma qayta yuborildi"
+            }
+         },
          "factor": {
             "cancelled_by_factor": {
                "message": "Faktor faktoringni bekor qildi",
@@ -1110,6 +1128,9 @@
             "signed_by_forwarder": {
                "message": "Ekspeditor faktoring shartnomasini imzoladi",
                "theme": "Faktoring shartnomasi imzolandi"
+            },
+            "status_changed_by_admin": {
+               "theme": "Faktoring holati o'zgardi"
             },
             "updated_by_factor": {
                "message": "Faktor faktoringni yangiladi",
@@ -1167,6 +1188,9 @@
                "message": "Safar bekor qilindi",
                "theme": "Safar bekor qilindi"
             },
+            "status_changed_by_admin": {
+               "theme": "Safar holati o'zgardi"
+            },
             "updated_by_forwarder": {
                "message": "Safar yangilandi",
                "theme": "Safar yangilandi"
@@ -1216,6 +1240,9 @@
             "bet_placed": {
                "message": "Qatnashchi auktsioningizga taklif qo'ydi.",
                "theme": "Auktsionga yangi taklif"
+            },
+            "status_changed_by_admin": {
+               "theme": "Auktsion holati o'zgardi"
             }
          }
       },

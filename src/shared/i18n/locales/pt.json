@@ -1078,6 +1078,24 @@
       "subtitleDot": "Últimos eventos dos seus pedidos e leilões.",
       "title": "Notificações",
       "types": {
+         "agreement": {
+            "accepted": {
+               "message": "O transportador {{name}} confirmou o contrato",
+               "theme": "Contrato confirmado"
+            },
+            "created": {
+               "message": "O transportador {{name}} enviou um contrato para você",
+               "theme": "Novo contrato"
+            },
+            "denied": {
+               "message": "O transportador {{name}} recusou o contrato",
+               "theme": "Contrato recusado"
+            },
+            "resent": {
+               "message": "O transportador {{name}} enviou o contrato novamente",
+               "theme": "Contrato enviado novamente"
+            }
+         },
          "factor": {
             "cancelled_by_factor": {
                "message": "O factor cancelou o factoring",
@@ -1110,6 +1128,9 @@
             "signed_by_forwarder": {
                "message": "O transportador assinou o contrato de factoring",
                "theme": "Contrato de factoring assinado"
+            },
+            "status_changed_by_admin": {
+               "theme": "Status do factoring alterado"
             },
             "updated_by_factor": {
                "message": "O factor atualizou o factoring",
@@ -1167,6 +1188,9 @@
                "message": "A viagem foi cancelada",
                "theme": "Viagem cancelada"
             },
+            "status_changed_by_admin": {
+               "theme": "Status da viagem alterado"
+            },
             "updated_by_forwarder": {
                "message": "A viagem foi atualizada",
                "theme": "Viagem atualizada"
@@ -1216,6 +1240,9 @@
             "bet_placed": {
                "message": "Um participante deu um lance em seu leilão.",
                "theme": "Novo lance no leilão"
+            },
+            "status_changed_by_admin": {
+               "theme": "Status do leilão alterado"
             }
          }
       },

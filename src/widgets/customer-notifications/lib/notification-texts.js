@@ -9,6 +9,11 @@ const TRIP_NUMBER_PATTERN = /№\s*([0-9]+)/;
 const MANUFACTURER_NAME_PATTERN =
     /Производитель\s+(.+?)\s+(?:хочет|одобрил|отклонил|отвязался|отозвал)/;
 
+const FORWARDER_NAME_PATTERN =
+    /Экспедитор\s+(.+?)\s+(?:отправил|подтвердил|отказался|обновил|создал|отменил|подписал|завершил)/;
+
+const NAME_PATTERNS = [MANUFACTURER_NAME_PATTERN, FORWARDER_NAME_PATTERN];
+
 function readCatalogTemplate(key) {
     const template = i18n.getResource('ru', 'translation', key);
 
@@ -44,12 +49,18 @@ function extractTripNumber(notification) {
     return match ? match[1] : '';
 }
 
-function extractManufacturerName(notification) {
-    const match = String(notification?.message || '').match(
-        MANUFACTURER_NAME_PATTERN,
-    );
+function extractPartyName(notification) {
+    const message = String(notification?.message || '');
 
-    return match ? match[1].trim() : '';
+    for (const pattern of NAME_PATTERNS) {
+        const match = message.match(pattern);
+
+        if (match) {
+            return match[1].trim();
+        }
+    }
+
+    return '';
 }
 
 function hasPlaceholder(template, name) {
@@ -76,7 +87,7 @@ function translateField(notification, field, fallback) {
     }
 
     if (hasPlaceholder(template, 'name')) {
-        params.name = extractManufacturerName(notification);
+        params.name = extractPartyName(notification);
 
         if (!params.name) {
             return fallback;

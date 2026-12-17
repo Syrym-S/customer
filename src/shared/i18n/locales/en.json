@@ -1078,6 +1078,24 @@
       "subtitleDot": "Latest events for your requests and auctions.",
       "title": "Notifications",
       "types": {
+         "agreement": {
+            "accepted": {
+               "message": "Forwarder {{name}} confirmed the contract",
+               "theme": "Contract confirmed"
+            },
+            "created": {
+               "message": "Forwarder {{name}} sent you a contract",
+               "theme": "New contract"
+            },
+            "denied": {
+               "message": "Forwarder {{name}} rejected the contract",
+               "theme": "Contract rejected"
+            },
+            "resent": {
+               "message": "Forwarder {{name}} sent the contract again",
+               "theme": "Contract sent again"
+            }
+         },
          "factor": {
             "cancelled_by_factor": {
                "message": "The factor cancelled the factoring",
@@ -1110,6 +1128,9 @@
             "signed_by_forwarder": {
                "message": "The forwarder signed the factoring agreement",
                "theme": "Factoring agreement signed"
+            },
+            "status_changed_by_admin": {
+               "theme": "Factoring status changed"
             },
             "updated_by_factor": {
                "message": "The factor updated the factoring",
@@ -1167,6 +1188,9 @@
                "message": "The trip has been cancelled",
                "theme": "Trip cancelled"
             },
+            "status_changed_by_admin": {
+               "theme": "Trip status changed"
+            },
             "updated_by_forwarder": {
                "message": "The trip has been updated",
                "theme": "Trip updated"
@@ -1216,6 +1240,9 @@
             "bet_placed": {
                "message": "A participant has placed a bid on your auction.",
                "theme": "New bid on the auction"
+            },
+            "status_changed_by_admin": {
+               "theme": "Auction status changed"
             }
          }
       },

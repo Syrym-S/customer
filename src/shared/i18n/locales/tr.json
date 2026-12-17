@@ -1078,6 +1078,24 @@
       "subtitleDot": "Talepleriniz ve ihaleleriniz ile ilgili son etkinlikler.",
       "title": "Bildirimler",
       "types": {
+         "agreement": {
+            "accepted": {
+               "message": "{{name}} nakliyecisi sözleşmeyi onayladı",
+               "theme": "Sözleşme onaylandı"
+            },
+            "created": {
+               "message": "{{name}} nakliyecisi size bir sözleşme gönderdi",
+               "theme": "Yeni sözleşme"
+            },
+            "denied": {
+               "message": "{{name}} nakliyecisi sözleşmeyi reddetti",
+               "theme": "Sözleşme reddedildi"
+            },
+            "resent": {
+               "message": "{{name}} nakliyecisi sözleşmeyi yeniden gönderdi",
+               "theme": "Sözleşme yeniden gönderildi"
+            }
+         },
          "factor": {
             "cancelled_by_factor": {
                "message": "Faktör, faktoringi iptal etti",
@@ -1110,6 +1128,9 @@
             "signed_by_forwarder": {
                "message": "Nakliyeci, faktoring sözleşmesini imzaladı",
                "theme": "Faktoring sözleşmesi imzalandı"
+            },
+            "status_changed_by_admin": {
+               "theme": "Faktoring durumu değişti"
             },
             "updated_by_factor": {
                "message": "Faktör, faktoringi güncelledi",
@@ -1167,6 +1188,9 @@
                "message": "Sefer iptal edildi",
                "theme": "Sefer iptal edildi"
             },
+            "status_changed_by_admin": {
+               "theme": "Sefer durumu değişti"
+            },
             "updated_by_forwarder": {
                "message": "Sefer güncellendi",
                "theme": "Sefer güncellendi"
@@ -1216,6 +1240,9 @@
             "bet_placed": {
                "message": "Bir katılımcı ihalenize teklif verdi.",
                "theme": "İhalede yeni teklif"
+            },
+            "status_changed_by_admin": {
+               "theme": "İhale durumu değişti"
             }
          }
       },
