@@ -1324,6 +1324,7 @@
          "participantsHint": "Vous serez ajouté automatiquement comme expéditeur",
          "documentHint": "Choisissez le fichier PDF du contrat",
          "documentPlaceholder": "L'aperçu du document apparaîtra ici",
+         "edsSigning": "Signer avec une signature électronique",
          "failed": "Impossible de créer le contrat"
       }
    },
