@@ -21,6 +21,7 @@ import {
    PARTNER_CONTRACT_ACTION,
    getPartnerContractId,
    getPartnerContractsTotal,
+   isPartnerContractSignable,
    normalizePartnerContractsResponse,
    unwrapPartnerContract,
 } from './partner-contracts.helpers';
@@ -153,6 +154,21 @@ export function PartnerContractsProvider({ children }) {
    }, []);
 
    const selectedContractId = getPartnerContractId(selectedContract);
+   const isSelectedContractSignable = isPartnerContractSignable(selectedContract);
+
+   const refreshSelectedContract = useCallback(() => {
+      if (!selectedContractId) {
+         return;
+      }
+
+      fetchPartnerContract(selectedContractId)
+         .then((response) => {
+            setSelectedContract(unwrapPartnerContract(response));
+         })
+         .catch((error) => {
+            console.error('Не удалось обновить детали договора:', error);
+         });
+   }, [selectedContractId]);
 
    useEffect(
       () =>
@@ -161,32 +177,50 @@ export function PartnerContractsProvider({ children }) {
             () => {
                loadContracts({ withLoader: false, targetPage: page });
 
-               if (!isDetailsOpen || !selectedContractId) {
+               if (!isDetailsOpen) {
                   return;
                }
 
-               fetchPartnerContract(selectedContractId)
-                  .then((response) => {
-                     setSelectedContract(unwrapPartnerContract(response));
-                  })
-                  .catch((error) => {
-                     console.error(
-                        'Не удалось обновить детали договора после уведомления:',
-                        error,
-                     );
-                  });
+               refreshSelectedContract();
             },
          ),
-      [isDetailsOpen, loadContracts, page, selectedContractId],
+      [isDetailsOpen, loadContracts, page, refreshSelectedContract],
    );
 
+   useEffect(() => {
+      if (!isDetailsOpen || !selectedContractId || !isSelectedContractSignable) {
+         return undefined;
+      }
+
+      function handleReturnToTab() {
+         if (document.visibilityState !== 'visible') {
+            return;
+         }
+
+         refreshSelectedContract();
+      }
+
+      document.addEventListener('visibilitychange', handleReturnToTab);
+      window.addEventListener('focus', handleReturnToTab);
+
+      return () => {
+         document.removeEventListener('visibilitychange', handleReturnToTab);
+         window.removeEventListener('focus', handleReturnToTab);
+      };
+   }, [
+      isDetailsOpen,
+      isSelectedContractSignable,
+      refreshSelectedContract,
+      selectedContractId,
+   ]);
+
    const submitContract = useCallback(
-      async ({ file, participants }) => {
+      async ({ file, participants, isSignable }) => {
          try {
             setIsCreating(true);
             setCreateError('');
 
-            await createPartnerContract({ file, participants });
+            await createPartnerContract({ file, participants, isSignable });
 
             setIsCreateOpen(false);
             setPage(1);

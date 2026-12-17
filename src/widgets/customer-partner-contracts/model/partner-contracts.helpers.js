@@ -31,6 +31,7 @@ export const PARTICIPANT_STATUS = {
    PENDING: 'pending',
    ACCEPTED: 'accepted',
    DENIED: 'denied',
+   SIGNED: 'signed',
 };
 
 const CONTRACT_STATUS_META = {
@@ -65,6 +66,14 @@ const PARTICIPANT_STATUS_META = {
       labelKey: 'partnerContracts.participantStatus.denied',
       color: 'error',
    },
+   [PARTICIPANT_STATUS.SIGNED]: {
+      labelKey: 'partnerContracts.participantStatus.signed',
+      color: 'success',
+   },
+};
+
+const SIGNABLE_PARTICIPANT_STATUS_LABEL_KEYS = {
+   [PARTICIPANT_STATUS.PENDING]: 'partnerContracts.sign.awaiting',
 };
 
 const PARTICIPANT_ROLE_LABEL_KEYS = {
@@ -142,10 +151,28 @@ export function getParticipantStatusKey(participant) {
    return PARTICIPANT_STATUS.PENDING;
 }
 
-export function getParticipantStatusLabel(participant) {
-   return i18n.t(
-      PARTICIPANT_STATUS_META[getParticipantStatusKey(participant)].labelKey,
-   );
+export function getParticipantStatusLabel(participant, { signable = false } = {}) {
+   const statusKey = getParticipantStatusKey(participant);
+
+   if (signable && SIGNABLE_PARTICIPANT_STATUS_LABEL_KEYS[statusKey]) {
+      return i18n.t(SIGNABLE_PARTICIPANT_STATUS_LABEL_KEYS[statusKey]);
+   }
+
+   return i18n.t(PARTICIPANT_STATUS_META[statusKey].labelKey);
+}
+
+export function isParticipantSigned(participant) {
+   return getParticipantStatusKey(participant) === PARTICIPANT_STATUS.SIGNED;
+}
+
+export function isPartnerContractSignable(contract) {
+   return Boolean(contract?.is_signable);
+}
+
+export function getPartnerContractSignUrl(contract) {
+   const signUrl = contract?.sign_url;
+
+   return typeof signUrl === 'string' ? signUrl.trim() : '';
 }
 
 export function getParticipantStatusColor(participant) {
@@ -169,10 +196,11 @@ export function getPartnerContractStatusKey(contract) {
       return PARTNER_CONTRACT_STATUS.DENIED;
    }
 
-   if (
-      statuses.length > 0 &&
-      statuses.every((item) => item === PARTICIPANT_STATUS.ACCEPTED)
-   ) {
+   const completedStatus = isPartnerContractSignable(contract)
+      ? PARTICIPANT_STATUS.SIGNED
+      : PARTICIPANT_STATUS.ACCEPTED;
+
+   if (statuses.length > 0 && statuses.every((item) => item === completedStatus)) {
       return PARTNER_CONTRACT_STATUS.ACTIVE;
    }
 
@@ -228,11 +256,23 @@ export function canRespondToPartnerContract(contract) {
       return false;
    }
 
+   if (isPartnerContractSignable(contract)) {
+      return false;
+   }
+
    if (isParticipantOwner(currentParticipant)) {
       return false;
    }
 
    return getParticipantStatusKey(currentParticipant) === PARTICIPANT_STATUS.PENDING;
+}
+
+export function canSignPartnerContract(contract) {
+   return (
+      Boolean(getCurrentParticipant(contract)) &&
+      isPartnerContractActive(contract) &&
+      isPartnerContractSignable(contract)
+   );
 }
 
 export function canResendPartnerContract(contract) {

@@ -6,6 +6,8 @@ import {
 
 const MOCK_DELAY = 350;
 
+const MOCK_SIGN_APP_URL = 'https://sign.360logistics.kz/mock';
+
 let contractsStore = structuredClone(MOCK_PARTNER_CONTRACTS);
 
 let counterpartiesStore = structuredClone(MOCK_PARTNER_CONTRACT_COUNTERPARTIES);
@@ -32,15 +34,51 @@ function syncContractStatus(contract) {
 
    const statuses = contract.participants.map((participant) => participant.status);
 
+   const completedStatus = contract.is_signable ? 'signed' : 'accepted';
+
    if (statuses.includes('denied')) {
       contract.status = 'denied';
-   } else if (statuses.every((status) => status === 'accepted')) {
+   } else if (statuses.every((status) => status === completedStatus)) {
       contract.status = 'active';
    } else {
       contract.status = 'pending';
    }
 
    return contract;
+}
+
+function buildSignUrl(contract) {
+   const self = findSelf(contract);
+
+   if (!contract.is_signable || !contract.is_active || !self) {
+      return null;
+   }
+
+   if (self.status === 'signed') {
+      return null;
+   }
+
+   return `${MOCK_SIGN_APP_URL}/${contract.id}`;
+}
+
+function withSignState(contract) {
+   const payload = structuredClone(contract);
+
+   if (!contract.is_signable) {
+      return payload;
+   }
+
+   payload.sign_url = buildSignUrl(contract);
+
+   return payload;
+}
+
+function rejectWithMessage(status, message) {
+   const error = new Error(message);
+
+   error.response = { status, data: { message } };
+
+   return Promise.reject(error);
 }
 
 function buildMockPdf(title, subtitle) {
@@ -123,7 +161,7 @@ export function fetchPartnerContractMock(contractId) {
       return Promise.reject(new Error('Mock agreement not found'));
    }
 
-   return delay({ data: structuredClone(contract) });
+   return delay({ data: withSignState(contract) });
 }
 
 export function fetchPartnerContractFileMock(contractId) {
@@ -136,7 +174,11 @@ export function fetchPartnerContractFileMock(contractId) {
    return delay(buildMockPdf(contract.name, `Agreement id: ${contract.id}`));
 }
 
-export function createPartnerContractMock({ file, participants = [] }) {
+export function createPartnerContractMock({
+   file,
+   participants = [],
+   isSignable = false,
+}) {
    const createdAt = new Date().toISOString();
    const contractId = `mock-${Date.now()}`;
 
@@ -152,6 +194,7 @@ export function createPartnerContractMock({ file, participants = [] }) {
       created_at: createdAt,
       status: 'pending',
       is_active: true,
+      is_signable: Boolean(isSignable),
       participants: [
          {
             id: `${contractId}-self`,
@@ -164,7 +207,7 @@ export function createPartnerContractMock({ file, participants = [] }) {
             email: 'syrym@360logistics.kz',
             address: 'улица Варламова 27а',
             owner: true,
-            status: 'accepted',
+            status: isSignable ? null : 'accepted',
             action_at: null,
             is_me: true,
          },
@@ -190,7 +233,7 @@ export function createPartnerContractMock({ file, participants = [] }) {
 
    return delay({
       message: 'Договор отправлен',
-      data: structuredClone(contract),
+      data: withSignState(contract),
    });
 }
 
@@ -199,6 +242,10 @@ function respondMock(contractId, status) {
 
    if (!contract) {
       return Promise.reject(new Error('Mock agreement not found'));
+   }
+
+   if (contract.is_signable) {
+      return rejectWithMessage(422, 'Договор подтверждается подписью ЭЦП');
    }
 
    const self = findSelf(contract);
@@ -212,7 +259,7 @@ function respondMock(contractId, status) {
 
    syncContractStatus(contract);
 
-   return delay({ data: structuredClone(contract) });
+   return delay({ data: withSignState(contract) });
 }
 
 export function acceptPartnerContractMock(contractId) {
@@ -235,7 +282,7 @@ export function resendPartnerContractMock(contractId, { file } = {}) {
    }
 
    contract.participants.forEach((participant) => {
-      if (participant.owner) {
+      if (participant.owner && !contract.is_signable) {
          participant.status = 'accepted';
          participant.action_at = null;
          return;
@@ -247,7 +294,7 @@ export function resendPartnerContractMock(contractId, { file } = {}) {
 
    syncContractStatus(contract);
 
-   return delay({ data: structuredClone(contract) });
+   return delay({ data: withSignState(contract) });
 }
 
 export function leavePartnerContractMock(contractId) {
@@ -260,5 +307,5 @@ export function leavePartnerContractMock(contractId) {
    contract.is_active = false;
    syncContractStatus(contract);
 
-   return delay({ data: structuredClone(contract) });
+   return delay({ data: withSignState(contract) });
 }

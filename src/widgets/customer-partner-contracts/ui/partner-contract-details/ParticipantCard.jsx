@@ -49,7 +49,7 @@ RequisiteRow.propTypes = {
    value: PropTypes.node.isRequired,
 };
 
-export function ParticipantCard({ participant, actions }) {
+export function ParticipantCard({ participant, actions, signable }) {
    const { t } = useTranslation();
 
    const isMe = isParticipantMe(participant);
@@ -112,7 +112,7 @@ export function ParticipantCard({ participant, actions }) {
             </Box>
 
             <StatusDot
-               label={getParticipantStatusLabel(participant)}
+               label={getParticipantStatusLabel(participant, { signable })}
                color={paletteKeyToColorPath(getParticipantStatusColor(participant))}
             />
 
@@ -168,7 +168,11 @@ export function ParticipantCard({ participant, actions }) {
 
                      {participant.action_at && (
                         <RequisiteRow
-                           label={t('partnerContracts.participants.actionAt')}
+                           label={
+                              signable
+                                 ? t('partnerContracts.sign.actionAt')
+                                 : t('partnerContracts.participants.actionAt')
+                           }
                            value={formatDateTime(participant.action_at)}
                         />
                      )}
@@ -185,4 +189,5 @@ export function ParticipantCard({ participant, actions }) {
 ParticipantCard.propTypes = {
    participant: PropTypes.object.isRequired,
    actions: PropTypes.node,
+   signable: PropTypes.bool,
 };

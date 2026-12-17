@@ -1252,6 +1252,7 @@
          "inactive": "已终止"
       },
       "participantStatus": {
+         "signed": "已签署",
          "pending": "等待回复",
          "accepted": "已确认",
          "denied": "已拒绝"
@@ -1301,9 +1302,19 @@
          "rejectQuestion": "拒绝该合同？其他参与方将看到您的决定。",
          "failed": "无法提交您的决定"
       },
+      "sign": {
+         "action": "签署",
+         "actionAt": "签署时间",
+         "awaiting": "等待签署",
+         "note": "该合同通过电子签名签署：双方均在签署页面完成签署",
+         "signed": "已签署",
+         "signedAt": "已于 {{date}} 签署",
+         "unavailable": "签署链接暂不可用，请稍后刷新页面"
+      },
       "resend": {
          "title": "重新发送合同",
          "questionWithFile": "合同文件将被替换为「{{name}}」，参与方的回复将被清除。",
+         "questionWithFileSignable": "合同文件将被替换为「{{name}}」，双方签名将被清除，需要重新签署。",
          "failed": "无法重新发送合同"
       },
       "leave": {
