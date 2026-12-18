@@ -1280,12 +1280,18 @@
       },
       "upload": {
          "action": "Subir",
+         "selectFile": "Subir archivo",
          "uploading": "Subiendo...",
          "limits": "Solo PDF, hasta {{size}} MB",
          "pdfOnly": "Solo se permiten archivos en formato PDF",
          "maxSize": "El archivo supera los {{size}} MB",
          "fileRequired": "Adjunte el archivo del contrato",
          "resendOnly": "Solo el remitente puede reemplazar el archivo, y solo antes de que ambas partes lo confirmen"
+      },
+      "edit": {
+         "action": "Editar",
+         "title": "Editar el contrato",
+         "hint": "Elija el nuevo archivo PDF del contrato"
       },
       "respond": {
          "confirm": "Confirmar",

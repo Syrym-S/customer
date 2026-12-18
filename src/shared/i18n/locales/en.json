@@ -1280,12 +1280,18 @@
       },
       "upload": {
          "action": "Upload",
+         "selectFile": "Upload file",
          "uploading": "Uploading...",
          "limits": "PDF only, up to {{size}} MB",
          "pdfOnly": "Only PDF files are allowed",
          "maxSize": "The file is larger than {{size}} MB",
          "fileRequired": "Attach the contract file",
          "resendOnly": "Only the sender can replace the file, and only before both parties confirm"
+      },
+      "edit": {
+         "action": "Edit",
+         "title": "Edit the contract",
+         "hint": "Choose the new contract PDF file"
       },
       "respond": {
          "confirm": "Confirm",
