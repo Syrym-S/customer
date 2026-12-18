@@ -1284,12 +1284,18 @@
       },
       "upload": {
          "action": "上传",
+         "selectFile": "上传文件",
          "uploading": "上传中...",
          "limits": "仅限 PDF，不超过 {{size}} MB",
          "pdfOnly": "仅允许 PDF 格式的文件",
          "maxSize": "文件超过 {{size}} MB",
          "fileRequired": "请附上合同文件",
          "resendOnly": "只有发起方可以替换文件，且仅在双方确认之前"
+      },
+      "edit": {
+         "action": "编辑",
+         "title": "编辑合同",
+         "hint": "请选择新的合同 PDF 文件"
       },
       "respond": {
          "confirm": "确认",

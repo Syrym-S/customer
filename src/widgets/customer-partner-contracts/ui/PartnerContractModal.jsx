@@ -270,6 +270,7 @@ export function PartnerContractModal({
                         contract={contract}
                         loading={loading}
                         pendingAction={pendingAction}
+                        actionError={actionError}
                         onResend={onResend}
                      />
                   )}

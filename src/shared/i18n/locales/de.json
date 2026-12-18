@@ -1293,12 +1293,18 @@
       },
       "upload": {
          "action": "Hochladen",
+         "selectFile": "Datei hochladen",
          "uploading": "Wird hochgeladen...",
          "limits": "Nur PDF, maximal {{size}} MB",
          "pdfOnly": "Es sind nur Dateien im PDF-Format zulässig",
          "maxSize": "Die Datei ist größer als {{size}} MB",
          "fileRequired": "Fügen Sie die Vertragsdatei bei",
          "resendOnly": "Nur der Absender kann die Datei ersetzen, und nur bevor beide Seiten bestätigt haben"
+      },
+      "edit": {
+         "action": "Bearbeiten",
+         "title": "Vertrag bearbeiten",
+         "hint": "Wählen Sie die neue PDF-Datei des Vertrags"
       },
       "respond": {
          "confirm": "Bestätigen",

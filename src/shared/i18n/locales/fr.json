@@ -1293,12 +1293,18 @@
       },
       "upload": {
          "action": "Téléverser",
+         "selectFile": "Téléverser un fichier",
          "uploading": "Téléversement...",
          "limits": "PDF uniquement, jusqu'à {{size}} Mo",
          "pdfOnly": "Seuls les fichiers au format PDF sont autorisés",
          "maxSize": "Le fichier dépasse {{size}} Mo",
          "fileRequired": "Joignez le fichier du contrat",
          "resendOnly": "Seul l'expéditeur peut remplacer le fichier, et uniquement avant la confirmation des deux parties"
+      },
+      "edit": {
+         "action": "Modifier",
+         "title": "Modifier le contrat",
+         "hint": "Choisissez le nouveau fichier PDF du contrat"
       },
       "respond": {
          "confirm": "Confirmer",

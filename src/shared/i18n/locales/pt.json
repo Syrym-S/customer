@@ -1293,12 +1293,18 @@
       },
       "upload": {
          "action": "Carregar",
+         "selectFile": "Carregar ficheiro",
          "uploading": "Carregando...",
          "limits": "Apenas PDF, até {{size}} MB",
          "pdfOnly": "Apenas ficheiros em formato PDF são permitidos",
          "maxSize": "O ficheiro é maior do que {{size}} MB",
          "fileRequired": "Anexe o ficheiro do contrato",
          "resendOnly": "Somente o remetente pode substituir o arquivo, e apenas antes de ambas as partes confirmarem"
+      },
+      "edit": {
+         "action": "Editar",
+         "title": "Editar o contrato",
+         "hint": "Escolha o novo ficheiro PDF do contrato"
       },
       "respond": {
          "confirm": "Confirmar",

@@ -123,6 +123,12 @@ export function getPartnerContractName(contract) {
    return contract?.name || i18n.t('common.empty.noName');
 }
 
+export function getPartnerContractFileName(contract) {
+   const name = getPartnerContractName(contract);
+
+   return name.toLowerCase().endsWith('.pdf') ? name : `${name}.pdf`;
+}
+
 export function isPartnerContractActive(contract) {
    return contract?.is_active !== false;
 }

@@ -1293,12 +1293,18 @@
       },
       "upload": {
          "action": "Yükle",
+         "selectFile": "Dosya yükle",
          "uploading": "Yükleniyor...",
          "limits": "Yalnızca PDF, en fazla {{size}} MB",
          "pdfOnly": "Yalnızca PDF biçimindeki dosyalara izin verilir",
          "maxSize": "Dosya {{size}} MB sınırını aşıyor",
          "fileRequired": "Sözleşme dosyasını ekleyin",
          "resendOnly": "Dosyayı yalnızca gönderen ve yalnızca iki taraf onaylamadan önce değiştirebilir"
+      },
+      "edit": {
+         "action": "Düzenle",
+         "title": "Sözleşmeyi düzenle",
+         "hint": "Sözleşmenin yeni PDF dosyasını seçin"
       },
       "respond": {
          "confirm": "Onayla",

@@ -1293,12 +1293,18 @@
       },
       "upload": {
          "action": "Yuklash",
+         "selectFile": "Fayl yuklash",
          "uploading": "Yuklanmoqda...",
          "limits": "Faqat PDF, {{size}} MB gacha",
          "pdfOnly": "Faqat PDF formatidagi faylga ruxsat beriladi",
          "maxSize": "Fayl {{size}} MB dan katta",
          "fileRequired": "Shartnoma faylini biriktiring",
          "resendOnly": "Faylni faqat yuboruvchi va faqat ikkala tomon tasdiqlagunga qadar almashtira oladi"
+      },
+      "edit": {
+         "action": "Tahrirlash",
+         "title": "Shartnomani tahrirlash",
+         "hint": "Shartnomaning yangi PDF faylini tanlang"
       },
       "respond": {
          "confirm": "Tasdiqlash",

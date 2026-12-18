@@ -2,24 +2,29 @@ import { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
 import { Alert, Box, Button, Skeleton, Stack, Tooltip, Typography } from '@mui/material';
-import FileUploadOutlinedIcon from '@mui/icons-material/FileUploadOutlined';
+import DownloadOutlinedIcon from '@mui/icons-material/DownloadOutlined';
+import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 
 import { DocumentFrame, DocumentPlaceholder } from './DocumentFrame';
-import { ConfirmActionDialog } from './ConfirmActionDialog';
+import { EditDocumentDialog } from './EditDocumentDialog';
 import { fetchPartnerContractFile } from '../../api/partner-contracts.api';
 import {
    PARTNER_CONTRACT_ACTION,
-   PARTNER_CONTRACT_FILE_ACCEPT,
    PARTNER_CONTRACT_FILE_MAX_SIZE_MB,
    canResendPartnerContract,
    formatDateTime,
-   isPartnerContractSignable,
    getPartnerContractId,
+   getPartnerContractFileName,
    getPartnerContractName,
-   validatePartnerContractFile,
 } from '../../model/partner-contracts.helpers';
 
-export function ContractDocumentColumn({ contract, loading, pendingAction, onResend }) {
+export function ContractDocumentColumn({
+   contract,
+   loading,
+   pendingAction,
+   actionError,
+   onResend,
+}) {
    const { t } = useTranslation();
 
    const contractId = getPartnerContractId(contract);
@@ -29,9 +34,7 @@ export function ContractDocumentColumn({ contract, loading, pendingAction, onRes
    const [isFileLoading, setIsFileLoading] = useState(false);
    const [fileLoadError, setFileLoadError] = useState('');
 
-   const [selectedFile, setSelectedFile] = useState(null);
-   const [fileError, setFileError] = useState('');
-   const [isResendOpen, setIsResendOpen] = useState(false);
+   const [isEditOpen, setIsEditOpen] = useState(false);
 
    useEffect(() => {
       if (!contractId) {
@@ -86,67 +89,34 @@ export function ContractDocumentColumn({ contract, loading, pendingAction, onRes
    const isBusy = Boolean(pendingAction);
    const isResending = pendingAction === PARTNER_CONTRACT_ACTION.RESEND;
 
-   function handleFileSelected(event) {
-      const file = event.target.files?.[0];
-
-      event.target.value = '';
-
-      if (!file) {
-         return;
-      }
-
-      const validationError = validatePartnerContractFile(file);
-
-      if (validationError) {
-         setFileError(validationError);
-         setSelectedFile(null);
-         return;
-      }
-
-      setFileError('');
-      setSelectedFile(file);
-      setIsResendOpen(true);
-   }
-
-   function handleCloseResend() {
+   function handleCloseEdit() {
       if (document.activeElement instanceof HTMLElement) {
          document.activeElement.blur();
       }
 
-      setIsResendOpen(false);
-      setSelectedFile(null);
+      setIsEditOpen(false);
    }
 
-   async function handleConfirmResend() {
-      const succeeded = await onResend({ file: selectedFile });
+   async function handleSaveEdit({ file }) {
+      const succeeded = await onResend({ file });
 
       if (succeeded) {
-         setIsResendOpen(false);
-         setSelectedFile(null);
+         setIsEditOpen(false);
       }
+
+      return succeeded;
    }
 
-   const uploadButton = (
+   const editButton = (
       <Button
-         variant="contained"
+         variant="outlined"
          size="small"
-         component={canResend ? 'label' : 'button'}
-         startIcon={<FileUploadOutlinedIcon />}
+         startIcon={<EditOutlinedIcon />}
          disabled={!canResend || isBusy}
+         onClick={() => setIsEditOpen(true)}
          sx={{ flexShrink: 0 }}
       >
-         {isResending
-            ? t('partnerContracts.upload.uploading')
-            : t('partnerContracts.upload.action')}
-
-         {canResend && (
-            <input
-               type="file"
-               hidden
-               accept={PARTNER_CONTRACT_FILE_ACCEPT}
-               onChange={handleFileSelected}
-            />
-         )}
+         {isResending ? t('common.actions.saving') : t('partnerContracts.edit.action')}
       </Button>
    );
 
@@ -177,20 +147,31 @@ export function ContractDocumentColumn({ contract, loading, pendingAction, onRes
                </Typography>
             </Stack>
 
-            {canResend ? (
-               uploadButton
-            ) : (
-               <Tooltip title={t('partnerContracts.upload.resendOnly')}>
-                  <Box sx={{ flexShrink: 0 }}>{uploadButton}</Box>
-               </Tooltip>
-            )}
+            <Stack direction="row" spacing={1} sx={{ flexShrink: 0 }}>
+               {canResend ? (
+                  editButton
+               ) : (
+                  <Tooltip title={t('partnerContracts.upload.resendOnly')}>
+                     <Box sx={{ flexShrink: 0 }}>{editButton}</Box>
+                  </Tooltip>
+               )}
+
+               <Button
+                  variant="contained"
+                  size="small"
+                  component="a"
+                  href={fileUrl || undefined}
+                  download={getPartnerContractFileName(contract)}
+                  startIcon={<DownloadOutlinedIcon />}
+                  disabled={!fileUrl}
+                  sx={{ flexShrink: 0 }}
+               >
+                  {t('common.actions.download')}
+               </Button>
+            </Stack>
          </Box>
 
-         {(fileError || fileLoadError) && (
-            <Alert severity={fileError ? 'error' : 'warning'}>
-               {fileError || fileLoadError}
-            </Alert>
-         )}
+         {fileLoadError && <Alert severity="warning">{fileLoadError}</Alert>}
 
          {(loading || isFileLoading) && !fileUrl ? (
             <Skeleton
@@ -219,19 +200,13 @@ export function ContractDocumentColumn({ contract, loading, pendingAction, onRes
             })}
          </Typography>
 
-         <ConfirmActionDialog
-            open={isResendOpen}
+         <EditDocumentDialog
+            open={isEditOpen}
+            contract={contract}
             busy={isBusy}
-            title={t('partnerContracts.resend.title')}
-            question={t(
-               isPartnerContractSignable(contract)
-                  ? 'partnerContracts.resend.questionWithFileSignable'
-                  : 'partnerContracts.resend.questionWithFile',
-               { name: selectedFile?.name },
-            )}
-            confirmLabel={t('common.actions.send')}
-            onClose={handleCloseResend}
-            onConfirm={handleConfirmResend}
+            error={actionError}
+            onClose={handleCloseEdit}
+            onSave={handleSaveEdit}
          />
       </Stack>
    );
@@ -241,5 +216,6 @@ ContractDocumentColumn.propTypes = {
    contract: PropTypes.object,
    loading: PropTypes.bool,
    pendingAction: PropTypes.string,
+   actionError: PropTypes.string,
    onResend: PropTypes.func.isRequired,
 };
