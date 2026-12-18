@@ -1288,6 +1288,8 @@
          "openAction": "Abrir el documento",
          "opening": "Abriendo...",
          "openFailed": "No se pudo abrir el documento",
+         "downloading": "Descargando...",
+         "downloadFailed": "No se pudo descargar el documento",
          "empty": "Todavía no se ha subido ningún documento",
          "loadFailed": "No se pudo cargar el archivo del contrato"
       },

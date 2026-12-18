@@ -1288,6 +1288,8 @@
          "openAction": "Dokument öffnen",
          "opening": "Wird geöffnet...",
          "openFailed": "Das Dokument konnte nicht geöffnet werden",
+         "downloading": "Wird heruntergeladen...",
+         "downloadFailed": "Das Dokument konnte nicht heruntergeladen werden",
          "empty": "Noch kein Dokument hochgeladen",
          "loadFailed": "Die Vertragsdatei konnte nicht geladen werden"
       },

@@ -1288,6 +1288,8 @@
          "openAction": "Hujjatni ochish",
          "opening": "Ochilmoqda...",
          "openFailed": "Hujjatni ochib bo'lmadi",
+         "downloading": "Yuklab olinmoqda...",
+         "downloadFailed": "Hujjatni yuklab bo‘lmadi",
          "empty": "Hujjat hali yuklanmagan",
          "loadFailed": "Shartnoma faylini yuklab bo'lmadi"
       },

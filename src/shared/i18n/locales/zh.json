@@ -1279,6 +1279,8 @@
          "openAction": "打开文档",
          "opening": "正在打开...",
          "openFailed": "无法打开文档",
+         "downloading": "正在下载...",
+         "downloadFailed": "无法下载文档",
          "empty": "尚未上传文件",
          "loadFailed": "无法加载合同文件"
       },

@@ -8,6 +8,7 @@ import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import { DocumentFrame, DocumentPlaceholder } from './DocumentFrame';
 import { EditDocumentDialog } from './EditDocumentDialog';
 import { fetchPartnerContractFile } from '../../api/partner-contracts.api';
+import { saveFileFromUrl } from '../../../../shared/lib/download-file';
 import {
    PARTNER_CONTRACT_ACTION,
    PARTNER_CONTRACT_FILE_MAX_SIZE_MB,
@@ -33,6 +34,9 @@ export function ContractDocumentColumn({
    const [fileUrl, setFileUrl] = useState(null);
    const [isFileLoading, setIsFileLoading] = useState(false);
    const [fileLoadError, setFileLoadError] = useState('');
+
+   const [isDownloading, setIsDownloading] = useState(false);
+   const [downloadError, setDownloadError] = useState('');
 
    const [isEditOpen, setIsEditOpen] = useState(false);
 
@@ -88,6 +92,23 @@ export function ContractDocumentColumn({
    const canResend = canResendPartnerContract(contract);
    const isBusy = Boolean(pendingAction);
    const isResending = pendingAction === PARTNER_CONTRACT_ACTION.RESEND;
+
+   async function handleDownload() {
+      if (!fileUrl) {
+         return;
+      }
+
+      try {
+         setIsDownloading(true);
+         setDownloadError('');
+
+         await saveFileFromUrl(fileUrl, getPartnerContractFileName(contract));
+      } catch {
+         setDownloadError(t('partnerContracts.document.downloadFailed'));
+      } finally {
+         setIsDownloading(false);
+      }
+   }
 
    function handleCloseEdit() {
       if (document.activeElement instanceof HTMLElement) {
@@ -159,17 +180,19 @@ export function ContractDocumentColumn({
                <Button
                   variant="contained"
                   size="small"
-                  component="a"
-                  href={fileUrl || undefined}
-                  download={getPartnerContractFileName(contract)}
                   startIcon={<DownloadOutlinedIcon />}
-                  disabled={!fileUrl}
+                  disabled={!fileUrl || isDownloading}
+                  onClick={handleDownload}
                   sx={{ flexShrink: 0 }}
                >
-                  {t('common.actions.download')}
+                  {isDownloading
+                     ? t('partnerContracts.document.downloading')
+                     : t('common.actions.download')}
                </Button>
             </Stack>
          </Box>
+
+         {downloadError && <Alert severity="error">{downloadError}</Alert>}
 
          {fileLoadError && <Alert severity="warning">{fileLoadError}</Alert>}
 
