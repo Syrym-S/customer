@@ -125,6 +125,7 @@
   "МВД РК": "Ministry of Internal Affairs of Kazakhstan",
   "Дата не может быть позже сегодняшнего дня": "The date cannot be in the future",
   "Неверный email или пароль": "Incorrect email or password",
+  "Сессия истекла. Войдите снова.": "Your session has expired. Please sign in again.",
   "Ошибка входа. Попробуйте позже.": "Sign-in failed. Try again later.",
   "Регистрация не подтверждена": "Registration not confirmed",
   "Ваша регистрация ожидает подтверждения. Для завершения проверки обратитесь к менеджеру.": "Your registration is awaiting approval. Contact your manager to complete verification.",
