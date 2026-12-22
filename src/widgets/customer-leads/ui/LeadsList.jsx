@@ -1,14 +1,7 @@
 import {
-   alpha,
    Alert,
    Box,
-   Button,
-   FormControl,
-   InputLabel,
-   MenuItem,
-   Select,
    Stack,
-   TextField,
    ToggleButton,
    ToggleButtonGroup,
    Typography,
@@ -16,77 +9,38 @@ import {
 import { useTranslation } from "react-i18next";
 import ViewListRoundedIcon from '@mui/icons-material/ViewListRounded';
 import GridViewRoundedIcon from '@mui/icons-material/GridViewRounded';
-import ViewKanbanRoundedIcon from '@mui/icons-material/ViewKanbanRounded';
-import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
 
-import { SearchHistoryField } from '../../../shared/ui/SearchHistoryField';
-import { searchHistoryBuckets } from '../../../shared/lib/search-history.storage';
 import { useLeadsContext } from '../model/useLeadsContext';
-import {
-   getActiveLeadStatusFilterOptions,
-   getLeadStatusFilterOptions,
-   isArchivedLeadStatus,
-} from '../model/lead.helpers';
-import { leadsScopes } from '../model/leads-scope.constants';
 import { LeadCard } from './LeadCard';
+import { LeadsFilters } from './LeadsFilters';
 import { CardsListSkeleton } from '../../../shared/ui/skeletons/CardsListSkeleton';
+import { useStoredState } from '../../../shared/lib/useStoredState';
 import { LeadDetailsModal } from './LeadDetailsModal';
 import { LeadsPagination } from './LeadsPagination';
-import { useMemo, useState } from 'react';
 import { LeadsTable } from './LeadsTable';
-import { LeadsKanbanBoard } from './kanban/LeadsKanbanBoard';
 
-const ALL_STATUSES_VALUE = 'all';
+const VIEW_MODE_STORAGE_KEY = 'customer_leads_view_mode';
 
 const LEADS_VIEW_MODES = {
    TABLE: 'table',
    CARDS: 'cards',
-   // KANBAN: 'kanban',
 };
+
+function isLeadsViewMode(value) {
+   return Object.values(LEADS_VIEW_MODES).includes(value);
+}
 
 export function LeadsList() {
    const { t } = useTranslation();
 
-   const {
-      leads,
-      page,
-      setPage,
-      perPage,
-      count,
-      status,
-      setStatusFilter,
-      scope,
-      setScopeFilter,
-      search,
-      setSearch,
-      num,
-      setNum,
-      dateFrom,
-      setDateFrom,
-      dateTo,
-      setDateTo,
-      isDateRangeValid,
-      resetFilters,
-      isLoading,
-      error,
-   } = useLeadsContext();
+   const { leads, page, setPage, perPage, count, isLoading, error } =
+      useLeadsContext();
 
-   const [viewMode, setViewMode] = useState(LEADS_VIEW_MODES.TABLE);
-   const [selectedStatusValue, setSelectedStatusValue] = useState(
-      status || ALL_STATUSES_VALUE,
+   const [viewMode, setViewMode] = useStoredState(
+      VIEW_MODE_STORAGE_KEY,
+      LEADS_VIEW_MODES.TABLE,
+      isLeadsViewMode,
    );
-
-   const statusFilterOptions = useMemo(
-      () =>
-         scope === leadsScopes.ACTIVE
-            ? getActiveLeadStatusFilterOptions()
-            : getLeadStatusFilterOptions(),
-      [scope],
-   );
-
-   const isTotalScope = scope === leadsScopes.ALL;
-
-   const hasActiveFilters = Boolean(search || num || dateFrom || dateTo);
 
    const pagesCount = Math.max(1, Math.ceil(count / perPage));
 
@@ -100,39 +54,6 @@ export function LeadsList() {
       }
 
       setViewMode(nextViewMode);
-   }
-
-   function handleScopeChange(_, nextScope) {
-      if (!nextScope) {
-         return;
-      }
-
-      // A terminal status cannot survive the switch to the active list: keep it
-      // selected and the list would always come back empty.
-      if (
-         nextScope === leadsScopes.ACTIVE &&
-         isArchivedLeadStatus(selectedStatusValue)
-      ) {
-         setSelectedStatusValue(ALL_STATUSES_VALUE);
-         setStatusFilter('');
-      }
-
-      setScopeFilter(nextScope);
-   }
-
-   function handleStatusFilterChange(event) {
-      const nextValue = event.target.value;
-
-      setSelectedStatusValue(nextValue);
-      setStatusFilter(nextValue === ALL_STATUSES_VALUE ? '' : nextValue);
-   }
-
-   function handleDateFromChange(event) {
-      setDateFrom(event.target.value);
-   }
-
-   function handleDateToChange(event) {
-      setDateTo(event.target.value);
    }
 
    return (
@@ -150,20 +71,10 @@ export function LeadsList() {
                   display: 'flex',
                   justifyContent: 'space-between',
                   gap: 2,
-                  // До md заголовок и контролы в одну строку не влезают:
-                  // переключатель вида уезжает за край. Поэтому контролы
-                  // переносятся на следующую строку.
-                  alignItems: {
-                     xs: 'flex-start',
-                     md: 'center',
-                  },
-                  flexDirection: {
-                     xs: 'column',
-                     md: 'row',
-                  },
+                  alignItems: 'center',
                }}
             >
-               <Box>
+               <Box sx={{ minWidth: 0 }}>
                   <Typography variant="h6" fontWeight={600}>
                      {t("leads.title")}
                   </Typography>
@@ -173,240 +84,41 @@ export function LeadsList() {
                   </Typography>
                </Box>
 
-               <Box
+               <ToggleButtonGroup
+                  value={viewMode}
+                  exclusive
+                  onChange={handleViewModeChange}
+                  size="small"
+                  color="primary"
+                  aria-label={t("leads.viewToggle")}
                   sx={{
-                     display: 'flex',
-                     flexWrap: 'wrap',
-                     gap: 1,
-                     alignItems: 'center',
-                     width: {
-                        xs: '100%',
-                        md: 'auto',
+                     direction: "ltr",
+                     flexShrink: 0,
+                     '& .MuiToggleButton-root': {
+                        px: 1.5,
+                        minWidth: 40,
                      },
                   }}
                >
-                  <ToggleButtonGroup
-                     value={scope}
-                     exclusive
-                     onChange={handleScopeChange}
-                     size="small"
-                     color="primary"
-                     aria-label={t("leads.scope.toggle")}
-                     sx={{
-                        '& .MuiToggleButton-root': {
-                           px: 2,
-                           whiteSpace: 'nowrap',
-                           textTransform: 'none',
-                           color: (theme) =>
-                              alpha(theme.palette.text.primary, 0.78),
-                        },
-                     }}
+                  <ToggleButton
+                     value={LEADS_VIEW_MODES.TABLE}
+                     aria-label={t("common.view.showAsTable")}
+                     title={t("common.view.table")}
                   >
-                     <ToggleButton value={leadsScopes.ALL}>
-                        {t("leads.scope.all")}
-                     </ToggleButton>
+                     <ViewListRoundedIcon fontSize="small" />
+                  </ToggleButton>
 
-                     <ToggleButton value={leadsScopes.ACTIVE}>
-                        {t("leads.scope.active")}
-                     </ToggleButton>
-                  </ToggleButtonGroup>
-
-                  <FormControl
-                     size="small"
-                     sx={{
-                        minWidth: 160,
-                        flexGrow: {
-                           xs: 1,
-                           md: 0,
-                        },
-                        width: {
-                           md: 200,
-                        },
-                     }}
+                  <ToggleButton
+                     value={LEADS_VIEW_MODES.CARDS}
+                     aria-label={t("common.view.showAsCards")}
+                     title={t("common.view.cards")}
                   >
-                     <InputLabel id="leads-status-filter-label">
-                        {t("common.fields.status")}
-                     </InputLabel>
-
-                     <Select
-                        labelId="leads-status-filter-label"
-                        label={t("common.fields.status")}
-                        value={selectedStatusValue}
-                        onChange={handleStatusFilterChange}
-                     >
-                        <MenuItem value={ALL_STATUSES_VALUE}>
-                           {t("enums.leadStatusFilter.all")}
-                        </MenuItem>
-
-                        {statusFilterOptions.map((option) => (
-                           <MenuItem key={option.value} value={option.value}>
-                              {option.label}
-                           </MenuItem>
-                        ))}
-                     </Select>
-                  </FormControl>
-
-                  <ToggleButtonGroup
-                     value={viewMode}
-                     exclusive
-                     onChange={handleViewModeChange}
-                     size="small"
-                     color="primary"
-                     aria-label={t("leads.viewToggle")}
-                     sx={{
-                        direction: "ltr",
-                        ml: {
-                           xs: 'auto',
-                           md: 0,
-                        },
-                        '& .MuiToggleButton-root': {
-                           px: 1.5,
-                           minWidth: 40,
-                        },
-                     }}
-                  >
-                     <ToggleButton
-                        value={LEADS_VIEW_MODES.TABLE}
-                        aria-label={t("common.view.showAsTable")}
-                        title={t("common.view.table")}
-                     >
-                        <ViewListRoundedIcon fontSize="small" />
-                     </ToggleButton>
-
-                     <ToggleButton
-                        value={LEADS_VIEW_MODES.CARDS}
-                        aria-label={t("common.view.showAsCards")}
-                        title={t("common.view.cards")}
-                     >
-                        <GridViewRoundedIcon fontSize="small" />
-                     </ToggleButton>
-
-                     {/* <ToggleButton
-                        value={LEADS_VIEW_MODES.KANBAN}
-                        aria-label={t("leads.view.showAsKanban")}
-                        title={t("leads.view.kanban")}
-                     >
-                        <ViewKanbanRoundedIcon fontSize="small" />
-                     </ToggleButton> */}
-                  </ToggleButtonGroup>
-               </Box>
+                     <GridViewRoundedIcon fontSize="small" />
+                  </ToggleButton>
+               </ToggleButtonGroup>
             </Box>
 
-            <Stack spacing={1.5}>
-               <Stack
-                  direction={{
-                     xs: 'column',
-                     md: 'row',
-                  }}
-                  spacing={1.5}
-                  sx={{
-                     alignItems: {
-                        xs: 'stretch',
-                        md: 'flex-start',
-                     },
-                  }}
-               >
-                  <SearchHistoryField
-                     bucket={searchHistoryBuckets.LEADS_SEARCH}
-                     value={search}
-                     onChange={setSearch}
-                     placeholder={t("common.search.byDirection")}
-                     sx={{ flexGrow: 1 }}
-                  />
-
-                  {isTotalScope && (
-                     <>
-                        <SearchHistoryField
-                           bucket={searchHistoryBuckets.LEADS_NUM}
-                           label={t("common.fields.number")}
-                           value={num}
-                           onChange={setNum}
-                           showSearchIcon={false}
-                           shrinkLabel
-                           sx={{
-                              width: {
-                                 xs: '100%',
-                                 md: 140,
-                              },
-                           }}
-                        />
-
-                        <TextField
-                           label={t("common.fields.dateFrom")}
-                           type="date"
-                           value={dateFrom}
-                           onChange={handleDateFromChange}
-                           size="small"
-                           sx={{
-                              width: {
-                                 xs: '100%',
-                                 md: 170,
-                              },
-                           }}
-                           slotProps={{
-                              inputLabel: { shrink: true },
-                              htmlInput: { max: dateTo || undefined },
-                           }}
-                        />
-
-                        <TextField
-                           label={t("common.fields.dateTo")}
-                           type="date"
-                           value={dateTo}
-                           onChange={handleDateToChange}
-                           size="small"
-                           sx={{
-                              width: {
-                                 xs: '100%',
-                                 md: 170,
-                              },
-                           }}
-                           slotProps={{
-                              inputLabel: { shrink: true },
-                              htmlInput: { min: dateFrom || undefined },
-                           }}
-                        />
-                     </>
-                  )}
-               </Stack>
-
-               {hasActiveFilters && (
-                  <Box
-                     sx={{
-                        display: 'flex',
-                        justifyContent: 'flex-end',
-                     }}
-                  >
-                     <Button
-                        onClick={resetFilters}
-                        size="small"
-                        color="inherit"
-                        variant="outlined"
-                        startIcon={<CloseRoundedIcon fontSize="small" />}
-                        sx={(theme) => ({
-                           whiteSpace: 'nowrap',
-                           color: theme.palette.text.secondary,
-                           borderColor: theme.palette.divider,
-                           '&:hover': {
-                              borderColor: theme.palette.text.disabled,
-                              backgroundColor: alpha(
-                                 theme.palette.text.primary,
-                                 0.04,
-                              ),
-                           },
-                        })}
-                     >
-                        {t("common.actions.clear")}
-                     </Button>
-                  </Box>
-               )}
-
-               {!isDateRangeValid && (
-                  <Alert severity="warning">
-                     {t("common.validation.dateOrder")}
-                  </Alert>
-               )}
-            </Stack>
+            <LeadsFilters />
 
             {error && <Alert severity="error">{error}</Alert>}
 
@@ -417,43 +129,37 @@ export function LeadsList() {
                }}
             >
                {/* Каждый вид показывает загрузку сам: таблица —
-                   скелетон-оверлеем сетки, карточки и канбан — через
+                   скелетон-оверлеем сетки, карточки — через
                    CardsListSkeleton. Пустое состояние не должно
                    выигрывать у загрузки: пока запрос в полёте, лидов
                    ещё нет. */}
                {viewMode === LEADS_VIEW_MODES.TABLE ? (
                   <LeadsTable leads={leads} isLoading={isLoading} />
-               ) : viewMode === LEADS_VIEW_MODES.CARDS ? (
-                  isLoading ? (
-                     <CardsListSkeleton padding={0} />
-                  ) : leads.length === 0 ? (
-                     <Box
-                        sx={{
-                           py: 4,
-                           textAlign: 'center',
-                        }}
-                     >
-                        <Typography color="text.secondary">
-                           {t("leads.notFound")}
-                        </Typography>
-                     </Box>
-                  ) : (
-                     <Stack
-                        spacing={2}
-                        sx={{
-                           maxWidth: 880,
-                           mx: 'auto',
-                        }}
-                     >
-                        {leads.map((lead) => (
-                           <LeadCard key={lead.id} lead={lead} />
-                        ))}
-                     </Stack>
-                  )
                ) : isLoading ? (
-                  <CardsListSkeleton maxWidth={720} padding={2} />
+                  <CardsListSkeleton padding={0} />
+               ) : leads.length === 0 ? (
+                  <Box
+                     sx={{
+                        py: 4,
+                        textAlign: 'center',
+                     }}
+                  >
+                     <Typography color="text.secondary">
+                        {t("leads.notFound")}
+                     </Typography>
+                  </Box>
                ) : (
-                  <LeadsKanbanBoard leads={leads} />
+                  <Stack
+                     spacing={2}
+                     sx={{
+                        maxWidth: 880,
+                        mx: 'auto',
+                     }}
+                  >
+                     {leads.map((lead) => (
+                        <LeadCard key={lead.id} lead={lead} />
+                     ))}
+                  </Stack>
                )}
 
                <LeadsPagination

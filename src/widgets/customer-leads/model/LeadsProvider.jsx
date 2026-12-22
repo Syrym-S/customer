@@ -111,13 +111,6 @@ export function LeadsProvider({
    const setScopeFilter = useCallback((nextScope) => {
       setScope(nextScope);
       setPage(1);
-
-      if (nextScope !== leadsScopes.ALL) {
-         setNum('');
-         setDebouncedNum('');
-         setDateFrom('');
-         setDateTo('');
-      }
    }, []);
 
    const setDateFromFilter = useCallback((nextDateFrom) => {

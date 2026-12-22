@@ -316,6 +316,12 @@
          "unsupported": "Preview is not supported for this file type yet",
          "unsupportedType": "Preview of {{mime}} files is not supported"
       },
+      "filters": {
+         "apply": "Show results",
+         "resetAll": "Reset all",
+         "title": "Filters",
+         "toggle": "Show or hide filters"
+      },
       "forwarderPicker": {
          "clickToLoad": "Click to load forwarders",
          "detailsLoadFailed": "Failed to load the forwarder details",
@@ -331,10 +337,20 @@
          "map": "Loading map...",
          "preview": "Loading preview..."
       },
+      "period": {
+         "custom": "Custom",
+         "label": "Period",
+         "month": "30 days",
+         "today": "Today",
+         "toggle": "Period selection",
+         "week": "7 days"
+      },
       "search": {
          "byDirection": "Search by direction",
+         "byDirectionOrNum": "Search by direction or number",
          "byName": "Search by title",
          "minChars": "Enter at least 2 characters",
+         "numHint": "Searching by order number",
          "recent": "Recent searches",
          "removeFromHistory": "Remove from history"
       },
@@ -594,7 +610,7 @@
          "start_loading": "Loading",
          "start_unloading": "Unloading",
          "verification_loading": "Loading confirmed",
-         "verification_unloading": "Unloading confirmed",
+         "verification_unloading": "Unloading confirmed",
          "waiting_driver": "Waiting for the driver"
       },
       "leadStatusFilter": {

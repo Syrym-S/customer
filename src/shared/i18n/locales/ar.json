@@ -316,6 +316,12 @@
          "unsupported": "المعاينة غير مدعومة بعد لهذا النوع من الملفات",
          "unsupportedType": "معاينة ملفات {{mime}} غير مدعومة"
       },
+      "filters": {
+         "apply": "عرض النتائج",
+         "resetAll": "إعادة تعيين الكل",
+         "title": "الفلاتر",
+         "toggle": "إظهار أو إخفاء الفلاتر"
+      },
       "forwarderPicker": {
          "clickToLoad": "انقر لتحميل الوسطاء اللوجستيين",
          "detailsLoadFailed": "تعذر تحميل بيانات الوسيط اللوجستي",
@@ -331,10 +337,20 @@
          "map": "جارٍ تحميل الخريطة...",
          "preview": "جارٍ تحميل المعاينة..."
       },
+      "period": {
+         "custom": "مخصص",
+         "label": "الفترة",
+         "month": "30 يومًا",
+         "today": "اليوم",
+         "toggle": "اختيار الفترة",
+         "week": "7 أيام"
+      },
       "search": {
          "byDirection": "البحث بالاتجاه",
+         "byDirectionOrNum": "البحث بالاتجاه أو الرقم",
          "byName": "البحث بالاسم",
          "minChars": "أدخل حرفين على الأقل",
+         "numHint": "البحث حسب رقم الطلب",
          "recent": "عمليات البحث الأخيرة",
          "removeFromHistory": "إزالة من السجل"
       },
@@ -594,7 +610,7 @@
          "start_loading": "التحميل",
          "start_unloading": "التفريغ",
          "verification_loading": "تم تأكيد التحميل",
-         "verification_unloading": "تم تأكيد التفريغ",
+         "verification_unloading": "تم تأكيد التفريغ",
          "waiting_driver": "في انتظار السائق"
       },
       "leadStatusFilter": {
