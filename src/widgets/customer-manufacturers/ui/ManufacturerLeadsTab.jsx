@@ -6,11 +6,7 @@ import {
    Box,
    Button,
    Chip,
-   FormControl,
-   InputLabel,
-   MenuItem,
    Pagination,
-   Select,
    Stack,
    Typography,
    useMediaQuery,
@@ -18,24 +14,21 @@ import {
 import LinkRoundedIcon from '@mui/icons-material/LinkRounded';
 import LinkOffRoundedIcon from '@mui/icons-material/LinkOffRounded';
 
-import { SearchHistoryField } from '../../../shared/ui/SearchHistoryField';
-import { searchHistoryBuckets } from '../../../shared/lib/search-history.storage';
 import {
    EMPTY_ROW_SELECTION,
    getSelectedRowIds,
 } from '../../../shared/helpers/data-grid.helpers';
-import { getLeadStatusFilterOptions } from '../../customer-leads/model/lead.helpers';
 import {
    MANUFACTURER_LEADS_PER_PAGE,
    MANUFACTURER_LINK_FILTERS,
    filterLeadsByManufacturer,
    getManufacturerId,
-   getManufacturerName,
    hasAttachedManufacturer,
    paginate,
    searchLeads,
 } from '../model/manufacturers.helpers';
 import { useManufacturerLinkActions } from '../model/useManufacturerLinkActions';
+import { ManufacturerLeadsFilters } from './ManufacturerLeadsFilters';
 import { ManufacturerLeadsTable } from './ManufacturerLeadsTable';
 import { ManufacturerLeadDetailsModal } from './ManufacturerLeadDetailsModal';
 import { AttachManufacturerModal } from './AttachManufacturerModal';
@@ -66,8 +59,6 @@ export function ManufacturerLeadsTab({
    const [attachTargetIds, setAttachTargetIds] = useState([]);
    const [isAttachModalOpen, setIsAttachModalOpen] = useState(false);
 
-   const statusFilterOptions = useMemo(() => getLeadStatusFilterOptions(), []);
-
    const filteredLeads = useMemo(() => {
       const byManufacturer = filterLeadsByManufacturer(leads, {
          manufacturerId:
@@ -86,6 +77,13 @@ export function ManufacturerLeadsTab({
    useEffect(() => {
       setPage(1);
    }, [search, statusValue, linkState, manufacturerFilter]);
+
+   function handleResetFilters() {
+      setSearch('');
+      setStatusValue(ALL_STATUSES_VALUE);
+      setLinkState(MANUFACTURER_LINK_FILTERS.ALL);
+      onManufacturerFilterChange(ALL_MANUFACTURERS_VALUE);
+   }
 
    async function handleMutationSuccess() {
       setSelectionModel(EMPTY_ROW_SELECTION);
@@ -141,87 +139,21 @@ export function ManufacturerLeadsTab({
 
    return (
       <Stack spacing={2}>
-         <SearchHistoryField
-            bucket={searchHistoryBuckets.MANUFACTURER_LEADS_SEARCH}
-            value={search}
-            onChange={setSearch}
-            placeholder={t("manufacturers.shipments.searchFull")}
-            fullWidth
+         <ManufacturerLeadsFilters
+            search={search}
+            onSearchChange={setSearch}
+            statusValue={statusValue}
+            allStatusesValue={ALL_STATUSES_VALUE}
+            onStatusChange={setStatusValue}
+            manufacturerFilter={manufacturerFilter}
+            allManufacturersValue={ALL_MANUFACTURERS_VALUE}
+            manufacturerOptions={manufacturerOptions}
+            onManufacturerFilterChange={onManufacturerFilterChange}
+            linkState={linkState}
+            onLinkStateChange={setLinkState}
+            onResetFilters={handleResetFilters}
+            resultsCount={filteredLeads.length}
          />
-
-         <Stack
-            direction={{ xs: 'column', md: 'row' }}
-            spacing={1.5}
-            sx={{ alignItems: { xs: 'stretch', md: 'center' } }}
-         >
-            <FormControl size="small" sx={{ minWidth: 180 }}>
-               <InputLabel id="manufacturer-leads-status-label">{t("common.fields.status")}</InputLabel>
-
-               <Select
-                  labelId="manufacturer-leads-status-label"
-                  label={t("common.fields.status")}
-                  value={statusValue}
-                  onChange={(event) => setStatusValue(event.target.value)}
-               >
-                  <MenuItem value={ALL_STATUSES_VALUE}>{t("enums.leadStatusFilter.all")}</MenuItem>
-
-                  {statusFilterOptions.map((option) => (
-                     <MenuItem key={option.value} value={option.value}>
-                        {option.label}
-                     </MenuItem>
-                  ))}
-               </Select>
-            </FormControl>
-
-            <FormControl size="small" sx={{ minWidth: 220 }}>
-               <InputLabel id="manufacturer-leads-manufacturer-label">
-                  {t("common.fields.manufacturer")}
-               </InputLabel>
-
-               <Select
-                  labelId="manufacturer-leads-manufacturer-label"
-                  label={t("common.fields.manufacturer")}
-                  value={manufacturerFilter}
-                  onChange={(event) => onManufacturerFilterChange(event.target.value)}
-               >
-                  <MenuItem value={ALL_MANUFACTURERS_VALUE}>
-                     {t("manufacturers.filters.allManufacturers")}
-                  </MenuItem>
-
-                  {manufacturerOptions.map((manufacturer) => (
-                     <MenuItem
-                        key={getManufacturerId(manufacturer)}
-                        value={getManufacturerId(manufacturer)}
-                     >
-                        {getManufacturerName(manufacturer)}
-                     </MenuItem>
-                  ))}
-               </Select>
-            </FormControl>
-
-            <FormControl size="small" sx={{ minWidth: 180 }}>
-               <InputLabel id="manufacturer-leads-link-state-label">
-                  {t("manufacturers.filters.linkColumn")}
-               </InputLabel>
-
-               <Select
-                  labelId="manufacturer-leads-link-state-label"
-                  label={t("manufacturers.filters.linkColumn")}
-                  value={linkState}
-                  onChange={(event) => setLinkState(event.target.value)}
-               >
-                  <MenuItem value={MANUFACTURER_LINK_FILTERS.ALL}>{t("manufacturers.filters.all")}</MenuItem>
-
-                  <MenuItem value={MANUFACTURER_LINK_FILTERS.ATTACHED}>
-                     {t("manufacturers.filters.withManufacturer")}
-                  </MenuItem>
-
-                  <MenuItem value={MANUFACTURER_LINK_FILTERS.FREE}>
-                     {t("manufacturers.filters.withoutManufacturer")}
-                  </MenuItem>
-               </Select>
-            </FormControl>
-         </Stack>
 
          <Stack
             direction="row"

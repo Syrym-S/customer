@@ -384,6 +384,18 @@ export function LeadsFilters() {
                      badgeContent={filtersCount}
                      color="primary"
                      overlap="circular"
+                     sx={(badgeTheme) => ({
+                        '& .MuiBadge-badge': {
+                           fontWeight: 700,
+                           ...(isPanelOpen
+                              ? {
+                                   backgroundColor: badgeTheme.palette.background.paper,
+                                   color: badgeTheme.palette.primary.main,
+                                   border: `1.5px solid ${badgeTheme.palette.primary.main}`,
+                                }
+                              : {}),
+                        },
+                     })}
                   >
                      <Button
                         onClick={handleTogglePanel}

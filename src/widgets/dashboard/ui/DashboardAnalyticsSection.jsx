@@ -1,7 +1,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import i18n from '../../../shared/i18n';
 import { useTranslation } from "react-i18next";
-import { Alert, Box, Button, Stack, Typography } from '@mui/material';
+import { Alert, Box, Button, Typography } from '@mui/material';
 
 import { useLeadsAnalytics } from '../model/useLeadsAnalytics';
 import {
@@ -13,12 +13,11 @@ import {
 import { isCustomAnalyticsPeriod } from '../model/analytics.helpers';
 import { formatStatsRange, formatStatsRangeShort, toIsoDateOnly } from '../model/stats.helpers';
 import { DashboardAnalyticsPeriodSelector } from './DashboardAnalyticsPeriodSelector';
-import { DashboardAnalyticsGroupBySelector } from './DashboardAnalyticsGroupBySelector';
-import { DashboardAnalyticsPreviousToggle } from './DashboardAnalyticsPreviousToggle';
+import { DashboardAnalyticsControls } from './DashboardAnalyticsControls';
 import { DashboardAnalyticsCurrencyCards } from './DashboardAnalyticsCurrencyCards';
 import { DashboardAnalyticsChart } from './DashboardAnalyticsChart';
 import { DashboardAnalyticsLeadsTable } from './DashboardAnalyticsLeadsTable';
-import { DashboardStatsViewToggle, STATS_VIEW_MODE_COUNT } from './DashboardStatsViewToggle';
+import { STATS_VIEW_MODE_COUNT } from './DashboardStatsViewToggle';
 import { DashboardSectionLink } from './DashboardSectionLink';
 import { leadsScopes } from '../../customer-leads/model/leads-scope.constants';
 import { buildLeadsPath } from '../../customer-leads/model/leads-url-params';
@@ -108,58 +107,25 @@ export function DashboardAnalyticsSection() {
                <DashboardSectionLink to={ALL_LEADS_PATH} />
             </Box>
 
-            <Box
-               sx={{
-                  display: 'flex',
-                  alignItems: 'center',
-                  flexWrap: 'wrap',
-                  gap: 1.5,
-                  width: { xs: '100%', sm: 'auto' },
-               }}
+            <DashboardAnalyticsControls
+               previousEnabled={previousEnabled}
+               onPreviousEnabledChange={setPreviousEnabled}
+               groupBy={groupBy}
+               groupByOptions={groupByOptions}
+               onGroupByChange={setGroupBy}
+               viewMode={viewMode}
+               onViewModeChange={setViewMode}
             >
-               <Stack
-                  direction="row"
-                  alignItems="center"
-                  spacing={1.5}
-                  sx={{
-                     width: { xs: '100%', sm: 'auto' },
-                     justifyContent: { xs: 'space-between', sm: 'flex-start' },
-                  }}
-               >
-                  <DashboardAnalyticsPreviousToggle
-                     checked={previousEnabled}
-                     onChange={setPreviousEnabled}
-                  />
-
-                  <DashboardAnalyticsGroupBySelector
-                     value={groupBy}
-                     options={groupByOptions}
-                     onChange={setGroupBy}
-                  />
-               </Stack>
-
-               <Stack
-                  direction="row"
-                  alignItems="center"
-                  spacing={1.5}
-                  sx={{
-                     width: { xs: '100%', sm: 'auto' },
-                     justifyContent: { xs: 'space-between', sm: 'flex-start' },
-                  }}
-               >
-                  <DashboardStatsViewToggle value={viewMode} onChange={setViewMode} />
-
-                  <DashboardAnalyticsPeriodSelector
-                     value={period}
-                     periods={ANALYTICS_PERIODS}
-                     fallbackRange={fallbackRange}
-                     label={getPeriodLabel(period)}
-                     tooltip={formatStatsRange(data?.from, data?.to)}
-                     ariaLabel={t("dashboard.stats.shipmentsPeriod")}
-                     onChange={setPeriod}
-                  />
-               </Stack>
-            </Box>
+               <DashboardAnalyticsPeriodSelector
+                  value={period}
+                  periods={ANALYTICS_PERIODS}
+                  fallbackRange={fallbackRange}
+                  label={getPeriodLabel(period)}
+                  tooltip={formatStatsRange(data?.from, data?.to)}
+                  ariaLabel={t("dashboard.stats.shipmentsPeriod")}
+                  onChange={setPeriod}
+               />
+            </DashboardAnalyticsControls>
          </Box>
 
          {error && (

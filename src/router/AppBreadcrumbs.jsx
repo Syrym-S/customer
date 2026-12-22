@@ -14,6 +14,10 @@ export function AppBreadcrumbs() {
   const crumbs = matches.filter((match) => match.handle?.breadcrumb);
   const isFullWidth = matches.some((match) => match.handle?.fullWidthLayout);
 
+  if (crumbs.length < 2) {
+    return null;
+  }
+
   return (
     <PageContainer fullWidth={isFullWidth} sx={{ py: 0, pt: 2 }}>
         <Breadcrumbs>
