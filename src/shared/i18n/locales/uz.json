@@ -324,6 +324,12 @@
          "unsupported": "Bu fayl turi uchun oldindan ko'rish hali qo'llab-quvvatlanmaydi",
          "unsupportedType": "{{mime}} turidagi fayllarni oldindan ko'rish qo'llab-quvvatlanmaydi"
       },
+      "filters": {
+         "apply": "Natijalarni ko'rsatish",
+         "resetAll": "Hammasini tozalash",
+         "title": "Filtrlar",
+         "toggle": "Filtrlarni ko'rsatish yoki yashirish"
+      },
       "forwarderPicker": {
          "clickToLoad": "Ekspeditorlarni yuklash uchun bosing",
          "detailsLoadFailed": "Ekspeditor ma'lumotlarini yuklab bo'lmadi",
@@ -339,11 +345,21 @@
          "map": "Xarita yuklanmoqda...",
          "preview": "Oldindan ko'rish yuklanmoqda..."
       },
+      "period": {
+         "custom": "Ixtiyoriy",
+         "label": "Davr",
+         "month": "30 kun",
+         "today": "Bugun",
+         "toggle": "Davrni tanlash",
+         "week": "7 kun"
+      },
       "search": {
          "byDirection": "Yo'nalish bo'yicha qidirish",
+         "byDirectionOrNum": "Yo'nalish yoki raqam bo'yicha qidirish",
          "byName": "Nomi bo'yicha qidirish",
          "byNumOrName": "Raqam yoki nom bo‘yicha qidirish",
          "minChars": "Kamida 2 belgi kiriting",
+         "numHint": "Buyurtma raqami bo'yicha qidirilmoqda",
          "recent": "So'nggi qidiruvlar",
          "removeFromHistory": "Tarixdan o'chirish"
       },
@@ -603,7 +619,7 @@
          "start_loading": "Yuklash",
          "start_unloading": "Tushirish",
          "verification_loading": "Yuklash tasdiqlandi",
-         "verification_unloading": "Tushirish tasdiqlandi",
+         "verification_unloading": "Tushirish tasdiqlandi",
          "waiting_driver": "Haydovchi kutilmoqda"
       },
       "leadStatusFilter": {

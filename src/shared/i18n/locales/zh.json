@@ -323,6 +323,12 @@
          "unsupported": "暂不支持该文件类型的预览",
          "unsupportedType": "不支持预览 {{mime}} 类型的文件"
       },
+      "filters": {
+         "apply": "显示结果",
+         "resetAll": "全部重置",
+         "title": "筛选",
+         "toggle": "显示或隐藏筛选"
+      },
       "forwarderPicker": {
          "clickToLoad": "点击加载货运代理",
          "detailsLoadFailed": "货运代理信息加载失败",
@@ -338,11 +344,21 @@
          "map": "正在加载地图…",
          "preview": "正在加载预览…"
       },
+      "period": {
+         "custom": "自定义",
+         "label": "时间段",
+         "month": "30 天",
+         "today": "今天",
+         "toggle": "选择时间段",
+         "week": "7 天"
+      },
       "search": {
          "byDirection": "按方向搜索",
+         "byDirectionOrNum": "按方向或编号搜索",
          "byName": "按名称搜索",
          "byNumOrName": "按编号或名称搜索",
          "minChars": "请至少输入 2 个字符",
+         "numHint": "按订单编号搜索",
          "recent": "最近搜索",
          "removeFromHistory": "从历史记录中移除"
       },
@@ -595,7 +611,7 @@
          "start_loading": "装货中",
          "start_unloading": "卸货中",
          "verification_loading": "装货已确认",
-         "verification_unloading": "卸货已确认",
+         "verification_unloading": "卸货已确认",
          "waiting_driver": "等待司机"
       },
       "leadStatusFilter": {

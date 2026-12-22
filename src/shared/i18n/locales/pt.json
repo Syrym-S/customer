@@ -324,6 +324,12 @@
          "unsupported": "A pré-visualização ainda não é suportada para este tipo de arquivo",
          "unsupportedType": "A pré-visualização de arquivos {{mime}} não é suportada"
       },
+      "filters": {
+         "apply": "Mostrar resultados",
+         "resetAll": "Redefinir tudo",
+         "title": "Filtros",
+         "toggle": "Mostrar ou ocultar filtros"
+      },
       "forwarderPicker": {
          "clickToLoad": "Clique para carregar os transportadores",
          "detailsLoadFailed": "Não foi possível carregar os dados do transportador",
@@ -339,11 +345,21 @@
          "map": "Carregando mapa...",
          "preview": "Carregando pré-visualização..."
       },
+      "period": {
+         "custom": "Personalizado",
+         "label": "Período",
+         "month": "30 dias",
+         "today": "Hoje",
+         "toggle": "Seleção de período",
+         "week": "7 dias"
+      },
       "search": {
          "byDirection": "Buscar por direção",
+         "byDirectionOrNum": "Buscar por direção ou número",
          "byName": "Buscar por nome",
          "byNumOrName": "Pesquisar por número ou título",
          "minChars": "Digite pelo menos 2 caracteres",
+         "numHint": "Pesquisa por número do pedido",
          "recent": "Buscas recentes",
          "removeFromHistory": "Remover do histórico"
       },
@@ -603,7 +619,7 @@
          "start_loading": "Carregamento",
          "start_unloading": "Descarregamento",
          "verification_loading": "Carregamento confirmado",
-         "verification_unloading": "Descarregamento confirmado",
+         "verification_unloading": "Descarregamento confirmado",
          "waiting_driver": "Aguardando o motorista"
       },
       "leadStatusFilter": {

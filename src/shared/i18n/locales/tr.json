@@ -324,6 +324,12 @@
          "unsupported": "Bu dosya türü için önizleme henüz desteklenmiyor",
          "unsupportedType": "{{mime}} türündeki dosyalar için önizleme desteklenmiyor"
       },
+      "filters": {
+         "apply": "Sonuçları göster",
+         "resetAll": "Tümünü sıfırla",
+         "title": "Filtreler",
+         "toggle": "Filtreleri göster veya gizle"
+      },
       "forwarderPicker": {
          "clickToLoad": "Nakliyecileri yüklemek için tıklayın",
          "detailsLoadFailed": "Nakliyeci bilgileri yüklenemedi",
@@ -339,11 +345,21 @@
          "map": "Harita yükleniyor...",
          "preview": "Önizleme yükleniyor..."
       },
+      "period": {
+         "custom": "Özel",
+         "label": "Dönem",
+         "month": "30 gün",
+         "today": "Bugün",
+         "toggle": "Dönem seçimi",
+         "week": "7 gün"
+      },
       "search": {
          "byDirection": "Yöne göre ara",
+         "byDirectionOrNum": "Yöne veya numaraya göre ara",
          "byName": "Ada göre ara",
          "byNumOrName": "Numara veya ada göre ara",
          "minChars": "En az 2 karakter girin",
+         "numHint": "Sipariş numarasına göre aranıyor",
          "recent": "Son aramalar",
          "removeFromHistory": "Geçmişten kaldır"
       },
@@ -603,7 +619,7 @@
          "start_loading": "Yükleme",
          "start_unloading": "Boşaltma",
          "verification_loading": "Yükleme onaylandı",
-         "verification_unloading": "Boşaltma onaylandı",
+         "verification_unloading": "Boşaltma onaylandı",
          "waiting_driver": "Sürücü bekleniyor"
       },
       "leadStatusFilter": {

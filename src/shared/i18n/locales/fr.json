@@ -324,6 +324,12 @@
          "unsupported": "L'aperçu de ce type de fichier n'est pas encore pris en charge",
          "unsupportedType": "L'aperçu des fichiers de type {{mime}} n'est pas pris en charge"
       },
+      "filters": {
+         "apply": "Afficher les résultats",
+         "resetAll": "Tout réinitialiser",
+         "title": "Filtres",
+         "toggle": "Afficher ou masquer les filtres"
+      },
       "forwarderPicker": {
          "clickToLoad": "Cliquez pour charger les transporteurs",
          "detailsLoadFailed": "Impossible de charger les données du transporteur",
@@ -339,11 +345,21 @@
          "map": "Chargement de la carte...",
          "preview": "Chargement de l'aperçu..."
       },
+      "period": {
+         "custom": "Personnalisée",
+         "label": "Période",
+         "month": "30 jours",
+         "today": "Aujourd'hui",
+         "toggle": "Sélection de la période",
+         "week": "7 jours"
+      },
       "search": {
          "byDirection": "Rechercher par direction",
+         "byDirectionOrNum": "Rechercher par direction ou numéro",
          "byName": "Rechercher par nom",
          "byNumOrName": "Recherche par numéro ou titre",
          "minChars": "Saisissez au moins 2 caractères",
+         "numHint": "Recherche par numéro de commande",
          "recent": "Recherches récentes",
          "removeFromHistory": "Supprimer de l'historique"
       },
@@ -603,7 +619,7 @@
          "start_loading": "Chargement",
          "start_unloading": "Déchargement",
          "verification_loading": "Chargement confirmé",
-         "verification_unloading": "Déchargement confirmé",
+         "verification_unloading": "Déchargement confirmé",
          "waiting_driver": "En attente du chauffeur"
       },
       "leadStatusFilter": {

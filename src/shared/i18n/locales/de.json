@@ -324,6 +324,12 @@
          "unsupported": "Die Vorschau wird für diesen Dateityp noch nicht unterstützt",
          "unsupportedType": "Die Vorschau von {{mime}}-Dateien wird nicht unterstützt"
       },
+      "filters": {
+         "apply": "Ergebnisse anzeigen",
+         "resetAll": "Alle zurücksetzen",
+         "title": "Filter",
+         "toggle": "Filter ein- oder ausblenden"
+      },
       "forwarderPicker": {
          "clickToLoad": "Klicken, um Spediteure zu laden",
          "detailsLoadFailed": "Die Daten des Spediteurs konnten nicht geladen werden",
@@ -339,11 +345,21 @@
          "map": "Karte wird geladen...",
          "preview": "Vorschau wird geladen..."
       },
+      "period": {
+         "custom": "Benutzerdefiniert",
+         "label": "Zeitraum",
+         "month": "30 Tage",
+         "today": "Heute",
+         "toggle": "Zeitraumauswahl",
+         "week": "7 Tage"
+      },
       "search": {
          "byDirection": "Suche nach Richtung",
+         "byDirectionOrNum": "Suche nach Richtung oder Nummer",
          "byName": "Suche nach Bezeichnung",
          "byNumOrName": "Suche nach Nummer oder Titel",
          "minChars": "Mindestens 2 Zeichen eingeben",
+         "numHint": "Suche nach Auftragsnummer",
          "recent": "Letzte Suchanfragen",
          "removeFromHistory": "Aus dem Verlauf entfernen"
       },
@@ -603,7 +619,7 @@
          "start_loading": "Beladung",
          "start_unloading": "Entladung",
          "verification_loading": "Beladung bestätigt",
-         "verification_unloading": "Entladung bestätigt",
+         "verification_unloading": "Entladung bestätigt",
          "waiting_driver": "Warten auf den Fahrer"
       },
       "leadStatusFilter": {
