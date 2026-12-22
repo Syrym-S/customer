@@ -1285,7 +1285,8 @@
       "card": {
          "uploadedAt": "Hochgeladen am {{date}}",
          "participants": "Beteiligte: {{count}}",
-         "closed": "Vertrag beendet"
+         "closed": "Vertrag beendet",
+         "fullName": "{{title}} mit {{counterparty}}"
       },
       "details": {
          "title": "Vertrag"
@@ -1358,7 +1359,12 @@
          "documentHint": "Wählen Sie die PDF-Datei des Vertrags",
          "documentPlaceholder": "Hier erscheint die Dokumentvorschau",
          "edsSigning": "Mit elektronischer Signatur signieren",
-         "failed": "Der Vertrag konnte nicht erstellt werden"
+         "failed": "Der Vertrag konnte nicht erstellt werden",
+         "titleLabel": "Vertragsbezeichnung",
+         "titlePlaceholder": "Zum Beispiel, Speditionsvertrag",
+         "titleHint": "Unter diesem Namen erscheint der Vertrag in der Liste und in Benachrichtigungen",
+         "titleRequired": "Geben Sie die Vertragsbezeichnung an",
+         "titleTooLong": "Die Bezeichnung darf höchstens {{count}} Zeichen lang sein"
       }
    },
    "profile": {

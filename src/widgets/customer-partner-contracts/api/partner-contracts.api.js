@@ -72,13 +72,19 @@ export async function fetchPartnerContractFile(contractId) {
    return response.data;
 }
 
-export async function createPartnerContract({ file, participants, isSignable }) {
+export async function createPartnerContract({
+   title,
+   file,
+   participants,
+   isSignable,
+}) {
    if (isMockApi) {
-      return createPartnerContractMock({ file, participants, isSignable });
+      return createPartnerContractMock({ title, file, participants, isSignable });
    }
 
    const formData = new FormData();
 
+   formData.append('title', String(title ?? '').trim());
    formData.append('file', file);
 
    (participants ?? []).forEach((participantId) => {

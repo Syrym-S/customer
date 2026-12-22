@@ -1285,7 +1285,8 @@
       "card": {
          "uploadedAt": "Subido el {{date}}",
          "participants": "Participantes: {{count}}",
-         "closed": "Contrato rescindido"
+         "closed": "Contrato rescindido",
+         "fullName": "{{title}} con {{counterparty}}"
       },
       "details": {
          "title": "Contrato"
@@ -1358,7 +1359,12 @@
          "documentHint": "Elija el archivo PDF del contrato",
          "documentPlaceholder": "Aquí aparecerá la vista previa del documento",
          "edsSigning": "Firmar con firma electrónica",
-         "failed": "No se pudo crear el contrato"
+         "failed": "No se pudo crear el contrato",
+         "titleLabel": "Nombre del contrato",
+         "titlePlaceholder": "Por ejemplo, Contrato de expedición de transporte",
+         "titleHint": "Con este nombre aparecerá el contrato en la lista y en las notificaciones",
+         "titleRequired": "Indique el nombre del contrato",
+         "titleTooLong": "El nombre no debe superar los {{count}} caracteres"
       }
    },
    "profile": {

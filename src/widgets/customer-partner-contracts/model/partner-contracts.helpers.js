@@ -119,8 +119,16 @@ export function normalizeCounterpartiesResponse(response) {
    return Array.isArray(response?.results) ? response.results : [];
 }
 
+export const PARTNER_CONTRACT_TITLE_MAX_LENGTH = 255;
+
 export function getPartnerContractName(contract) {
    return contract?.name || i18n.t('common.empty.noName');
+}
+
+export function getPartnerContractTitle(contract) {
+   const title = String(contract?.title ?? '').trim();
+
+   return title || getPartnerContractName(contract);
 }
 
 export function getPartnerContractFileName(contract) {
@@ -243,6 +251,23 @@ export function getOtherParticipants(contract) {
    return getParticipants(contract).filter(
       (participant) => !isParticipantMe(participant),
    );
+}
+
+export function getPartnerContractFullName(contract) {
+   const title = getPartnerContractTitle(contract);
+
+   const counterpartyNames = getOtherParticipants(contract)
+      .map(getParticipantName)
+      .filter(Boolean);
+
+   if (counterpartyNames.length === 0) {
+      return title;
+   }
+
+   return i18n.t('partnerContracts.card.fullName', {
+      title,
+      counterparty: counterpartyNames.join(', '),
+   });
 }
 
 export function getOrderedParticipants(contract) {

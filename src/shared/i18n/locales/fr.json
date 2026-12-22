@@ -1285,7 +1285,8 @@
       "card": {
          "uploadedAt": "Téléversé le {{date}}",
          "participants": "Participants : {{count}}",
-         "closed": "Contrat résilié"
+         "closed": "Contrat résilié",
+         "fullName": "{{title}} avec {{counterparty}}"
       },
       "details": {
          "title": "Contrat"
@@ -1358,7 +1359,12 @@
          "documentHint": "Choisissez le fichier PDF du contrat",
          "documentPlaceholder": "L'aperçu du document apparaîtra ici",
          "edsSigning": "Signer avec une signature électronique",
-         "failed": "Impossible de créer le contrat"
+         "failed": "Impossible de créer le contrat",
+         "titleLabel": "Intitulé du contrat",
+         "titlePlaceholder": "Par exemple, Contrat de commission de transport",
+         "titleHint": "C'est sous ce nom que le contrat apparaîtra dans la liste et les notifications",
+         "titleRequired": "Indiquez l'intitulé du contrat",
+         "titleTooLong": "L'intitulé ne doit pas dépasser {{count}} caractères"
       }
    },
    "profile": {

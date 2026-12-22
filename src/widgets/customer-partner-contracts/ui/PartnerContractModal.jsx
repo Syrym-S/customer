@@ -24,14 +24,15 @@ import { CreateDocumentColumn } from './partner-contract-details/CreateDocumentC
 import {
    PARTNER_CONTRACT_MAX_COUNTERPARTIES,
    formatDateTime,
-   getPartnerContractName,
    getPartnerContractStatusColor,
    getPartnerContractStatusLabel,
+   getPartnerContractTitle,
    isPartnerContractActive,
 } from '../model/partner-contracts.helpers';
 import {
    getCounterpartyId,
    validatePartnerContractDraft,
+   validatePartnerContractTitle,
 } from '../model/partner-contract-draft.helpers';
 
 export function PartnerContractModal({
@@ -54,6 +55,8 @@ export function PartnerContractModal({
 
    const isCreateMode = mode === 'create';
 
+   const [title, setTitle] = useState('');
+   const [titleError, setTitleError] = useState('');
    const [counterparties, setCounterparties] = useState([]);
    const [file, setFile] = useState(null);
    const [signWithEds, setSignWithEds] = useState(false);
@@ -64,11 +67,19 @@ export function PartnerContractModal({
          return;
       }
 
+      setTitle('');
+      setTitleError('');
       setCounterparties([]);
       setFile(null);
       setSignWithEds(false);
       setDraftError('');
    }, [open, isCreateMode]);
+
+   function handleTitleChange(nextTitle) {
+      setTitle(nextTitle);
+      setTitleError('');
+      setDraftError('');
+   }
 
    function handleSelectCounterparty(counterparty) {
       setCounterparties((prevCounterparties) => {
@@ -93,16 +104,23 @@ export function PartnerContractModal({
    }
 
    async function handleSubmit() {
-      const validationError = validatePartnerContractDraft({ counterparties, file });
+      const validationError = validatePartnerContractDraft({
+         title,
+         counterparties,
+         file,
+      });
 
       if (validationError) {
+         setTitleError(validatePartnerContractTitle(title));
          setDraftError(validationError);
          return;
       }
 
+      setTitleError('');
       setDraftError('');
 
       await onSubmit({
+         title: title.trim(),
          file,
          participants: counterparties.map(getCounterpartyId),
          isSignable: signWithEds,
@@ -112,7 +130,7 @@ export function PartnerContractModal({
    const headerTitle = isCreateMode
       ? t('partnerContracts.create.title')
       : contract
-        ? getPartnerContractName(contract)
+        ? getPartnerContractTitle(contract)
         : t('partnerContracts.details.title');
 
    const isBusy = Boolean(submitting || pendingAction);
@@ -259,9 +277,12 @@ export function PartnerContractModal({
                >
                   {isCreateMode ? (
                      <CreateDocumentColumn
+                        title={title}
+                        titleError={titleError}
                         file={file}
                         disabled={Boolean(submitting)}
                         signWithEds={signWithEds}
+                        onTitleChange={handleTitleChange}
                         onFileChange={setFile}
                         onSignWithEdsChange={setSignWithEds}
                      />

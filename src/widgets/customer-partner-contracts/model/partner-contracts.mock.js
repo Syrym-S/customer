@@ -4,6 +4,7 @@ export const MOCK_PARTNER_CONTRACTS = [
    {
       id: '675e9b2f8a1c4d0012ab33aa',
       name: 'dogovor-ekspeditsii-2026.pdf',
+      title: 'Договор транспортной экспедиции',
       created_at: '2026-12-14T08:30:00+05:00',
       status: 'pending',
       is_active: true,
@@ -43,6 +44,7 @@ export const MOCK_PARTNER_CONTRACTS = [
    {
       id: '675e9b2f8a1c4d0012ab34cd',
       name: 'dogovor-transport-2026.pdf',
+      title: 'Договор перевозки груза',
       created_at: '2026-12-15T10:20:00+05:00',
       status: 'pending',
       is_active: true,
@@ -82,6 +84,7 @@ export const MOCK_PARTNER_CONTRACTS = [
    {
       id: '675e9b2f8a1c4d0012ab35aa',
       name: 'ramochnyy-dogovor-2026.pdf',
+      title: 'Рамочный договор на перевозки',
       created_at: '2026-11-28T09:05:00+05:00',
       status: 'active',
       is_active: true,
@@ -121,6 +124,7 @@ export const MOCK_PARTNER_CONTRACTS = [
    {
       id: '675e9b2f8a1c4d0012ab36bb',
       name: 'dogovor-perevozki-v1.pdf',
+      title: 'Договор перевозки (редакция 1)',
       created_at: '2026-10-02T16:45:00+05:00',
       status: 'denied',
       is_active: true,
@@ -160,6 +164,7 @@ export const MOCK_PARTNER_CONTRACTS = [
    {
       id: '675e9b2f8a1c4d0012ab37cc',
       name: 'dogovor-2025-arhiv.pdf',
+      title: 'Договор перевозки 2025 года',
       created_at: '2025-07-19T12:00:00+05:00',
       status: 'inactive',
       is_active: false,
@@ -199,6 +204,7 @@ export const MOCK_PARTNER_CONTRACTS = [
    {
       id: '675e9b2f8a1c4d0012ab38dd',
       name: 'dogovor-ecp-2026.pdf',
+      title: 'Договор транспортной экспедиции с ЭЦП',
       created_at: '2026-12-16T11:15:00+05:00',
       status: 'pending',
       is_active: true,

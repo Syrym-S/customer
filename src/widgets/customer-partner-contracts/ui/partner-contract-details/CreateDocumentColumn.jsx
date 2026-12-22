@@ -1,22 +1,34 @@
 import { useEffect, useState } from 'react';
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
-import { Alert, Box, Button, Stack, Switch, Typography } from '@mui/material';
+import {
+   Alert,
+   Box,
+   Button,
+   Stack,
+   Switch,
+   TextField,
+   Typography,
+} from '@mui/material';
 import FileUploadOutlinedIcon from '@mui/icons-material/FileUploadOutlined';
 
 import { DocumentFrame, DocumentPlaceholder } from './DocumentFrame';
 import {
    PARTNER_CONTRACT_FILE_ACCEPT,
    PARTNER_CONTRACT_FILE_MAX_SIZE_MB,
+   PARTNER_CONTRACT_TITLE_MAX_LENGTH,
    formatFileSize,
    validatePartnerContractFile,
 } from '../../model/partner-contracts.helpers';
 
 export function CreateDocumentColumn({
+   title,
+   titleError,
    file,
    disabled,
    fileError,
    signWithEds,
+   onTitleChange,
    onFileChange,
    onSignWithEdsChange,
 }) {
@@ -63,6 +75,22 @@ export function CreateDocumentColumn({
 
    return (
       <Stack spacing={2} sx={{ height: '100%', minHeight: 0 }}>
+         <TextField
+            label={t('partnerContracts.create.titleLabel')}
+            placeholder={t('partnerContracts.create.titlePlaceholder')}
+            value={title}
+            onChange={(event) => onTitleChange(event.target.value)}
+            disabled={disabled}
+            required
+            fullWidth
+            size="small"
+            error={Boolean(titleError)}
+            helperText={titleError || t('partnerContracts.create.titleHint')}
+            slotProps={{
+               htmlInput: { maxLength: PARTNER_CONTRACT_TITLE_MAX_LENGTH },
+            }}
+         />
+
          <Box
             sx={{
                display: 'flex',
@@ -145,10 +173,13 @@ export function CreateDocumentColumn({
 }
 
 CreateDocumentColumn.propTypes = {
+   title: PropTypes.string.isRequired,
+   titleError: PropTypes.string,
    file: PropTypes.instanceOf(File),
    disabled: PropTypes.bool,
    fileError: PropTypes.string,
    signWithEds: PropTypes.bool,
+   onTitleChange: PropTypes.func.isRequired,
    onFileChange: PropTypes.func.isRequired,
    onSignWithEdsChange: PropTypes.func.isRequired,
 };

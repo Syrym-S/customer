@@ -20,4 +20,4 @@ export const isTenderEnabled = features.tender ?? true;
 
 export const isAdvertisementsEnabled = features.advertisement_customer ?? true;
 
-export const isPartnerContractsEnabled = features.agreements_required ?? true;
+export const isPartnerContractsEnabled = features.agreements_required_customer_forwarder ?? true;

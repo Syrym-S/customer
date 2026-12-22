@@ -1285,7 +1285,8 @@
       "card": {
          "uploadedAt": "{{date}} yuklandi",
          "participants": "Ishtirokchilar: {{count}}",
-         "closed": "Shartnoma to'xtatildi"
+         "closed": "Shartnoma to'xtatildi",
+         "fullName": "{{counterparty}} bilan {{title}}"
       },
       "details": {
          "title": "Shartnoma"
@@ -1358,7 +1359,12 @@
          "documentHint": "Shartnomaning PDF faylini tanlang",
          "documentPlaceholder": "Bu yerda hujjatning oldindan ko'rinishi paydo bo'ladi",
          "edsSigning": "Elektron imzo orqali imzolash",
-         "failed": "Shartnomani yaratib bo'lmadi"
+         "failed": "Shartnomani yaratib bo'lmadi",
+         "titleLabel": "Shartnoma nomi",
+         "titlePlaceholder": "Masalan, Transport ekspeditsiyasi shartnomasi",
+         "titleHint": "Shartnoma ro'yxatda va bildirishnomalarda shunday nomlanadi",
+         "titleRequired": "Shartnoma nomini kiriting",
+         "titleTooLong": "Nom {{count}} belgidan oshmasligi kerak"
       }
    },
    "profile": {

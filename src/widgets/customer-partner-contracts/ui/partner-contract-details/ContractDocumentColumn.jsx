@@ -16,6 +16,7 @@ import {
    getPartnerContractId,
    getPartnerContractFileName,
    getPartnerContractName,
+   getPartnerContractTitle,
 } from '../../model/partner-contracts.helpers';
 
 export function ContractDocumentColumn({
@@ -132,8 +133,12 @@ export function ContractDocumentColumn({
             }}
          >
             <Stack spacing={0.25} sx={{ minWidth: 0 }}>
-               <Typography sx={{ fontSize: 15, fontWeight: 600 }}>
-                  {t('common.fields.document')}
+               <Typography
+                  sx={{ fontSize: 15, fontWeight: 600, overflowWrap: 'anywhere' }}
+               >
+                  {contract
+                     ? getPartnerContractTitle(contract)
+                     : t('common.fields.document')}
                </Typography>
 
                <Typography
@@ -183,7 +188,7 @@ export function ContractDocumentColumn({
                })}
             />
          ) : fileUrl ? (
-            <DocumentFrame src={fileUrl} title={getPartnerContractName(contract)} />
+            <DocumentFrame src={fileUrl} title={getPartnerContractTitle(contract)} />
          ) : (
             <DocumentPlaceholder
                text={

@@ -1285,7 +1285,8 @@
       "card": {
          "uploadedAt": "{{date}} کو اپ لوڈ ہوا",
          "participants": "شرکاء: {{count}}",
-         "closed": "معاہدہ ختم ہو گیا"
+         "closed": "معاہدہ ختم ہو گیا",
+         "fullName": "{{counterparty}} کے ساتھ {{title}}"
       },
       "details": {
          "title": "معاہدہ"
@@ -1358,7 +1359,12 @@
          "documentHint": "معاہدے کی PDF فائل منتخب کریں",
          "documentPlaceholder": "یہاں دستاویز کا پیش منظر ظاہر ہوگا",
          "edsSigning": "الیکٹرانک دستخط سے دستخط کریں",
-         "failed": "معاہدہ نہیں بنایا جا سکا"
+         "failed": "معاہدہ نہیں بنایا جا سکا",
+         "titleLabel": "معاہدے کا نام",
+         "titlePlaceholder": "مثلاً، ٹرانسپورٹ فارورڈنگ معاہدہ",
+         "titleHint": "یہی نام فہرست اور اطلاعات میں دکھایا جائے گا",
+         "titleRequired": "معاہدے کا نام درج کریں",
+         "titleTooLong": "نام {{count}} حروف سے زیادہ نہیں ہونا چاہیے"
       }
    },
    "profile": {

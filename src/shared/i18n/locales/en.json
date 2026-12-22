@@ -1285,7 +1285,8 @@
       "card": {
          "uploadedAt": "Uploaded {{date}}",
          "participants": "Participants: {{count}}",
-         "closed": "Contract terminated"
+         "closed": "Contract terminated",
+         "fullName": "{{title}} with {{counterparty}}"
       },
       "details": {
          "title": "Contract"
@@ -1358,7 +1359,12 @@
          "documentHint": "Choose the contract PDF file",
          "documentPlaceholder": "The document preview will appear here",
          "edsSigning": "Sign with electronic signature",
-         "failed": "Failed to create the contract"
+         "failed": "Failed to create the contract",
+         "titleLabel": "Contract name",
+         "titlePlaceholder": "For example, Freight forwarding contract",
+         "titleHint": "This name is shown in the list and in notifications",
+         "titleRequired": "Enter the contract name",
+         "titleTooLong": "The name must not exceed {{count}} characters"
       }
    },
    "profile": {
