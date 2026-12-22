@@ -1032,6 +1032,7 @@
       "forwarders": "Forwarders",
       "leads": "Orders",
       "manufacturers": "Manufacturers",
+      "partnerContracts": "Contracts",
       "profile": "Profile",
       "settings": "Settings",
       "tenders": "Auctions",
@@ -1067,6 +1068,24 @@
       "subtitleDot": "Latest events for your requests and auctions.",
       "title": "Notifications",
       "types": {
+         "agreement": {
+            "accepted": {
+               "message": "Forwarder {{name}} confirmed the contract",
+               "theme": "Contract confirmed"
+            },
+            "created": {
+               "message": "Forwarder {{name}} sent you a contract",
+               "theme": "New contract"
+            },
+            "denied": {
+               "message": "Forwarder {{name}} rejected the contract",
+               "theme": "Contract rejected"
+            },
+            "resent": {
+               "message": "Forwarder {{name}} sent the contract again",
+               "theme": "Contract sent again"
+            }
+         },
          "factor": {
             "cancelled_by_factor": {
                "message": "The factor cancelled the factoring",
@@ -1099,6 +1118,9 @@
             "signed_by_forwarder": {
                "message": "The forwarder signed the factoring agreement",
                "theme": "Factoring agreement signed"
+            },
+            "status_changed_by_admin": {
+               "theme": "Factoring status changed"
             },
             "updated_by_factor": {
                "message": "The factor updated the factoring",
@@ -1156,6 +1178,9 @@
                "message": "The trip has been cancelled",
                "theme": "Trip cancelled"
             },
+            "status_changed_by_admin": {
+               "theme": "Trip status changed"
+            },
             "updated_by_forwarder": {
                "message": "The trip has been updated",
                "theme": "Trip updated"
@@ -1205,10 +1230,120 @@
             "bet_placed": {
                "message": "A participant has placed a bid on your auction.",
                "theme": "New bid on the auction"
+            },
+            "status_changed_by_admin": {
+               "theme": "Auction status changed"
             }
          }
       },
       "viewAll": "View all notifications"
+   },
+   "partnerContracts": {
+      "title": "Contracts",
+      "subtitle": "Contracts with forwarders and other parties",
+      "empty": "No contracts yet",
+      "loadFailed": "Failed to load contracts",
+      "detailsFailed": "Failed to load the contract",
+      "status": {
+         "pending": "Awaiting confirmation",
+         "active": "Active",
+         "denied": "Rejected",
+         "inactive": "Terminated"
+      },
+      "participantStatus": {
+         "signed": "Signed",
+         "pending": "Awaiting response",
+         "accepted": "Confirmed",
+         "denied": "Rejected"
+      },
+      "participants": {
+         "subtitle": "Participants: {{count}}",
+         "you": "You",
+         "owner": "Sender",
+         "ownerNote": "The contract has been sent, waiting for the other party",
+         "roleCustomer": "Customer",
+         "roleForwarder": "Forwarder",
+         "roleOther": "Participant",
+         "actionAt": "Responded"
+      },
+      "card": {
+         "uploadedAt": "Uploaded {{date}}",
+         "participants": "Participants: {{count}}",
+         "closed": "Contract terminated"
+      },
+      "details": {
+         "title": "Contract"
+      },
+      "document": {
+         "empty": "No document uploaded yet",
+         "loadFailed": "Could not load the contract file"
+      },
+      "upload": {
+         "action": "Upload",
+         "selectFile": "Upload file",
+         "uploading": "Uploading...",
+         "limits": "PDF only, up to {{size}} MB",
+         "pdfOnly": "Only PDF files are allowed",
+         "maxSize": "The file is larger than {{size}} MB",
+         "fileRequired": "Attach the contract file",
+         "resendOnly": "Only the sender can replace the file, and only before both parties confirm"
+      },
+      "edit": {
+         "action": "Edit",
+         "title": "Edit the contract",
+         "hint": "Choose the new contract PDF file"
+      },
+      "respond": {
+         "confirm": "Confirm",
+         "confirming": "Confirming...",
+         "reject": "Reject",
+         "rejecting": "Sending rejection...",
+         "confirmTitle": "Contract confirmation",
+         "rejectTitle": "Contract rejection",
+         "confirmQuestion": "Confirm this contract on your behalf?",
+         "rejectQuestion": "Reject this contract? The other participants will see your decision.",
+         "failed": "Failed to submit your decision"
+      },
+      "sign": {
+         "action": "Sign",
+         "actionAt": "Signed at",
+         "awaiting": "Awaiting signature",
+         "note": "This contract is signed with an electronic signature: both parties sign it on the signing page",
+         "signed": "Signed",
+         "signedAt": "Signed on {{date}}",
+         "unavailable": "The signing link is not available yet. Refresh the page later"
+      },
+      "resend": {
+         "title": "Send the contract again",
+         "questionWithFile": "The contract file will be replaced with \"{{name}}\" and participant responses will be reset.",
+         "questionWithFileSignable": "The contract file will be replaced with \"{{name}}\" and both signatures will be reset — the contract will have to be signed again.",
+         "failed": "Could not send the contract again"
+      },
+      "leave": {
+         "action": "Leave the contract",
+         "leaving": "Leaving...",
+         "title": "Leaving the contract",
+         "question": "The contract will be terminated for all participants. After that you can upload a new contract with this counterparty.",
+         "failed": "Could not leave the contract",
+         "closedNote": "The contract is terminated, no actions available"
+      },
+      "counterparties": {
+         "label": "Counterparty",
+         "placeholder": "Name or BIN",
+         "empty": "No matching counterparties found",
+         "loadFailed": "Could not load the counterparty list",
+         "required": "Select a counterparty"
+      },
+      "create": {
+         "action": "Create",
+         "title": "New contract",
+         "subtitle": "Add participants and upload the document",
+         "participantsHint": "You will be added as the sender automatically",
+         "documentHint": "Choose the contract PDF file",
+         "documentPlaceholder": "The document preview will appear here",
+         "edsSigning": "Sign with electronic signature",
+         "failed": "Failed to create the contract"
+      }
    },
    "profile": {
       "avatar": {
@@ -1354,6 +1489,25 @@
          "ur": "اردو",
          "uz": "O'zbekcha",
          "zh": "中文"
+      },
+      "mail": {
+         "categories": {
+            "advertisement": "Advertisements",
+            "agreement": "Contracts",
+            "factor": "Factoring",
+            "lead": "Orders",
+            "shipping": "Shipments",
+            "tender": "Auctions"
+         },
+         "categoriesHint": "Emails are sent only for the selected sections.",
+         "categoriesRequired": "Select at least one category, otherwise no emails will be sent.",
+         "categoriesTitle": "Notification categories",
+         "description": "Receive emails about events in your deals.",
+         "disabled": "Email notifications disabled",
+         "enabled": "Email notifications enabled",
+         "loadFailed": "Failed to load email settings",
+         "saveFailed": "Failed to save email settings",
+         "title": "Email notifications"
       },
       "push": {
          "blocked": "Notifications are blocked in your browser settings. Allow them for this site and try again.",

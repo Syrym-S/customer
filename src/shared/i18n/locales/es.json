@@ -1032,6 +1032,7 @@
       "forwarders": "Transportistas",
       "leads": "Pedidos",
       "manufacturers": "Fabricantes",
+      "partnerContracts": "Contratos",
       "profile": "Perfil",
       "settings": "Configuración",
       "tenders": "Subastas",
@@ -1067,6 +1068,24 @@
       "subtitleDot": "Últimos eventos de sus solicitudes y subastas.",
       "title": "Notificaciones",
       "types": {
+         "agreement": {
+            "accepted": {
+               "message": "El transportista {{name}} confirmó el contrato",
+               "theme": "Contrato confirmado"
+            },
+            "created": {
+               "message": "El transportista {{name}} le envió un contrato",
+               "theme": "Nuevo contrato"
+            },
+            "denied": {
+               "message": "El transportista {{name}} rechazó el contrato",
+               "theme": "Contrato rechazado"
+            },
+            "resent": {
+               "message": "El transportista {{name}} envió el contrato de nuevo",
+               "theme": "Contrato enviado de nuevo"
+            }
+         },
          "factor": {
             "cancelled_by_factor": {
                "message": "El factor canceló el factoring",
@@ -1099,6 +1118,9 @@
             "signed_by_forwarder": {
                "message": "El transportista firmó el contrato de factoring",
                "theme": "Contrato de factoring firmado"
+            },
+            "status_changed_by_admin": {
+               "theme": "Estado del factoring modificado"
             },
             "updated_by_factor": {
                "message": "El factor actualizó el factoring",
@@ -1156,6 +1178,9 @@
                "message": "El viaje fue cancelado",
                "theme": "Viaje cancelado"
             },
+            "status_changed_by_admin": {
+               "theme": "Estado del viaje modificado"
+            },
             "updated_by_forwarder": {
                "message": "El viaje fue actualizado",
                "theme": "Viaje actualizado"
@@ -1205,10 +1230,120 @@
             "bet_placed": {
                "message": "Un participante hizo una oferta en su subasta.",
                "theme": "Nueva oferta en la subasta"
+            },
+            "status_changed_by_admin": {
+               "theme": "Estado de la subasta modificado"
             }
          }
       },
       "viewAll": "Ver todas las notificaciones"
+   },
+   "partnerContracts": {
+      "title": "Contratos",
+      "subtitle": "Contratos con transitarios y otras partes",
+      "empty": "Aún no hay contratos",
+      "loadFailed": "No se pudieron cargar los contratos",
+      "detailsFailed": "No se pudo cargar el contrato",
+      "status": {
+         "pending": "Pendiente de confirmación",
+         "active": "Activo",
+         "denied": "Rechazado",
+         "inactive": "Rescindido"
+      },
+      "participantStatus": {
+         "signed": "Firmado",
+         "pending": "Esperando respuesta",
+         "accepted": "Confirmado",
+         "denied": "Rechazado"
+      },
+      "participants": {
+         "subtitle": "Participantes: {{count}}",
+         "you": "Usted",
+         "owner": "Remitente",
+         "ownerNote": "El contrato fue enviado, esperamos la respuesta de la otra parte",
+         "roleCustomer": "Cliente",
+         "roleForwarder": "Transitario",
+         "roleOther": "Participante",
+         "actionAt": "Respuesta recibida"
+      },
+      "card": {
+         "uploadedAt": "Subido el {{date}}",
+         "participants": "Participantes: {{count}}",
+         "closed": "Contrato rescindido"
+      },
+      "details": {
+         "title": "Contrato"
+      },
+      "document": {
+         "empty": "Todavía no se ha subido ningún documento",
+         "loadFailed": "No se pudo cargar el archivo del contrato"
+      },
+      "upload": {
+         "action": "Subir",
+         "selectFile": "Subir archivo",
+         "uploading": "Subiendo...",
+         "limits": "Solo PDF, hasta {{size}} MB",
+         "pdfOnly": "Solo se permiten archivos en formato PDF",
+         "maxSize": "El archivo supera los {{size}} MB",
+         "fileRequired": "Adjunte el archivo del contrato",
+         "resendOnly": "Solo el remitente puede reemplazar el archivo, y solo antes de que ambas partes lo confirmen"
+      },
+      "edit": {
+         "action": "Editar",
+         "title": "Editar el contrato",
+         "hint": "Elija el nuevo archivo PDF del contrato"
+      },
+      "respond": {
+         "confirm": "Confirmar",
+         "confirming": "Confirmando...",
+         "reject": "Rechazar",
+         "rejecting": "Enviando el rechazo...",
+         "confirmTitle": "Confirmación del contrato",
+         "rejectTitle": "Rechazo del contrato",
+         "confirmQuestion": "¿Confirmar este contrato en su nombre?",
+         "rejectQuestion": "¿Rechazar el contrato? Los demás participantes verán su decisión.",
+         "failed": "No se pudo enviar su decisión"
+      },
+      "sign": {
+         "action": "Firmar",
+         "actionAt": "Fecha de la firma",
+         "awaiting": "Pendiente de firma",
+         "note": "Este contrato se firma con firma electrónica: ambas partes lo firman en la página de firma",
+         "signed": "Firmado",
+         "signedAt": "Firmado el {{date}}",
+         "unavailable": "El enlace de firma aún no está disponible. Actualice la página más tarde"
+      },
+      "resend": {
+         "title": "Enviar el contrato de nuevo",
+         "questionWithFile": "El archivo del contrato se reemplazará por «{{name}}» y las respuestas de los participantes se restablecerán.",
+         "questionWithFileSignable": "El archivo del contrato se sustituirá por «{{name}}» y las firmas de las partes se restablecerán: habrá que firmar de nuevo.",
+         "failed": "No se pudo enviar el contrato de nuevo"
+      },
+      "leave": {
+         "action": "Salir del contrato",
+         "leaving": "Saliendo...",
+         "title": "Salir del contrato",
+         "question": "El contrato se rescindirá para todos los participantes. Después podrá subir un nuevo contrato con esta contraparte.",
+         "failed": "No se pudo salir del contrato",
+         "closedNote": "El contrato está rescindido, no hay acciones disponibles"
+      },
+      "counterparties": {
+         "label": "Contraparte",
+         "placeholder": "Nombre o BIN",
+         "empty": "No se encontraron contrapartes",
+         "loadFailed": "No se pudo cargar la lista de contrapartes",
+         "required": "Seleccione una contraparte"
+      },
+      "create": {
+         "action": "Crear",
+         "title": "Nuevo contrato",
+         "subtitle": "Añada participantes y suba el documento",
+         "participantsHint": "Usted se agregará automáticamente como remitente",
+         "documentHint": "Elija el archivo PDF del contrato",
+         "documentPlaceholder": "Aquí aparecerá la vista previa del documento",
+         "edsSigning": "Firmar con firma electrónica",
+         "failed": "No se pudo crear el contrato"
+      }
    },
    "profile": {
       "avatar": {
@@ -1354,6 +1489,34 @@
          "ur": "اردو",
          "uz": "O'zbekcha",
          "zh": "中文"
+      },
+      "mail": {
+         "categories": {
+            "advertisement": "Anuncios",
+            "agreement": "Contratos",
+            "factor": "Factorings",
+            "lead": "Pedidos",
+            "shipping": "Transportes",
+            "tender": "Subastas"
+         },
+         "categoriesHint": "Los correos llegan solo de las secciones seleccionadas.",
+         "categoriesRequired": "Seleccione al menos una categoría; de lo contrario, no se enviarán correos.",
+         "categoriesTitle": "Categorías de notificaciones",
+         "description": "Recibir correos sobre los eventos de sus operaciones.",
+         "disabled": "Notificaciones por correo desactivadas",
+         "enabled": "Notificaciones por correo activadas",
+         "loadFailed": "No se pudieron cargar los ajustes de correo",
+         "saveFailed": "No se pudieron guardar los ajustes de correo",
+         "title": "Notificaciones por correo"
+      },
+      "push": {
+         "blocked": "Las notificaciones están bloqueadas en los ajustes del navegador. Permítalas para este sitio e inténtelo de nuevo.",
+         "description": "Recibir notificaciones en el navegador incluso cuando la pestaña está cerrada.",
+         "disabled": "Notificaciones push desactivadas",
+         "enabled": "Notificaciones push activadas",
+         "failed": "No se pudo cambiar el ajuste de notificaciones push",
+         "title": "Notificaciones push",
+         "unsupported": "Este navegador no admite notificaciones push. En Safari en iPhone funcionan solo si el sitio se añade a la pantalla de inicio."
       },
       "title": "Configuración"
    },

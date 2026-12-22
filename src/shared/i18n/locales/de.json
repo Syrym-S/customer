@@ -1032,6 +1032,7 @@
       "forwarders": "Spediteure",
       "leads": "Aufträge",
       "manufacturers": "Hersteller",
+      "partnerContracts": "Verträge",
       "profile": "Profil",
       "settings": "Einstellungen",
       "tenders": "Auktionen",
@@ -1067,6 +1068,24 @@
       "subtitleDot": "Letzte Ereignisse zu Ihren Anfragen und Auktionen.",
       "title": "Benachrichtigungen",
       "types": {
+         "agreement": {
+            "accepted": {
+               "message": "Spediteur {{name}} hat den Vertrag bestätigt",
+               "theme": "Vertrag bestätigt"
+            },
+            "created": {
+               "message": "Spediteur {{name}} hat Ihnen einen Vertrag gesendet",
+               "theme": "Neuer Vertrag"
+            },
+            "denied": {
+               "message": "Spediteur {{name}} hat den Vertrag abgelehnt",
+               "theme": "Vertrag abgelehnt"
+            },
+            "resent": {
+               "message": "Spediteur {{name}} hat den Vertrag erneut gesendet",
+               "theme": "Vertrag erneut gesendet"
+            }
+         },
          "factor": {
             "cancelled_by_factor": {
                "message": "Der Factor hat das Factoring abgebrochen",
@@ -1099,6 +1118,9 @@
             "signed_by_forwarder": {
                "message": "Der Spediteur hat den Factoring-Vertrag unterschrieben",
                "theme": "Factoring-Vertrag unterschrieben"
+            },
+            "status_changed_by_admin": {
+               "theme": "Factoring-Status geändert"
             },
             "updated_by_factor": {
                "message": "Der Factor hat das Factoring aktualisiert",
@@ -1156,6 +1178,9 @@
                "message": "Die Fahrt wurde abgebrochen",
                "theme": "Fahrt abgebrochen"
             },
+            "status_changed_by_admin": {
+               "theme": "Fahrtstatus geändert"
+            },
             "updated_by_forwarder": {
                "message": "Die Fahrt wurde aktualisiert",
                "theme": "Fahrt aktualisiert"
@@ -1205,10 +1230,120 @@
             "bet_placed": {
                "message": "Ein Teilnehmer hat ein Gebot für Ihre Auktion abgegeben.",
                "theme": "Neues Gebot auf die Auktion"
+            },
+            "status_changed_by_admin": {
+               "theme": "Auktionsstatus geändert"
             }
          }
       },
       "viewAll": "Alle Benachrichtigungen ansehen"
+   },
+   "partnerContracts": {
+      "title": "Verträge",
+      "subtitle": "Verträge mit Spediteuren und weiteren Beteiligten",
+      "empty": "Noch keine Verträge",
+      "loadFailed": "Verträge konnten nicht geladen werden",
+      "detailsFailed": "Der Vertrag konnte nicht geladen werden",
+      "status": {
+         "pending": "Wartet auf Bestätigung",
+         "active": "Aktiv",
+         "denied": "Abgelehnt",
+         "inactive": "Beendet"
+      },
+      "participantStatus": {
+         "signed": "Unterschrieben",
+         "pending": "Wartet auf Antwort",
+         "accepted": "Bestätigt",
+         "denied": "Abgelehnt"
+      },
+      "participants": {
+         "subtitle": "Beteiligte: {{count}}",
+         "you": "Sie",
+         "owner": "Absender",
+         "ownerNote": "Der Vertrag wurde gesendet, wir warten auf die Antwort der Gegenseite",
+         "roleCustomer": "Auftraggeber",
+         "roleForwarder": "Spediteur",
+         "roleOther": "Beteiligter",
+         "actionAt": "Antwort erhalten"
+      },
+      "card": {
+         "uploadedAt": "Hochgeladen am {{date}}",
+         "participants": "Beteiligte: {{count}}",
+         "closed": "Vertrag beendet"
+      },
+      "details": {
+         "title": "Vertrag"
+      },
+      "document": {
+         "empty": "Noch kein Dokument hochgeladen",
+         "loadFailed": "Die Vertragsdatei konnte nicht geladen werden"
+      },
+      "upload": {
+         "action": "Hochladen",
+         "selectFile": "Datei hochladen",
+         "uploading": "Wird hochgeladen...",
+         "limits": "Nur PDF, maximal {{size}} MB",
+         "pdfOnly": "Es sind nur Dateien im PDF-Format zulässig",
+         "maxSize": "Die Datei ist größer als {{size}} MB",
+         "fileRequired": "Fügen Sie die Vertragsdatei bei",
+         "resendOnly": "Nur der Absender kann die Datei ersetzen, und nur bevor beide Seiten bestätigt haben"
+      },
+      "edit": {
+         "action": "Bearbeiten",
+         "title": "Vertrag bearbeiten",
+         "hint": "Wählen Sie die neue PDF-Datei des Vertrags"
+      },
+      "respond": {
+         "confirm": "Bestätigen",
+         "confirming": "Wird bestätigt...",
+         "reject": "Ablehnen",
+         "rejecting": "Ablehnung wird gesendet...",
+         "confirmTitle": "Vertragsbestätigung",
+         "rejectTitle": "Vertragsablehnung",
+         "confirmQuestion": "Diesen Vertrag in Ihrem Namen bestätigen?",
+         "rejectQuestion": "Vertrag ablehnen? Die anderen Beteiligten sehen Ihre Entscheidung.",
+         "failed": "Ihre Entscheidung konnte nicht gesendet werden"
+      },
+      "sign": {
+         "action": "Unterschreiben",
+         "actionAt": "Zeitpunkt der Unterschrift",
+         "awaiting": "Wartet auf Unterschrift",
+         "note": "Dieser Vertrag wird mit elektronischer Signatur unterschrieben: beide Seiten unterschreiben ihn auf der Signaturseite",
+         "signed": "Unterschrieben",
+         "signedAt": "Unterschrieben am {{date}}",
+         "unavailable": "Der Signaturlink ist noch nicht verfügbar. Aktualisieren Sie die Seite später"
+      },
+      "resend": {
+         "title": "Vertrag erneut senden",
+         "questionWithFile": "Die Vertragsdatei wird durch „{{name}}“ ersetzt und die Antworten der Teilnehmer werden zurückgesetzt.",
+         "questionWithFileSignable": "Die Vertragsdatei wird durch „{{name}}“ ersetzt, die Unterschriften werden zurückgesetzt – der Vertrag muss erneut unterschrieben werden.",
+         "failed": "Der Vertrag konnte nicht erneut gesendet werden"
+      },
+      "leave": {
+         "action": "Vertrag verlassen",
+         "leaving": "Wird verlassen...",
+         "title": "Vertrag verlassen",
+         "question": "Der Vertrag wird für alle Teilnehmer beendet. Danach können Sie mit diesem Partner einen neuen Vertrag hochladen.",
+         "failed": "Der Vertrag konnte nicht verlassen werden",
+         "closedNote": "Der Vertrag ist beendet, keine Aktionen verfügbar"
+      },
+      "counterparties": {
+         "label": "Vertragspartner",
+         "placeholder": "Name oder BIN",
+         "empty": "Keine passenden Vertragspartner gefunden",
+         "loadFailed": "Die Liste der Vertragspartner konnte nicht geladen werden",
+         "required": "Wählen Sie einen Vertragspartner aus"
+      },
+      "create": {
+         "action": "Erstellen",
+         "title": "Neuer Vertrag",
+         "subtitle": "Fügen Sie Beteiligte hinzu und laden Sie das Dokument hoch",
+         "participantsHint": "Sie werden automatisch als Absender hinzugefügt",
+         "documentHint": "Wählen Sie die PDF-Datei des Vertrags",
+         "documentPlaceholder": "Hier erscheint die Dokumentvorschau",
+         "edsSigning": "Mit elektronischer Signatur signieren",
+         "failed": "Der Vertrag konnte nicht erstellt werden"
+      }
    },
    "profile": {
       "avatar": {
@@ -1354,6 +1489,34 @@
          "ur": "اردو",
          "uz": "O'zbekcha",
          "zh": "中文"
+      },
+      "mail": {
+         "categories": {
+            "advertisement": "Anzeigen",
+            "agreement": "Verträge",
+            "factor": "Factoring",
+            "lead": "Aufträge",
+            "shipping": "Transporte",
+            "tender": "Auktionen"
+         },
+         "categoriesHint": "E-Mails kommen nur zu den ausgewählten Bereichen.",
+         "categoriesRequired": "Wählen Sie mindestens eine Kategorie, sonst werden keine E-Mails versendet.",
+         "categoriesTitle": "Benachrichtigungskategorien",
+         "description": "E-Mails zu Ereignissen in Ihren Geschäften erhalten.",
+         "disabled": "E-Mail-Benachrichtigungen deaktiviert",
+         "enabled": "E-Mail-Benachrichtigungen aktiviert",
+         "loadFailed": "E-Mail-Einstellungen konnten nicht geladen werden",
+         "saveFailed": "E-Mail-Einstellungen konnten nicht gespeichert werden",
+         "title": "E-Mail-Benachrichtigungen"
+      },
+      "push": {
+         "blocked": "Benachrichtigungen sind in den Browsereinstellungen blockiert. Erlauben Sie sie für diese Website und versuchen Sie es erneut.",
+         "description": "Browser-Benachrichtigungen erhalten, auch wenn der Tab geschlossen ist.",
+         "disabled": "Push-Benachrichtigungen deaktiviert",
+         "enabled": "Push-Benachrichtigungen aktiviert",
+         "failed": "Die Einstellung für Push-Benachrichtigungen konnte nicht geändert werden",
+         "title": "Push-Benachrichtigungen",
+         "unsupported": "Dieser Browser unterstützt keine Push-Benachrichtigungen. In Safari auf dem iPhone funktionieren sie nur, wenn die Website zum Home-Bildschirm hinzugefügt wurde."
       },
       "title": "Einstellungen"
    },

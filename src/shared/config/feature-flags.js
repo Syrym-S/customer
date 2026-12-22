@@ -19,3 +19,5 @@ export const isManufacturersEnabled = features.manufacturer ?? true;
 export const isTenderEnabled = features.tender ?? true;
 
 export const isAdvertisementsEnabled = features.advertisement_customer ?? true;
+
+export const isPartnerContractsEnabled = features.agreements_required ?? true;

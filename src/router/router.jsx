@@ -12,12 +12,14 @@ import { TnvedPage } from "../pages/tnved/TnvedPage";
 import { ComplaintsPage } from "../pages/complaints/ComplaintsPage";
 import { AdvertisementsPage } from "../pages/advertisements/AdvertisementsPage";
 import { SettingsPage } from "../pages/settings/SettingsPage";
+import { PartnerContractsPage } from "../pages/partner-contracts/PartnerContractsPage";
 import { ErrorPage } from "../pages/error/ErrorPage";
 import { appBasename } from "../shared/api/api-client";
 import {
   isAdvertisementsEnabled,
   isFactoringEnabled,
   isManufacturersEnabled,
+  isPartnerContractsEnabled,
   isTenderEnabled,
 } from "../shared/config/feature-flags";
 
@@ -69,6 +71,42 @@ export const router = createBrowserRouter(
           handle: {
             breadcrumb: "nav.profile",
             title: "nav.profile",
+          },
+        },
+        {
+          path: "customer/contracts",
+          element: isPartnerContractsEnabled ? (
+            <PartnerContractsPage />
+          ) : (
+            HIDDEN_SECTION_ELEMENT
+          ),
+          handle: {
+            breadcrumb: "nav.partnerContracts",
+            title: "nav.partnerContracts",
+          },
+        },
+        {
+          path: "customer/contracts/:contractId",
+          element: isPartnerContractsEnabled ? (
+            <PartnerContractsPage />
+          ) : (
+            HIDDEN_SECTION_ELEMENT
+          ),
+          handle: {
+            breadcrumb: "nav.partnerContracts",
+            title: "nav.partnerContracts",
+          },
+        },
+        {
+          path: "customer/agreements/:contractId",
+          element: isPartnerContractsEnabled ? (
+            <PartnerContractsPage />
+          ) : (
+            HIDDEN_SECTION_ELEMENT
+          ),
+          handle: {
+            breadcrumb: "nav.partnerContracts",
+            title: "nav.partnerContracts",
           },
         },
         {

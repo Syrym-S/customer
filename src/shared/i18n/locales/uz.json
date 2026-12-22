@@ -1032,6 +1032,7 @@
       "forwarders": "Ekspeditorlar",
       "leads": "Buyurtmalar",
       "manufacturers": "Ishlab chiqaruvchilar",
+      "partnerContracts": "Shartnomalar",
       "profile": "Profil",
       "settings": "Sozlamalar",
       "tenders": "Auktsionlar",
@@ -1067,6 +1068,24 @@
       "subtitleDot": "Arizalaringiz va auktsionlaringiz bo'yicha so'nggi voqealar.",
       "title": "Bildirishnomalar",
       "types": {
+         "agreement": {
+            "accepted": {
+               "message": "{{name}} ekspeditori shartnomani tasdiqladi",
+               "theme": "Shartnoma tasdiqlandi"
+            },
+            "created": {
+               "message": "{{name}} ekspeditori sizga shartnoma yubordi",
+               "theme": "Yangi shartnoma"
+            },
+            "denied": {
+               "message": "{{name}} ekspeditori shartnomadan rad etdi",
+               "theme": "Shartnomadan rad etildi"
+            },
+            "resent": {
+               "message": "{{name}} ekspeditori shartnomani qayta yubordi",
+               "theme": "Shartnoma qayta yuborildi"
+            }
+         },
          "factor": {
             "cancelled_by_factor": {
                "message": "Faktor faktoringni bekor qildi",
@@ -1099,6 +1118,9 @@
             "signed_by_forwarder": {
                "message": "Ekspeditor faktoring shartnomasini imzoladi",
                "theme": "Faktoring shartnomasi imzolandi"
+            },
+            "status_changed_by_admin": {
+               "theme": "Faktoring holati o'zgardi"
             },
             "updated_by_factor": {
                "message": "Faktor faktoringni yangiladi",
@@ -1156,6 +1178,9 @@
                "message": "Safar bekor qilindi",
                "theme": "Safar bekor qilindi"
             },
+            "status_changed_by_admin": {
+               "theme": "Safar holati o'zgardi"
+            },
             "updated_by_forwarder": {
                "message": "Safar yangilandi",
                "theme": "Safar yangilandi"
@@ -1205,10 +1230,120 @@
             "bet_placed": {
                "message": "Qatnashchi auktsioningizga taklif qo'ydi.",
                "theme": "Auktsionga yangi taklif"
+            },
+            "status_changed_by_admin": {
+               "theme": "Auktsion holati o'zgardi"
             }
          }
       },
       "viewAll": "Barcha bildirishnomalarni ko'rish"
+   },
+   "partnerContracts": {
+      "title": "Shartnomalar",
+      "subtitle": "Ekspeditorlar va boshqa ishtirokchilar bilan shartnomalar",
+      "empty": "Hozircha shartnomalar yo'q",
+      "loadFailed": "Shartnomalarni yuklab bo'lmadi",
+      "detailsFailed": "Shartnomani yuklab bo'lmadi",
+      "status": {
+         "pending": "Tasdiqlanmoqda",
+         "active": "Faol",
+         "denied": "Rad etilgan",
+         "inactive": "To'xtatilgan"
+      },
+      "participantStatus": {
+         "signed": "Imzolangan",
+         "pending": "Javob kutilmoqda",
+         "accepted": "Tasdiqladi",
+         "denied": "Rad etdi"
+      },
+      "participants": {
+         "subtitle": "Ishtirokchilar: {{count}}",
+         "you": "Siz",
+         "owner": "Yuboruvchi",
+         "ownerNote": "Shartnoma yuborildi, ikkinchi tomonning javobini kutmoqdamiz",
+         "roleCustomer": "Buyurtmachi",
+         "roleForwarder": "Ekspeditor",
+         "roleOther": "Ishtirokchi",
+         "actionAt": "Javob olindi"
+      },
+      "card": {
+         "uploadedAt": "{{date}} yuklandi",
+         "participants": "Ishtirokchilar: {{count}}",
+         "closed": "Shartnoma to'xtatildi"
+      },
+      "details": {
+         "title": "Shartnoma"
+      },
+      "document": {
+         "empty": "Hujjat hali yuklanmagan",
+         "loadFailed": "Shartnoma faylini yuklab bo'lmadi"
+      },
+      "upload": {
+         "action": "Yuklash",
+         "selectFile": "Fayl yuklash",
+         "uploading": "Yuklanmoqda...",
+         "limits": "Faqat PDF, {{size}} MB gacha",
+         "pdfOnly": "Faqat PDF formatidagi faylga ruxsat beriladi",
+         "maxSize": "Fayl {{size}} MB dan katta",
+         "fileRequired": "Shartnoma faylini biriktiring",
+         "resendOnly": "Faylni faqat yuboruvchi va faqat ikkala tomon tasdiqlagunga qadar almashtira oladi"
+      },
+      "edit": {
+         "action": "Tahrirlash",
+         "title": "Shartnomani tahrirlash",
+         "hint": "Shartnomaning yangi PDF faylini tanlang"
+      },
+      "respond": {
+         "confirm": "Tasdiqlash",
+         "confirming": "Tasdiqlanmoqda...",
+         "reject": "Rad etish",
+         "rejecting": "Rad etish yuborilmoqda...",
+         "confirmTitle": "Shartnomani tasdiqlash",
+         "rejectTitle": "Shartnomani rad etish",
+         "confirmQuestion": "Shartnomani o'z nomingizdan tasdiqlaysizmi?",
+         "rejectQuestion": "Shartnomani rad etasizmi? Qaroringizni boshqa ishtirokchilar ko'radi.",
+         "failed": "Qarorni yuborib bo'lmadi"
+      },
+      "sign": {
+         "action": "Imzolash",
+         "actionAt": "Imzo vaqti",
+         "awaiting": "Imzo kutilmoqda",
+         "note": "Shartnoma elektron imzo bilan imzolanadi: ikkala tomon ham uni imzolash sahifasida imzolaydi",
+         "signed": "Imzolangan",
+         "signedAt": "{{date}} da imzolangan",
+         "unavailable": "Imzolash havolasi hozircha mavjud emas. Sahifani keyinroq yangilang"
+      },
+      "resend": {
+         "title": "Shartnomani qayta yuborish",
+         "questionWithFile": "Shartnoma fayli «{{name}}» fayliga almashtiriladi, ishtirokchilarning javoblari bekor qilinadi.",
+         "questionWithFileSignable": "Shartnoma fayli «{{name}}» bilan almashtiriladi, tomonlarning imzolari bekor qilinadi — qaytadan imzolash kerak bo'ladi.",
+         "failed": "Shartnomani qayta yuborib bo'lmadi"
+      },
+      "leave": {
+         "action": "Shartnomadan chiqish",
+         "leaving": "Chiqilmoqda...",
+         "title": "Shartnomadan chiqish",
+         "question": "Shartnoma barcha ishtirokchilar uchun to'xtatiladi. Shundan so'ng kontragent bilan yangi shartnoma yuklash mumkin bo'ladi.",
+         "failed": "Shartnomadan chiqib bo'lmadi",
+         "closedNote": "Shartnoma to'xtatildi, amallar mavjud emas"
+      },
+      "counterparties": {
+         "label": "Kontragent",
+         "placeholder": "Nomi yoki BIN",
+         "empty": "Mos kontragentlar topilmadi",
+         "loadFailed": "Kontragentlar ro'yxatini yuklab bo'lmadi",
+         "required": "Kontragentni tanlang"
+      },
+      "create": {
+         "action": "Yaratish",
+         "title": "Yangi shartnoma",
+         "subtitle": "Ishtirokchilarni qo'shing va hujjatni yuklang",
+         "participantsHint": "Siz yuboruvchi sifatida avtomatik qo'shilasiz",
+         "documentHint": "Shartnomaning PDF faylini tanlang",
+         "documentPlaceholder": "Bu yerda hujjatning oldindan ko'rinishi paydo bo'ladi",
+         "edsSigning": "Elektron imzo orqali imzolash",
+         "failed": "Shartnomani yaratib bo'lmadi"
+      }
    },
    "profile": {
       "avatar": {
@@ -1354,6 +1489,34 @@
          "ur": "اردو",
          "uz": "O'zbekcha",
          "zh": "中文"
+      },
+      "mail": {
+         "categories": {
+            "advertisement": "E'lonlar",
+            "agreement": "Shartnomalar",
+            "factor": "Faktoring",
+            "lead": "Buyurtmalar",
+            "shipping": "Tashishlar",
+            "tender": "Auktsionlar"
+         },
+         "categoriesHint": "Xatlar faqat tanlangan bo'limlar bo'yicha keladi.",
+         "categoriesRequired": "Kamida bitta toifani tanlang, aks holda xatlar kelmaydi.",
+         "categoriesTitle": "Xabarnoma toifalari",
+         "description": "Bitimlaringiz bo'yicha hodisalar haqida xat olish.",
+         "disabled": "Email xabarnomalar o'chirildi",
+         "enabled": "Email xabarnomalar yoqildi",
+         "loadFailed": "Email sozlamalarini yuklab bo'lmadi",
+         "saveFailed": "Email sozlamalarini saqlab bo'lmadi",
+         "title": "Email xabarnomalar"
+      },
+      "push": {
+         "blocked": "Bildirishnomalar brauzer sozlamalarida bloklangan. Ushbu sayt uchun ularga ruxsat bering va qayta urinib ko'ring.",
+         "description": "Varaq yopiq bo'lsa ham, brauzerda bildirishnomalar olish.",
+         "disabled": "Push-bildirishnomalar o'chirildi",
+         "enabled": "Push-bildirishnomalar yoqildi",
+         "failed": "Push-bildirishnomalar sozlamasini o'zgartirib bo'lmadi",
+         "title": "Push-bildirishnomalar",
+         "unsupported": "Brauzer push-bildirishnomalarni qo'llab-quvvatlamaydi. iPhone'dagi Safari'da ular faqat sayt «Bosh ekran»ga qo'shilgan bo'lsa ishlaydi."
       },
       "title": "Sozlamalar"
    },
