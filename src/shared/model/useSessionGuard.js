@@ -10,9 +10,6 @@ export function useSessionGuard() {
    const navigate = useNavigate();
 
    const token = useSessionStore((state) => state.token);
-   const acknowledgeSessionExpiry = useSessionStore(
-      (state) => state.acknowledgeSessionExpiry,
-   );
 
    const isAuthorized = !isNative || Boolean(token);
 
@@ -21,9 +18,8 @@ export function useSessionGuard() {
          return;
       }
 
-      acknowledgeSessionExpiry();
       navigate(LOGIN_ROUTE, { replace: true });
-   }, [isAuthorized, acknowledgeSessionExpiry, navigate]);
+   }, [isAuthorized, navigate]);
 
    return isAuthorized;
 }

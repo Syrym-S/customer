@@ -17,6 +17,7 @@ import { TnvedPage } from "../pages/tnved/TnvedPage";
 import { ComplaintsPage } from "../pages/complaints/ComplaintsPage";
 import { AdvertisementsPage } from "../pages/advertisements/AdvertisementsPage";
 import { SettingsPage } from "../pages/settings/SettingsPage";
+import { PartnerContractsPage } from "../pages/partner-contracts/PartnerContractsPage";
 import { ErrorPage } from "../pages/error/ErrorPage";
 import AuthApp from "../auth/AuthApp";
 import Login from "../auth/pages/Login";
@@ -72,6 +73,42 @@ const appRoutes = [
           handle: {
             breadcrumb: "nav.profile",
             title: "nav.profile",
+          },
+        },
+        {
+          path: "customer/contracts",
+          element: (
+            <FeatureRoute flag="agreements_required">
+              <PartnerContractsPage />
+            </FeatureRoute>
+          ),
+          handle: {
+            breadcrumb: "nav.partnerContracts",
+            title: "nav.partnerContracts",
+          },
+        },
+        {
+          path: "customer/contracts/:contractId",
+          element: (
+            <FeatureRoute flag="agreements_required">
+              <PartnerContractsPage />
+            </FeatureRoute>
+          ),
+          handle: {
+            breadcrumb: "nav.partnerContracts",
+            title: "nav.partnerContracts",
+          },
+        },
+        {
+          path: "customer/agreements/:contractId",
+          element: (
+            <FeatureRoute flag="agreements_required">
+              <PartnerContractsPage />
+            </FeatureRoute>
+          ),
+          handle: {
+            breadcrumb: "nav.partnerContracts",
+            title: "nav.partnerContracts",
           },
         },
         {

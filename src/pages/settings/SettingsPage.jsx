@@ -1,9 +1,15 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import {
   Accordion,
   AccordionDetails,
   AccordionSummary,
+  Alert,
+  Checkbox,
+  Collapse,
+  Divider,
+  FormControlLabel,
+  FormGroup,
   Paper,
   Stack,
   Switch,
@@ -19,10 +25,25 @@ import {
 import { DEFAULT_LANGUAGE } from "../../shared/i18n/language";
 import { LanguageSwitcher } from "../../shared/ui/LanguageSwitcher";
 import { usePushNotificationsStore } from "../../widgets/customer-notifications/model/push-notifications.store";
+import {
+  MAIL_NOTIFICATION_CATEGORIES,
+  useMailNotificationsStore,
+} from "../../widgets/customer-notifications/model/mail-notifications.store";
 
 export function SettingsPage() {
   const { t, i18n } = useTranslation();
   const [isLanguageExpanded, setIsLanguageExpanded] = useState(false);
+
+  const {
+    isLoaded: isMailLoaded,
+    isLoading: isMailLoading,
+    isSaving: isMailSaving,
+    isEnabled: isMailEnabled,
+    categories: mailCategories,
+    load: loadMailSettings,
+    setEnabled: setMailEnabled,
+    setCategory: setMailCategory,
+  } = useMailNotificationsStore();
 
   const {
     isSupported: isPushSupported,
@@ -39,6 +60,14 @@ export function SettingsPage() {
   const currentLanguageName = t(`settings.languages.${currentLanguage}`);
 
   const isPushBlocked = pushPermission === "denied";
+
+  const isMailBusy = isMailLoading || isMailSaving;
+
+  useEffect(() => {
+    loadMailSettings().catch(() => {
+      notifyError(i18n.t("settings.mail.loadFailed"));
+    });
+  }, [loadMailSettings, i18n]);
 
   async function handleTogglePush(shouldEnable) {
     try {
@@ -62,6 +91,34 @@ export function SettingsPage() {
           error.message ||
           t("settings.push.failed"),
       );
+    }
+  }
+
+  function notifyMailFailure(error) {
+    notifyError(
+      error.response?.data?.message ||
+        error.message ||
+        t("settings.mail.saveFailed"),
+    );
+  }
+
+  async function handleToggleMail(shouldEnable) {
+    try {
+      await setMailEnabled(shouldEnable);
+
+      notifySuccess(
+        shouldEnable ? t("settings.mail.enabled") : t("settings.mail.disabled"),
+      );
+    } catch (error) {
+      notifyMailFailure(error);
+    }
+  }
+
+  async function handleToggleMailCategory(category, isSelected) {
+    try {
+      await setMailCategory(category, isSelected);
+    } catch (error) {
+      notifyMailFailure(error);
     }
   }
 
@@ -184,6 +241,75 @@ export function SettingsPage() {
               inputProps={{ "aria-label": t("settings.push.title") }}
             />
           </Stack>
+        </Paper>
+
+        <Paper variant="outlined" sx={{ p: { xs: 2, sm: 3 } }}>
+          <Stack
+            direction="row"
+            spacing={2}
+            alignItems="flex-start"
+            justifyContent="space-between"
+          >
+            <Stack spacing={1}>
+              <Typography variant="subtitle1" fontWeight={600}>
+                {t("settings.mail.title")}
+              </Typography>
+
+              <Typography variant="body2" color="text.secondary">
+                {t("settings.mail.description")}
+              </Typography>
+            </Stack>
+
+            <Switch
+              checked={isMailEnabled}
+              disabled={isMailBusy || !isMailLoaded}
+              onChange={(event) => handleToggleMail(event.target.checked)}
+              inputProps={{ "aria-label": t("settings.mail.title") }}
+            />
+          </Stack>
+
+          <Collapse in={isMailEnabled} unmountOnExit>
+            <Stack spacing={1.5} sx={{ pt: 2 }}>
+              <Divider />
+
+              <Stack spacing={0.5}>
+                <Typography variant="subtitle2" fontWeight={600}>
+                  {t("settings.mail.categoriesTitle")}
+                </Typography>
+
+                <Typography variant="body2" color="text.secondary">
+                  {t("settings.mail.categoriesHint")}
+                </Typography>
+              </Stack>
+
+              <FormGroup>
+                {MAIL_NOTIFICATION_CATEGORIES.map((category) => (
+                  <FormControlLabel
+                    key={category}
+                    label={t(`settings.mail.categories.${category}`)}
+                    control={
+                      <Checkbox
+                        checked={mailCategories.includes(category)}
+                        disabled={isMailBusy}
+                        onChange={(event) =>
+                          handleToggleMailCategory(
+                            category,
+                            event.target.checked,
+                          )
+                        }
+                      />
+                    }
+                  />
+                ))}
+              </FormGroup>
+
+              {mailCategories.length === 0 && (
+                <Alert severity="info">
+                  {t("settings.mail.categoriesRequired")}
+                </Alert>
+              )}
+            </Stack>
+          </Collapse>
         </Paper>
       </Stack>
     </PageContainer>

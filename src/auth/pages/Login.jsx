@@ -5,7 +5,7 @@ import FormInput from "../shared/FormInput";
 import { Box, Divider, Alert } from "@mui/material";
 import { Link, useNavigate } from "react-router-dom";
 import AuthLayout from "../components/AuthLayout";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { loginRequest } from "../api/auth";
 import { useForm } from "react-hook-form";
 import { isStaging } from "../api/client";
@@ -37,6 +37,17 @@ export default function Login() {
   const [support, setSupport] = useState(() =>
     isEcpPendingRegistration() ? getAppDataSupportContacts() : null,
   );
+  const [sessionExpired, setSessionExpired] = useState(false);
+
+  useEffect(() => {
+    const { isSessionExpired, acknowledgeSessionExpiry } =
+      useSessionStore.getState();
+
+    if (isSessionExpired) {
+      setSessionExpired(true);
+      acknowledgeSessionExpiry();
+    }
+  }, []);
 
   const {
     register,
@@ -51,12 +62,17 @@ export default function Login() {
 
   const onSubmit = async (data) => {
     setError("");
+    setSessionExpired(false);
 
     try {
       const res = await loginRequest(data, window?.APP_DATA?.nonce);
 
       if (res.data?.error) {
-        throw new Error(res.data.error);
+        const inlineError = new Error(res.data.error);
+
+        inlineError.isBackendInlineError = true;
+
+        throw inlineError;
       }
 
       if (!getVerifyRegistered(res)) {
@@ -106,6 +122,12 @@ export default function Login() {
       <AuthHeader>
         {t("Вход")}
       </AuthHeader>
+
+      {sessionExpired && !error && (
+        <Alert severity="warning" sx={{ mb: 2 }}>
+          {t("Сессия истекла. Войдите снова.")}
+        </Alert>
+      )}
 
       {error && (
         <Alert severity="error" sx={{ mb: 2 }}>

@@ -1,12 +1,55 @@
-export function getLoginErrorMessage(error) {
-  const backendError = error?.response?.data?.error;
+const INVALID_CREDENTIALS_CODES = new Set([
+  "invalid_credentials",
+  "incorrect_password",
+  "invalid_username",
+  "invalid_email",
+  "rest_forbidden",
+]);
 
-  if (
-    typeof backendError === "string" &&
-    backendError.trim().toLowerCase() === "invalid credentials"
-  ) {
-    return "Неверный email или пароль";
+const INVALID_CREDENTIALS_TEXTS = new Set([
+  "invalid credentials",
+  "invalid email or password",
+]);
+
+const INVALID_CREDENTIALS_MESSAGE = "Неверный email или пароль";
+const GENERIC_ERROR_MESSAGE = "Ошибка входа. Попробуйте позже.";
+
+function normalizeText(value) {
+  return typeof value === "string" ? value.trim() : "";
+}
+
+function getBackendMessage(error) {
+  if (error?.isBackendInlineError) {
+    return normalizeText(error.message);
   }
 
-  return "Ошибка входа. Попробуйте позже.";
+  const data = error?.response?.data;
+
+  return normalizeText(data?.error) || normalizeText(data?.message);
+}
+
+export function getLoginErrorMessage(error) {
+  const status = error?.response?.status;
+  const code = normalizeText(error?.response?.data?.code);
+  const backendMessage = getBackendMessage(error);
+
+  if (
+    INVALID_CREDENTIALS_CODES.has(code) ||
+    INVALID_CREDENTIALS_TEXTS.has(backendMessage.toLowerCase())
+  ) {
+    return INVALID_CREDENTIALS_MESSAGE;
+  }
+
+  if (
+    backendMessage &&
+    (status === 400 || status === 401 || error?.isBackendInlineError)
+  ) {
+    return backendMessage;
+  }
+
+  if (status === 401) {
+    return INVALID_CREDENTIALS_MESSAGE;
+  }
+
+  return GENERIC_ERROR_MESSAGE;
 }

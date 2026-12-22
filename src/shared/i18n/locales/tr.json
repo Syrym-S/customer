@@ -1042,6 +1042,7 @@
       "leads": "Siparişler",
       "manufacturers": "Üreticiler",
       "more": "Daha fazla",
+      "partnerContracts": "Sözleşmeler",
       "profile": "Profil",
       "settings": "Ayarlar",
       "tenders": "İhaleler",
@@ -1077,6 +1078,24 @@
       "subtitleDot": "Talepleriniz ve ihaleleriniz ile ilgili son etkinlikler.",
       "title": "Bildirimler",
       "types": {
+         "agreement": {
+            "accepted": {
+               "message": "{{name}} nakliyecisi sözleşmeyi onayladı",
+               "theme": "Sözleşme onaylandı"
+            },
+            "created": {
+               "message": "{{name}} nakliyecisi size bir sözleşme gönderdi",
+               "theme": "Yeni sözleşme"
+            },
+            "denied": {
+               "message": "{{name}} nakliyecisi sözleşmeyi reddetti",
+               "theme": "Sözleşme reddedildi"
+            },
+            "resent": {
+               "message": "{{name}} nakliyecisi sözleşmeyi yeniden gönderdi",
+               "theme": "Sözleşme yeniden gönderildi"
+            }
+         },
          "factor": {
             "cancelled_by_factor": {
                "message": "Faktör, faktoringi iptal etti",
@@ -1109,6 +1128,9 @@
             "signed_by_forwarder": {
                "message": "Nakliyeci, faktoring sözleşmesini imzaladı",
                "theme": "Faktoring sözleşmesi imzalandı"
+            },
+            "status_changed_by_admin": {
+               "theme": "Faktoring durumu değişti"
             },
             "updated_by_factor": {
                "message": "Faktör, faktoringi güncelledi",
@@ -1166,6 +1188,9 @@
                "message": "Sefer iptal edildi",
                "theme": "Sefer iptal edildi"
             },
+            "status_changed_by_admin": {
+               "theme": "Sefer durumu değişti"
+            },
             "updated_by_forwarder": {
                "message": "Sefer güncellendi",
                "theme": "Sefer güncellendi"
@@ -1215,10 +1240,125 @@
             "bet_placed": {
                "message": "Bir katılımcı ihalenize teklif verdi.",
                "theme": "İhalede yeni teklif"
+            },
+            "status_changed_by_admin": {
+               "theme": "İhale durumu değişti"
             }
          }
       },
       "viewAll": "Tüm bildirimleri görüntüle"
+   },
+   "partnerContracts": {
+      "title": "Sözleşmeler",
+      "subtitle": "Nakliyeciler ve diğer taraflarla sözleşmeler",
+      "empty": "Henüz sözleşme yok",
+      "loadFailed": "Sözleşmeler yüklenemedi",
+      "detailsFailed": "Sözleşme yüklenemedi",
+      "status": {
+         "pending": "Onay bekliyor",
+         "active": "Aktif",
+         "denied": "Reddedildi",
+         "inactive": "Sonlandırıldı"
+      },
+      "participantStatus": {
+         "signed": "İmzalandı",
+         "pending": "Yanıt bekleniyor",
+         "accepted": "Onayladı",
+         "denied": "Reddetti"
+      },
+      "participants": {
+         "subtitle": "Katılımcı sayısı: {{count}}",
+         "you": "Siz",
+         "owner": "Gönderen",
+         "ownerNote": "Sözleşme gönderildi, karşı tarafın yanıtını bekliyoruz",
+         "roleCustomer": "Müşteri",
+         "roleForwarder": "Nakliyeci",
+         "roleOther": "Katılımcı",
+         "actionAt": "Yanıt alındı"
+      },
+      "card": {
+         "uploadedAt": "{{date}} tarihinde yüklendi",
+         "participants": "Katılımcı sayısı: {{count}}",
+         "closed": "Sözleşme sonlandırıldı"
+      },
+      "details": {
+         "title": "Sözleşme"
+      },
+      "document": {
+         "openAction": "Belgeyi aç",
+         "opening": "Açılıyor...",
+         "openFailed": "Belge açılamadı",
+         "downloading": "İndiriliyor...",
+         "downloadFailed": "Belge indirilemedi",
+         "empty": "Henüz belge yüklenmedi",
+         "loadFailed": "Sözleşme dosyası yüklenemedi"
+      },
+      "upload": {
+         "action": "Yükle",
+         "selectFile": "Dosya yükle",
+         "uploading": "Yükleniyor...",
+         "limits": "Yalnızca PDF, en fazla {{size}} MB",
+         "pdfOnly": "Yalnızca PDF biçimindeki dosyalara izin verilir",
+         "maxSize": "Dosya {{size}} MB sınırını aşıyor",
+         "fileRequired": "Sözleşme dosyasını ekleyin",
+         "resendOnly": "Dosyayı yalnızca gönderen ve yalnızca iki taraf onaylamadan önce değiştirebilir"
+      },
+      "edit": {
+         "action": "Düzenle",
+         "title": "Sözleşmeyi düzenle",
+         "hint": "Sözleşmenin yeni PDF dosyasını seçin"
+      },
+      "respond": {
+         "confirm": "Onayla",
+         "confirming": "Onaylanıyor...",
+         "reject": "Reddet",
+         "rejecting": "Ret gönderiliyor...",
+         "confirmTitle": "Sözleşme onayı",
+         "rejectTitle": "Sözleşmenin reddi",
+         "confirmQuestion": "Bu sözleşmeyi kendi adınıza onaylıyor musunuz?",
+         "rejectQuestion": "Sözleşmeyi reddetmek istiyor musunuz? Kararınızı diğer katılımcılar görecek.",
+         "failed": "Kararınız gönderilemedi"
+      },
+      "sign": {
+         "action": "İmzala",
+         "actionAt": "İmza zamanı",
+         "awaiting": "İmza bekleniyor",
+         "note": "Bu sözleşme elektronik imza ile imzalanır: her iki taraf da imza sayfasında imzalar",
+         "signed": "İmzalandı",
+         "signedAt": "{{date}} tarihinde imzalandı",
+         "unavailable": "İmza bağlantısı henüz hazır değil. Sayfayı daha sonra yenileyin"
+      },
+      "resend": {
+         "title": "Sözleşmeyi yeniden gönder",
+         "questionWithFile": "Sözleşme dosyası «{{name}}» ile değiştirilecek ve katılımcıların yanıtları sıfırlanacak.",
+         "questionWithFileSignable": "Sözleşme dosyası «{{name}}» ile değiştirilecek ve tarafların imzaları sıfırlanacak — yeniden imzalanması gerekecek.",
+         "failed": "Sözleşme yeniden gönderilemedi"
+      },
+      "leave": {
+         "action": "Sözleşmeden çık",
+         "leaving": "Çıkılıyor...",
+         "title": "Sözleşmeden çıkış",
+         "question": "Sözleşme tüm katılımcılar için sonlandırılacak. Bundan sonra bu taraf ile yeni bir sözleşme yükleyebilirsiniz.",
+         "failed": "Sözleşmeden çıkılamadı",
+         "closedNote": "Sözleşme sonlandırıldı, işlem yapılamaz"
+      },
+      "counterparties": {
+         "label": "Karşı taraf",
+         "placeholder": "Ad veya BIN",
+         "empty": "Uygun karşı taraf bulunamadı",
+         "loadFailed": "Karşı taraf listesi yüklenemedi",
+         "required": "Bir karşı taraf seçin"
+      },
+      "create": {
+         "action": "Oluştur",
+         "title": "Yeni sözleşme",
+         "subtitle": "Katılımcıları ekleyin ve belgeyi yükleyin",
+         "participantsHint": "Gönderen olarak otomatik eklenirsiniz",
+         "documentHint": "Sözleşmenin PDF dosyasını seçin",
+         "documentPlaceholder": "Belge önizlemesi burada görünecek",
+         "edsSigning": "Elektronik imza ile imzalama",
+         "failed": "Sözleşme oluşturulamadı"
+      }
    },
    "profile": {
       "avatar": {
@@ -1364,6 +1504,34 @@
          "ur": "اردو",
          "uz": "O'zbekcha",
          "zh": "中文"
+      },
+      "mail": {
+         "categories": {
+            "advertisement": "İlanlar",
+            "agreement": "Sözleşmeler",
+            "factor": "Faktoringler",
+            "lead": "Siparişler",
+            "shipping": "Taşımalar",
+            "tender": "İhaleler"
+         },
+         "categoriesHint": "E-postalar yalnızca seçili bölümler için gelir.",
+         "categoriesRequired": "En az bir kategori seçin, aksi halde e-posta gönderilmez.",
+         "categoriesTitle": "Bildirim kategorileri",
+         "description": "İşlemlerinizdeki olaylar hakkında e-posta alın.",
+         "disabled": "E-posta bildirimleri kapatıldı",
+         "enabled": "E-posta bildirimleri açıldı",
+         "loadFailed": "E-posta ayarları yüklenemedi",
+         "saveFailed": "E-posta ayarları kaydedilemedi",
+         "title": "E-posta bildirimleri"
+      },
+      "push": {
+         "blocked": "Bildirimler tarayıcı ayarlarında engellenmiş. Bu site için izin verin ve tekrar deneyin.",
+         "description": "Sekme kapalıyken bile tarayıcıda bildirim alın.",
+         "disabled": "Push bildirimleri kapatıldı",
+         "enabled": "Push bildirimleri açıldı",
+         "failed": "Push bildirim ayarı değiştirilemedi",
+         "title": "Push bildirimleri",
+         "unsupported": "Bu tarayıcı push bildirimlerini desteklemiyor. iPhone'da Safari'de yalnızca site Ana Ekran'a eklendiyse çalışır."
       },
       "title": "Ayarlar"
    },

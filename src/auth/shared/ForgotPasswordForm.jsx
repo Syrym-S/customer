@@ -51,7 +51,6 @@ export function ForgotPasswordForm({
       setError(
         error?.response?.data?.message ||
           error?.response?.data?.error ||
-          error?.message ||
           'Не удалось отправить ссылку для сброса пароля',
       );
     }

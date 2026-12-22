@@ -35,17 +35,15 @@ export function BottomNav() {
   const overflowItems = navItems.slice(BOTTOM_NAV_VISIBLE_COUNT);
 
   const profilePath = "/customer/profile";
-  const settingsPath = "/customer/settings";
 
   const moreItems = [
-    ...navItems.filter((item) => item.path !== settingsPath),
+    ...navItems,
     {
       label: t("nav.profile"),
       path: profilePath,
       icon: <PersonOutlined />,
       selected: location.pathname === profilePath,
     },
-    ...navItems.filter((item) => item.path === settingsPath),
   ];
 
   const hasMoreTab = overflowItems.length > 0;
