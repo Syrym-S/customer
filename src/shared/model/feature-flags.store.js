@@ -11,7 +11,10 @@ function normalizeFlags(features) {
       manufacturer: source.manufacturer ?? true,
       tender: source.tender ?? true,
       advertisement_customer: source.advertisement_customer ?? true,
-      agreements_required: source.agreements_required ?? true,
+      agreements_required:
+         source.agreements_required_customer_forwarder ??
+         source.agreements_required ??
+         true,
       login_ecp: source.login_ecp === true,
    };
 }
