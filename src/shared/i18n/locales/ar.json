@@ -1279,7 +1279,8 @@
       "card": {
          "uploadedAt": "تم الرفع في {{date}}",
          "participants": "المشاركون: {{count}}",
-         "closed": "تم إنهاء العقد"
+         "closed": "تم إنهاء العقد",
+         "fullName": "{{title}} مع {{counterparty}}"
       },
       "details": {
          "title": "العقد"
@@ -1357,7 +1358,12 @@
          "documentHint": "اختر ملف PDF الخاص بالعقد",
          "documentPlaceholder": "ستظهر هنا معاينة المستند",
          "edsSigning": "التوقيع بالتوقيع الإلكتروني",
-         "failed": "تعذّر إنشاء العقد"
+         "failed": "تعذّر إنشاء العقد",
+         "titleLabel": "اسم العقد",
+         "titlePlaceholder": "مثال، عقد الشحن والتخليص",
+         "titleHint": "يظهر هذا الاسم في القائمة وفي الإشعارات",
+         "titleRequired": "أدخل اسم العقد",
+         "titleTooLong": "يجب ألا يتجاوز الاسم {{count}} حرفًا"
       }
    },
    "profile": {

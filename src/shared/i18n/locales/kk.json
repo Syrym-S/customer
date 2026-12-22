@@ -1279,7 +1279,8 @@
       "card": {
          "uploadedAt": "{{date}} жүктелді",
          "participants": "Қатысушылар: {{count}}",
-         "closed": "Шарт тоқтатылды"
+         "closed": "Шарт тоқтатылды",
+         "fullName": "{{counterparty}} серіктесімен {{title}}"
       },
       "details": {
          "title": "Шарт"
@@ -1357,7 +1358,12 @@
          "documentHint": "Шарттың PDF файлын таңдаңыз",
          "documentPlaceholder": "Мұнда құжаттың алдын ала көрінісі пайда болады",
          "edsSigning": "ЭЦҚ арқылы қол қою",
-         "failed": "Шартты құру мүмкін болмады"
+         "failed": "Шартты құру мүмкін болмады",
+         "titleLabel": "Шарт атауы",
+         "titlePlaceholder": "Мысалы, Көлік экспедициясы шарты",
+         "titleHint": "Шарт тізімде және хабарламаларда осылай аталады",
+         "titleRequired": "Шарт атауын көрсетіңіз",
+         "titleTooLong": "Атау {{count}} таңбадан аспауы керек"
       }
    },
    "profile": {

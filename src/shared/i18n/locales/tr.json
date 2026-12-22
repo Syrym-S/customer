@@ -1279,7 +1279,8 @@
       "card": {
          "uploadedAt": "{{date}} tarihinde yüklendi",
          "participants": "Katılımcı sayısı: {{count}}",
-         "closed": "Sözleşme sonlandırıldı"
+         "closed": "Sözleşme sonlandırıldı",
+         "fullName": "{{counterparty}} ile {{title}}"
       },
       "details": {
          "title": "Sözleşme"
@@ -1357,7 +1358,12 @@
          "documentHint": "Sözleşmenin PDF dosyasını seçin",
          "documentPlaceholder": "Belge önizlemesi burada görünecek",
          "edsSigning": "Elektronik imza ile imzalama",
-         "failed": "Sözleşme oluşturulamadı"
+         "failed": "Sözleşme oluşturulamadı",
+         "titleLabel": "Sözleşme adı",
+         "titlePlaceholder": "Örneğin, Taşıma işleri organizatörlüğü sözleşmesi",
+         "titleHint": "Sözleşme listede ve bildirimlerde bu adla görünür",
+         "titleRequired": "Sözleşme adını girin",
+         "titleTooLong": "Ad {{count}} karakterden uzun olmamalı"
       }
    },
    "profile": {

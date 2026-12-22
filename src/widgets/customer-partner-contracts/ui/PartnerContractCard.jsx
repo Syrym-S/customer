@@ -20,6 +20,7 @@ import {
    getParticipantRoleLabel,
    getParticipantStatusColor,
    getParticipantStatusLabel,
+   getPartnerContractFullName,
    getPartnerContractName,
    getPartnerContractStatusColor,
    getPartnerContractStatusLabel,
@@ -188,7 +189,7 @@ export function PartnerContractCard({ contract, onOpenDetails }) {
                            overflowWrap: 'anywhere',
                         }}
                      >
-                        {getPartnerContractName(contract)}
+                        {getPartnerContractFullName(contract)}
                      </Typography>
 
                      <Typography
@@ -196,11 +197,13 @@ export function PartnerContractCard({ contract, onOpenDetails }) {
                            mt: 0.5,
                            fontSize: 13,
                            color: 'text.secondary',
+                           overflowWrap: 'anywhere',
                         }}
                      >
-                        {t('partnerContracts.card.uploadedAt', {
-                           date: formatDateTime(contract.created_at),
-                        })}
+                        {`${getPartnerContractName(contract)} · ${t(
+                           'partnerContracts.card.uploadedAt',
+                           { date: formatDateTime(contract.created_at) },
+                        )}`}
                      </Typography>
                   </Box>
                </Box>

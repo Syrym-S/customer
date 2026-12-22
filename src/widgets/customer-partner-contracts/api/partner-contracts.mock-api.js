@@ -175,6 +175,7 @@ export function fetchPartnerContractFileMock(contractId) {
 }
 
 export function createPartnerContractMock({
+   title,
    file,
    participants = [],
    isSignable = false,
@@ -191,6 +192,7 @@ export function createPartnerContractMock({
    const contract = {
       id: contractId,
       name: file?.name || 'dogovor.pdf',
+      title: String(title ?? '').trim(),
       created_at: createdAt,
       status: 'pending',
       is_active: true,

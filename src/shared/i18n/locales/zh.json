@@ -1270,7 +1270,8 @@
       "card": {
          "uploadedAt": "上传于 {{date}}",
          "participants": "参与方：{{count}}",
-         "closed": "合同已终止"
+         "closed": "合同已终止",
+         "fullName": "与 {{counterparty}} 的{{title}}"
       },
       "details": {
          "title": "合同"
@@ -1348,7 +1349,12 @@
          "documentHint": "选择合同的 PDF 文件",
          "documentPlaceholder": "此处将显示文件预览",
          "edsSigning": "使用电子签名签署",
-         "failed": "无法创建合同"
+         "failed": "无法创建合同",
+         "titleLabel": "合同名称",
+         "titlePlaceholder": "例如，货运代理合同",
+         "titleHint": "该名称将显示在列表和通知中",
+         "titleRequired": "请输入合同名称",
+         "titleTooLong": "名称不得超过 {{count}} 个字符"
       }
    },
    "profile": {

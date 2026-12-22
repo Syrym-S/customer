@@ -215,12 +215,12 @@ export function PartnerContractsProvider({ children }) {
    ]);
 
    const submitContract = useCallback(
-      async ({ file, participants, isSignable }) => {
+      async ({ title, file, participants, isSignable }) => {
          try {
             setIsCreating(true);
             setCreateError('');
 
-            await createPartnerContract({ file, participants, isSignable });
+            await createPartnerContract({ title, file, participants, isSignable });
 
             setIsCreateOpen(false);
             setPage(1);
