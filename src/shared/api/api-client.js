@@ -66,6 +66,12 @@ export function getAuthLoginUrl() {
     : "/auth/login";
 }
 
+let isPublicApiContext = false;
+
+export function markPublicApiContext() {
+  isPublicApiContext = true;
+}
+
 let isRedirectingToAuth = false;
 
 function redirectToAuthLogin() {
@@ -100,7 +106,11 @@ apiClient.interceptors.request.use((config) => {
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (!error?.config?.skipAuthRedirect && isExpiredSessionError(error)) {
+    if (
+      !isPublicApiContext &&
+      !error?.config?.skipAuthRedirect &&
+      isExpiredSessionError(error)
+    ) {
       redirectToAuthLogin();
 
       return new Promise(() => {});
