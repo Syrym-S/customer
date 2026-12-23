@@ -1,5 +1,6 @@
 import i18n from '../../../shared/i18n';
 import { formatAmount } from '../../../shared/helpers/currency-format.helpers';
+import { formatApiDateTime } from '../../../shared/helpers/date.helpers';
 
 export function isAdvertisementClosed(advertisement) {
    return Boolean(advertisement?.closedAt);
@@ -15,7 +16,7 @@ export function getAdvertisementStatusColor(advertisement) {
    return isAdvertisementClosed(advertisement) ? 'text.disabled' : 'success.main';
 }
 
-export function formatAdvertisementDateTime(value) {
+export function formatAdvertisementScheduleDateTime(value) {
    if (!value || typeof value !== 'string') {
       return '';
    }
@@ -33,8 +34,12 @@ export function formatAdvertisementDateTime(value) {
    return time ? `${date}, ${time}` : date;
 }
 
-export function formatAdvertisementDate(value) {
-   return formatAdvertisementDateTime(value).split(',')[0].trim();
+export function formatAdvertisementScheduleDate(value) {
+   return formatAdvertisementScheduleDateTime(value).split(',')[0].trim();
+}
+
+export function formatAdvertisementDateTime(value) {
+   return formatApiDateTime(value);
 }
 
 export function getCurrentAdvertisementDateTime() {

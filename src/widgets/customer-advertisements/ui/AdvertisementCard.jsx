@@ -15,7 +15,7 @@ import HourglassBottomRoundedIcon from '@mui/icons-material/HourglassBottomRound
 import { StatusDot } from '../../../shared/ui/StatusDot';
 import { CardRouteLine } from '../../../shared/ui/CardRouteLine';
 import {
-   formatAdvertisementDateTime,
+   formatAdvertisementScheduleDateTime,
    getAdvertisementLeadNumberLabel,
    getAdvertisementPriceLabel,
    getAdvertisementStatusColor,
@@ -33,9 +33,13 @@ export function AdvertisementCard({ advertisement, onOpen }) {
 
    const numberLabel = getAdvertisementLeadNumberLabel(lead);
    const priceLabel = getAdvertisementPriceLabel(lead);
-   const firstPointLabel = formatAdvertisementDateTime(lead.firstPointAt);
-   const createdLabel = formatAdvertisementDateTime(advertisement.createdAt);
-   const expiredLabel = formatAdvertisementDateTime(advertisement.expiredAt);
+   const firstPointLabel = formatAdvertisementScheduleDateTime(lead.firstPointAt);
+   const createdLabel = formatAdvertisementScheduleDateTime(
+      advertisement.createdAt,
+   );
+   const expiredLabel = formatAdvertisementScheduleDateTime(
+      advertisement.expiredAt,
+   );
 
    const fromLabel = lead.fromLocation || t('common.empty.notSpecifiedN');
    const toLabel = lead.toLocation || t('common.empty.notSpecifiedN');

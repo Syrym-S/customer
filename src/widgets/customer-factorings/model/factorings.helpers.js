@@ -1,5 +1,6 @@
 import { formatAmount } from '../../../shared/helpers/currency-format.helpers';
 import i18n from '../../../shared/i18n';
+import { formatApiDateTime } from '../../../shared/helpers/date.helpers';
 
 export function formatMoney(amount, currency = 'KZT') {
     const formattedAmount = formatAmount(amount);
@@ -40,41 +41,7 @@ export function formatPercent(value) {
 }
 
 export function formatDate(value) {
-    if (!value) {
-        return i18n.t("common.empty.notSpecifiedN");
-    }
-
-    let dateValue = value;
-
-    if (typeof value === 'object') {
-        dateValue =
-            value.date ||
-            value.datetime ||
-            value.value ||
-            value.created_at ||
-            '';
-
-        if (!dateValue) {
-            return i18n.t("common.empty.notSpecifiedN");
-        }
-    }
-
-    const normalizedDateValue =
-        typeof dateValue === 'string' ? dateValue.replace(' ', 'T') : dateValue;
-
-    const date = new Date(normalizedDateValue);
-
-    if (Number.isNaN(date.getTime())) {
-        return String(dateValue || i18n.t("common.empty.notSpecifiedN"));
-    }
-
-    return date.toLocaleString('ru-RU', {
-        year: 'numeric',
-        month: '2-digit',
-        day: '2-digit',
-        hour: '2-digit',
-        minute: '2-digit',
-    });
+    return formatApiDateTime(value, i18n.t("common.empty.notSpecifiedN"));
 }
 
 export function getFactoringStatusLabel(status) {

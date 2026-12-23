@@ -8,20 +8,7 @@ import InsertDriveFileOutlinedIcon from "@mui/icons-material/InsertDriveFileOutl
 
 import { useContractStore, attemptContractSigning } from "../../../shared/model/contract.store";
 import { notifyError } from "../../../shared/model/notifications.store";
-
-function formatDate(value) {
-  if (!value) {
-    return "";
-  }
-
-  const date = new Date(value);
-
-  if (Number.isNaN(date.getTime())) {
-    return "";
-  }
-
-  return date.toLocaleDateString("ru-RU");
-}
+import { formatApiDate } from "../../../shared/helpers/date.helpers";
 
 function classifySigningError(error) {
   const status = error.response?.status;
@@ -105,7 +92,7 @@ export function ContractDocumentCard({ documents }) {
     }
   }
 
-  const expiresLabel = formatDate(contractExpiresAt);
+  const expiresLabel = formatApiDate(contractExpiresAt);
 
   return (
     <Box

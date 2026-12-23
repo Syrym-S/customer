@@ -1,5 +1,6 @@
 import { create } from "zustand";
 import i18n from "../../../shared/i18n";
+import { toApiTimestamp } from "../../../shared/helpers/date.helpers";
 import { CHAT_CATEGORIES, SUPPORT_CHAT_ID, createMockMessageId, createSupportChat } from "./chat.mock";
 import { CHAT_MESSAGES_PAGE_SIZE } from "./chat.helpers";
 import {
@@ -111,7 +112,7 @@ function reconcileFreshMessagesWithCurrent(freshMessages, currentMessages) {
   );
 
   return [...freshMessages, ...extraCurrentMessages].sort(
-    (a, b) => new Date(a.createdAt) - new Date(b.createdAt),
+    (a, b) => toApiTimestamp(a.createdAt) - toApiTimestamp(b.createdAt),
   );
 }
 

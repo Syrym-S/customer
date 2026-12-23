@@ -1,4 +1,5 @@
 import i18n from '../../../shared/i18n';
+import { parseApiDate } from '../../../shared/helpers/date.helpers';
 
 const STATE_STATUS_MAP = {
    new: 'pending',
@@ -11,34 +12,6 @@ const STATE_STATUS_MAP = {
 export const COMPLAINT_REQUEST_MAX_LENGTH = 1000;
 
 export const COMPLAINT_WINDOW_DAYS = 30;
-
-// Mirrors customer-factorings/model/factorings.helpers.js's formatDate,
-// which already handles both a plain ISO string and the Laravel-style
-// { date, timezone_type, timezone } object leads.mock.js uses — needed
-// here too since the target picker reads created_at off raw lead/
-// factoring records, not just off complaints' own plain ISO strings.
-export function parseApiDate(value) {
-   if (!value) {
-      return null;
-   }
-
-   let dateValue = value;
-
-   if (typeof value === 'object') {
-      dateValue = value.date || value.datetime || value.value || '';
-
-      if (!dateValue) {
-         return null;
-      }
-   }
-
-   const normalized =
-      typeof dateValue === 'string' ? dateValue.replace(' ', 'T') : dateValue;
-
-   const date = new Date(normalized);
-
-   return Number.isNaN(date.getTime()) ? null : date;
-}
 
 export function isWithinLastDays(value, days = COMPLAINT_WINDOW_DAYS) {
    const date = parseApiDate(value);

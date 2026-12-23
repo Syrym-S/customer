@@ -1,5 +1,6 @@
 import { truncateId } from "../../../shared/helpers/data-grid.helpers";
 import { getDriverVehicleNumber } from "../../../shared/helpers/vehicle-number.helpers";
+import { toApiTimestamp } from '../../../shared/helpers/date.helpers';
 import i18n from "../../../shared/i18n";
 import { getParticipantTypeLabel } from "../../customer-tenders/ui/tender-details/components/tender-participants.helpers";
 import { SUPPORT_CHAT_ID } from "./chat.mock";
@@ -396,7 +397,7 @@ export function buildLeadChatFromApiMessages({
 
   const messages = apiMessages
     .map((apiMessage) => mapLeadChatMessageFromApi(apiMessage, leadId, chatType))
-    .sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+    .sort((a, b) => toApiTimestamp(a.createdAt) - toApiTimestamp(b.createdAt));
 
   const lastMessage = messages[messages.length - 1];
 

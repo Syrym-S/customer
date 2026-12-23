@@ -18,31 +18,10 @@ import PropTypes from 'prop-types';
 import { getLeadShareLinkApi } from '../../api/leads.api';
 import { notifyError } from '../../../../shared/model/notifications.store';
 import { AppDialog } from '../../../../shared/ui/AppDialog';
-
-function formatShareExpiryDate(date) {
-   if (!(date instanceof Date) || Number.isNaN(date.getTime())) {
-      return '';
-   }
-
-   return date.toLocaleString('ru-RU', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-   });
-}
-
-function parseApiDate(value) {
-   if (!value) {
-      return null;
-   }
-
-   const normalized =
-      typeof value === 'string' ? value.replace(' ', 'T') : value;
-
-   const date = new Date(normalized);
-
-   return Number.isNaN(date.getTime()) ? null : date;
-}
+import {
+   formatApiDate,
+   parseApiDate,
+} from '../../../../shared/helpers/date.helpers';
 
 export function LeadShareButton({ leadId }) {
    const { t } = useTranslation();
@@ -182,7 +161,7 @@ export function LeadShareButton({ leadId }) {
                      sx={{ mt: 1.5 }}
                   >
                      {t("leads.share.validUntil")}{' '}
-                     {formatShareExpiryDate(shareExpiresAt)}
+                     {formatApiDate(shareExpiresAt)}
                   </Typography>
                )}
             </DialogContent>

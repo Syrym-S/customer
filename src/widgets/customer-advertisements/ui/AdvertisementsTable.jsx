@@ -12,7 +12,7 @@ import {
    toTimestamp,
 } from '../../../shared/helpers/data-grid.helpers';
 import {
-   formatAdvertisementDateTime,
+   formatAdvertisementScheduleDateTime,
    getAdvertisementLeadNumberLabel,
    getAdvertisementPriceLabel,
    getAdvertisementRouteLabel,
@@ -82,7 +82,7 @@ export function AdvertisementsTable({
          valueGetter: (_, row) => toTimestamp(row?.lead?.firstPointAt),
          renderCell: ({ row }) => (
             <Box>
-               {formatAdvertisementDateTime(row.lead?.firstPointAt) || '—'}
+               {formatAdvertisementScheduleDateTime(row.lead?.firstPointAt) || '—'}
             </Box>
          ),
       },
@@ -101,7 +101,7 @@ export function AdvertisementsTable({
          width: 170,
          valueGetter: (_, row) => toTimestamp(row?.expiredAt),
          renderCell: ({ row }) => (
-            <Box>{formatAdvertisementDateTime(row.expiredAt) || '—'}</Box>
+            <Box>{formatAdvertisementScheduleDateTime(row.expiredAt) || '—'}</Box>
          ),
       },
       {
@@ -122,7 +122,7 @@ export function AdvertisementsTable({
          width: 170,
          valueGetter: (_, row) => toTimestamp(row?.createdAt),
          renderCell: ({ row }) => (
-            <Box>{formatAdvertisementDateTime(row.createdAt) || '—'}</Box>
+            <Box>{formatAdvertisementScheduleDateTime(row.createdAt) || '—'}</Box>
          ),
       },
    ];

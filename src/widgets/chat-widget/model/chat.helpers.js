@@ -1,4 +1,9 @@
 import i18n from '../../../shared/i18n';
+import {
+  APP_TIMEZONE,
+  getDateLocale,
+  parseApiDate,
+} from '../../../shared/helpers/date.helpers';
 
 export function truncateText(text, maxLength = 60) {
   if (!text) {
@@ -17,9 +22,9 @@ export function formatRelativeTime(value) {
     return "";
   }
 
-  const date = new Date(value);
+  const date = parseApiDate(value);
 
-  if (Number.isNaN(date.getTime())) {
+  if (!date) {
     return "";
   }
 
@@ -50,7 +55,8 @@ export function formatRelativeTime(value) {
     return i18n.t("chat.time.days", { count: diffDays });
   }
 
-  return date.toLocaleDateString("ru-RU", {
+  return date.toLocaleDateString(getDateLocale(), {
+    timeZone: APP_TIMEZONE,
     day: "2-digit",
     month: "2-digit",
   });
