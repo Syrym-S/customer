@@ -31,7 +31,7 @@ import { Notifications } from "../customer-notifications/ui/Notifications";
 import { getCompactEmail } from "../../shared/helpers/helpers";
 import { PROFILE_PHOTO_UPDATED_EVENT } from "../customer-profile/model/profile-photo.helpers";
 import { fetchCustomerProfile } from "../../features/profile-edit/profile.api";
-import { isStaging } from "../../shared/api/api-client";
+import { getAuthLoginUrl } from "../../shared/api/api-client";
 import { CUSTOMER_NAV_WIDTH } from "../../shared/config/constants";
 import {
   isAdvertisementsEnabled,
@@ -177,9 +177,7 @@ export function Header() {
 
       await logoutApi();
 
-      window.location.replace(
-        isStaging ? "/staging/auth/login" : "/auth/login",
-      );
+      window.location.replace(getAuthLoginUrl());
     } catch (error) {
       setLogoutError(
         error.response?.data?.message ||

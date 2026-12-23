@@ -47,13 +47,37 @@ const EXPIRED_SESSION_CODES = [
 function isExpiredSessionError(error) {
   const status = error?.response?.status;
 
-  if (status !== 401 && status !== 403) {
+  if (status === 401) {
+    return true;
+  }
+
+  if (status !== 403) {
     return false;
   }
 
   const code = error?.response?.data?.code;
 
   return typeof code === "string" && EXPIRED_SESSION_CODES.includes(code);
+}
+
+export function getAuthLoginUrl() {
+  return appBasename === STAGING_BASENAME
+    ? `${STAGING_BASENAME}/auth/login`
+    : "/auth/login";
+}
+
+let isRedirectingToAuth = false;
+
+function redirectToAuthLogin() {
+  if (isRedirectingToAuth) {
+    return;
+  }
+
+  isRedirectingToAuth = true;
+
+  clearUserHistory();
+
+  window.location.replace(getAuthLoginUrl());
 }
 
 export class ContractGateBlockedError extends Error {
@@ -76,8 +100,10 @@ apiClient.interceptors.request.use((config) => {
 apiClient.interceptors.response.use(
   (response) => response,
   (error) => {
-    if (isExpiredSessionError(error)) {
-      clearUserHistory();
+    if (!error?.config?.skipAuthRedirect && isExpiredSessionError(error)) {
+      redirectToAuthLogin();
+
+      return new Promise(() => {});
     }
 
     return Promise.reject(error);

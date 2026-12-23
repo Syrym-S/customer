@@ -5,6 +5,7 @@ import { apiClient } from '../../../shared/api/api-client';
 export async function getSharedLeadApi(leadId, token) {
    const response = await apiClient.get(`/customer/v1/shared-lead/${leadId}`, {
       params: { token },
+      skipAuthRedirect: true,
    });
 
    return response.data;
