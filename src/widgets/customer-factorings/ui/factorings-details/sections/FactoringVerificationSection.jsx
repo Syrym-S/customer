@@ -382,7 +382,7 @@ export function FactoringVerificationSection({ factoring }) {
 
             <InfoBadge
               label={t("factorings.confirmations.date")}
-              value={formatDate(factoring.verified_factor)}
+              value={formatDate(factoring.date_verified_factor)}
               fullWidth
             />
           </Stack>

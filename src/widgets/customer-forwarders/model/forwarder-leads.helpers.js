@@ -1,4 +1,5 @@
 import i18n from '../../../shared/i18n';
+import { toApiTimestamp } from '../../../shared/helpers/date.helpers';
 import { mapLeadFromApi } from '../../customer-leads/model/lead.adapter';
 import { normalizeLocationValue } from '../../customer-leads/model/lead-edit-form.helpers';
 import { formatLeadDate } from '../../customer-leads/model/lead.helpers';
@@ -35,16 +36,7 @@ export function sortLeadsByCreatedAtDesc(leads) {
     }
 
     function toTimestamp(lead) {
-        const raw = lead?.created_at;
-
-        if (!raw) {
-            return null;
-        }
-
-        const value = typeof raw === 'string' ? raw.replace(' ', 'T') : raw;
-        const timestamp = new Date(value).getTime();
-
-        return Number.isNaN(timestamp) ? null : timestamp;
+        return toApiTimestamp(lead?.created_at);
     }
 
     return [...leads].sort((first, second) => {

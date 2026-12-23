@@ -13,6 +13,7 @@ import {
 import { searchAdvertisementLeads } from '../api/advertisements.repository';
 import {
    formatAdvertisementDateTime,
+   formatAdvertisementScheduleDateTime,
    getAdvertisementLeadNumberLabel,
    getAdvertisementPriceLabel,
 } from '../model/advertisement.helpers';
@@ -152,7 +153,7 @@ export function AdvertisementLeadPicker({ selectedLead, onSelectLead }) {
          },
          {
             label: t('advertisements.fields.firstPointAt'),
-            value: formatAdvertisementDateTime(selectedLead.firstPointAt),
+            value: formatAdvertisementScheduleDateTime(selectedLead.firstPointAt),
          },
          {
             label: t('common.fields.price'),
@@ -198,7 +199,7 @@ export function AdvertisementLeadPicker({ selectedLead, onSelectLead }) {
 
                const routeLabel = getRouteLabel(option);
                const priceLabel = getAdvertisementPriceLabel(option);
-               const firstPointLabel = formatAdvertisementDateTime(
+               const firstPointLabel = formatAdvertisementScheduleDateTime(
                   option.firstPointAt,
                );
                const metaLabel = [option.cargo, firstPointLabel]

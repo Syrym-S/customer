@@ -1,4 +1,5 @@
 import i18n from '../../../../../shared/i18n';
+import { formatApiDateTime } from '../../../../../shared/helpers/date.helpers';
 
 export const INITIAL_VISIBLE_COUNT = 3;
 
@@ -13,21 +14,7 @@ export function getParticipantTypeLabel(type) {
 }
 
 export function formatDateTime(value) {
-    if (!value) return i18n.t("common.empty.notSpecifiedN");
-
-    const date = new Date(value);
-
-    if (Number.isNaN(date.getTime())) {
-        return value;
-    }
-
-    return date.toLocaleString('ru-RU', {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-    });
+    return formatApiDateTime(value, i18n.t("common.empty.notSpecifiedN"));
 }
 
 export function getParticipantForwarderId(participant) {

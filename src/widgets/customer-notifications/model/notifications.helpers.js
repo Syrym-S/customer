@@ -1,4 +1,5 @@
 import i18n from '../../../shared/i18n';
+import { formatApiDateTime } from '../../../shared/helpers/date.helpers';
 
 import {
     getNotificationMessageText,
@@ -83,18 +84,6 @@ export function isRealtimeOnlyNotification(notification) {
     return notification?.is_realtime_only === true;
 }
 
-const DATE_LOCALE_BY_LANGUAGE = {
-    ru: 'ru-RU',
-    kk: 'kk-KZ',
-    en: 'en-US',
-};
-
-function getDateLocale() {
-    const language = i18n.resolvedLanguage || i18n.language || 'ru';
-
-    return DATE_LOCALE_BY_LANGUAGE[language] || DATE_LOCALE_BY_LANGUAGE.ru;
-}
-
 export function isNotificationUnread(notification) {
     if (!notification) {
         return false;
@@ -110,36 +99,6 @@ export function isNotificationUnread(notification) {
 }
 
 export function formatNotificationDate(value) {
-    if (!value) {
-        return i18n.t("common.empty.dateNotSpecified");
-    }
-
-    let dateValue = value;
-
-    if (typeof value === 'object') {
-        dateValue = value.date || value.datetime || value.value || '';
-
-        if (!dateValue) {
-            return i18n.t("common.empty.dateNotSpecified");
-        }
-    }
-
-    const normalizedValue =
-        typeof dateValue === 'string'
-            ? dateValue.replace(' ', 'T')
-            : dateValue;
-
-    const date = new Date(normalizedValue);
-
-    if (Number.isNaN(date.getTime())) {
-        return String(dateValue || i18n.t("common.empty.dateNotSpecified"));
-    }
-
-    return date.toLocaleString(getDateLocale(), {
-        day: '2-digit',
-        month: '2-digit',
-        year: 'numeric',
-        hour: '2-digit',
-        minute: '2-digit',
-    });
+    return formatApiDateTime(value, i18n.t("common.empty.dateNotSpecified"));
 }
+

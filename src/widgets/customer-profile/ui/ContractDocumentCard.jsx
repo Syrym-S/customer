@@ -12,20 +12,7 @@ import {
   createFileBlob,
   saveBlobAsFile,
 } from "../../../shared/lib/download-file";
-
-function formatDate(value) {
-  if (!value) {
-    return "";
-  }
-
-  const date = new Date(value);
-
-  if (Number.isNaN(date.getTime())) {
-    return "";
-  }
-
-  return date.toLocaleDateString("ru-RU");
-}
+import { formatApiDate } from "../../../shared/helpers/date.helpers";
 
 function classifySigningError(error) {
   const status = error.response?.status;
@@ -103,7 +90,7 @@ export function ContractDocumentCard({ documents }) {
     }
   }
 
-  const expiresLabel = formatDate(contractExpiresAt);
+  const expiresLabel = formatApiDate(contractExpiresAt);
 
   return (
     <Box

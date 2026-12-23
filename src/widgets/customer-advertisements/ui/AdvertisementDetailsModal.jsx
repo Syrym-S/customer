@@ -41,8 +41,9 @@ import { AdvertisementDetailsEditActions } from './AdvertisementDetailsEditActio
 import { AdvertisementLeadPicker } from './AdvertisementLeadPicker';
 import {
    formatAdvertisementAmount,
-   formatAdvertisementDate,
    formatAdvertisementDateTime,
+   formatAdvertisementScheduleDate,
+   formatAdvertisementScheduleDateTime,
    getAdvertisementCargoDimensionsLabel,
    getAdvertisementGracePeriodLabel,
    getAdvertisementPriceLabel,
@@ -79,8 +80,8 @@ function getPointScheduleLabel(pointSchedules, pointIndex) {
       return '';
    }
 
-   const startLabel = formatAdvertisementDate(schedule.startAt);
-   const endLabel = formatAdvertisementDate(schedule.endAt);
+   const startLabel = formatAdvertisementScheduleDate(schedule.startAt);
+   const endLabel = formatAdvertisementScheduleDate(schedule.endAt);
 
    if (startLabel && endLabel && startLabel !== endLabel) {
       return `${startLabel} – ${endLabel}`;
@@ -546,14 +547,14 @@ export function AdvertisementDetailsModal({ advertisement, open, onClose }) {
                      <Box sx={detailsGridSx}>
                         <InfoBadge
                            label={t('advertisements.fields.createdAt')}
-                           value={formatAdvertisementDateTime(
+                           value={formatAdvertisementScheduleDateTime(
                               details?.createdAt,
                            )}
                         />
 
                         <InfoBadge
                            label={t('advertisements.fields.expiredAt')}
-                           value={formatAdvertisementDateTime(
+                           value={formatAdvertisementScheduleDateTime(
                               details?.expiredAt,
                            )}
                            accent={!isClosed}
@@ -562,7 +563,7 @@ export function AdvertisementDetailsModal({ advertisement, open, onClose }) {
                         {isClosed && (
                            <InfoBadge
                               label={t('advertisements.fields.closedAt')}
-                              value={formatAdvertisementDateTime(
+                              value={formatAdvertisementScheduleDateTime(
                                  details?.closedAt,
                               )}
                            />

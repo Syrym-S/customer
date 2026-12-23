@@ -1,4 +1,5 @@
 import i18n from '../../../shared/i18n';
+import { formatApiDateTime } from '../../../shared/helpers/date.helpers';
 
 export const PARTNER_CONTRACT_FILE_MAX_SIZE_MB = 30;
 
@@ -324,43 +325,8 @@ export function canLeavePartnerContract(contract) {
    return Boolean(getCurrentParticipant(contract)) && isPartnerContractActive(contract);
 }
 
-export function parseApiDate(value) {
-   if (!value) {
-      return null;
-   }
-
-   let dateValue = value;
-
-   if (typeof value === 'object') {
-      dateValue = value.date || value.datetime || value.value || '';
-
-      if (!dateValue) {
-         return null;
-      }
-   }
-
-   const normalized =
-      typeof dateValue === 'string' ? dateValue.replace(' ', 'T') : dateValue;
-
-   const date = new Date(normalized);
-
-   return Number.isNaN(date.getTime()) ? null : date;
-}
-
 export function formatDateTime(value) {
-   const date = parseApiDate(value);
-
-   if (!date) {
-      return i18n.t('common.empty.dateNotSpecified');
-   }
-
-   return date.toLocaleString(i18n.resolvedLanguage || 'ru', {
-      day: '2-digit',
-      month: '2-digit',
-      year: 'numeric',
-      hour: '2-digit',
-      minute: '2-digit',
-   });
+   return formatApiDateTime(value, i18n.t('common.empty.dateNotSpecified'));
 }
 
 export function formatFileSize(size) {

@@ -1,4 +1,5 @@
 import i18n from '../../../shared/i18n';
+import { formatApiDateTime } from '../../../shared/helpers/date.helpers';
 
 export const LEAD_STATUS_LABEL_KEYS = {
    new: 'enums.leadStatus.new',
@@ -321,34 +322,6 @@ export function getLeadForwarderLabel(
 }
 
 export function formatLeadDate(value) {
-   if (!value) {
-      return i18n.t("common.empty.notSpecifiedN");
-   }
-
-   let dateValue = value;
-
-   if (typeof value === 'object') {
-      dateValue = value.date || value.datetime || value.value || '';
-
-      if (!dateValue) {
-         return i18n.t("common.empty.notSpecifiedN");
-      }
-   }
-
-   const normalizedDateValue =
-      typeof dateValue === 'string' ? dateValue.replace(' ', 'T') : dateValue;
-
-   const date = new Date(normalizedDateValue);
-
-   if (Number.isNaN(date.getTime())) {
-      return String(dateValue || i18n.t("common.empty.notSpecifiedN"));
-   }
-
-   return date.toLocaleString('ru-RU', {
-      year: 'numeric',
-      month: '2-digit',
-      day: '2-digit',
-      hour: '2-digit',
-      minute: '2-digit',
-   });
+   return formatApiDateTime(value, i18n.t("common.empty.notSpecifiedN"));
 }
+

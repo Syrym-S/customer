@@ -1,3 +1,5 @@
+import { toApiTimestamp } from './date.helpers';
+
 // This installed @mui/x-data-grid version has no automatic odd/even row
 // class (see theme.js's MuiDataGrid.row override), so zebra-striping needs
 // an explicit `getRowClassName` on every table — shared here so all 4
@@ -52,51 +54,8 @@ export function toSortString(value, ...placeholders) {
    return placeholders.includes(text) ? '' : text;
 }
 
-function parseDateText(raw, timezone) {
-   if (typeof raw !== 'string') {
-      return null;
-   }
-
-   let text = raw
-      .trim()
-      .replace(' ', 'T')
-      .replace(/(\.\d{3})\d+/, '$1');
-
-   if (!text) {
-      return null;
-   }
-
-   if (/^\d{4}-\d{2}-\d{2}$/.test(text)) {
-      text = `${text}T00:00:00`;
-   }
-
-   const hasZone = /(Z|[+-]\d{2}:?\d{2})$/i.test(text);
-   const isUtc = !timezone || timezone === 'UTC';
-   const time = new Date(hasZone || !isUtc ? text : `${text}Z`).getTime();
-
-   return Number.isNaN(time) ? null : time;
-}
-
 export function toTimestamp(value) {
-   if (value === null || value === undefined || value === '') {
-      return null;
-   }
-
-   if (typeof value === 'number') {
-      return Number.isFinite(value) ? value : null;
-   }
-
-   if (value instanceof Date) {
-      const time = value.getTime();
-
-      return Number.isNaN(time) ? null : time;
-   }
-
-   if (typeof value === 'object') {
-      return parseDateText(value.date, value.timezone);
-   }
-
-   return parseDateText(value);
+   return toApiTimestamp(value);
 }
 
 export const EMPTY_ROW_SELECTION = { type: 'include', ids: new Set() };
