@@ -19,7 +19,7 @@ const FormInput = forwardRef(function FormInput({
   const fieldRef = inputRef ?? ref;
   const isPassword = type === "password";
   const isLeftToRight = ["email", "tel"].includes(type) ||
-    ["email", "phone"].includes(props.name);
+    ["email", "person_phone"].includes(props.name);
 
   return (
     <TextField

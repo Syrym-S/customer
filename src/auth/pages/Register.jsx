@@ -81,18 +81,18 @@ export default function Register() {
   } = useForm({
     defaultValues: {
       company_name: "",
-      bin: "",
-      bik: "",
+      company_bin: "",
+      company_bik: "",
       bank_name: "",
-      iik: "",
-      legal_address: "",
-      fio: "",
-      phone: "",
-      iin: "",
-      document_number: "",
-      issue_country: "",
-      document_issue_date: "",
-      document_issued_by: "",
+      company_account: "",
+      company_address: "",
+      person_fio: "",
+      person_phone: "",
+      person_iin: "",
+      person_document_number: "",
+      person_issue_country: "",
+      person_document_issue_date: "",
+      person_document_issued_by: "",
       registration_document: null,
       signer_authority_document: null,
       email: "",
@@ -104,7 +104,7 @@ export default function Register() {
 
   const password = watch("password");
   const company_name = watch("company_name");
-  const bin = watch("bin");
+  const bin = watch("company_bin");
   const email = watch("email");
   const registrationDocument = watch("registration_document");
   const signerAuthorityDocument = watch("signer_authority_document");
@@ -116,31 +116,37 @@ export default function Register() {
       field: "company_name",
       message: "Проверьте название компании",
     },
-    bin: { field: "bin", message: "БИН указан некорректно" },
-    bik: { field: "bik", message: "БИК указан некорректно" },
+    company_bin: { field: "company_bin", message: "БИН указан некорректно" },
+    company_bik: { field: "company_bik", message: "БИК указан некорректно" },
     bank_name: { field: "bank_name", message: "Проверьте название банка" },
-    iik: { field: "iik", message: "Проверьте правильность ИИК" },
-    legal_address: {
-      field: "legal_address",
+    company_account: {
+      field: "company_account",
+      message: "Проверьте правильность ИИК",
+    },
+    company_address: {
+      field: "company_address",
       message: "Проверьте адрес компании",
     },
-    fio: { field: "fio", message: "Проверьте корректность ФИО" },
-    phone: { field: "phone", message: "Проверьте номер телефона" },
-    iin: { field: "iin", message: "ИИН указан некорректно" },
-    document_number: {
-      field: "document_number",
+    person_fio: { field: "person_fio", message: "Проверьте корректность ФИО" },
+    person_phone: {
+      field: "person_phone",
+      message: "Проверьте номер телефона",
+    },
+    person_iin: { field: "person_iin", message: "ИИН указан некорректно" },
+    person_document_number: {
+      field: "person_document_number",
       message: "Проверьте номер документа",
     },
-    issue_country: {
-      field: "issue_country",
+    person_issue_country: {
+      field: "person_issue_country",
       message: "Укажите страну выдачи документа",
     },
-    document_issue_date: {
-      field: "document_issue_date",
+    person_document_issue_date: {
+      field: "person_document_issue_date",
       message: "Проверьте дату выдачи документа",
     },
-    document_issued_by: {
-      field: "document_issued_by",
+    person_document_issued_by: {
+      field: "person_document_issued_by",
       message: "Укажите, кем выдан документ",
     },
     email: { field: "email", message: "Проверьте правильность email" },
@@ -186,15 +192,21 @@ export default function Register() {
       const payload = new FormData();
 
       payload.append("company_name", data.company_name);
-      payload.append("bin", data.bin);
-      payload.append("legal_address", data.legal_address);
-      payload.append("fio", data.fio);
-      payload.append("phone", data.phone);
-      payload.append("iin", data.iin);
-      payload.append("document_number", data.document_number);
-      payload.append("issue_country", data.issue_country);
-      payload.append("document_issue_date", data.document_issue_date);
-      payload.append("document_issued_by", data.document_issued_by);
+      payload.append("company_bin", data.company_bin);
+      payload.append("company_address", data.company_address);
+      payload.append("person_fio", data.person_fio);
+      payload.append("person_phone", data.person_phone);
+      payload.append("person_iin", data.person_iin);
+      payload.append("person_document_number", data.person_document_number);
+      payload.append("person_issue_country", data.person_issue_country);
+      payload.append(
+        "person_document_issue_date",
+        data.person_document_issue_date,
+      );
+      payload.append(
+        "person_document_issued_by",
+        data.person_document_issued_by,
+      );
       payload.append("email", data.email);
       payload.append("language", data.language);
       payload.append("password", data.password);
@@ -204,16 +216,16 @@ export default function Register() {
         payload.append("invite", invite);
       }
 
-      if (data.bik) {
-        payload.append("bik", data.bik);
+      if (data.company_bik) {
+        payload.append("company_bik", data.company_bik);
       }
 
       if (data.bank_name) {
         payload.append("bank_name", data.bank_name);
       }
 
-      if (data.iik) {
-        payload.append("iik", data.iik);
+      if (data.company_account) {
+        payload.append("company_account", data.company_account);
       }
 
       if (registrationDocumentFile) {
@@ -291,7 +303,7 @@ export default function Register() {
       }
 
       if (e?.response?.data?.error === "Company exists") {
-        setError("bin", {
+        setError("company_bin", {
           type: "server",
           message: "Компания с таким БИН уже зарегистрирована",
         });
@@ -372,19 +384,19 @@ export default function Register() {
       const data = response.data;
 
       reset({
-        company_name: data.full_name ?? "",
-        bin: data.bin ?? "",
-        bik: data.bik ?? "",
+        company_name: data.company_name ?? "",
+        company_bin: data.company_bin ?? "",
+        company_bik: data.company_bik ?? "",
         bank_name: data.bank_name ?? "",
-        iik: data.iik ?? "",
-        legal_address: data.legal_address ?? "",
-        fio: data?.person?.fio ?? "",
-        phone: data?.person?.phone ?? "",
-        iin: data?.person?.iin ?? "",
-        document_number: "",
-        issue_country: data.issue_country ?? "",
-        document_issue_date: "",
-        document_issued_by: "",
+        company_account: data.company_account ?? "",
+        company_address: data.company_address ?? "",
+        person_fio: data?.person?.person_fio ?? "",
+        person_phone: data?.person?.person_phone ?? "",
+        person_iin: data?.person?.person_iin ?? "",
+        person_document_number: "",
+        person_issue_country: "",
+        person_document_issue_date: "",
+        person_document_issued_by: "",
         registration_document: null,
         signer_authority_document: null,
         email: data?.person?.email ?? "",
@@ -432,9 +444,9 @@ export default function Register() {
           label={t("БИН")}
           placeholder="210540012345"
           margin="normal"
-          error={!!errors.bin}
-          helperText={t(errors.bin?.message)}
-          {...register("bin", {
+          error={!!errors.company_bin}
+          helperText={t(errors.company_bin?.message)}
+          {...register("company_bin", {
             required: "Введите БИН",
             minLength: {
               value: 12,
@@ -474,9 +486,9 @@ export default function Register() {
           label={t("Юридический адрес")}
           placeholder={t("г. Алматы, ул. Абая, д. 10, оф. 5")}
           margin="normal"
-          error={!!errors.legal_address}
-          helperText={t(errors.legal_address?.message)}
-          {...register("legal_address", {
+          error={!!errors.company_address}
+          helperText={t(errors.company_address?.message)}
+          {...register("company_address", {
             required: "Введите юридический адрес",
           })}
         />
@@ -496,9 +508,9 @@ export default function Register() {
           label={t("БИК")}
           placeholder="BANKKZKX"
           margin="normal"
-          error={!!errors.bik}
-          helperText={t(errors.bik?.message)}
-          {...register("bik")}
+          error={!!errors.company_bik}
+          helperText={t(errors.company_bik?.message)}
+          {...register("company_bik")}
         />
 
         <FormInput
@@ -506,9 +518,9 @@ export default function Register() {
           label={t("ИИК (расчётный счёт)")}
           placeholder="KZ123456789012345678"
           margin="normal"
-          error={!!errors.iik}
-          helperText={t(errors.iik?.message)}
-          {...register("iik")}
+          error={!!errors.company_account}
+          helperText={t(errors.company_account?.message)}
+          {...register("company_account")}
         />
 
         <FormInput
@@ -516,9 +528,9 @@ export default function Register() {
           label={t("ФИО")}
           placeholder={t("Нурланов Ерлан Серикович")}
           margin="normal"
-          error={!!errors.fio}
-          helperText={t(errors.fio?.message)}
-          {...register("fio", {
+          error={!!errors.person_fio}
+          helperText={t(errors.person_fio?.message)}
+          {...register("person_fio", {
             required: "Введите ФИО",
           })}
         />
@@ -528,9 +540,9 @@ export default function Register() {
           label={t("ИИН")}
           placeholder="900115300123"
           margin="normal"
-          error={!!errors.iin}
-          helperText={t(errors.iin?.message)}
-          {...register("iin", {
+          error={!!errors.person_iin}
+          helperText={t(errors.person_iin?.message)}
+          {...register("person_iin", {
             required: "Введите ИИН",
             minLength: {
               value: 12,
@@ -552,9 +564,9 @@ export default function Register() {
           label={t("Номер документа")}
           placeholder="012345678"
           margin="normal"
-          error={!!errors.document_number}
-          helperText={t(errors.document_number?.message)}
-          {...register("document_number", {
+          error={!!errors.person_document_number}
+          helperText={t(errors.person_document_number?.message)}
+          {...register("person_document_number", {
             required: "Введите номер документа",
           })}
         />
@@ -564,9 +576,9 @@ export default function Register() {
           label={t("Страна документа")}
           placeholder="KZ"
           margin="normal"
-          error={!!errors.issue_country}
-          helperText={t(errors.issue_country?.message)}
-          {...register("issue_country", {
+          error={!!errors.person_issue_country}
+          helperText={t(errors.person_issue_country?.message)}
+          {...register("person_issue_country", {
             required: "Введите страну документа",
           })}
         />
@@ -576,9 +588,9 @@ export default function Register() {
           type="date"
           label={t("Когда выдан документ")}
           margin="normal"
-          error={!!errors.document_issue_date}
-          helperText={t(errors.document_issue_date?.message)}
-          {...register("document_issue_date", {
+          error={!!errors.person_document_issue_date}
+          helperText={t(errors.person_document_issue_date?.message)}
+          {...register("person_document_issue_date", {
             required: "Укажите дату выдачи документа",
             validate: validateNotAfterToday,
           })}
@@ -593,7 +605,7 @@ export default function Register() {
         />
 
         <Controller
-          name="document_issued_by"
+          name="person_document_issued_by"
           control={control}
           rules={{ required: "Укажите, кем выдан документ" }}
           render={({ field }) => (
@@ -602,8 +614,8 @@ export default function Register() {
               fullWidth
               label={t("Кем выдан документ")}
               margin="normal"
-              error={!!errors.document_issued_by}
-              helperText={t(errors.document_issued_by?.message)}
+              error={!!errors.person_document_issued_by}
+              helperText={t(errors.person_document_issued_by?.message)}
               inputRef={field.ref}
               name={field.name}
               value={field.value}
@@ -647,7 +659,7 @@ export default function Register() {
         )}
 
         <Controller
-          name="phone"
+          name="person_phone"
           control={control}
           rules={{
             required: "Введите телефон",
@@ -662,8 +674,8 @@ export default function Register() {
               label={t("Телефон")}
               placeholder="+7 (700) 123-45-67"
               margin="normal"
-              error={!!errors.phone}
-              helperText={t(errors.phone?.message)}
+              error={!!errors.person_phone}
+              helperText={t(errors.person_phone?.message)}
               inputRef={field.ref}
               name={field.name}
               onBlur={field.onBlur}
