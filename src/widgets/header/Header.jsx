@@ -28,7 +28,7 @@ import { Notifications } from "../customer-notifications/ui/Notifications";
 import { getCompactEmail } from "../../shared/helpers/helpers";
 import { PROFILE_PHOTO_UPDATED_EVENT } from "../customer-profile/model/profile-photo.helpers";
 import { fetchCustomerProfile } from "../../features/profile-edit/profile.api";
-import { isStaging } from "../../shared/api/api-client";
+import { getAuthLoginUrl } from "../../shared/api/api-client";
 import { isNative } from "../../shared/config/platform";
 import { useAppNavItems } from "../app-nav/model/useAppNavItems";
 import { SupportContacts } from "../../shared/ui/SupportContacts";
@@ -150,9 +150,7 @@ export function Header() {
         return;
       }
 
-      window.location.replace(
-        isStaging ? "/staging/auth/login" : "/auth/login",
-      );
+      window.location.replace(getAuthLoginUrl());
     } catch (error) {
       setLogoutError(
         error.response?.data?.message ||

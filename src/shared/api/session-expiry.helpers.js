@@ -21,7 +21,11 @@ const NONCE_EXPIRED_CODES = new Set([
 export function isNonceExpiredResponse(error) {
    const status = error?.response?.status;
 
-   if (status !== 401 && status !== 403) {
+   if (status === 401) {
+      return true;
+   }
+
+   if (status !== 403) {
       return false;
    }
 

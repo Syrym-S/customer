@@ -41,7 +41,7 @@ import {
 } from "../../features/profile-edit/profile.api";
 import { notifySuccess } from "../../shared/model/notifications.store";
 import { useContractStore } from "../../shared/model/contract.store";
-import { isStaging } from "../../shared/api/api-client";
+import { getAuthLoginUrl } from "../../shared/api/api-client";
 import { isNative } from "../../shared/config/platform";
 import { useSessionStore } from "../../shared/model/session.store";
 import { useFeatureFlagsStore } from "../../shared/model/feature-flags.store";
@@ -420,9 +420,7 @@ export function ProfilePage() {
         return;
       }
 
-      window.location.replace(
-        isStaging ? "/staging/auth/login" : "/auth/login",
-      );
+      window.location.replace(getAuthLoginUrl());
     } catch (error) {
       if (error.response?.status === 409) {
         setIsDeleteConfirmOpen(false);

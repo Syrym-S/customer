@@ -51,6 +51,32 @@ export const apiClient = axios.create({
   },
 });
 
+export function getAuthLoginUrl() {
+  return appBasename === STAGING_BASENAME
+    ? `${STAGING_BASENAME}/auth/login`
+    : "/auth/login";
+}
+
+let isPublicApiContext = false;
+
+export function markPublicApiContext() {
+  isPublicApiContext = true;
+}
+
+let isRedirectingToAuth = false;
+
+function redirectToAuthLogin() {
+  if (isRedirectingToAuth) {
+    return;
+  }
+
+  isRedirectingToAuth = true;
+
+  clearUserHistory();
+
+  window.location.replace(getAuthLoginUrl());
+}
+
 export class ContractGateBlockedError extends Error {
   constructor() {
     super("Request blocked: no valid contract on file");
@@ -111,8 +137,14 @@ apiClient.interceptors.response.use(
         clearUserHistory();
         useSessionStore.getState().expireSession();
       }
-    } else if (isNonceExpiredResponse(error)) {
-      clearUserHistory();
+    } else if (
+      !isPublicApiContext &&
+      !error?.config?.skipAuthRedirect &&
+      isNonceExpiredResponse(error)
+    ) {
+      redirectToAuthLogin();
+
+      return new Promise(() => {});
     }
 
     return Promise.reject(error);
