@@ -52,10 +52,8 @@ export const useMailNotificationsStore = create((set, get) => ({
          const profile = readProfileData(await fetchCustomerProfile());
 
          set({
-            isEnabled: Boolean(profile?.mail_enabled ?? profile?.mailEnabled),
-            categories: normalizeCategories(
-               profile?.mail_categories ?? profile?.mailCategories,
-            ),
+            isEnabled: Boolean(profile?.mail_enabled),
+            categories: normalizeCategories(profile?.mail_categories),
             isLoaded: true,
          });
       } finally {

@@ -206,12 +206,8 @@ export function AdvertisementDetailsModal({ advertisement, open, onClose }) {
             }
 
             setProfileContacts({
-               phone:
-                  profile?.person_phone ||
-                  profile?.personPhone ||
-                  profile?.phone ||
-                  '',
-               email: profile?.email || profile?.personEmail || '',
+               phone: profile?.person_phone || '',
+               email: profile?.email || '',
             });
          } catch {
             if (!isCancelled) {

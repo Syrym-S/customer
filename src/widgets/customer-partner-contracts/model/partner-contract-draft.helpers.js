@@ -11,11 +11,11 @@ export function getCounterpartyId(counterparty) {
 }
 
 export function getCounterpartyName(counterparty) {
-   return counterparty?.company_name || counterparty?.name || '';
+   return counterparty?.company_name || '';
 }
 
 export function getCounterpartyBin(counterparty) {
-   return counterparty?.company_bin || counterparty?.bin || '';
+   return counterparty?.company_bin || '';
 }
 
 export function getCounterpartyLabel(counterparty) {

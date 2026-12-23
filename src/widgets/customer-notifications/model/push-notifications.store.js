@@ -14,12 +14,7 @@ import {
 } from '../../../services/firebase';
 
 function readPushEnabled(profile) {
-   return Boolean(
-      profile?.push_enabled ??
-         profile?.pushEnabled ??
-         profile?.data?.push_enabled ??
-         profile?.data?.pushEnabled,
-   );
+   return Boolean(profile?.push_enabled ?? profile?.data?.push_enabled);
 }
 
 export const usePushNotificationsStore = create((set, get) => ({

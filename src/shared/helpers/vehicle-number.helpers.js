@@ -19,14 +19,10 @@ export function formatVehicleNumber(value) {
 
 export function getDriverVehicleNumber(driver, lead) {
    const rawValue =
-      (driver && typeof driver === 'object'
-         ? (driver.vehicle_number ?? driver.vehicleNumber)
-         : null) ??
+      (driver && typeof driver === 'object' ? driver.vehicle_number : null) ??
       lead?.vehicle_number ??
       lead?.driver_vehicle_number ??
-      lead?.driverVehicleNumber ??
       lead?.raw?.vehicle_number ??
-      lead?.raw?.driver_vehicle_number ??
       null;
 
    return formatVehicleNumber(rawValue);

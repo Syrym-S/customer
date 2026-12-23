@@ -175,7 +175,6 @@ function mapContactsFromApi(apiLead) {
       sources.flatMap((source) => [
          source.phone,
          source.number,
-         source.personPhone,
          source.person_phone,
          source.contact_phone,
          source.phone_number,
@@ -185,7 +184,6 @@ function mapContactsFromApi(apiLead) {
    const email = firstFilledString(
       sources.flatMap((source) => [
          source.email,
-         source.personEmail,
          source.person_email,
          source.contact_email,
       ]),

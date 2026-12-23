@@ -73,13 +73,7 @@ export function getLeadResponsibleLabel(lead) {
    const driver = lead?.driver;
    const forwarder = lead?.forwarder;
 
-   const driverName =
-      driver?.person_fio ||
-      driver?.fullName ||
-      driver?.full_name ||
-      driver?.fio ||
-      driver?.name ||
-      '';
+   const driverName = driver?.person_fio || '';
 
    if (driverName) {
       const vehicleNumber = getDriverVehicleNumber(driver, lead);
@@ -87,15 +81,7 @@ export function getLeadResponsibleLabel(lead) {
       return vehicleNumber ? `${driverName} · ${vehicleNumber}` : driverName;
    }
 
-   const forwarderName =
-      forwarder?.person_fio ||
-      forwarder?.fullName ||
-      forwarder?.full_name ||
-      forwarder?.fio ||
-      forwarder?.companyName ||
-      forwarder?.company_name ||
-      forwarder?.name ||
-      '';
+   const forwarderName = forwarder?.fullName || forwarder?.companyName || '';
 
    return forwarderName || i18n.t("leads.details.ownerNotSpecified");
 }

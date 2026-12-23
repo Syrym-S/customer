@@ -29,34 +29,16 @@ function normalizeForwarderOption(forwarder) {
     return {
         id: forwarder.id,
 
-        fullName:
-            forwarder.person_fio ||
-            forwarder.fullName ||
-            forwarder.full_name ||
-            forwarder.fio ||
-            forwarder.company_name ||
-            forwarder.name ||
-            i18n.t("common.empty.noName"),
+        fullName: forwarder.person_fio || i18n.t("common.empty.noName"),
 
-        iin: forwarder.person_iin || forwarder.iin || forwarder.personIin || '',
+        iin: forwarder.person_iin || '',
 
         companyName:
-            forwarder.companyName ||
-            forwarder.company_name ||
-            forwarder.name ||
-            i18n.t("common.empty.noCompany"),
+            forwarder.company_name || i18n.t("common.empty.noCompany"),
 
-        companyBin:
-            forwarder.companyBin ||
-            forwarder.company_bin ||
-            forwarder.bin ||
-            '',
+        companyBin: forwarder.company_bin || '',
 
-        phone:
-            forwarder.person_phone ||
-            forwarder.phone ||
-            forwarder.tel ||
-            '',
+        phone: forwarder.person_phone || '',
 
         raw: forwarder.raw || forwarder,
     };
@@ -274,36 +256,26 @@ export function ForwarderStep({ control, errors, setValue }) {
 
                                         fullName:
                                             details.person_fio ||
-                                            details.fio ||
-                                            details.fullName ||
                                             lastSelectedForwarder.fullName ||
                                             '',
 
                                         iin:
                                             details.person_iin ||
-                                            details.iin ||
-                                            details.personIin ||
                                             lastSelectedForwarder.iin ||
                                             '',
 
                                         companyName:
                                             details.company_name ||
-                                            details.companyName ||
-                                            details.name ||
                                             lastSelectedForwarder.companyName ||
                                             '',
 
                                         companyBin:
                                             details.company_bin ||
-                                            details.companyBin ||
-                                            details.bin ||
                                             lastSelectedForwarder.companyBin ||
                                             '',
 
                                         phone:
                                             details.person_phone ||
-                                            details.phone ||
-                                            details.tel ||
                                             lastSelectedForwarder.phone ||
                                             '',
 

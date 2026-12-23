@@ -19,46 +19,24 @@ export function getForwarderId(forwarder) {
 
 export function getForwarderCompanyName(forwarder) {
     return (
-        forwarder?.name ||
-        forwarder?.company_name ||
-        forwarder?.companyName ||
-        i18n.t("common.empty.companyNotSpecified")
+        forwarder?.company_name || i18n.t("common.empty.companyNotSpecified")
     );
 }
 
 export function getForwarderBin(forwarder) {
-    return (
-        forwarder?.company_bin ||
-        forwarder?.companyBin ||
-        forwarder?.bin ||
-        i18n.t("common.empty.notSpecifiedM")
-    );
+    return forwarder?.company_bin || i18n.t("common.empty.notSpecifiedM");
 }
 
 export function getForwarderIin(forwarder) {
-    return (
-        forwarder?.person_iin ||
-        forwarder?.iin ||
-        i18n.t("common.empty.notSpecifiedM")
-    );
+    return forwarder?.person_iin || i18n.t("common.empty.notSpecifiedM");
 }
 
 export function getForwarderFio(forwarder) {
-    return (
-        forwarder?.person_fio ||
-        forwarder?.fio ||
-        forwarder?.fullname ||
-        forwarder?.fullName ||
-        i18n.t("common.empty.notSpecifiedM")
-    );
+    return forwarder?.person_fio || i18n.t("common.empty.notSpecifiedM");
 }
 
 export function getForwarderPhone(forwarder) {
-    return (
-        forwarder?.person_phone ||
-        forwarder?.phone ||
-        i18n.t("common.empty.notSpecifiedM")
-    );
+    return forwarder?.person_phone || i18n.t("common.empty.notSpecifiedM");
 }
 
 export function getForwarderEmail(forwarder) {
@@ -106,15 +84,7 @@ export function getForwarderAvatarUrl(forwarder) {
 }
 
 export function getForwarderInitials(forwarder) {
-    const source =
-        forwarder?.name ||
-        forwarder?.company_name ||
-        forwarder?.companyName ||
-        forwarder?.person_fio ||
-        forwarder?.fio ||
-        forwarder?.fullname ||
-        forwarder?.fullName ||
-        '';
+    const source = forwarder?.company_name || forwarder?.person_fio || '';
 
     const words = String(source)
         .replace(/["«»'`]/g, ' ')
