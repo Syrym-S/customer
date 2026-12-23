@@ -9,7 +9,7 @@ export async function fetchCustomerTenders({
     publicationType,
     search,
 } = {}) {
-    const params = { page, limit };
+    const params = { page, per_page: limit };
 
     if (status && status !== "all") {
         params.status = status;

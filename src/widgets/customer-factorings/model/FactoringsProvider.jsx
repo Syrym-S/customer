@@ -79,10 +79,14 @@ export function FactoringsProvider({ children }) {
                     perPage,
                 });
 
-                setFactorings(
-                    Array.isArray(response?.data) ? response.data : [],
-                );
-                setTotal(Number(response?.total || 0));
+                const items = Array.isArray(response?.results)
+                    ? response.results
+                    : Array.isArray(response?.data)
+                      ? response.data
+                      : [];
+
+                setFactorings(items);
+                setTotal(Number(response?.count ?? response?.total ?? 0));
                 setPage(Number(response?.page || nextPage));
                 setPerPage(Number(response?.per_page || perPage));
             } catch (error) {

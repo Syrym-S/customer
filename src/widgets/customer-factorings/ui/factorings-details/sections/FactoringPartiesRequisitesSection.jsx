@@ -9,6 +9,11 @@ import {
     Typography,
 } from '@mui/material';
 import { useTranslation } from "react-i18next";
+import {
+    getPartyBin,
+    getPartyFio,
+    getPartyPhone,
+} from '../../../model/factorings.helpers';
 
 function PartyDataTable({ rows }) {
     const { t } = useTranslation();
@@ -72,23 +77,23 @@ export function FactoringPartiesRequisitesSection({
         },
         {
             label: t("common.fields.bin"),
-            value: forwarder.bin || forwarder.company_bin,
+            value: getPartyBin(forwarder),
         },
         {
             label: t("common.fields.fullName"),
-            value: forwarder.fio || forwarder.fullname || forwarder.fullName,
+            value: getPartyFio(forwarder),
         },
         {
             label: 'Email',
-            value: forwarder.personEmail || forwarder.email,
+            value: forwarder.email || forwarder.personEmail,
         },
         {
             label: t("common.fields.iin"),
-            value: forwarder.personIin || forwarder.iin,
+            value: forwarder.person_iin || forwarder.personIin || forwarder.iin,
         },
         {
             label: t("common.fields.number"),
-            value: forwarder.phone,
+            value: getPartyPhone(forwarder),
         },
         {
             label: t("common.fields.companyAddress"),
@@ -103,23 +108,23 @@ export function FactoringPartiesRequisitesSection({
         },
         {
             label: t("common.fields.bin"),
-            value: factor.bin || factor.company_bin,
+            value: getPartyBin(factor),
         },
         {
             label: t("common.fields.fullName"),
-            value: factor.fio || factor.fullname || factor.fullName,
+            value: getPartyFio(factor),
         },
         {
             label: 'Email',
-            value: factor.personEmail || factor.email,
+            value: factor.email || factor.personEmail,
         },
         {
             label: t("common.fields.iin"),
-            value: factor.personIin || factor.iin,
+            value: factor.person_iin || factor.personIin || factor.iin,
         },
         {
             label: t("common.fields.number"),
-            value: factor.phone,
+            value: getPartyPhone(factor),
         },
         {
             label: t("common.fields.companyAddress"),

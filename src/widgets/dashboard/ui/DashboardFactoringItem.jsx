@@ -4,6 +4,8 @@ import { useTranslation } from "react-i18next";
 import {
   getFactoringStatusColor,
   getFactoringStatusLabel,
+  getPartyBin,
+  getPartyFio,
 } from "../../customer-factorings/model/factorings.helpers";
 import { useFactoringsContext } from "../../customer-factorings/model/useFactoringsContext";
 import { formatAmount } from "../../../shared/helpers/currency-format.helpers";
@@ -121,10 +123,10 @@ export function DashboardFactoringItem({ factoring }) {
         </Box>
         <Divider />
         <Box>
-          <InfoText label={t("common.fields.forwarderBin")} value={factoring.forwarder.bin} />
+          <InfoText label={t("common.fields.forwarderBin")} value={getPartyBin(factoring.forwarder)} />
         </Box>
         <Box>
-          <InfoText label={t("common.fields.forwarderFullName")} value={factoring.forwarder.fio} />
+          <InfoText label={t("common.fields.forwarderFullName")} value={getPartyFio(factoring.forwarder)} />
         </Box>
         <Box>
           <InfoText

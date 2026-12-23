@@ -167,7 +167,7 @@ export function mapCreateLeadFormToApi(form) {
         is_international: Boolean(form.is_international),
     };
 
-    addIfHasValue(payload, 'forwarder', form.forwarderId);
+    addIfHasValue(payload, 'forwarder_id', form.forwarderId);
 
     addIfHasValue(payload, 'comment', normalizeText(form.comment));
 

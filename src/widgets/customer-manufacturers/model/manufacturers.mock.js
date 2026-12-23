@@ -1,43 +1,43 @@
 export const mockManufacturersCatalog = [
    {
       id: '6714f2a1c4d5e6f7a8b9c0d1',
-      companyName: 'ТОО «KazSteel Production»',
-      companyBin: '123456789012',
+      company_name: 'ТОО «KazSteel Production»',
+      company_bin: '123456789012',
    },
    {
       id: '6714f2a1c4d5e6f7a8b9c0d2',
-      companyName: 'ТОО «Алматы Агро Фуд»',
-      companyBin: '123456789013',
+      company_name: 'ТОО «Алматы Агро Фуд»',
+      company_bin: '123456789013',
    },
    {
       id: '6714f2a1c4d5e6f7a8b9c0d3',
-      companyName: 'ТОО «Astana Build Materials»',
-      companyBin: '123456789014',
+      company_name: 'ТОО «Astana Build Materials»',
+      company_bin: '123456789014',
    },
    {
       id: '6714f2a1c4d5e6f7a8b9c0d4',
-      companyName: 'ТОО «Caspian Oil Chemicals»',
-      companyBin: '123456789015',
+      company_name: 'ТОО «Caspian Oil Chemicals»',
+      company_bin: '123456789015',
    },
    {
       id: '6714f2a1c4d5e6f7a8b9c0d5',
-      companyName: 'ТОО «Shymkent Textile»',
-      companyBin: '123456789016',
+      company_name: 'ТОО «Shymkent Textile»',
+      company_bin: '123456789016',
    },
    {
       id: '6714f2a1c4d5e6f7a8b9c0d6',
-      companyName: 'ТОО «Pavlodar Plastic Group»',
-      companyBin: '123456789017',
+      company_name: 'ТОО «Pavlodar Plastic Group»',
+      company_bin: '123456789017',
    },
    {
       id: '6714f2a1c4d5e6f7a8b9c0d7',
-      companyName: 'ТОО «Kostanay Grain»',
-      companyBin: '123456789018',
+      company_name: 'ТОО «Kostanay Grain»',
+      company_bin: '123456789018',
    },
    {
       id: '6714f2a1c4d5e6f7a8b9c0d8',
-      companyName: 'ТОО «Aktobe Machinery»',
-      companyBin: '123456789019',
+      company_name: 'ТОО «Aktobe Machinery»',
+      company_bin: '123456789019',
    },
 ];
 

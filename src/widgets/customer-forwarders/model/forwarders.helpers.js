@@ -36,11 +36,16 @@ export function getForwarderBin(forwarder) {
 }
 
 export function getForwarderIin(forwarder) {
-    return forwarder?.iin || i18n.t("common.empty.notSpecifiedM");
+    return (
+        forwarder?.person_iin ||
+        forwarder?.iin ||
+        i18n.t("common.empty.notSpecifiedM")
+    );
 }
 
 export function getForwarderFio(forwarder) {
     return (
+        forwarder?.person_fio ||
         forwarder?.fio ||
         forwarder?.fullname ||
         forwarder?.fullName ||
@@ -49,7 +54,11 @@ export function getForwarderFio(forwarder) {
 }
 
 export function getForwarderPhone(forwarder) {
-    return forwarder?.phone || i18n.t("common.empty.notSpecifiedM");
+    return (
+        forwarder?.person_phone ||
+        forwarder?.phone ||
+        i18n.t("common.empty.notSpecifiedM")
+    );
 }
 
 export function getForwarderEmail(forwarder) {
@@ -101,6 +110,7 @@ export function getForwarderInitials(forwarder) {
         forwarder?.name ||
         forwarder?.company_name ||
         forwarder?.companyName ||
+        forwarder?.person_fio ||
         forwarder?.fio ||
         forwarder?.fullname ||
         forwarder?.fullName ||

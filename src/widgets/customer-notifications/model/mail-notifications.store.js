@@ -52,8 +52,10 @@ export const useMailNotificationsStore = create((set, get) => ({
          const profile = readProfileData(await fetchCustomerProfile());
 
          set({
-            isEnabled: Boolean(profile?.mailEnabled),
-            categories: normalizeCategories(profile?.mailCategories),
+            isEnabled: Boolean(profile?.mail_enabled ?? profile?.mailEnabled),
+            categories: normalizeCategories(
+               profile?.mail_categories ?? profile?.mailCategories,
+            ),
             isLoaded: true,
          });
       } finally {
@@ -67,7 +69,7 @@ export const useMailNotificationsStore = create((set, get) => ({
       set({ isEnabled, isSaving: true });
 
       try {
-         await updateCustomerMailSettings({ mailEnabled: isEnabled });
+         await updateCustomerMailSettings({ mail_enabled: isEnabled });
       } catch (error) {
          set({ isEnabled: previousEnabled });
 
@@ -90,7 +92,7 @@ export const useMailNotificationsStore = create((set, get) => ({
       set({ categories: nextCategories, isSaving: true });
 
       try {
-         await updateCustomerMailSettings({ mailCategories: nextCategories });
+         await updateCustomerMailSettings({ mail_categories: nextCategories });
       } catch (error) {
          set({ categories: previousCategories });
 

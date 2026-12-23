@@ -98,6 +98,7 @@ function mapForwarderFromLead(apiLead) {
       id: forwarder?.id ?? apiLead.forwarder_id ?? null,
 
       fullName:
+         forwarder?.person_fio ??
          forwarder?.fullName ??
          forwarder?.full_name ??
          forwarder?.fio ??
@@ -120,6 +121,7 @@ function mapForwarderFromLead(apiLead) {
          '',
 
       phone:
+         forwarder?.person_phone ??
          forwarder?.phone ??
          forwarder?.phoneNumber ??
          forwarder?.phone_number ??
@@ -339,7 +341,10 @@ export function mapLeadFromApi(apiLead) {
 
       driver: apiLead.driver ?? i18n.t("common.empty.notAssigned"),
       driver_vehicle_number:
-         apiLead.driver?.vehicle_number ?? apiLead.driver_vehicle_number ?? null,
+         apiLead.driver?.vehicle_number ??
+         apiLead.vehicle_number ??
+         apiLead.driver_vehicle_number ??
+         null,
 
       creator: apiLead.creator ?? null,
       person: apiLead.person ?? null,

@@ -395,8 +395,9 @@ export function normalizePersonValue(value) {
    }
 
    if (typeof value === 'object') {
-      const fio = value.fio || value.fullName || value.name;
-      const phone = value.phone;
+      const fio =
+         value.person_fio || value.fio || value.fullName || value.name;
+      const phone = value.person_phone || value.phone;
       const id = value.id;
 
       if (fio && phone) {
@@ -647,7 +648,7 @@ export function mapLeadEditFormToApi(editForm, currentLead) {
       isValidMongoId(nextForwarderId) &&
       nextForwarderId !== currentForwarderId
    ) {
-      payload.forwarder = nextForwarderId;
+      payload.forwarder_id = nextForwarderId;
    }
 
    const nextDriverId = editForm.driver;

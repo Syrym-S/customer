@@ -33,7 +33,7 @@ export async function searchManufacturersMock(query) {
 
    return {
       items: mockManufacturersCatalog.filter((manufacturer) =>
-         [manufacturer.companyName, manufacturer.companyBin].some((field) =>
+         [manufacturer.company_name, manufacturer.company_bin].some((field) =>
             String(field).toLowerCase().includes(normalizedQuery),
          ),
       ),
@@ -47,7 +47,7 @@ export async function fetchMyManufacturersMock() {
       const manufacturer = findInCatalog(manufacturerId);
 
       if (manufacturer) {
-         items.push({ ...manufacturer, linkedAt });
+         items.push({ ...manufacturer, linked_at: linkedAt });
       }
    });
 
@@ -108,7 +108,7 @@ export async function fetchManufacturerRequestsMock() {
       const manufacturer = findInCatalog(manufacturerId);
 
       if (manufacturer) {
-         items.push({ ...manufacturer, linkedAt, direction });
+         items.push({ ...manufacturer, linked_at: linkedAt, direction });
       }
    });
 

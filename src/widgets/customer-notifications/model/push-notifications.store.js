@@ -95,7 +95,11 @@ function attachLanguageListener() {
 // Флаг может не прийти вовсе: в мобильном приложении это значит «по умолчанию
 // включено», иначе первый запуск после установки остался бы без пушей.
 function readPushEnabled(profile) {
-   const value = profile?.pushEnabled ?? profile?.data?.pushEnabled;
+   const value =
+      profile?.push_enabled ??
+      profile?.pushEnabled ??
+      profile?.data?.push_enabled ??
+      profile?.data?.pushEnabled;
 
    if (value === undefined || value === null || value === '') {
       return isNative;
@@ -200,7 +204,7 @@ export const usePushNotificationsStore = create((set, get) => ({
          }
 
          await savePushTokenApi(token);
-         await updateCustomerProfile({ pushEnabled: true });
+         await updateCustomerProfile({ push_enabled: true });
 
          registeredLanguage = getCurrentLanguage();
          attachLanguageListener();
@@ -218,7 +222,7 @@ export const usePushNotificationsStore = create((set, get) => ({
 
       try {
          // Токены на всех устройствах удаляет сам бэк по этому флагу.
-         await updateCustomerProfile({ pushEnabled: false });
+         await updateCustomerProfile({ push_enabled: false });
          await deleteWebPushToken();
 
          detachTokenListener();

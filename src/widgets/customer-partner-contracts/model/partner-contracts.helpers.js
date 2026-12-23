@@ -232,7 +232,27 @@ export function getParticipantRoleLabel(participant) {
 }
 
 export function getParticipantName(participant) {
-   return participant?.name || i18n.t('common.empty.noName');
+   return (
+      participant?.company_name ||
+      participant?.name ||
+      i18n.t('common.empty.noName')
+   );
+}
+
+export function getParticipantBin(participant) {
+   return participant?.company_bin || participant?.bin || '';
+}
+
+export function getParticipantFio(participant) {
+   return participant?.person_fio || participant?.fio || '';
+}
+
+export function getParticipantPhone(participant) {
+   return participant?.person_phone || participant?.phone || '';
+}
+
+export function getParticipantAddress(participant) {
+   return participant?.company_address || participant?.address || '';
 }
 
 export function getCurrentParticipant(contract) {

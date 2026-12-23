@@ -7,6 +7,8 @@ import {
     getFactoringLineTypeLabel,
     getFactoringStatusColor,
     getFactoringStatusLabel,
+    getPartyBin,
+    getPartyFio,
     getVerificationColor,
     getVerificationLabel,
 } from '../model/factorings.helpers';
@@ -79,7 +81,9 @@ export function FactoringCard({ factoring, onOpenDetails }) {
                                 color: 'text.secondary',
                             }}
                         >
-                            {t("common.fields.binValue", { bin: factoring.factor?.bin || '—' })}
+                            {t("common.fields.binValue", {
+                                bin: getPartyBin(factoring.factor) || '—',
+                            })}
                         </Typography>
                     </Box>
 
@@ -138,13 +142,13 @@ export function FactoringCard({ factoring, onOpenDetails }) {
 
                     <InfoBadge
                         label={t("common.fields.forwarderBin")}
-                        value={factoring.forwarder?.bin || '—'}
+                        value={getPartyBin(factoring.forwarder) || '—'}
                     />
 
-                    {factoring.forwarder?.fio && (
+                    {getPartyFio(factoring.forwarder) && (
                         <InfoBadge
                             label={t("common.fields.forwarderFullName")}
-                            value={factoring.forwarder.fio}
+                            value={getPartyFio(factoring.forwarder)}
                         />
                     )}
 

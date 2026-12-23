@@ -59,34 +59,45 @@ function addIfNotEmpty(payload, key, value) {
 
 export function mapProfileFromApi(profile, legalDocuments) {
   return {
-    fullName: profile?.fullName || profile?.name || "",
-    bin: profile?.bin || "",
-    legalAddress: profile?.legalAddress || profile?.legal_address || "",
-    accountNumber: profile?.accountNumber || profile?.iik || "",
-    bik: profile?.bik || "",
+    fullName:
+      profile?.company_name || profile?.fullName || profile?.name || "",
+    bin: profile?.company_bin || profile?.bin || "",
+    legalAddress:
+      profile?.company_address ||
+      profile?.legalAddress ||
+      profile?.legal_address ||
+      "",
+    accountNumber:
+      profile?.company_account || profile?.accountNumber || profile?.iik || "",
+    bik: profile?.company_bik || profile?.bik || "",
 
-    personFio: profile?.personFio || "",
-    personPhone: profile?.personPhone || "",
-    personEmail: profile?.personEmail || "",
-    personIin: profile?.personIin || "",
+    personFio: profile?.person_fio || profile?.personFio || "",
+    personPhone: profile?.person_phone || profile?.personPhone || "",
+    personEmail: profile?.email || profile?.personEmail || "",
+    personIin: profile?.person_iin || profile?.personIin || "",
 
     documentNumber:
+      profile?.person_document_number ||
       profile?.document_number ||
       profile?.documentNumber ||
       profile?.personDocumentNumber ||
       "",
     issueCountry:
+      profile?.person_issue_country ||
       profile?.issue_country ||
       profile?.issueCountry ||
       profile?.personIssueCountry ||
       "",
     documentIssueDate:
-      profile?.document_issue_date || profile?.documentIssueDate || "",
+      profile?.person_document_issue_date ||
+      profile?.document_issue_date ||
+      profile?.documentIssueDate ||
+      "",
     documentIssuedBy:
-      profile?.document_issued_by || profile?.documentIssuedBy || "",
-
-    // registrationDocument: profile?.registrationDocument || "",
-    // employerDocument: profile?.employerDocument || "",
+      profile?.person_document_issued_by ||
+      profile?.document_issued_by ||
+      profile?.documentIssuedBy ||
+      "",
 
     currentPassword: "",
     newPassword: "",
@@ -102,12 +113,12 @@ export function mapProfileFromApi(profile, legalDocuments) {
 export function mapProfileFormToApi(form) {
   const payload = {};
 
-  addIfNotEmpty(payload, "fullName", form.fullName);
-  addIfNotEmpty(payload, "legalAddress", form.legalAddress);
-  addIfNotEmpty(payload, "personFio", form.personFio);
-  addIfNotEmpty(payload, "personPhone", form.personPhone);
-  addIfNotEmpty(payload, "document_number", form.documentNumber);
-  addIfNotEmpty(payload, "issue_country", form.issueCountry);
+  addIfNotEmpty(payload, "company_name", form.fullName);
+  addIfNotEmpty(payload, "company_address", form.legalAddress);
+  addIfNotEmpty(payload, "person_fio", form.personFio);
+  addIfNotEmpty(payload, "person_phone", form.personPhone);
+  addIfNotEmpty(payload, "person_document_number", form.documentNumber);
+  addIfNotEmpty(payload, "person_issue_country", form.issueCountry);
 
   const bin = onlyDigits(form.bin);
   const personIin = onlyDigits(form.personIin);
@@ -115,20 +126,20 @@ export function mapProfileFormToApi(form) {
   const bik = normalizeText(form.bik).toUpperCase();
   const personEmail = normalizeText(form.personEmail);
 
-  if (bin) payload.bin = bin;
-  if (personIin) payload.personIin = personIin;
-  if (accountNumber) payload.accountNumber = accountNumber;
-  if (bik) payload.bik = bik;
-  if (personEmail) payload.personEmail = personEmail;
+  if (bin) payload.company_bin = bin;
+  if (personIin) payload.person_iin = personIin;
+  if (accountNumber) payload.company_account = accountNumber;
+  if (bik) payload.company_bik = bik;
+  if (personEmail) payload.email = personEmail;
 
   const currentPassword = String(form.currentPassword ?? "").trim();
   const newPassword = String(form.newPassword ?? "").trim();
   const newPasswordConfirm = String(form.newPasswordConfirm ?? "").trim();
 
   if (currentPassword || newPassword || newPasswordConfirm) {
-    payload.currentPassword = currentPassword;
-    payload.newPassword = newPassword;
-    payload.newPasswordConfirm = newPasswordConfirm;
+    payload.current_password = currentPassword;
+    payload.new_password = newPassword;
+    payload.new_password_confirm = newPasswordConfirm;
   }
 
   return payload;
@@ -145,22 +156,22 @@ function normalizeDigitsValue(value) {
 export function mapProfileFormToChangedApi(form, initialForm) {
   const payload = {};
 
-  const comparableFields = [
-    "fullName",
-    "legalAddress",
-    "accountNumber",
-    "bik",
-    "personFio",
-    "personPhone",
-    "personEmail",
-  ];
+  const comparableFields = {
+    fullName: "company_name",
+    legalAddress: "company_address",
+    accountNumber: "company_account",
+    bik: "company_bik",
+    personFio: "person_fio",
+    personPhone: "person_phone",
+    personEmail: "email",
+  };
 
-  comparableFields.forEach((field) => {
+  Object.entries(comparableFields).forEach(([field, apiField]) => {
     const nextValue = normalizeProfileValue(form[field]);
     const prevValue = normalizeProfileValue(initialForm?.[field]);
 
     if (nextValue && nextValue !== prevValue) {
-      payload[field] = nextValue;
+      payload[apiField] = nextValue;
     }
   });
 
@@ -168,14 +179,14 @@ export function mapProfileFormToChangedApi(form, initialForm) {
   const prevDocumentNumber = normalizeProfileValue(initialForm?.documentNumber);
 
   if (nextDocumentNumber && nextDocumentNumber !== prevDocumentNumber) {
-    payload.personDocumentNumber = nextDocumentNumber;
+    payload.person_document_number = nextDocumentNumber;
   }
 
   const nextIssueCountry = normalizeProfileValue(form.issueCountry);
   const prevIssueCountry = normalizeProfileValue(initialForm?.issueCountry);
 
   if (nextIssueCountry && nextIssueCountry !== prevIssueCountry) {
-    payload.personIssueCountry = nextIssueCountry;
+    payload.person_issue_country = nextIssueCountry;
   }
 
   const nextDocumentIssueDate = normalizeProfileValue(form.documentIssueDate);
@@ -184,7 +195,7 @@ export function mapProfileFormToChangedApi(form, initialForm) {
   );
 
   if (nextDocumentIssueDate && nextDocumentIssueDate !== prevDocumentIssueDate) {
-    payload.document_issue_date = nextDocumentIssueDate;
+    payload.person_document_issue_date = nextDocumentIssueDate;
   }
 
   const nextDocumentIssuedBy = normalizeProfileValue(form.documentIssuedBy);
@@ -193,21 +204,21 @@ export function mapProfileFormToChangedApi(form, initialForm) {
   );
 
   if (nextDocumentIssuedBy && nextDocumentIssuedBy !== prevDocumentIssuedBy) {
-    payload.document_issued_by = nextDocumentIssuedBy;
+    payload.person_document_issued_by = nextDocumentIssuedBy;
   }
 
   const nextBin = normalizeDigitsValue(form.bin);
   const prevBin = normalizeDigitsValue(initialForm?.bin);
 
   if (nextBin && nextBin !== prevBin) {
-    payload.bin = nextBin;
+    payload.company_bin = nextBin;
   }
 
   const nextPersonIin = normalizeDigitsValue(form.personIin);
   const prevPersonIin = normalizeDigitsValue(initialForm?.personIin);
 
   if (nextPersonIin && nextPersonIin !== prevPersonIin) {
-    payload.personIin = nextPersonIin;
+    payload.person_iin = nextPersonIin;
   }
 
   const currentPassword = normalizeProfileValue(form.currentPassword);
@@ -215,9 +226,9 @@ export function mapProfileFormToChangedApi(form, initialForm) {
   const newPasswordConfirm = normalizeProfileValue(form.newPasswordConfirm);
 
   if (currentPassword || newPassword || newPasswordConfirm) {
-    payload.currentPassword = currentPassword;
-    payload.newPassword = newPassword;
-    payload.newPasswordConfirm = newPasswordConfirm;
+    payload.current_password = currentPassword;
+    payload.new_password = newPassword;
+    payload.new_password_confirm = newPasswordConfirm;
   }
 
   return payload;

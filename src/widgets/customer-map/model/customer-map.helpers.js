@@ -99,6 +99,7 @@ export function formatMapLocation(value, fallback) {
 
 export function formatDriverName(driver) {
    return (
+      driver?.person_fio ||
       driver?.fio ||
       driver?.name ||
       driver?.fullName ||
@@ -108,7 +109,13 @@ export function formatDriverName(driver) {
 }
 
 export function formatDriverPhone(driver) {
-   return driver?.phone || driver?.tel || driver?.telephone || '';
+   return (
+      driver?.person_phone ||
+      driver?.phone ||
+      driver?.tel ||
+      driver?.telephone ||
+      ''
+   );
 }
 
 export function normalizePhoneHref(phone) {

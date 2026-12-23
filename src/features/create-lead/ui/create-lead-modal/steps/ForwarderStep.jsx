@@ -30,13 +30,15 @@ function normalizeForwarderOption(forwarder) {
         id: forwarder.id,
 
         fullName:
+            forwarder.person_fio ||
             forwarder.fullName ||
             forwarder.full_name ||
             forwarder.fio ||
+            forwarder.company_name ||
             forwarder.name ||
             i18n.t("common.empty.noName"),
 
-        iin: forwarder.iin || forwarder.personIin || '',
+        iin: forwarder.person_iin || forwarder.iin || forwarder.personIin || '',
 
         companyName:
             forwarder.companyName ||
@@ -50,7 +52,11 @@ function normalizeForwarderOption(forwarder) {
             forwarder.bin ||
             '',
 
-        phone: forwarder.phone || forwarder.tel || '',
+        phone:
+            forwarder.person_phone ||
+            forwarder.phone ||
+            forwarder.tel ||
+            '',
 
         raw: forwarder.raw || forwarder,
     };
@@ -267,12 +273,14 @@ export function ForwarderStep({ control, errors, setValue }) {
                                             lastSelectedForwarder.id,
 
                                         fullName:
+                                            details.person_fio ||
                                             details.fio ||
                                             details.fullName ||
                                             lastSelectedForwarder.fullName ||
                                             '',
 
                                         iin:
+                                            details.person_iin ||
                                             details.iin ||
                                             details.personIin ||
                                             lastSelectedForwarder.iin ||
@@ -293,6 +301,7 @@ export function ForwarderStep({ control, errors, setValue }) {
                                             '',
 
                                         phone:
+                                            details.person_phone ||
                                             details.phone ||
                                             details.tel ||
                                             lastSelectedForwarder.phone ||

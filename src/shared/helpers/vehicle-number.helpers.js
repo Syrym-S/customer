@@ -22,8 +22,10 @@ export function getDriverVehicleNumber(driver, lead) {
       (driver && typeof driver === 'object'
          ? (driver.vehicle_number ?? driver.vehicleNumber)
          : null) ??
+      lead?.vehicle_number ??
       lead?.driver_vehicle_number ??
       lead?.driverVehicleNumber ??
+      lead?.raw?.vehicle_number ??
       lead?.raw?.driver_vehicle_number ??
       null;
 
