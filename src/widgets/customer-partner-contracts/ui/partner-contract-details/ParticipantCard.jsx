@@ -8,7 +8,11 @@ import { formatPhoneInput } from '../../../../shared/helpers/phone-format.helper
 import { paletteKeyToColorPath } from '../../../../shared/helpers/status-color.helpers';
 import {
    formatDateTime,
+   getParticipantAddress,
+   getParticipantBin,
+   getParticipantFio,
    getParticipantName,
+   getParticipantPhone,
    getParticipantRoleLabel,
    getParticipantStatusColor,
    getParticipantStatusLabel,
@@ -55,13 +59,13 @@ export function ParticipantCard({ participant, actions, signable }) {
    const isMe = isParticipantMe(participant);
    const isOwner = isParticipantOwner(participant);
 
+   const bin = getParticipantBin(participant);
+   const fio = getParticipantFio(participant);
+   const phone = getParticipantPhone(participant);
+   const address = getParticipantAddress(participant);
+
    const hasRequisites = Boolean(
-      participant.bin ||
-         participant.fio ||
-         participant.phone ||
-         participant.email ||
-         participant.address ||
-         participant.action_at,
+      bin || fio || phone || participant.email || address || participant.action_at,
    );
 
    return (
@@ -121,29 +125,28 @@ export function ParticipantCard({ participant, actions, signable }) {
                   <Divider />
 
                   <Stack spacing={0.75}>
-                     {participant.bin && (
+                     {bin && (
                         <RequisiteRow
                            label={t('common.fields.bin')}
-                           value={participant.bin}
+                           value={bin}
                         />
                      )}
 
-                     {participant.fio && (
+                     {fio && (
                         <RequisiteRow
                            label={t('common.fields.fullName')}
-                           value={participant.fio}
+                           value={fio}
                         />
                      )}
 
-                     {participant.phone && (
+                     {phone && (
                         <RequisiteRow
                            label={t('common.fields.phone')}
                            value={
                               <CopyableContact
                                  type="phone"
                                  value={
-                                    formatPhoneInput(participant.phone).display ||
-                                    participant.phone
+                                    formatPhoneInput(phone).display || phone
                                  }
                               />
                            }
@@ -159,10 +162,10 @@ export function ParticipantCard({ participant, actions, signable }) {
                         />
                      )}
 
-                     {participant.address && (
+                     {address && (
                         <RequisiteRow
                            label={t('common.fields.companyAddress')}
-                           value={participant.address}
+                           value={address}
                         />
                      )}
 

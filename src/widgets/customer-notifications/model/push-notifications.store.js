@@ -14,7 +14,12 @@ import {
 } from '../../../services/firebase';
 
 function readPushEnabled(profile) {
-   return Boolean(profile?.pushEnabled ?? profile?.data?.pushEnabled);
+   return Boolean(
+      profile?.push_enabled ??
+         profile?.pushEnabled ??
+         profile?.data?.push_enabled ??
+         profile?.data?.pushEnabled,
+   );
 }
 
 export const usePushNotificationsStore = create((set, get) => ({
@@ -69,7 +74,7 @@ export const usePushNotificationsStore = create((set, get) => ({
          }
 
          await savePushTokenApi(token);
-         await updateCustomerProfile({ pushEnabled: true });
+         await updateCustomerProfile({ push_enabled: true });
 
          set({ isEnabled: true, token });
 
@@ -84,7 +89,7 @@ export const usePushNotificationsStore = create((set, get) => ({
 
       try {
          // Токены на всех устройствах удаляет сам бэк по этому флагу.
-         await updateCustomerProfile({ pushEnabled: false });
+         await updateCustomerProfile({ push_enabled: false });
          await deleteWebPushToken();
 
          set({ isEnabled: false, token: '' });

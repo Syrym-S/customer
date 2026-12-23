@@ -13,8 +13,10 @@ import { paletteKeyToColorPath } from '../../../shared/helpers/status-color.help
 import {
    formatDateTime,
    getOrderedParticipants,
+   getParticipantFio,
    getParticipantId,
    getParticipantName,
+   getParticipantPhone,
    getParticipantRoleLabel,
    getParticipantStatusColor,
    getParticipantStatusLabel,
@@ -30,21 +32,24 @@ import {
 function ParticipantContacts({ participant }) {
    const { t } = useTranslation();
 
+   const fio = getParticipantFio(participant);
+   const phone = getParticipantPhone(participant);
+
    const rows = [
       {
          key: 'fio',
          label: t('common.fields.fullName'),
          icon: <PersonOutlineRoundedIcon sx={{ fontSize: 15 }} />,
-         value: participant.fio,
+         value: fio,
       },
       {
          key: 'phone',
          label: t('common.fields.phone'),
          icon: <CallOutlinedIcon sx={{ fontSize: 15 }} />,
-         value: participant.phone && (
+         value: phone && (
             <CopyableContact
                type="phone"
-               value={formatPhoneInput(participant.phone).display || participant.phone}
+               value={formatPhoneInput(phone).display || phone}
             />
          ),
       },

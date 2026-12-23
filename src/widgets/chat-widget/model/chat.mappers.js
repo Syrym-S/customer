@@ -170,8 +170,8 @@ function mapLeadChatParticipantFromApi(apiParticipant) {
     roleId: resolveChatRoleIdFromRoleString(apiParticipant?.role),
     fullName,
     companyName,
-    bin: apiParticipant?.bin || undefined,
-    iin: apiParticipant?.iin || undefined,
+    bin: apiParticipant?.company_bin || apiParticipant?.bin || undefined,
+    iin: apiParticipant?.person_iin || apiParticipant?.iin || undefined,
     avatarUrl: apiParticipant?.avatar || undefined,
   };
 }
@@ -229,18 +229,24 @@ export function buildLeadCounterpartFromLead(lead) {
   };
 }
 
-// lead.driver is either { id, fio } or the string "Не назначен" when unassigned.
+// lead.driver is either { id, person_fio } or the string "Не назначен" when unassigned.
 export function buildDriverCounterpartFromLead(lead) {
   const driver = lead?.driver;
 
-  if (!driver || typeof driver !== "object" || !driver.fio) {
+  if (!driver || typeof driver !== "object") {
+    return null;
+  }
+
+  const driverName = driver.person_fio || driver.fio;
+
+  if (!driverName) {
     return null;
   }
 
   return {
-    name: driver.fio,
+    name: driverName,
     role: getChatRoleLabelById(CHAT_ROLE_ID.DRIVER),
-    fullName: driver.fio,
+    fullName: driverName,
     vehicleNumber: getDriverVehicleNumber(driver, lead) || undefined,
   };
 }
@@ -432,8 +438,14 @@ export function buildLeadChatFromApiMessages({
 }
 
 export function normalizeLeadChatsListResponse(response) {
+  const entries = Array.isArray(response?.results)
+    ? response.results
+    : Array.isArray(response?.data)
+      ? response.data
+      : [];
+
   return {
-    entries: Array.isArray(response?.data) ? response.data : [],
+    entries,
     meta: response?.meta || {},
   };
 }

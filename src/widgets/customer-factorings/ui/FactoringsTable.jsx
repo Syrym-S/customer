@@ -20,6 +20,8 @@ import {
    getFactoringLineTypeLabel,
    getFactoringStatusColor,
    getFactoringStatusLabel,
+   getPartyBin,
+   getPartyFio,
    getVerificationColor,
    getVerificationLabel,
 } from '../model/factorings.helpers';
@@ -29,7 +31,7 @@ function getCompanyLabel(company) {
 }
 
 function getCompanyBin(company) {
-   return company?.bin || '-';
+   return getPartyBin(company) || '-';
 }
 
 export function FactoringsTable({ factorings, onOpenDetails, isLoading = false }) {
@@ -125,9 +127,9 @@ export function FactoringsTable({ factorings, onOpenDetails, isLoading = false }
                   {t("common.fields.binValue", { bin: getCompanyBin(row.forwarder) })}
                </Box>
 
-               {row.forwarder?.fio && (
+               {getPartyFio(row.forwarder) && (
                   <Box sx={{ fontSize: 12, color: 'text.secondary' }}>
-                     {row.forwarder.fio}
+                     {getPartyFio(row.forwarder)}
                   </Box>
                )}
             </Stack>

@@ -131,6 +131,20 @@ export function getForwarderName(forwarder) {
     return forwarder?.company_name || forwarder?.companyName || '—';
 }
 
+export function getPartyBin(party) {
+    return party?.company_bin || party?.bin || '';
+}
+
+export function getPartyFio(party) {
+    return (
+        party?.person_fio || party?.fio || party?.fullname || party?.fullName || ''
+    );
+}
+
+export function getPartyPhone(party) {
+    return party?.person_phone || party?.phone || '';
+}
+
 // `is_line: true` marks a closed factoring (it has its own factoring-line
 // document/signature), returned both in the factorings list and details.
 export function getFactoringLineTypeLabel(isLine) {

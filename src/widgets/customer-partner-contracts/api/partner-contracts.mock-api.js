@@ -145,8 +145,8 @@ export function fetchPartnerContractCounterpartiesMock({ q = '', limit = 20 } = 
    const results = counterpartiesStore
       .filter((counterparty) =>
          query
-            ? counterparty.name.toLowerCase().includes(query) ||
-              counterparty.bin.includes(query)
+            ? counterparty.company_name.toLowerCase().includes(query) ||
+              counterparty.company_bin.includes(query)
             : true,
       )
       .slice(0, limit);
@@ -202,12 +202,12 @@ export function createPartnerContractMock({
             id: `${contractId}-self`,
             account_id: MOCK_SELF_ACCOUNT_ID,
             role: 'customer',
-            name: 'ТОО «Қазақ Логистик Групп»',
-            bin: '240640031200',
-            fio: 'Сулейменов Сырым',
-            phone: '87079306033',
+            company_name: 'ТОО «Қазақ Логистик Групп»',
+            company_bin: '240640031200',
+            person_fio: 'Сулейменов Сырым',
+            person_phone: '87079306033',
             email: 'syrym@360logistics.kz',
-            address: 'улица Варламова 27а',
+            company_address: 'улица Варламова 27а',
             owner: true,
             status: isSignable ? null : 'accepted',
             action_at: null,
@@ -217,8 +217,8 @@ export function createPartnerContractMock({
             id: `${contractId}-${index}`,
             account_id: counterparty.id,
             role: 'forwarder',
-            name: counterparty.name,
-            bin: counterparty.bin,
+            company_name: counterparty.company_name,
+            company_bin: counterparty.company_bin,
             owner: false,
             status: null,
             action_at: null,

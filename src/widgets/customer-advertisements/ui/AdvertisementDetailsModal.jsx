@@ -205,8 +205,12 @@ export function AdvertisementDetailsModal({ advertisement, open, onClose }) {
             }
 
             setProfileContacts({
-               phone: profile?.personPhone || profile?.phone || '',
-               email: profile?.personEmail || profile?.email || '',
+               phone:
+                  profile?.person_phone ||
+                  profile?.personPhone ||
+                  profile?.phone ||
+                  '',
+               email: profile?.email || profile?.personEmail || '',
             });
          } catch {
             if (!isCancelled) {

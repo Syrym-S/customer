@@ -7,6 +7,9 @@ import BusinessOutlinedIcon from '@mui/icons-material/BusinessOutlined';
 import {
     getCustomerName,
     getForwarderName,
+    getPartyBin,
+    getPartyFio,
+    getPartyPhone,
 } from '../../../model/factorings.helpers';
 
 export function FactoringParticipantsSection({
@@ -64,17 +67,17 @@ export function FactoringParticipantsSection({
 
                         <InfoBadge
                             label={t("common.fields.bin")}
-                            value={factoring.factor?.bin || '—'}
+                            value={getPartyBin(factoring.factor) || '—'}
                         />
 
                         <InfoBadge
                             label={t("common.fields.fullName")}
-                            value={factoring.factor?.fio || '—'}
+                            value={getPartyFio(factoring.factor) || '—'}
                         />
 
                         <InfoBadge
                             label={t("common.fields.phone")}
-                            value={factoring.factor?.phone || '—'}
+                            value={getPartyPhone(factoring.factor) || '—'}
                         />
                     </Box>
                 </Box>
@@ -109,17 +112,17 @@ export function FactoringParticipantsSection({
 
                         <InfoBadge
                             label={t("common.fields.bin")}
-                            value={factoring.forwarder?.bin || '—'}
+                            value={getPartyBin(factoring.forwarder) || '—'}
                         />
 
                         <InfoBadge
                             label={t("common.fields.fullName")}
-                            value={factoring.forwarder?.fio || '—'}
+                            value={getPartyFio(factoring.forwarder) || '—'}
                         />
 
                         <InfoBadge
                             label={t("common.fields.phone")}
-                            value={factoring.forwarder?.phone || '—'}
+                            value={getPartyPhone(factoring.forwarder) || '—'}
                         />
                     </Box>
                 </Box>

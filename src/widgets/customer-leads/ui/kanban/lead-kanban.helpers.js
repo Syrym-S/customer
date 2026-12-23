@@ -74,6 +74,7 @@ export function getLeadResponsibleLabel(lead) {
    const forwarder = lead?.forwarder;
 
    const driverName =
+      driver?.person_fio ||
       driver?.fullName ||
       driver?.full_name ||
       driver?.fio ||
@@ -87,6 +88,7 @@ export function getLeadResponsibleLabel(lead) {
    }
 
    const forwarderName =
+      forwarder?.person_fio ||
       forwarder?.fullName ||
       forwarder?.full_name ||
       forwarder?.fio ||

@@ -138,13 +138,15 @@ function normalizeForwarderOption(forwarder) {
     id: forwarder.id,
 
     fullName:
+      forwarder.person_fio ||
       forwarder.fullName ||
       forwarder.full_name ||
       forwarder.fio ||
+      forwarder.company_name ||
       forwarder.name ||
       i18n.t("common.empty.noName"),
 
-    iin: forwarder.iin || forwarder.personIin || "",
+    iin: forwarder.person_iin || forwarder.iin || forwarder.personIin || "",
 
     companyName:
       forwarder.companyName ||
@@ -155,7 +157,7 @@ function normalizeForwarderOption(forwarder) {
     companyBin:
       forwarder.companyBin || forwarder.company_bin || forwarder.bin || "",
 
-    phone: forwarder.phone || forwarder.tel || "",
+    phone: forwarder.person_phone || forwarder.phone || forwarder.tel || "",
 
     raw: forwarder.raw || forwarder,
   };

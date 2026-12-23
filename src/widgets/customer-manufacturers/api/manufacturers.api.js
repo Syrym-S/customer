@@ -22,7 +22,7 @@ export async function fetchMyManufacturersApi() {
 
 export async function attachManufacturerApi(manufacturerId) {
    const response = await apiClient.post('/customer/v1/manufacturers/attach', {
-      manufacturerId,
+      manufacturer_id: manufacturerId,
    });
 
    return response.data;
@@ -39,7 +39,7 @@ export async function detachManufacturerApi(manufacturerId) {
 export async function attachManufacturerToLeadApi(leadId, manufacturerId) {
    const response = await apiClient.post(
       `/customer/v1/lead/${leadId}/manufacturer`,
-      { manufacturerId },
+      { manufacturer_id: manufacturerId },
    );
 
    return response.data;

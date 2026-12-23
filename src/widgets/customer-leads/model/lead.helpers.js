@@ -311,7 +311,11 @@ export function getLeadForwarderLabel(
    }
 
    const personName =
-      forwarder.fullName || forwarder.full_name || forwarder.fio || '';
+      forwarder.person_fio ||
+      forwarder.fullName ||
+      forwarder.full_name ||
+      forwarder.fio ||
+      '';
 
    return String(personName).trim() || fallback;
 }

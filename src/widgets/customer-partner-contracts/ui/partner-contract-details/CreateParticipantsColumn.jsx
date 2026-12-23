@@ -5,7 +5,11 @@ import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
 
 import { ParticipantCard } from './ParticipantCard';
 import { CounterpartyPicker } from './CounterpartyPicker';
-import { getCounterpartyId } from '../../model/partner-contract-draft.helpers';
+import {
+   getCounterpartyBin,
+   getCounterpartyId,
+   getCounterpartyName,
+} from '../../model/partner-contract-draft.helpers';
 import { PARTNER_CONTRACT_MAX_COUNTERPARTIES } from '../../model/partner-contracts.helpers';
 
 export function CreateParticipantsColumn({
@@ -40,8 +44,8 @@ export function CreateParticipantsColumn({
             <ParticipantCard
                key={getCounterpartyId(counterparty)}
                participant={{
-                  name: counterparty.name,
-                  bin: counterparty.bin,
+                  company_name: getCounterpartyName(counterparty),
+                  company_bin: getCounterpartyBin(counterparty),
                   role: 'forwarder',
                   owner: false,
                   is_me: false,

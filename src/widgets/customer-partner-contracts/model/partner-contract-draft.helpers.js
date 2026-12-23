@@ -10,9 +10,17 @@ export function getCounterpartyId(counterparty) {
    return counterparty?.id ?? counterparty?.account_id ?? '';
 }
 
+export function getCounterpartyName(counterparty) {
+   return counterparty?.company_name || counterparty?.name || '';
+}
+
+export function getCounterpartyBin(counterparty) {
+   return counterparty?.company_bin || counterparty?.bin || '';
+}
+
 export function getCounterpartyLabel(counterparty) {
-   const name = counterparty?.name || i18n.t('common.empty.noName');
-   const bin = counterparty?.bin;
+   const name = getCounterpartyName(counterparty) || i18n.t('common.empty.noName');
+   const bin = getCounterpartyBin(counterparty);
 
    return bin ? `${name} · ${i18n.t('common.fields.bin')} ${bin}` : name;
 }

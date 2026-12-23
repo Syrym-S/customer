@@ -17,8 +17,15 @@ function getDriverFields(driver, lead, { hideDirectorFio } = {}) {
    }
 
    return [
-      { label: i18n.t("common.fields.fullName"), value: driver.fio || driver.fullName || driver.name },
-      { label: i18n.t("common.fields.phone"), value: driver.phone },
+      {
+         label: i18n.t("common.fields.fullName"),
+         value:
+            driver.person_fio || driver.fio || driver.fullName || driver.name,
+      },
+      {
+         label: i18n.t("common.fields.phone"),
+         value: driver.person_phone || driver.phone,
+      },
       {
          label: i18n.t("common.fields.vehicleNumber"),
          value: getDriverVehicleNumber(driver, lead),

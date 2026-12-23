@@ -19,6 +19,7 @@ import { FactoringDetailsActions } from "./factorings-details/FactoringDetailsAc
 import { FactoringPartiesRequisitesSection } from "./factorings-details/sections/FactoringPartiesRequisitesSection";
 import { LeadDetailsMap } from "../../customer-leads/ui/lead-details/LeadDetailsMap";
 import { fetchCustomerProfile } from "../../../features/profile-edit/profile.api";
+import { mapProfileFromApi } from "../../../features/profile-edit/profile-form.helpers";
 import {
   buildFallbackLeadRoutePoints,
   buildLeadRoutePayload,
@@ -201,7 +202,7 @@ export function FactoringDetailsModal({
         const profile = await fetchCustomerProfile();
 
         if (isMounted) {
-          setCustomerProfile(profile);
+          setCustomerProfile(mapProfileFromApi(profile));
         }
       } catch {
         if (isMounted) {

@@ -107,6 +107,16 @@ export function getFirstForwarderInviteError(errors) {
     return field ? errors[field] : '';
 }
 
+const FORWARDER_INVITE_API_FIELDS = {
+    fio: 'person_fio',
+    phone: 'person_phone',
+    iin: 'person_iin',
+    document_number: 'person_document_number',
+    issue_country: 'person_issue_country',
+    document_issue_date: 'person_document_issue_date',
+    document_issued_by: 'person_document_issued_by',
+};
+
 export function mapForwarderInviteFormToApi(form) {
     const payload = {};
 
@@ -114,7 +124,7 @@ export function mapForwarderInviteFormToApi(form) {
         const value = normalizeText(form[field]);
 
         if (value) {
-            payload[field] = value;
+            payload[FORWARDER_INVITE_API_FIELDS[field] ?? field] = value;
         }
     });
 

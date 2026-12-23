@@ -91,7 +91,11 @@ export function TenderParticipantItem({
                             mt: 0.25,
                         }}
                     >
-                        {t("tenders.participants.added", { date: formatDateTime(participant.date) })}
+                        {t("tenders.participants.added", {
+                            date: formatDateTime(
+                                participant.created_at ?? participant.date,
+                            ),
+                        })}
                     </Typography>
 
                     <Chip
