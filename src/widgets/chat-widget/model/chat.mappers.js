@@ -171,8 +171,8 @@ function mapLeadChatParticipantFromApi(apiParticipant) {
     roleId: resolveChatRoleIdFromRoleString(apiParticipant?.role),
     fullName,
     companyName,
-    bin: apiParticipant?.company_bin || apiParticipant?.bin || undefined,
-    iin: apiParticipant?.person_iin || apiParticipant?.iin || undefined,
+    bin: apiParticipant?.company_bin || undefined,
+    iin: apiParticipant?.person_iin || undefined,
     avatarUrl: apiParticipant?.avatar || undefined,
   };
 }
@@ -238,7 +238,7 @@ export function buildDriverCounterpartFromLead(lead) {
     return null;
   }
 
-  const driverName = driver.person_fio || driver.fio;
+  const driverName = driver.person_fio;
 
   if (!driverName) {
     return null;

@@ -76,10 +76,6 @@ export function getVerificationColor(value) {
     return value ? 'success' : 'default';
 }
 
-export function getCustomerName(customer) {
-    return customer?.fullname || customer?.fullName || customer?.name || '—';
-}
-
 // Factorings are consumed as the raw API shape directly (no adapter/mapper
 // file exists for them, unlike leads' lead.adapter.js) — `lead_id` is
 // already present as-is on the raw object. Confirmed: the chat backend
@@ -94,22 +90,16 @@ export function getFactoringLeadId(factoring) {
     );
 }
 
-export function getForwarderName(forwarder) {
-    return forwarder?.company_name || forwarder?.companyName || '—';
-}
-
 export function getPartyBin(party) {
-    return party?.company_bin || party?.bin || '';
+    return party?.company_bin || '';
 }
 
 export function getPartyFio(party) {
-    return (
-        party?.person_fio || party?.fio || party?.fullname || party?.fullName || ''
-    );
+    return party?.person_fio || '';
 }
 
 export function getPartyPhone(party) {
-    return party?.person_phone || party?.phone || '';
+    return party?.person_phone || '';
 }
 
 // `is_line: true` marks a closed factoring (it has its own factoring-line

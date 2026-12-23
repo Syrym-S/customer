@@ -395,9 +395,8 @@ export function normalizePersonValue(value) {
    }
 
    if (typeof value === 'object') {
-      const fio =
-         value.person_fio || value.fio || value.fullName || value.name;
-      const phone = value.person_phone || value.phone;
+      const fio = value.person_fio;
+      const phone = value.person_phone;
       const id = value.id;
 
       if (fio && phone) {

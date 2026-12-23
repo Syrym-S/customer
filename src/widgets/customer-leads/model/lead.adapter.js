@@ -5,10 +5,6 @@ import {
 } from './lead-transportation.helpers';
 import i18n from '../../../shared/i18n';
 
-function isBinLike(value) {
-   return /^\d{12}$/.test(String(value ?? '').trim());
-}
-
 function getFileNameFromPath(value) {
    if (!value) return '';
 
@@ -75,61 +71,19 @@ function mapForwarderFromLead(apiLead) {
 
    const forwarder = forwarderRaw;
 
-   const rawCompanyName =
-      forwarder?.companyName ??
-      forwarder?.company_name ??
-      forwarder?.company?.name ??
-      forwarder?.organization?.name ??
-      apiLead.forwarder_company_name ??
-      '';
-
-   const rawCompanyBin =
-      forwarder?.companyBin ??
-      forwarder?.company_bin ??
-      forwarder?.company?.bin ??
-      forwarder?.organization?.bin ??
-      apiLead.forwarder_company_bin ??
-      '';
-
-   const fallbackName = forwarder?.name ?? '';
-   const fallbackBin = forwarder?.bin ?? '';
-
    return {
       id: forwarder?.id ?? apiLead.forwarder_id ?? null,
 
       fullName:
-         forwarder?.person_fio ??
-         forwarder?.fullName ??
-         forwarder?.full_name ??
-         forwarder?.fio ??
-         forwarder?.contact_person ??
-         forwarder?.contactPerson ??
-         forwarder?.person?.name ??
-         apiLead.forwarder_name ??
-         i18n.t("common.empty.notSpecifiedM"),
+         forwarder?.person_fio ?? i18n.t("common.empty.notSpecifiedM"),
 
-      companyName:
-         rawCompanyName ||
-         (!isBinLike(fallbackName) ? fallbackName : '') ||
-         (!isBinLike(fallbackBin) ? fallbackBin : '') ||
-         '',
+      companyName: forwarder?.company_name ?? '',
 
-      companyBin:
-         rawCompanyBin ||
-         (isBinLike(fallbackBin) ? fallbackBin : '') ||
-         (isBinLike(fallbackName) ? fallbackName : '') ||
-         '',
+      companyBin: forwarder?.company_bin ?? '',
 
-      phone:
-         forwarder?.person_phone ??
-         forwarder?.phone ??
-         forwarder?.phoneNumber ??
-         forwarder?.phone_number ??
-         forwarder?.tel ??
-         apiLead.forwarder_phone ??
-         '',
+      phone: forwarder?.person_phone ?? '',
 
-      email: forwarder?.email ?? apiLead.forwarder_email ?? '',
+      email: forwarder?.email ?? '',
    };
 }
 
@@ -341,10 +295,7 @@ export function mapLeadFromApi(apiLead) {
 
       driver: apiLead.driver ?? i18n.t("common.empty.notAssigned"),
       driver_vehicle_number:
-         apiLead.driver?.vehicle_number ??
-         apiLead.vehicle_number ??
-         apiLead.driver_vehicle_number ??
-         null,
+         apiLead.driver?.vehicle_number ?? apiLead.vehicle_number ?? null,
 
       creator: apiLead.creator ?? null,
       person: apiLead.person ?? null,

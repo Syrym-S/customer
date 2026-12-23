@@ -299,24 +299,13 @@ export function getLeadForwarderLabel(
       return forwarder.trim() || fallback;
    }
 
-   const companyName =
-      forwarder.companyName ||
-      forwarder.company_name ||
-      forwarder.company?.name ||
-      forwarder.name ||
-      forwarder.title ||
-      '';
+   const companyName = forwarder.companyName || '';
 
    if (String(companyName).trim()) {
       return String(companyName).trim();
    }
 
-   const personName =
-      forwarder.person_fio ||
-      forwarder.fullName ||
-      forwarder.full_name ||
-      forwarder.fio ||
-      '';
+   const personName = forwarder.fullName || '';
 
    return String(personName).trim() || fallback;
 }

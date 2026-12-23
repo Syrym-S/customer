@@ -17,9 +17,9 @@ export function normalizeManufacturer(manufacturer) {
 
    return {
       id: manufacturer.id ?? manufacturer._id ?? '',
-      companyName: manufacturer.companyName ?? manufacturer.company_name ?? '',
-      companyBin: manufacturer.companyBin ?? manufacturer.company_bin ?? '',
-      linkedAt: manufacturer.linkedAt ?? manufacturer.linked_at ?? null,
+      companyName: manufacturer.company_name ?? '',
+      companyBin: manufacturer.company_bin ?? '',
+      linkedAt: manufacturer.linked_at ?? null,
    };
 }
 

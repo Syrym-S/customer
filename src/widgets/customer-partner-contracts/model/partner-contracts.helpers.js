@@ -241,27 +241,23 @@ export function getParticipantRoleLabel(participant) {
 }
 
 export function getParticipantName(participant) {
-   return (
-      participant?.company_name ||
-      participant?.name ||
-      i18n.t('common.empty.noName')
-   );
+   return participant?.company_name || i18n.t('common.empty.noName');
 }
 
 export function getParticipantBin(participant) {
-   return participant?.company_bin || participant?.bin || '';
+   return participant?.company_bin || '';
 }
 
 export function getParticipantFio(participant) {
-   return participant?.person_fio || participant?.fio || '';
+   return participant?.person_fio || '';
 }
 
 export function getParticipantPhone(participant) {
-   return participant?.person_phone || participant?.phone || '';
+   return participant?.person_phone || '';
 }
 
 export function getParticipantAddress(participant) {
-   return participant?.company_address || participant?.address || '';
+   return participant?.company_address || '';
 }
 
 export function getCurrentParticipant(contract) {

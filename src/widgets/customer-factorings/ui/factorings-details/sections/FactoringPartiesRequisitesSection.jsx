@@ -73,7 +73,7 @@ export function FactoringPartiesRequisitesSection({
     const forwarderRows = [
         {
             label: t("common.fields.company"),
-            value: forwarder.company_name || forwarder.companyName,
+            value: forwarder.company_name,
         },
         {
             label: t("common.fields.bin"),
@@ -85,11 +85,11 @@ export function FactoringPartiesRequisitesSection({
         },
         {
             label: 'Email',
-            value: forwarder.email || forwarder.personEmail,
+            value: forwarder.email,
         },
         {
             label: t("common.fields.iin"),
-            value: forwarder.person_iin || forwarder.personIin || forwarder.iin,
+            value: forwarder.person_iin,
         },
         {
             label: t("common.fields.number"),
@@ -97,14 +97,14 @@ export function FactoringPartiesRequisitesSection({
         },
         {
             label: t("common.fields.companyAddress"),
-            value: forwarder.companyAddress || forwarder.company_address,
+            value: forwarder.company_address,
         },
     ];
 
     const factorRows = [
         {
             label: t("common.fields.company"),
-            value: factor.company_name || factor.companyName,
+            value: factor.company_name,
         },
         {
             label: t("common.fields.bin"),
@@ -116,11 +116,11 @@ export function FactoringPartiesRequisitesSection({
         },
         {
             label: 'Email',
-            value: factor.email || factor.personEmail,
+            value: factor.email,
         },
         {
             label: t("common.fields.iin"),
-            value: factor.person_iin || factor.personIin || factor.iin,
+            value: factor.person_iin,
         },
         {
             label: t("common.fields.number"),
@@ -128,7 +128,7 @@ export function FactoringPartiesRequisitesSection({
         },
         {
             label: t("common.fields.companyAddress"),
-            value: factor.companyAddress || factor.company_address,
+            value: factor.company_address,
         },
     ];
 

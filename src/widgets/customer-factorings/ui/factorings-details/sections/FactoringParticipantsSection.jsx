@@ -5,8 +5,6 @@ import { InfoBadge } from '../components/InfoBadge';
 
 import BusinessOutlinedIcon from '@mui/icons-material/BusinessOutlined';
 import {
-    getCustomerName,
-    getForwarderName,
     getPartyBin,
     getPartyFio,
     getPartyPhone,

@@ -26,7 +26,7 @@ import {
 } from '../model/factorings.helpers';
 
 function getCompanyLabel(company) {
-   return company?.company_name || company?.companyName || '-';
+   return company?.company_name || '-';
 }
 
 function getCompanyBin(company) {

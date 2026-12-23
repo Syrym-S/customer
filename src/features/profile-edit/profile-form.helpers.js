@@ -59,45 +59,21 @@ function addIfNotEmpty(payload, key, value) {
 
 export function mapProfileFromApi(profile, legalDocuments) {
   return {
-    fullName:
-      profile?.company_name || profile?.fullName || profile?.name || "",
-    bin: profile?.company_bin || profile?.bin || "",
-    legalAddress:
-      profile?.company_address ||
-      profile?.legalAddress ||
-      profile?.legal_address ||
-      "",
-    accountNumber:
-      profile?.company_account || profile?.accountNumber || profile?.iik || "",
-    bik: profile?.company_bik || profile?.bik || "",
+    fullName: profile?.company_name || "",
+    bin: profile?.company_bin || "",
+    legalAddress: profile?.company_address || "",
+    accountNumber: profile?.company_account || "",
+    bik: profile?.company_bik || "",
 
-    personFio: profile?.person_fio || profile?.personFio || "",
-    personPhone: profile?.person_phone || profile?.personPhone || "",
-    personEmail: profile?.email || profile?.personEmail || "",
-    personIin: profile?.person_iin || profile?.personIin || "",
+    personFio: profile?.person_fio || "",
+    personPhone: profile?.person_phone || "",
+    personEmail: profile?.email || "",
+    personIin: profile?.person_iin || "",
 
-    documentNumber:
-      profile?.person_document_number ||
-      profile?.document_number ||
-      profile?.documentNumber ||
-      profile?.personDocumentNumber ||
-      "",
-    issueCountry:
-      profile?.person_issue_country ||
-      profile?.issue_country ||
-      profile?.issueCountry ||
-      profile?.personIssueCountry ||
-      "",
-    documentIssueDate:
-      profile?.person_document_issue_date ||
-      profile?.document_issue_date ||
-      profile?.documentIssueDate ||
-      "",
-    documentIssuedBy:
-      profile?.person_document_issued_by ||
-      profile?.document_issued_by ||
-      profile?.documentIssuedBy ||
-      "",
+    documentNumber: profile?.person_document_number || "",
+    issueCountry: profile?.person_issue_country || "",
+    documentIssueDate: profile?.person_document_issue_date || "",
+    documentIssuedBy: profile?.person_document_issued_by || "",
 
     currentPassword: "",
     newPassword: "",

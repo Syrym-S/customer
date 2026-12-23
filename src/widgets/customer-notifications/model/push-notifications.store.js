@@ -95,11 +95,7 @@ function attachLanguageListener() {
 // Флаг может не прийти вовсе: в мобильном приложении это значит «по умолчанию
 // включено», иначе первый запуск после установки остался бы без пушей.
 function readPushEnabled(profile) {
-   const value =
-      profile?.push_enabled ??
-      profile?.pushEnabled ??
-      profile?.data?.push_enabled ??
-      profile?.data?.pushEnabled;
+   const value = profile?.push_enabled ?? profile?.data?.push_enabled;
 
    if (value === undefined || value === null || value === '') {
       return isNative;
