@@ -92,9 +92,7 @@ export function TenderParticipantItem({
                         }}
                     >
                         {t("tenders.participants.added", {
-                            date: formatDateTime(
-                                participant.created_at ?? participant.date,
-                            ),
+                            date: formatDateTime(participant.created_at),
                         })}
                     </Typography>
 

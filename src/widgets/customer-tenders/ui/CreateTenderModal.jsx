@@ -152,25 +152,11 @@ function normalizeForwarderOption(forwarder) {
 }
 
 function getForwardersFromResponse(response) {
-  const data = response?.data ?? response;
-
-  if (Array.isArray(data)) {
-    return data;
+  if (Array.isArray(response)) {
+    return response;
   }
 
-  if (Array.isArray(data?.results)) {
-    return data.results;
-  }
-
-  if (Array.isArray(data?.data?.results)) {
-    return data.data.results;
-  }
-
-  if (Array.isArray(data?.data)) {
-    return data.data;
-  }
-
-  return [];
+  return Array.isArray(response?.results) ? response.results : [];
 }
 
 function normalizeForwardersOptions(response) {
@@ -834,11 +820,7 @@ export function CreateTenderModal({ open, onClose }) {
                   loading={isForwardersLoading}
                   filterOptions={(items) => items}
                   getOptionLabel={(option) =>
-                    option?.fullName ||
-                    option?.companyName ||
-                    option?.fio ||
-                    option?.name ||
-                    ""
+                    option?.fullName || option?.companyName || ""
                   }
                   isOptionEqualToValue={(option, value) =>
                     option?.id === value?.id

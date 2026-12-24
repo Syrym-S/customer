@@ -12,26 +12,6 @@ export function formatMoney(amount, currency = 'KZT') {
     return `${formattedAmount} ${currency || 'KZT'}`;
 }
 
-export function normalizeLeadsResponse(response) {
-    if (Array.isArray(response)) {
-        return response;
-    }
-
-    if (Array.isArray(response?.data)) {
-        return response.data;
-    }
-
-    if (Array.isArray(response?.results)) {
-        return response.results;
-    }
-
-    if (Array.isArray(response?.items)) {
-        return response.items;
-    }
-
-    return [];
-}
-
 export function formatPercent(value) {
     if (value === null || value === undefined || value === '') {
         return i18n.t("common.empty.notSpecifiedN");

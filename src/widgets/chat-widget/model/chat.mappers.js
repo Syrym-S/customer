@@ -182,10 +182,6 @@ export function normalizeLeadChatParticipantsResponse(response) {
     return response;
   }
 
-  if (Array.isArray(response?.data)) {
-    return response.data;
-  }
-
   if (Array.isArray(response?.results)) {
     return response.results;
   }
@@ -439,11 +435,7 @@ export function buildLeadChatFromApiMessages({
 }
 
 export function normalizeLeadChatsListResponse(response) {
-  const entries = Array.isArray(response?.results)
-    ? response.results
-    : Array.isArray(response?.data)
-      ? response.data
-      : [];
+  const entries = Array.isArray(response?.results) ? response.results : [];
 
   return {
     entries,

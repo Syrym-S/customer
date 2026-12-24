@@ -45,25 +45,11 @@ function normalizeForwarderOption(forwarder) {
 }
 
 function getForwardersFromResponse(response) {
-    const data = response?.data ?? response;
-
-    if (Array.isArray(data)) {
-        return data;
+    if (Array.isArray(response)) {
+        return response;
     }
 
-    if (Array.isArray(data?.results)) {
-        return data.results;
-    }
-
-    if (Array.isArray(data?.data?.results)) {
-        return data.data.results;
-    }
-
-    if (Array.isArray(data?.data)) {
-        return data.data;
-    }
-
-    return [];
+    return Array.isArray(response?.results) ? response.results : [];
 }
 
 function normalizeForwardersOptions(response) {
@@ -186,12 +172,7 @@ export function ForwarderStep({ control, errors, setValue }) {
                             options={options}
                             loading={isLoading || isDetailsLoading}
                             filterOptions={(items) => items}
-                            getOptionLabel={(option) =>
-                                option?.fullName ||
-                                option?.fio ||
-                                option?.name ||
-                                ''
-                            }
+                            getOptionLabel={(option) => option?.fullName || ''}
                             isOptionEqualToValue={(option, value) =>
                                 option?.id === value?.id
                             }
@@ -330,8 +311,6 @@ export function ForwarderStep({ control, errors, setValue }) {
                                             key={key}
                                             label={
                                                 option.fullName ||
-                                                option.fio ||
-                                                option.name ||
                                                 t("common.empty.noName")
                                             }
                                             {...itemProps}
@@ -377,8 +356,6 @@ export function ForwarderStep({ control, errors, setValue }) {
                                     >
                                         <Typography fontWeight={700}>
                                             {option.fullName ||
-                                                option.fio ||
-                                                option.name ||
                                                 t("common.empty.noName")}
                                         </Typography>
 
@@ -386,7 +363,6 @@ export function ForwarderStep({ control, errors, setValue }) {
                                             size="small"
                                             label={
                                                 option.companyName ||
-                                                option.name ||
                                                 t("common.empty.noCompany")
                                             }
                                             sx={{

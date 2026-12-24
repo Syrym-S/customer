@@ -51,14 +51,9 @@ export function normalizeForwarderOption(forwarder) {
 }
 
 export function getForwardersFromResponse(response) {
-    const data = response?.data ?? response;
+    if (Array.isArray(response)) return response;
 
-    if (Array.isArray(data)) return data;
-    if (Array.isArray(data?.results)) return data.results;
-    if (Array.isArray(data?.data?.results)) return data.data.results;
-    if (Array.isArray(data?.data)) return data.data;
-
-    return [];
+    return Array.isArray(response?.results) ? response.results : [];
 }
 
 export function normalizeForwardersOptions(response) {
