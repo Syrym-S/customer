@@ -294,7 +294,7 @@ export function mapLeadFromApi(apiLead) {
       cargos,
 
       driver: apiLead.driver ?? i18n.t("common.empty.notAssigned"),
-      driver_vehicle_number:
+      vehicle_number:
          apiLead.driver?.vehicle_number ?? apiLead.vehicle_number ?? null,
 
       creator: apiLead.creator ?? null,
@@ -321,8 +321,8 @@ export function mapLeadsResponseFromApi(response) {
          ? response.results.map(mapLeadFromApi)
          : [],
       page: response.page ?? 1,
-      perPage: response.per_page ?? response.perPage ?? 4,
-      count: response.count ?? response.total ?? 0,
+      perPage: response.per_page ?? 4,
+      count: response.count ?? 0,
    };
 }
 

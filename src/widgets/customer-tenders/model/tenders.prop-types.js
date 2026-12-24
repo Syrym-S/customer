@@ -33,7 +33,6 @@ export const cargoPropType = PropTypes.shape({
 
 export const participantPropType = PropTypes.shape({
    type: PropTypes.string,
-   date: PropTypes.string,
    created_at: PropTypes.string,
    participant_id: PropTypes.string,
    name: PropTypes.string,

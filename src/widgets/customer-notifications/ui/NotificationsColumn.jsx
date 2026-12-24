@@ -76,7 +76,7 @@ export function NotificationsColumn({
                     normalizeNotificationsResponse(response);
 
                 setNotifications(nextNotifications);
-                setTotal(Number(response?.total || response?.count || 0));
+                setTotal(Number(response?.count || 0));
                 setPage(Number(response?.page || nextPage));
             } catch (requestError) {
                 setError(

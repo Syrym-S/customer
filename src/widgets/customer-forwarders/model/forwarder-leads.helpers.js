@@ -104,7 +104,7 @@ export function normalizeForwarderLeadsPagination(
 ) {
     const page = toPositiveNumber(response?.page) ?? requestedPage;
     const serverPerPage = toPositiveNumber(response?.per_page);
-    const total = toPositiveNumber(response?.count ?? response?.total);
+    const total = toPositiveNumber(response?.count);
 
     if (itemsCount > requestedPerPage) {
         return {

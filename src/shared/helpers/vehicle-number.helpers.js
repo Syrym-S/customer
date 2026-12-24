@@ -21,7 +21,6 @@ export function getDriverVehicleNumber(driver, lead) {
    const rawValue =
       (driver && typeof driver === 'object' ? driver.vehicle_number : null) ??
       lead?.vehicle_number ??
-      lead?.driver_vehicle_number ??
       lead?.raw?.vehicle_number ??
       null;
 

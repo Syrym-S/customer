@@ -220,17 +220,13 @@ export function mapTenderFromApi(tender) {
 }
 
 export function mapTendersListFromApi(response) {
-   const items = Array.isArray(response?.results)
-      ? response.results
-      : Array.isArray(response?.data)
-        ? response.data
-        : [];
+   const items = Array.isArray(response?.results) ? response.results : [];
 
    return {
       tenders: items.map(mapTenderFromApi).filter(Boolean),
-      count: response?.count ?? response?.total ?? 0,
+      count: response?.count ?? 0,
       page: response?.page ?? 1,
-      perPage: response?.per_page ?? response?.limit ?? 10,
+      perPage: response?.per_page ?? 10,
    };
 }
 
@@ -295,7 +291,7 @@ export function mapTenderLeadsSearchFromApi(response) {
 
    return {
       results: results.map(mapTenderLeadSearchItemFromApi),
-      total: response?.count ?? response?.total ?? 0,
+      total: response?.count ?? 0,
       page: response?.page ?? 1,
       perPage: response?.per_page ?? 10,
    };
