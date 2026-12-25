@@ -1024,6 +1024,12 @@
       "driverPhone": "Телефон:",
       "driverPosition": "Жүргізушінің ағымдағы орны",
       "driverVehicleNumber": "Мем. нөмір:",
+      "geoTracking": {
+         "missing": "Жүргізуші геодеректерді жібермейді",
+         "noMovement": "Қозғалыс тіркелмеген",
+         "notStarted": "Сапар әлі басталған жоқ",
+         "unavailable": "Геотрекингті жүктеу мүмкін болмады"
+      },
       "noCoordinates": "Координаттар жоқ",
       "pointsCount": "Нүктелер: {{count}}",
       "routeView": {

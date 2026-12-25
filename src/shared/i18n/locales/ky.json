@@ -1024,6 +1024,12 @@
       "driverPhone": "Телефон:",
       "driverPosition": "Айдоочунун учурдагы жайгашкан жери",
       "driverVehicleNumber": "Мамлекеттик номер:",
+      "geoTracking": {
+         "missing": "Айдоочу геомаалымат жөнөтпөйт",
+         "noMovement": "Кыймыл катталган эмес",
+         "notStarted": "Сапар азырынча башталган жок",
+         "unavailable": "Геотрекингди жүктөө мүмкүн болгон жок"
+      },
       "noCoordinates": "Координаттар жок",
       "pointsCount": "Чекиттер: {{count}}",
       "routeView": {

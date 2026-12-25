@@ -1024,6 +1024,12 @@
       "driverPhone": "فون:",
       "driverPosition": "ڈرائیور کی موجودہ پوزیشن",
       "driverVehicleNumber": "نمبر پلیٹ:",
+      "geoTracking": {
+         "missing": "ڈرائیور مقام کا ڈیٹا نہیں بھیج رہا",
+         "noMovement": "کوئی حرکت ریکارڈ نہیں ہوئی",
+         "notStarted": "سفر ابھی شروع نہیں ہوا",
+         "unavailable": "جیو ٹریکنگ لوڈ نہیں ہو سکی"
+      },
       "noCoordinates": "کوئی کوآرڈینیٹس نہیں",
       "pointsCount": "پوائنٹس: {{count}}",
       "routeView": {

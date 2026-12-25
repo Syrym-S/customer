@@ -51,7 +51,7 @@ export function ManufacturerLeadDetailsModal({
    const readOnlyEditForm = useMemo(() => createLeadEditForm(null), []);
 
    const { route, routePoints, isRouteLoading } = useLeadDetailsRoute(leadDetails);
-   const { geoPoints, geoCurrentPoint, isWaitingForDriver } =
+   const { geoPoints, geoCurrentPoint, geoTrackingState, isWaitingForDriver } =
       useLeadDetailsGeoTracking(lead?.id, currentLead?.status);
    const {
       documents,
@@ -168,6 +168,8 @@ export function ManufacturerLeadDetailsModal({
                routePoints={routePoints}
                geoPoints={geoPoints}
                geoCurrentPoint={geoCurrentPoint}
+               geoTrackingState={geoTrackingState}
+               showGeoTrackingNotice
                isRouteLoading={isLeadMapLoading}
             />
 

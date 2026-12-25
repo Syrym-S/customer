@@ -1024,6 +1024,12 @@
       "driverPhone": "Telefon:",
       "driverPosition": "Sürücünün güncel konumu",
       "driverVehicleNumber": "Plaka:",
+      "geoTracking": {
+         "missing": "Sürücü konum verisi göndermiyor",
+         "noMovement": "Hareket kaydedilmedi",
+         "notStarted": "Sefer henüz başlamadı",
+         "unavailable": "Geo-takip yüklenemedi"
+      },
       "noCoordinates": "Koordinat yok",
       "pointsCount": "Nokta sayısı: {{count}}",
       "routeView": {

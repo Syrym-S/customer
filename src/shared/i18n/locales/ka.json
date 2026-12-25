@@ -1024,6 +1024,12 @@
       "driverPhone": "ტელეფონი:",
       "driverPosition": "მძღოლის მიმდინარე მდებარეობა",
       "driverVehicleNumber": "სახელმწიფო ნომერი:",
+      "geoTracking": {
+         "missing": "მძღოლი გეომონაცემებს არ აგზავნის",
+         "noMovement": "მოძრაობა არ დაფიქსირდა",
+         "notStarted": "მგზავრობა ჯერ არ დაწყებულა",
+         "unavailable": "გეოთრექინგის ჩატვირთვა ვერ მოხერხდა"
+      },
       "noCoordinates": "კოორდინატები არ არის",
       "pointsCount": "წერტილები: {{count}}",
       "routeView": {

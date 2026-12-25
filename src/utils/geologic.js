@@ -110,6 +110,20 @@ export function geoPointToLatLng(point) {
    return [point.latitude, point.longitude];
 }
 
+export const MIN_GEO_TRACK_POINTS = 2;
+
+export function countDistinctGeoPoints(points) {
+   const positions = new Set(
+      (points || []).map((point) => `${point.latitude},${point.longitude}`),
+   );
+
+   return positions.size;
+}
+
+export function hasGeoTrackMovement(points) {
+   return countDistinctGeoPoints(points) >= MIN_GEO_TRACK_POINTS;
+}
+
 function isFalsyGeoResponse(response) {
    return (
       !response ||

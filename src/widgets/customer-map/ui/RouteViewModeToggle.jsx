@@ -1,6 +1,6 @@
 import PropTypes from 'prop-types';
 import { useTranslation } from 'react-i18next';
-import { Paper, ToggleButton, ToggleButtonGroup, Tooltip } from '@mui/material';
+import { Box, Paper, ToggleButton, ToggleButtonGroup, Tooltip } from '@mui/material';
 import AltRouteIcon from '@mui/icons-material/AltRoute';
 import TimelineIcon from '@mui/icons-material/Timeline';
 import RouteIcon from '@mui/icons-material/Route';
@@ -23,7 +23,7 @@ const MODE_LABEL_KEYS = {
    [ROUTE_VIEW_MODE_PLANNED]: 'map.routeView.planned',
 };
 
-export function RouteViewModeToggle({ value, onChange }) {
+export function RouteViewModeToggle({ value, onChange, disabledModes = [] }) {
    const { t } = useTranslation();
 
    function handleChange(_event, nextValue) {
@@ -55,21 +55,31 @@ export function RouteViewModeToggle({ value, onChange }) {
             {ROUTE_VIEW_MODES.map((mode) => {
                const ModeIcon = MODE_ICONS[mode];
                const label = t(MODE_LABEL_KEYS[mode]);
+               const isDisabled = disabledModes.includes(mode);
+
+               const modeButton = (
+                  <ToggleButton
+                     value={mode}
+                     aria-label={label}
+                     disabled={isDisabled}
+                     sx={{
+                        border: 'none',
+                        px: 1,
+                        py: 0.75,
+                        lineHeight: 1,
+                     }}
+                  >
+                     <ModeIcon fontSize='small' />
+                  </ToggleButton>
+               );
 
                return (
                   <Tooltip key={mode} title={label} placement='bottom'>
-                     <ToggleButton
-                        value={mode}
-                        aria-label={label}
-                        sx={{
-                           border: 'none',
-                           px: 1,
-                           py: 0.75,
-                           lineHeight: 1,
-                        }}
-                     >
-                        <ModeIcon fontSize='small' />
-                     </ToggleButton>
+                     {isDisabled ? (
+                        <Box sx={{ display: 'inline-flex' }}>{modeButton}</Box>
+                     ) : (
+                        modeButton
+                     )}
                   </Tooltip>
                );
             })}
@@ -81,4 +91,5 @@ export function RouteViewModeToggle({ value, onChange }) {
 RouteViewModeToggle.propTypes = {
    value: PropTypes.oneOf(ROUTE_VIEW_MODES).isRequired,
    onChange: PropTypes.func.isRequired,
+   disabledModes: PropTypes.arrayOf(PropTypes.oneOf(ROUTE_VIEW_MODES)),
 };

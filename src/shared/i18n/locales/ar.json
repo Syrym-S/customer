@@ -1024,6 +1024,12 @@
       "driverPhone": "الهاتف:",
       "driverPosition": "الموقع الحالي للسائق",
       "driverVehicleNumber": "رقم اللوحة:",
+      "geoTracking": {
+         "missing": "السائق لا يرسل بيانات الموقع",
+         "noMovement": "لم تُسجّل أي حركة",
+         "notStarted": "لم تبدأ الرحلة بعد",
+         "unavailable": "تعذّر تحميل التتبع الجغرافي"
+      },
       "noCoordinates": "لا توجد إحداثيات",
       "pointsCount": "النقاط: {{count}}",
       "routeView": {

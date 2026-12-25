@@ -1051,6 +1051,12 @@
       "driverPhone": "Тэлефон:",
       "driverPosition": "Цяперашняя пазіцыя вадзіцеля",
       "driverVehicleNumber": "Дзярж. нумар:",
+      "geoTracking": {
+         "missing": "Вадзіцель не перадае геаданыя",
+         "noMovement": "Рух не зафіксаваны",
+         "notStarted": "Паездка яшчэ не пачалася",
+         "unavailable": "Не ўдалося загрузіць геатрэкінг"
+      },
       "noCoordinates": "Няма каардынат",
       "pointsCount": "Пунктаў: {{count}}",
       "routeView": {

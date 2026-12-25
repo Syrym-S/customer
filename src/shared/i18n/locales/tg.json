@@ -1024,6 +1024,12 @@
       "driverPhone": "Телефон:",
       "driverPosition": "Ҳолати ҳозираи ронанда",
       "driverVehicleNumber": "Рақами давлатӣ:",
+      "geoTracking": {
+         "missing": "Ронанда геомаълумот намефиристад",
+         "noMovement": "Ҳаракат сабт нашудааст",
+         "notStarted": "Сафар ҳанӯз оғоз нашудааст",
+         "unavailable": "Геотрекингро бор кардан нашуд"
+      },
       "noCoordinates": "Координата нест",
       "pointsCount": "Нуқтаҳо: {{count}}",
       "routeView": {

@@ -106,6 +106,10 @@ function isFailedPolylineStatus(status) {
    );
 }
 
+function isTrackingServiceFailureStatus(status) {
+   return status === leadPolylineStatuses.NO_TRACKING;
+}
+
 async function generateFallbackPlannedRoute(lead) {
    const payload = buildLeadRoutePayload(lead);
 
@@ -324,21 +328,31 @@ export function useCustomerPageMapRoutes(leads) {
                      return;
                   }
 
+                  const hasTrackingServiceFailure =
+                     isTrackingServiceFailureStatus(item?.status);
+
                   const plannedRoute = buildPlannedRoute(
                      leadId,
                      item?.route_polyline,
                   );
 
-                  const geoRoute = buildGeoRoute(
-                     leadId,
-                     normalizePolylinePoints(item?.polyline),
-                  );
+                  const geoRoute = hasTrackingServiceFailure
+                     ? null
+                     : buildGeoRoute(
+                          leadId,
+                          normalizePolylinePoints(item?.polyline),
+                       );
 
-                  setCachedLeadPolylineEntry(leadId, {
-                     item,
-                     plannedRoute,
-                     geoRoute,
-                  });
+                  if (hasTrackingServiceFailure) {
+                     failedCount += 1;
+                     deleteCachedLeadPolylineEntry(leadId);
+                  } else {
+                     setCachedLeadPolylineEntry(leadId, {
+                        item,
+                        plannedRoute,
+                        geoRoute,
+                     });
+                  }
 
                   if (plannedRoute) {
                      nextPlannedRoutes.push(
