@@ -1024,6 +1024,12 @@
       "driverPhone": "电话：",
       "driverPosition": "司机当前位置",
       "driverVehicleNumber": "车牌号：",
+      "geoTracking": {
+         "missing": "司机未发送位置数据",
+         "noMovement": "未记录到移动",
+         "notStarted": "行程尚未开始",
+         "unavailable": "无法加载地理追踪"
+      },
       "noCoordinates": "暂无坐标",
       "pointsCount": "点数：{{count}}",
       "routeView": {

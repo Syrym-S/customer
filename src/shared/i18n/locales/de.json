@@ -1033,6 +1033,12 @@
       "driverPhone": "Telefon:",
       "driverPosition": "Aktuelle Position des Fahrers",
       "driverVehicleNumber": "Kennzeichen:",
+      "geoTracking": {
+         "missing": "Fahrer sendet keine Standortdaten",
+         "noMovement": "Keine Bewegung aufgezeichnet",
+         "notStarted": "Fahrt hat noch nicht begonnen",
+         "unavailable": "Geotracking konnte nicht geladen werden"
+      },
       "noCoordinates": "Keine Koordinaten",
       "pointsCount": "Punkte: {{count}}",
       "routeView": {

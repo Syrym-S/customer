@@ -3,6 +3,7 @@ import { useTranslation } from "react-i18next";
 import { useCustomerMap } from "../../customer-map/model/useCustomerMap";
 import { useCustomerPageMapRoutes } from "../../customer-map/model/useCustomerPageMapRoutes";
 import { CustomerMapView } from "../../customer-map/ui/CustomerMapView";
+import { hasTrackedPath } from "../../customer-map/model/route-view-mode";
 
 function getRouteBoundsKey(routes) {
     return routes
@@ -34,9 +35,11 @@ export function DashboardMap({
     const { routes, geoRoutes, isMapRoutesLoading, mapRoutesError } =
         useCustomerPageMapRoutes(leads);
 
+    const selectedGeoRoute = findRouteByLeadId(geoRoutes, selectedLeadId);
+
     const selectedRoute =
         findRouteByLeadId(routes, selectedLeadId) ||
-        findRouteByLeadId(geoRoutes, selectedLeadId);
+        (hasTrackedPath(selectedGeoRoute?.points) ? selectedGeoRoute : null);
 
     const routeBoundsKey = getRouteBoundsKey(routes);
     const geoRouteBoundsKey = getRouteBoundsKey(geoRoutes);

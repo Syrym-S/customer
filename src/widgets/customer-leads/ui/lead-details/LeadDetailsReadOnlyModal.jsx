@@ -27,7 +27,7 @@ export function LeadDetailsReadOnlyModal({ open, lead, onClose }) {
 
    const { route, routePoints, isRouteLoading } = useLeadDetailsRoute(leadDetails);
 
-   const { geoPoints, geoCurrentPoint, isWaitingForDriver } =
+   const { geoPoints, geoCurrentPoint, geoTrackingState, isWaitingForDriver } =
       useLeadDetailsGeoTracking(lead?.id, currentLead?.status);
 
    const {
@@ -92,6 +92,8 @@ export function LeadDetailsReadOnlyModal({ open, lead, onClose }) {
                      routePoints={routePoints}
                      geoPoints={geoPoints}
                      geoCurrentPoint={geoCurrentPoint}
+                     geoTrackingState={geoTrackingState}
+                     showGeoTrackingNotice
                      isRouteLoading={isLeadMapLoading}
                   />
 

@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import {
    buildLiveGeoPoint,
+   hasGeoTrackMovement,
    mergeGeoPointsById,
    normalizeGeoPoints,
 } from '../../../../../utils/geologic';
@@ -10,6 +11,13 @@ import {
    openGeoTrackingConnection,
 } from '../../../../../utils/geoTrackingV2';
 import { isWaitingForDriverApplicable } from '../../../model/lead.helpers';
+import {
+   GEO_TRACKING_STATE_LOADING,
+   GEO_TRACKING_STATE_MISSING,
+   GEO_TRACKING_STATE_NO_MOVEMENT,
+   GEO_TRACKING_STATE_TRACKED,
+   GEO_TRACKING_STATE_UNAVAILABLE,
+} from '../../../model/geo-tracking.helpers';
 
 // Public/unauthenticated counterpart of useLeadDetailsGeoTracking.js — same
 // shape/return value, but driven by the shared-lead response's
@@ -26,6 +34,9 @@ export function useSharedLeadGeoTracking(lead) {
    const [geoPoints, setGeoPoints] = useState([]);
    const [geoCurrentPoint, setGeoCurrentPoint] = useState(null);
    const [isGeoRouteEmpty, setIsGeoRouteEmpty] = useState(false);
+   const [geoTrackingState, setGeoTrackingState] = useState(
+      GEO_TRACKING_STATE_LOADING,
+   );
 
    const geoConnectionRef = useRef(null);
 
@@ -39,6 +50,7 @@ export function useSharedLeadGeoTracking(lead) {
       setGeoPoints([]);
       setGeoCurrentPoint(null);
       setIsGeoRouteEmpty(false);
+      setGeoTrackingState(GEO_TRACKING_STATE_LOADING);
    }, [closeGeoConnection]);
 
    const leadId = lead?.id;
@@ -50,9 +62,15 @@ export function useSharedLeadGeoTracking(lead) {
    useEffect(() => {
       resetGeoTracking();
 
+      if (!leadId) {
+         return;
+      }
+
       // No tracking field on this lead yet (e.g. driver not assigned/no
-      // active trip) — just show the static route, same as today.
-      if (!leadId || !trackingToken || !trackingUrl) {
+      // active trip) — show the static route and flag the missing track.
+      if (!trackingToken || !trackingUrl) {
+         setGeoTrackingState(GEO_TRACKING_STATE_MISSING);
+
          return;
       }
 
@@ -60,6 +78,9 @@ export function useSharedLeadGeoTracking(lead) {
          console.warn(
             `Shared lead GeoWS v2: expected a read-token, got type "${trackingType}" — skipping live tracking.`,
          );
+
+         setGeoTrackingState(GEO_TRACKING_STATE_UNAVAILABLE);
+
          return;
       }
 
@@ -70,13 +91,23 @@ export function useSharedLeadGeoTracking(lead) {
          onRoute: (routeData) => {
             const initialPoints = normalizePolylinePoints(routeData?.polyline);
 
-            if (!initialPoints.length) {
-               setIsGeoRouteEmpty(true);
+            if (!hasGeoTrackMovement(initialPoints)) {
+               const isGeoRouteMissing = !initialPoints.length;
+
+               setIsGeoRouteEmpty(isGeoRouteMissing);
+               setGeoTrackingState(
+                  isGeoRouteMissing
+                     ? GEO_TRACKING_STATE_MISSING
+                     : GEO_TRACKING_STATE_NO_MOVEMENT,
+               );
+               setGeoPoints(initialPoints);
+               setGeoCurrentPoint(initialPoints.at(-1) ?? null);
 
                return;
             }
 
             setIsGeoRouteEmpty(false);
+            setGeoTrackingState(GEO_TRACKING_STATE_TRACKED);
             setGeoPoints(initialPoints);
             setGeoCurrentPoint(initialPoints.at(-1) ?? null);
          },
@@ -96,6 +127,11 @@ export function useSharedLeadGeoTracking(lead) {
                const nextPoints = mergeGeoPointsById(prevPoints, [nextPoint]);
 
                setGeoCurrentPoint(nextPoints.at(-1) ?? null);
+               setGeoTrackingState(
+                  hasGeoTrackMovement(nextPoints)
+                     ? GEO_TRACKING_STATE_TRACKED
+                     : GEO_TRACKING_STATE_NO_MOVEMENT,
+               );
 
                return nextPoints;
             });
@@ -103,6 +139,8 @@ export function useSharedLeadGeoTracking(lead) {
 
          onError: (error) => {
             console.error('Shared lead GeoWS v2 error:', error);
+
+            setGeoTrackingState(GEO_TRACKING_STATE_UNAVAILABLE);
          },
       });
 
@@ -120,6 +158,7 @@ export function useSharedLeadGeoTracking(lead) {
    return {
       geoPoints,
       geoCurrentPoint,
+      geoTrackingState,
       isWaitingForDriver:
          isGeoRouteEmpty && isWaitingForDriverApplicable(lead?.status),
       resetGeoTracking,

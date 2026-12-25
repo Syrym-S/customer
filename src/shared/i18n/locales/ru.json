@@ -1051,6 +1051,12 @@
       "driverPhone": "Телефон:",
       "driverPosition": "Текущая позиция водителя",
       "driverVehicleNumber": "Гос. номер:",
+      "geoTracking": {
+         "missing": "Водитель не передаёт геоданные",
+         "noMovement": "Движение не зафиксировано",
+         "notStarted": "Поездка ещё не начата",
+         "unavailable": "Не удалось загрузить геотрекинг"
+      },
       "noCoordinates": "Нет координат",
       "pointsCount": "Точек: {{count}}",
       "routeView": {

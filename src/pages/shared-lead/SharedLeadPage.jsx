@@ -85,7 +85,7 @@ export function SharedLeadPage() {
    const [loadErrorKey, setLoadErrorKey] = useState('');
 
    const map = useCustomerMap();
-   const { geoPoints, geoCurrentPoint, isWaitingForDriver } =
+   const { geoPoints, geoCurrentPoint, geoTrackingState, isWaitingForDriver } =
       useSharedLeadGeoTracking(lead);
 
    useEffect(() => {
@@ -185,6 +185,8 @@ export function SharedLeadPage() {
             routePoints={routePoints}
             geoPoints={geoPoints}
             geoCurrentPoint={geoCurrentPoint}
+            geoTrackingState={geoTrackingState}
+            showGeoTrackingNotice
          />
 
          <Stack spacing={2}>

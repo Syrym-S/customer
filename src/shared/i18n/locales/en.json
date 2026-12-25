@@ -1033,6 +1033,12 @@
       "driverPhone": "Phone:",
       "driverPosition": "Current driver position",
       "driverVehicleNumber": "Plate number:",
+      "geoTracking": {
+         "missing": "Driver is not sending location data",
+         "noMovement": "No movement recorded",
+         "notStarted": "Trip has not started yet",
+         "unavailable": "Could not load geotracking"
+      },
       "noCoordinates": "No coordinates",
       "pointsCount": "Points: {{count}}",
       "routeView": {

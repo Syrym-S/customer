@@ -9,6 +9,11 @@ import {
    getLocationPosition,
 } from '../../model/lead-details-map.helpers';
 import { formatLeadDate, isLeadTrackingActive } from '../../model/lead.helpers';
+import {
+   GEO_TRACKING_STATES,
+   GEO_TRACKING_STATE_LOADING,
+   resolveGeoTrackingNotice,
+} from '../../model/geo-tracking.helpers';
 import { getWaypointTypeLabel } from '../../model/lead-route.helpers';
 import { resolveDriverFacing } from '../../../customer-map/model/customer-map.helpers';
 
@@ -27,12 +32,18 @@ export function LeadDetailsMap({
    routePoints = [],
    geoPoints = [],
    geoCurrentPoint = null,
+   geoTrackingState = GEO_TRACKING_STATE_LOADING,
+   showGeoTrackingNotice = false,
    isRouteLoading = false,
 }) {
    const { t } = useTranslation();
 
    const hasRoutePoints = routePoints.length >= 2;
    const hasGeoPoints = geoPoints.length > 0;
+
+   const geoTrackingNotice = showGeoTrackingNotice
+      ? resolveGeoTrackingNotice(lead, geoTrackingState)
+      : null;
 
    const geoRoutePoints = geoPoints.map((point) => [
       point.latitude,
@@ -223,6 +234,7 @@ export function LeadDetailsMap({
             status={lead.status}
             routePoints={hasRoutePoints ? routePoints : []}
             geoRoutePoints={hasGeoPoints ? geoRoutePoints : []}
+            geoTrackingNotice={geoTrackingNotice}
             fitBoundsKey={routeBoundsKey}
             borderRadius={3}
             handleMarkerClick={map.handleMarkerClick}
@@ -264,5 +276,7 @@ LeadDetailsMap.propTypes = {
       altitude: PropTypes.number,
       recordedAt: PropTypes.string,
    }),
+   geoTrackingState: PropTypes.oneOf(GEO_TRACKING_STATES),
+   showGeoTrackingNotice: PropTypes.bool,
    isRouteLoading: PropTypes.bool,
 };

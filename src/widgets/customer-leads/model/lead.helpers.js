@@ -42,6 +42,12 @@ export function isWaitingForDriverApplicable(status) {
    return waitingForDriverLeadStatuses.has(status);
 }
 
+const notStartedLeadStatuses = new Set(['new', 'add_driver']);
+
+export function isLeadTripStarted(status) {
+   return Boolean(status) && !notStartedLeadStatuses.has(status);
+}
+
 export function getLeadId(lead) {
    return lead?.id || lead?._id || lead?.lead_id || lead?.leadId || '';
 }

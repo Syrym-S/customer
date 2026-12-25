@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react';
 
 import {
    buildLiveGeoPoint,
+   hasGeoTrackMovement,
    mergeGeoPointsById,
    normalizeGeoPoints,
 } from '../../../../../utils/geologic';
@@ -13,11 +14,21 @@ import {
    isLeadTrackingActive,
    isWaitingForDriverApplicable,
 } from '../../../model/lead.helpers';
+import {
+   GEO_TRACKING_STATE_LOADING,
+   GEO_TRACKING_STATE_MISSING,
+   GEO_TRACKING_STATE_NO_MOVEMENT,
+   GEO_TRACKING_STATE_TRACKED,
+   GEO_TRACKING_STATE_UNAVAILABLE,
+} from '../../../model/geo-tracking.helpers';
 
 export function useLeadDetailsGeoTracking(leadId, leadStatus) {
    const [geoPoints, setGeoPoints] = useState([]);
    const [geoCurrentPoint, setGeoCurrentPoint] = useState(null);
    const [isGeoRouteEmpty, setIsGeoRouteEmpty] = useState(false);
+   const [geoTrackingState, setGeoTrackingState] = useState(
+      GEO_TRACKING_STATE_LOADING,
+   );
 
    const geoConnectionRef = useRef(null);
 
@@ -31,6 +42,7 @@ export function useLeadDetailsGeoTracking(leadId, leadStatus) {
       setGeoPoints([]);
       setGeoCurrentPoint(null);
       setIsGeoRouteEmpty(false);
+      setGeoTrackingState(GEO_TRACKING_STATE_LOADING);
    }, [closeGeoConnection]);
 
    useEffect(() => {
@@ -48,13 +60,23 @@ export function useLeadDetailsGeoTracking(leadId, leadStatus) {
          onRoute: (routeData) => {
             const initialPoints = normalizePolylinePoints(routeData?.polyline);
 
-            if (!initialPoints.length) {
-               setIsGeoRouteEmpty(true);
+            if (!hasGeoTrackMovement(initialPoints)) {
+               const isGeoRouteMissing = !initialPoints.length;
+
+               setIsGeoRouteEmpty(isGeoRouteMissing);
+               setGeoTrackingState(
+                  isGeoRouteMissing
+                     ? GEO_TRACKING_STATE_MISSING
+                     : GEO_TRACKING_STATE_NO_MOVEMENT,
+               );
+               setGeoPoints(initialPoints);
+               setGeoCurrentPoint(initialPoints.at(-1) ?? null);
 
                return;
             }
 
             setIsGeoRouteEmpty(false);
+            setGeoTrackingState(GEO_TRACKING_STATE_TRACKED);
             setGeoPoints(initialPoints);
             setGeoCurrentPoint(initialPoints.at(-1) ?? null);
          },
@@ -74,6 +96,11 @@ export function useLeadDetailsGeoTracking(leadId, leadStatus) {
                const nextPoints = mergeGeoPointsById(prevPoints, [nextPoint]);
 
                setGeoCurrentPoint(nextPoints.at(-1) ?? null);
+               setGeoTrackingState(
+                  hasGeoTrackMovement(nextPoints)
+                     ? GEO_TRACKING_STATE_TRACKED
+                     : GEO_TRACKING_STATE_NO_MOVEMENT,
+               );
 
                return nextPoints;
             });
@@ -83,10 +110,14 @@ export function useLeadDetailsGeoTracking(leadId, leadStatus) {
          // just show the static route, same as today.
          onNoSession: () => {
             console.info(`Lead ${leadId} has no geo session — live tracking unavailable.`);
+
+            setGeoTrackingState(GEO_TRACKING_STATE_MISSING);
          },
 
          onError: (error) => {
             console.error('Lead GeoWS v2 error:', error);
+
+            setGeoTrackingState(GEO_TRACKING_STATE_UNAVAILABLE);
          },
       });
 
@@ -104,6 +135,7 @@ export function useLeadDetailsGeoTracking(leadId, leadStatus) {
    return {
       geoPoints,
       geoCurrentPoint,
+      geoTrackingState,
       isWaitingForDriver:
          isGeoRouteEmpty && isWaitingForDriverApplicable(leadStatus),
       resetGeoTracking,

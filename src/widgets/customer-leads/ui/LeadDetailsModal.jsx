@@ -57,6 +57,7 @@ export function LeadDetailsModal() {
    const {
       geoPoints,
       geoCurrentPoint,
+      geoTrackingState,
       isWaitingForDriver,
       resetGeoTracking,
    } = useLeadDetailsGeoTracking(openLead?.id, currentLead?.status);
@@ -259,6 +260,8 @@ export function LeadDetailsModal() {
                      routePoints={routePoints}
                      geoPoints={geoPoints}
                      geoCurrentPoint={geoCurrentPoint}
+                     geoTrackingState={geoTrackingState}
+                     showGeoTrackingNotice
                      isRouteLoading={isLeadMapLoading}
                   />
 

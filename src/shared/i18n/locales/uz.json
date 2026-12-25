@@ -1033,6 +1033,12 @@
       "driverPhone": "Telefon:",
       "driverPosition": "Haydovchining joriy joylashuvi",
       "driverVehicleNumber": "Davlat raqami:",
+      "geoTracking": {
+         "missing": "Haydovchi geomaʼlumot yubormayapti",
+         "noMovement": "Harakat qayd etilmagan",
+         "notStarted": "Safar hali boshlanmagan",
+         "unavailable": "Geotrekingni yuklab boʻlmadi"
+      },
       "noCoordinates": "Koordinatalar yo'q",
       "pointsCount": "Nuqtalar: {{count}}",
       "routeView": {

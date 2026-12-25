@@ -35,14 +35,21 @@ import { RouteCasingPane } from "./RouteCasingPane";
 import { RoutePolyline } from "./RoutePolyline";
 import { RouteArrows } from "./RouteArrows";
 import { RouteViewModeToggle } from "./RouteViewModeToggle";
+import { GeoTrackingNotice } from "./GeoTrackingNotice";
 import {
    DEFAULT_ROUTE_VIEW_MODE,
+   ROUTE_VIEW_MODE_PASSED,
    hasPassedRoutePath,
    hasPlannedRoutePath,
+   hasTrackedPath,
    isPassedRouteVisible,
    isPlannedRouteVisible,
    resolveRouteViewFitBoundsPoints,
 } from "../model/route-view-mode";
+import {
+   GEO_TRACKING_NOTICES,
+   isGeoTrackingAbsenceNotice,
+} from "../../customer-leads/model/geo-tracking.helpers";
 
 export function CustomerMapView({
    center,
@@ -54,6 +61,7 @@ export function CustomerMapView({
    routes = [],
    route = null,
    status,
+   geoTrackingNotice = null,
    fitBoundsKey = "",
    fitBoundsPoints = [],
    selectedLeadId,
@@ -73,12 +81,16 @@ export function CustomerMapView({
    const hasPlannedRoute = hasPlannedRoutePath({ routes, routePoints });
    const hasPassedRoute = hasPassedRoutePath({ geoRoutes, geoRoutePoints });
 
-   const canToggleRouteView = hasPlannedRoute && hasPassedRoute;
+   const canToggleRouteView =
+      hasPlannedRoute &&
+      (hasPassedRoute || isGeoTrackingAbsenceNotice(geoTrackingNotice));
+
+   const canFilterRouteView = canToggleRouteView && hasPassedRoute;
 
    const showPlannedRoute =
-      !canToggleRouteView || isPlannedRouteVisible(routeViewMode);
+      !canFilterRouteView || isPlannedRouteVisible(routeViewMode);
    const showPassedRoute =
-      !canToggleRouteView || isPassedRouteVisible(routeViewMode);
+      !canFilterRouteView || isPassedRouteVisible(routeViewMode);
 
    const visibleRoutes = showPlannedRoute ? routes : [];
    const visibleRoutePoints = showPlannedRoute ? routePoints : [];
@@ -306,7 +318,7 @@ export function CustomerMapView({
 
             return (
                <Fragment key={`geo-${geoRoute.id}`}>
-                  {showPassedRoute && points.length >= 2 && (
+                  {showPassedRoute && hasTrackedPath(points) && (
                      <RoutePolyline
                         positions={points}
                         style={geoRouteStyle}
@@ -398,7 +410,7 @@ export function CustomerMapView({
             </>
          )}
 
-         {visibleGeoRoutePoints.length >= 2 && (
+         {hasTrackedPath(visibleGeoRoutePoints) && (
             <RoutePolyline
                positions={visibleGeoRoutePoints}
                style={singleGeoRouteStyle}
@@ -448,8 +460,11 @@ export function CustomerMapView({
          <RouteViewModeToggle
             value={routeViewMode}
             onChange={setRouteViewMode}
+            disabledModes={hasPassedRoute ? [] : [ROUTE_VIEW_MODE_PASSED]}
          />
       )}
+
+      <GeoTrackingNotice notice={geoTrackingNotice} />
 
       <Box
          ref={setTooltipPaneContainer}
@@ -471,6 +486,7 @@ CustomerMapView.propTypes = {
    route: PropTypes.object,
    routes: PropTypes.array,
    status: PropTypes.string,
+   geoTrackingNotice: PropTypes.oneOf(GEO_TRACKING_NOTICES),
    handleMarkerClick: PropTypes.func.isRequired,
    onMapClick: PropTypes.func,
    onMarkerDragEnd: PropTypes.func,
