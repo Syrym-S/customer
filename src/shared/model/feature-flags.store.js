@@ -3,8 +3,23 @@ import { create } from 'zustand';
 import { fetchFeatureFlags } from '../api/contract.api';
 import { isNative } from '../config/platform';
 
+const SIGN_PROVIDER_FLAG_KEYS = ['sign_provider_aitu', 'sign_provider_ncanode'];
+
+function resolveSignProvider(source) {
+   const hasSignProviderFlags = SIGN_PROVIDER_FLAG_KEYS.some(
+      (key) => key in source,
+   );
+
+   if (!hasSignProviderFlags) {
+      return true;
+   }
+
+   return SIGN_PROVIDER_FLAG_KEYS.some((key) => source[key] === true);
+}
+
 function normalizeFlags(features) {
    const source = features && typeof features === 'object' ? features : {};
+   const signProvider = resolveSignProvider(source);
 
    return {
       factoring: source.factoring ?? true,
@@ -16,6 +31,8 @@ function normalizeFlags(features) {
          source.agreements_required ??
          true,
       login_ecp: source.login_ecp === true,
+      sign_provider: signProvider,
+      avr_signing: signProvider && (source.avr_fc ?? true),
    };
 }
 
@@ -58,6 +75,8 @@ export function getFeatureFlags() {
       advertisement_customer,
       agreements_required,
       login_ecp,
+      sign_provider,
+      avr_signing,
    } = useFeatureFlagsStore.getState();
 
    return {
@@ -67,6 +86,8 @@ export function getFeatureFlags() {
       advertisement_customer,
       agreements_required,
       login_ecp,
+      sign_provider,
+      avr_signing,
    };
 }
 

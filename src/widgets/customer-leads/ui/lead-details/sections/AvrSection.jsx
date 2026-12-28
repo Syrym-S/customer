@@ -21,7 +21,7 @@ import { fetchAvrStatusApi, signAvrDocumentApi } from '../../../api/avr.api';
 import {
    getAvrPartyStatusColor,
    getAvrPartyStatusLabel,
-   isForwarderAvrSigned,
+   getForwarderAvrSignedState,
 } from '../../../model/avr.helpers';
 import { notifyError } from '../../../../../shared/model/notifications.store';
 import { openExternalLink } from '../../../../../shared/lib/external-link';
@@ -29,6 +29,7 @@ import {
    createFileBlob,
    saveBlobAsFile,
 } from '../../../../../shared/lib/download-file';
+import { useFeatureFlagsStore } from '../../../../../shared/model/feature-flags.store';
 
 const POLL_INTERVAL_MS = 4000;
 
@@ -75,15 +76,17 @@ function ForwarderAvrCard({ signed }) {
          >
             <Typography fontWeight={700}>{t("leads.avr.forwarderSignature")}</Typography>
 
-            <Chip
-               size='small'
-               label={getAvrPartyStatusLabel(signed)}
-               color={getAvrPartyStatusColor(signed)}
-               sx={{ borderRadius: 999 }}
-            />
+            {signed !== null && (
+               <Chip
+                  size='small'
+                  label={getAvrPartyStatusLabel(signed)}
+                  color={getAvrPartyStatusColor(signed)}
+                  sx={{ borderRadius: 999 }}
+               />
+            )}
          </Box>
 
-         {!signed && (
+         {signed === false && (
             <Typography
                sx={{ mt: 0.5, fontSize: 12 }}
                color='text.secondary'
@@ -96,14 +99,17 @@ function ForwarderAvrCard({ signed }) {
 }
 
 ForwarderAvrCard.propTypes = {
-   signed: PropTypes.bool.isRequired,
+   signed: PropTypes.bool,
 };
 
 export function AvrSection({ lead }) {
    const { t } = useTranslation();
+   const isAvrSigningEnabled = useFeatureFlagsStore(
+      (state) => state.avr_signing,
+   );
 
    const [forwarderSigned, setForwarderSigned] = useState(() =>
-      isForwarderAvrSigned(lead),
+      getForwarderAvrSignedState(lead),
    );
 
    const [avrDocument, setAvrDocument] = useState(null);
@@ -114,6 +120,7 @@ export function AvrSection({ lead }) {
    const [signUrl, setSignUrl] = useState(null);
    const [serviceUnavailableMessage, setServiceUnavailableMessage] =
       useState('');
+   const [forwarderPendingMessage, setForwarderPendingMessage] = useState('');
 
    const pollIntervalRef = useRef(null);
    const signExpiresAtRef = useRef(null);
@@ -147,10 +154,6 @@ export function AvrSection({ lead }) {
             setServiceUnavailableMessage('');
             setAvrDocument(status?.document || null);
             setIsSigned(Boolean(status?.signed));
-
-            if (status?.document) {
-               setForwarderSigned(true);
-            }
          } catch (error) {
             if (!isCancelled) {
                const statusCode = error.response?.status;
@@ -210,7 +213,6 @@ export function AvrSection({ lead }) {
 
             if (status?.document) {
                setAvrDocument(status.document);
-               setForwarderSigned(true);
             }
 
             if (status?.signed) {
@@ -232,9 +234,12 @@ export function AvrSection({ lead }) {
       }
 
       setIsSigning(true);
+      setForwarderPendingMessage('');
 
       try {
          const session = await signAvrDocumentApi(lead.id);
+
+         setForwarderSigned(true);
 
          signExpiresAtRef.current = session?.expires_at
             ? new Date(session.expires_at).getTime()
@@ -249,6 +254,16 @@ export function AvrSection({ lead }) {
       } catch (error) {
          setIsSigning(false);
          setSignUrl(null);
+
+         if (error.response?.status === 422) {
+            setForwarderSigned(false);
+            setForwarderPendingMessage(
+               error.response?.data?.message ||
+                  t("leads.avr.waitForForwarder"),
+            );
+            return;
+         }
+
          notifyError(
             error.response?.data?.message ||
                error.message ||
@@ -277,37 +292,41 @@ export function AvrSection({ lead }) {
                      <Alert severity='error'>{serviceUnavailableMessage}</Alert>
                   )}
 
-                  <ForwarderAvrCard signed={forwarderSigned} />
+                  {isAvrSigningEnabled && (
+                     <>
+                        <ForwarderAvrCard signed={forwarderSigned} />
 
-                  {/* Dev-only: mocks the forwarder having signed, since no
-                     real forwarder AVR field exists yet. Remove once backend
-                     confirms and delivers the real field. */}
-                  {import.meta.env.DEV && !forwarderSigned && (
-                     <Button
-                        size='small'
-                        variant='text'
-                        onClick={() => setForwarderSigned(true)}
-                        sx={{ alignSelf: 'flex-start' }}
-                     >
-                        {t("leads.avr.devSimulateForwarder")}
-                     </Button>
+                        {forwarderPendingMessage && (
+                           <Alert severity='warning'>
+                              {forwarderPendingMessage}
+                           </Alert>
+                        )}
+                     </>
                   )}
 
                   <Box
                      sx={{
                         p: 1.5,
                         border: '1px solid',
-                        borderColor: isSigned ? 'divider' : 'primary.light',
+                        borderColor:
+                           isSigned || !isAvrSigningEnabled
+                              ? 'divider'
+                              : 'primary.light',
                         borderRadius: 2,
-                        backgroundColor: isSigned
-                           ? 'background.paper'
-                           : 'rgba(33, 150, 243, 0.04)',
-                        opacity: forwarderSigned ? 1 : 0.5,
-                        pointerEvents: forwarderSigned ? 'auto' : 'none',
+                        backgroundColor:
+                           isSigned || !isAvrSigningEnabled
+                              ? 'background.paper'
+                              : 'rgba(33, 150, 243, 0.04)',
+                        opacity: avrDocument ? 1 : 0.5,
+                        pointerEvents: avrDocument ? 'auto' : 'none',
                      }}
                   >
                      <Stack spacing={1}>
-                        <Typography fontWeight={700}>{t("leads.avr.customerSignature")}</Typography>
+                        {isAvrSigningEnabled && (
+                           <Typography fontWeight={700}>
+                              {t("leads.avr.customerSignature")}
+                           </Typography>
+                        )}
 
                         {avrDocument && (
                            <Box
@@ -349,22 +368,24 @@ export function AvrSection({ lead }) {
                                  </Typography>
                               </Box>
 
-                              <Chip
-                                 size='small'
-                                 label={getAvrPartyStatusLabel(isSigned)}
-                                 color={getAvrPartyStatusColor(isSigned)}
-                                 sx={{ borderRadius: 999 }}
-                              />
+                              {isAvrSigningEnabled && (
+                                 <Chip
+                                    size='small'
+                                    label={getAvrPartyStatusLabel(isSigned)}
+                                    color={getAvrPartyStatusColor(isSigned)}
+                                    sx={{ borderRadius: 999 }}
+                                 />
+                              )}
                            </Box>
                         )}
 
-                        {!avrDocument && forwarderSigned && (
+                        {!avrDocument && (
                            <Typography fontSize={13} color='text.secondary'>
                               {t("leads.avr.notReady")}
                            </Typography>
                         )}
 
-                        {avrDocument && !isSigned && (
+                        {isAvrSigningEnabled && avrDocument && !isSigned && (
                            <Button
                               variant='outlined'
                               size='small'

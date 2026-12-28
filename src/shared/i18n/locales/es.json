@@ -826,7 +826,6 @@
          "checking": "Comprobando el estado del acta...",
          "clickToDownload": "Haga clic para descargar",
          "customerSignature": "Firma del cliente",
-         "devSimulateForwarder": "[dev] Simular firma del transportista",
          "forwarderSignature": "Firma del transportista",
          "notReady": "El documento del acta aún no está listo, inténtelo más tarde",
          "signStartFailed": "No se pudo iniciar la firma del acta",

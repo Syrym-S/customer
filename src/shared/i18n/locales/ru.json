@@ -842,7 +842,6 @@
          "checking": "Проверяем статус АВР...",
          "clickToDownload": "Нажмите, чтобы скачать",
          "customerSignature": "Подпись заказчика",
-         "devSimulateForwarder": "[dev] Имитировать подписание экспедитором",
          "forwarderSignature": "Подпись экспедитора",
          "notReady": "Документ АВР пока не готов, попробуйте позже",
          "signStartFailed": "Не удалось начать подписание АВР",

@@ -826,7 +826,6 @@
          "checking": "Verificando o status do termo...",
          "clickToDownload": "Clique para baixar",
          "customerSignature": "Assinatura do cliente",
-         "devSimulateForwarder": "[dev] Simular a assinatura do transportador",
          "forwarderSignature": "Assinatura do transportador",
          "notReady": "O documento do termo ainda não está pronto, tente novamente mais tarde",
          "signStartFailed": "Não foi possível iniciar a assinatura do termo",

@@ -826,7 +826,6 @@
          "checking": "Status des Protokolls wird geprüft...",
          "clickToDownload": "Zum Herunterladen klicken",
          "customerSignature": "Unterschrift des Auftraggebers",
-         "devSimulateForwarder": "[dev] Unterschrift des Spediteurs simulieren",
          "forwarderSignature": "Unterschrift des Spediteurs",
          "notReady": "Das Abnahmeprotokoll ist noch nicht fertig, bitte versuchen Sie es später erneut",
          "signStartFailed": "Die Unterschrift des Protokolls konnte nicht gestartet werden",

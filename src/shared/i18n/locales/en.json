@@ -826,7 +826,6 @@
          "checking": "Checking the act status...",
          "clickToDownload": "Click to download",
          "customerSignature": "Customer signature",
-         "devSimulateForwarder": "[dev] Simulate the forwarder signature",
          "forwarderSignature": "Forwarder signature",
          "notReady": "The act document is not ready yet, please try again later",
          "signStartFailed": "Failed to start signing the act",
