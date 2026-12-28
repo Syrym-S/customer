@@ -21,3 +21,16 @@ export const isTenderEnabled = features.tender ?? true;
 export const isAdvertisementsEnabled = features.advertisement_customer ?? true;
 
 export const isPartnerContractsEnabled = features.agreements_required_customer_forwarder ?? true;
+
+const SIGN_PROVIDER_FLAG_KEYS = ['sign_provider_aitu', 'sign_provider_ncanode'];
+
+const hasSignProviderFlags = SIGN_PROVIDER_FLAG_KEYS.some(
+   (key) => key in features,
+);
+
+export const isSigningProviderEnabled = hasSignProviderFlags
+   ? SIGN_PROVIDER_FLAG_KEYS.some((key) => features[key] === true)
+   : true;
+
+export const isAvrSigningEnabled =
+   isSigningProviderEnabled && (features.avr_fc ?? true);

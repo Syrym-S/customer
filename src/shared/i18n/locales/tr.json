@@ -817,7 +817,6 @@
          "checking": "Tutanak durumu kontrol ediliyor...",
          "clickToDownload": "İndirmek için tıklayın",
          "customerSignature": "Müşteri imzası",
-         "devSimulateForwarder": "[dev] Nakliyeci imzasını simüle et",
          "forwarderSignature": "Nakliyeci imzası",
          "notReady": "Tutanak belgesi henüz hazır değil, lütfen daha sonra tekrar deneyin",
          "signStartFailed": "Tutanak imzası başlatılamadı",

@@ -817,7 +817,6 @@
          "checking": "Vérification du statut du procès-verbal...",
          "clickToDownload": "Cliquez pour télécharger",
          "customerSignature": "Signature du client",
-         "devSimulateForwarder": "[dev] Simuler la signature du transporteur",
          "forwarderSignature": "Signature du transporteur",
          "notReady": "Le document du procès-verbal n'est pas encore prêt, veuillez réessayer plus tard",
          "signStartFailed": "Impossible de démarrer la signature du procès-verbal",

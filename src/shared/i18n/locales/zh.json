@@ -809,7 +809,6 @@
          "checking": "正在检查验收单状态…",
          "clickToDownload": "点击下载",
          "customerSignature": "客户签名",
-         "devSimulateForwarder": "[开发] 模拟货运代理签署",
          "forwarderSignature": "货运代理签名",
          "notReady": "验收单文件尚未生成，请稍后重试",
          "signStartFailed": "验收单签署发起失败",

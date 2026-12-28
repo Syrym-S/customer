@@ -1,13 +1,17 @@
 import i18n from '../../../shared/i18n';
 
-// TODO(backend): `forwarder_avr_signed` is an assumed/placeholder field name
-// — no real lead API response has ever included an AVR-related field (none
-// of forwarder_avr_signed / avr_signed / avr_status / AWAIT_AVR* exist in
-// lead.adapter.js or any observed response). This must be confirmed with
-// backend before relying on it outside the mocked flow, same as
-// AWAIT_AVR_STATUS was flagged as a placeholder on driver-mobile.
-export function isForwarderAvrSigned(lead) {
-   return Boolean(lead?.forwarder_avr_signed);
+// TODO(backend): neither the lead API nor GET /customer/avr/v1/{id} exposes the
+// forwarder's own AVR signature — `signed` there is the customer's, and the
+// presence of `document` only means the PDF was generated. Until a real field
+// (e.g. `forwarder_signed`) exists, the single trustworthy signal is the 422
+// "Экспедитор ещё не подписал акт" from POST /sign, so this state stays
+// null (unknown) until a sign attempt resolves it.
+export function getForwarderAvrSignedState(lead) {
+   if (typeof lead?.forwarder_avr_signed === 'boolean') {
+      return lead.forwarder_avr_signed;
+   }
+
+   return null;
 }
 
 export function getAvrPartyStatusLabel(signed) {

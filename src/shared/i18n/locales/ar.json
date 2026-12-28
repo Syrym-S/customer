@@ -817,7 +817,6 @@
          "checking": "جارٍ التحقق من حالة المحضر...",
          "clickToDownload": "انقر للتنزيل",
          "customerSignature": "توقيع العميل",
-         "devSimulateForwarder": "[تطوير] محاكاة توقيع الوسيط اللوجستي",
          "forwarderSignature": "توقيع الوسيط اللوجستي",
          "notReady": "مستند المحضر غير جاهز بعد، يرجى المحاولة لاحقًا",
          "signStartFailed": "تعذر بدء توقيع المحضر",
