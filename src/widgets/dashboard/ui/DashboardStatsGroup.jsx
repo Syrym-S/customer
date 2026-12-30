@@ -1,9 +1,25 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Box, Typography } from '@mui/material';
+// MUI: Box, Typography — готовые элементы вёрстки
 
 import { DashboardStatCard } from './DashboardStatCard';
+// DashboardStatCard — дочерний компонент
 
+/**
+ * Группа статистики дашборда.
+ *
+ * @param {object} props
+ * @param {object} props.group
+ * @param {object} [props.data]
+ * @param {boolean} [props.loading]
+ * @param {string} [props.viewMode]
+ * @param {object} [props.refreshingSections]
+ * @param {Function} [props.renderCardAction]
+ * @returns {JSX.Element}
+ */
 export function DashboardStatsGroup({
    group,
    data,

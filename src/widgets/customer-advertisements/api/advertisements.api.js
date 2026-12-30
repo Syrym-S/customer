@@ -1,4 +1,5 @@
 import { apiClient } from '../../../shared/api/api-client';
+// apiClient — из api-client
 
 const advertisementsEndpoints = {
    create: '/customer/v1/advertisement/create',
@@ -7,6 +8,10 @@ const advertisementsEndpoints = {
    leadsSearch: '/customer/v1/advertisements/leads/search',
 };
 
+/**
+ * @param {{ page?: number, perPage?: number }} [pagination]
+ * @returns {Promise<object>}
+ */
 export async function fetchAdvertisementsApi({ page = 1, perPage = 10 } = {}) {
    const response = await apiClient.get(advertisementsEndpoints.my, {
       params: {
@@ -18,6 +23,10 @@ export async function fetchAdvertisementsApi({ page = 1, perPage = 10 } = {}) {
    return response.data;
 }
 
+/**
+ * @param {string|number} advertisementId
+ * @returns {Promise<object>}
+ */
 export async function fetchAdvertisementApi(advertisementId) {
    const response = await apiClient.get(
       `${advertisementsEndpoints.myOne}/${advertisementId}`,
@@ -26,6 +35,10 @@ export async function fetchAdvertisementApi(advertisementId) {
    return response.data;
 }
 
+/**
+ * @param {{ q?: string, page?: number, perPage?: number }} [params]
+ * @returns {Promise<object[]>}
+ */
 export async function searchAdvertisementLeadsApi({
    q = '',
    page = 1,
@@ -55,6 +68,10 @@ export async function searchAdvertisementLeadsApi({
    return Array.isArray(data?.results) ? data.results : [];
 }
 
+/**
+ * @param {string|number} advertisementId
+ * @returns {Promise<object>}
+ */
 export async function closeAdvertisementApi(advertisementId) {
    const response = await apiClient.post(
       `${advertisementsEndpoints.myOne}/${advertisementId}/close`,
@@ -63,6 +80,10 @@ export async function closeAdvertisementApi(advertisementId) {
    return response.data;
 }
 
+/**
+ * @param {string|number} advertisementId
+ * @returns {Promise<object>}
+ */
 export async function deleteAdvertisementApi(advertisementId) {
    const response = await apiClient.post(
       `${advertisementsEndpoints.myOne}/${advertisementId}/delete`,
@@ -71,6 +92,11 @@ export async function deleteAdvertisementApi(advertisementId) {
    return response.data;
 }
 
+/**
+ * @param {string|number} advertisementId
+ * @param {string|number} leadId
+ * @returns {Promise<object>}
+ */
 export async function updateAdvertisementApi(advertisementId, leadId) {
    const response = await apiClient.post(
       `${advertisementsEndpoints.myOne}/${advertisementId}/update`,
@@ -82,6 +108,10 @@ export async function updateAdvertisementApi(advertisementId, leadId) {
    return response.data;
 }
 
+/**
+ * @param {string|number} leadId
+ * @returns {Promise<object>}
+ */
 export async function createAdvertisementApi(leadId) {
    const response = await apiClient.post(advertisementsEndpoints.create, {
       lead_id: leadId,

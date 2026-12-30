@@ -1,7 +1,11 @@
 import axios from "axios";
+// axios: HTTP-клиент для запросов к API
 import { useContractStore } from "../model/contract.store";
+// useContractStore — глобальное состояние
 import i18n from "../i18n";
+// i18n — вспомогательная функция модуля
 import { clearUserHistory } from "../lib/user-history";
+// clearUserHistory — из user-history
 
 const DEFAULT_BASE_URL = "https://customer.360logistics.kz/wp-json/";
 
@@ -9,6 +13,11 @@ export const isStaging = window?.APP_DATA?.mode === "staging";
 
 const STAGING_BASENAME = "/staging";
 
+/**
+ * Определяет базового пути app.
+ *
+ * @returns {*}
+ */
 function resolveAppBasename() {
   const pathname = window?.location?.pathname || "/";
 
@@ -44,6 +53,12 @@ const EXPIRED_SESSION_CODES = [
   "invalid_nonce",
 ];
 
+/**
+ * Проверяет ошибки сессии истёкшей.
+ *
+ * @param {*} error
+ * @returns {boolean}
+ */
 function isExpiredSessionError(error) {
   const status = error?.response?.status;
 
@@ -60,6 +75,9 @@ function isExpiredSessionError(error) {
   return typeof code === "string" && EXPIRED_SESSION_CODES.includes(code);
 }
 
+/**
+ * @returns {string}
+ */
 export function getAuthLoginUrl() {
   return appBasename === STAGING_BASENAME
     ? `${STAGING_BASENAME}/auth/login`
@@ -68,12 +86,20 @@ export function getAuthLoginUrl() {
 
 let isPublicApiContext = false;
 
+/**
+ * @returns {void}
+ */
 export function markPublicApiContext() {
   isPublicApiContext = true;
 }
 
 let isRedirectingToAuth = false;
 
+/**
+ * Перенаправляет входа авторизации to.
+ *
+ * @returns {void}
+ */
 function redirectToAuthLogin() {
   if (isRedirectingToAuth) {
     return;
@@ -86,6 +112,10 @@ function redirectToAuthLogin() {
   window.location.replace(getAuthLoginUrl());
 }
 
+/**
+ * Rejection raised by the request interceptor when the contract gate is on
+ * and the user has no valid contract.
+ */
 export class ContractGateBlockedError extends Error {
   constructor() {
     super("Request blocked: no valid contract on file");

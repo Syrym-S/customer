@@ -1,4 +1,5 @@
 import { getTaxationRegimeMock } from '../model/kgd-taxation.mock';
+// getTaxationRegimeMock — мок-данные для режима без бэкенда
 
 export async function fetchTaxationRegimeMock(role, entityId) {
    if (!entityId) {

@@ -1,6 +1,9 @@
 import { useMemo, useState } from 'react';
+// React: useMemo, useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import {
    Box,
    Button,
@@ -16,25 +19,44 @@ import {
    TableRow,
    Typography,
 } from '@mui/material';
+// MUI: Box, Button, Chip, DialogActions, DialogContent, DialogTitle, Stack, Table,
+//    TableBody, TableCell, TableContainer, TableRow, Typography — готовые элементы вёрстки
 import LinkRoundedIcon from '@mui/icons-material/LinkRounded';
+// Иконка LinkRounded из набора MUI
 import LinkOffRoundedIcon from '@mui/icons-material/LinkOffRounded';
+// Иконка LinkOffRounded из набора MUI
 
 import { DialogCloseButton } from '../../../shared/ui/DialogCloseButton';
+// DialogCloseButton — дочерний компонент
 import {
    EMPTY_ROW_SELECTION,
    getSelectedRowIds,
 } from '../../../shared/helpers/data-grid.helpers';
+// EMPTY_ROW_SELECTION, getSelectedRowIds — из data-grid.helpers
 import { formatLeadDate } from '../../customer-leads/model/lead.helpers';
+// formatLeadDate — из lead.helpers
 import {
    getManufacturerBin,
    getManufacturerId,
    getManufacturerLinkedAt,
    getManufacturerName,
 } from '../model/manufacturers.helpers';
+// getManufacturerBin, getManufacturerId, getManufacturerLinkedAt, getManufacturerName — из
+//    manufacturers.helpers
 import { CompactLeadsGrid } from './CompactLeadsGrid';
+// CompactLeadsGrid — дочерний компонент
 import { AttachLeadsModal } from './AttachLeadsModal';
+// AttachLeadsModal — дочерний компонент
 import { AppDialog } from '../../../shared/ui/AppDialog';
+// AppDialog — дочерний компонент
 
+/**
+ * Таблица данных производителя.
+ *
+ * @param {object} props
+ * @param {object} props.manufacturer
+ * @returns {JSX.Element}
+ */
 function ManufacturerDataTable({ manufacturer }) {
    const { t } = useTranslation();
 
@@ -96,6 +118,18 @@ ManufacturerDataTable.propTypes = {
    manufacturer: PropTypes.object.isRequired,
 };
 
+/**
+ * Модальное окно подробностей производителя.
+ *
+ * @param {object} props
+ * @param {object} props.manufacturer
+ * @param {Array} props.leads
+ * @param {boolean} [props.isSubmitting=false]
+ * @param {Function} props.onClose
+ * @param {Function} props.onAttachLeads
+ * @param {Function} props.onDetachLeads
+ * @returns {JSX.Element}
+ */
 export function ManufacturerDetailsModal({
    manufacturer,
    leads,

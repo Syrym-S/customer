@@ -1,13 +1,22 @@
 import { useEffect, useState } from 'react';
+// React: useEffect, useState — локальное состояние, эффекты и мемоизация компонента
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Alert, Box, Button, Skeleton, Stack, Tooltip, Typography } from '@mui/material';
+// MUI: Alert, Box, Button, Skeleton, Stack, Tooltip, Typography — готовые элементы вёрстки
 import DownloadOutlinedIcon from '@mui/icons-material/DownloadOutlined';
+// Иконка DownloadOutlined из набора MUI
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
+// Иконка EditOutlined из набора MUI
 
 import { DocumentFrame, DocumentPlaceholder } from './DocumentFrame';
+// DocumentFrame, DocumentPlaceholder — из DocumentFrame
 import { EditDocumentDialog } from './EditDocumentDialog';
+// EditDocumentDialog — дочерний компонент
 import { fetchPartnerContractFile } from '../../api/partner-contracts.api';
+// fetchPartnerContractFile — запросы к API
 import {
    PARTNER_CONTRACT_ACTION,
    PARTNER_CONTRACT_FILE_MAX_SIZE_MB,
@@ -18,7 +27,21 @@ import {
    getPartnerContractName,
    getPartnerContractTitle,
 } from '../../model/partner-contracts.helpers';
+// PARTNER_CONTRACT_ACTION, PARTNER_CONTRACT_FILE_MAX_SIZE_MB, canResendPartnerContract,
+//    formatDateTime, getPartnerContractId, getPartnerContractFileName,
+//    getPartnerContractName, getPartnerContractTitle — из partner-contracts.helpers
 
+/**
+ * Колонка документа договора.
+ *
+ * @param {object} props
+ * @param {object} [props.contract]
+ * @param {boolean} [props.loading]
+ * @param {string} [props.pendingAction]
+ * @param {string} [props.actionError]
+ * @param {Function} props.onResend
+ * @returns {JSX.Element}
+ */
 export function ContractDocumentColumn({
    contract,
    loading,

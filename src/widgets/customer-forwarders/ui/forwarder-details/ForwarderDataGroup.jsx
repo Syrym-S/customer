@@ -1,12 +1,30 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { Box, Table, TableBody, TableCell, TableContainer, TableRow, Typography } from '@mui/material';
+// MUI: Box, Table, TableBody, TableCell, TableContainer, TableRow, Typography — готовые
+//    элементы вёрстки
 
 import i18n from '../../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 
+/**
+ * Возвращает значения.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 function getValue(value) {
     return value || i18n.t('common.empty.notSpecifiedM');
 }
 
+/**
+ * Группа данных экспедитора.
+ *
+ * @param {object} props
+ * @param {string} props.title
+ * @param {object[]} props.rows
+ * @returns {JSX.Element}
+ */
 export function ForwarderDataGroup({ title, rows }) {
     return (
         <Box

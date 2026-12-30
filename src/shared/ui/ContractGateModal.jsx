@@ -1,5 +1,7 @@
 import { useState } from 'react';
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import {
    Alert,
    Button,
@@ -10,12 +12,22 @@ import {
    Link as MuiLink,
    Typography,
 } from '@mui/material';
+// MUI: Alert, Button, CircularProgress, Dialog, DialogActions, DialogContent, Link,
+//    Typography — готовые элементы вёрстки
 import { Link as RouterLink } from 'react-router-dom';
+// react-router-dom: Link — навигация и параметры маршрута
 
 import { useContractStore, attemptContractSigning } from '../model/contract.store';
+// useContractStore, attemptContractSigning — глобальное состояние
 
 const MISSING_PROFILE_FIELDS_MESSAGE_PREFIX = 'Заполните профиль';
 
+/**
+ * Классифицирует ошибки подписания.
+ *
+ * @param {*} error
+ * @returns {object}
+ */
 function classifySigningError(error) {
    const status = error.response?.status;
    const message = error.response?.data?.message;
@@ -42,6 +54,10 @@ function classifySigningError(error) {
    return { type: 'unknown', message: message || error.message };
 }
 
+/**
+ * Модальное окно договора.
+ * @returns {JSX.Element}
+ */
 export function ContractGateModal() {
    const { t } = useTranslation();
 

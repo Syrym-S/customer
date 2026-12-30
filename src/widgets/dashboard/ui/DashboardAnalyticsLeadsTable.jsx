@@ -1,12 +1,24 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Box, Paper } from '@mui/material';
+// MUI: Box, Paper — готовые элементы вёрстки
 import { DataGrid } from '@mui/x-data-grid';
+// MUI DataGrid: DataGrid — таблица с данными
 
 import { getZebraRowClassName } from '../../../shared/helpers/data-grid.helpers';
+// getZebraRowClassName — из data-grid.helpers
 import { formatAmount } from '../../../shared/helpers/currency-format.helpers';
+// formatAmount — из currency-format.helpers
 
+/**
+ * Возвращает columns.
+ *
+ * @returns {Array}
+ */
 function getColumns() {
    return [
    { field: 'num', headerName: i18n.t("dashboard.analytics.shipmentNumber"), width: 140 },
@@ -34,6 +46,18 @@ function getColumns() {
    ];
 }
 
+/**
+ * Таблица заказов аналитики дашборда.
+ *
+ * @param {object} props
+ * @param {Array} props.rows
+ * @param {number} props.count
+ * @param {number} props.page
+ * @param {number} props.perPage
+ * @param {boolean} [props.loading]
+ * @param {Function} props.onPageChange
+ * @returns {JSX.Element}
+ */
 export function DashboardAnalyticsLeadsTable({
    rows,
    count,

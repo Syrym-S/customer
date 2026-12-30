@@ -1,6 +1,9 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { useState } from 'react';
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import {
    Alert,
    Box,
@@ -11,16 +14,27 @@ import {
    Stack,
    Typography,
 } from '@mui/material';
+// MUI: Alert, Box, Button, DialogActions, DialogContent, DialogTitle, Stack, Typography —
+//    готовые элементы вёрстки
 import PlaylistAddCheckRoundedIcon from '@mui/icons-material/PlaylistAddCheckRounded';
+// Иконка PlaylistAddCheckRounded из набора MUI
 import AddRoadRoundedIcon from '@mui/icons-material/AddRoadRounded';
+// Иконка AddRoadRounded из набора MUI
 
 import { AppDialog } from '../../../shared/ui/AppDialog';
+// AppDialog — дочерний компонент
 import { DialogCloseButton } from '../../../shared/ui/DialogCloseButton';
+// DialogCloseButton — дочерний компонент
 import { CreateLeadModal } from '../../../features/create-lead/ui/CreateLeadModal';
+// CreateLeadModal — дочерний компонент
 import { createAdvertisement } from '../api/advertisements.repository';
+// createAdvertisement — запросы к API
 import { mapCreatedLeadToAdvertisementLead } from '../model/advertisement.adapter';
+// mapCreatedLeadToAdvertisementLead — приведение ответа API к модели
 import { useAdvertisementsContext } from '../model/useAdvertisementsContext';
+// useAdvertisementsContext — хук с логикой этого экрана
 import { AdvertisementLeadPicker } from './AdvertisementLeadPicker';
+// AdvertisementLeadPicker — дочерний компонент
 
 const MODAL_STEPS = {
    CHOICE: 'choice',
@@ -29,6 +43,16 @@ const MODAL_STEPS = {
 
 const CREATE_LEAD_HIDDEN_STEPS = ['forwarder'];
 
+/**
+ * Кнопка выбора.
+ *
+ * @param {object} props
+ * @param {React.ReactNode} props.icon
+ * @param {string} props.title
+ * @param {string} props.description
+ * @param {Function} props.onClick
+ * @returns {JSX.Element}
+ */
 function ChoiceButton({ icon, title, description, onClick }) {
    return (
       <Box
@@ -71,6 +95,14 @@ ChoiceButton.propTypes = {
    onClick: PropTypes.func.isRequired,
 };
 
+/**
+ * Модальное окно объявления.
+ *
+ * @param {object} props
+ * @param {boolean} props.open
+ * @param {Function} props.onClose
+ * @returns {JSX.Element}
+ */
 export function CreateAdvertisementModal({ open, onClose }) {
    const { t } = useTranslation();
 

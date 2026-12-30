@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
+// React: useEffect, useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { DetailsSkeleton } from '../../../shared/ui/skeletons/DetailsSkeleton';
+// DetailsSkeleton — дочерний компонент
 import {
   Alert,
   DialogContent,
@@ -8,18 +11,30 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
+// MUI: Alert, DialogContent, DialogTitle, Stack, Typography — готовые элементы вёрстки
 
 import { FactoringDetailsHeader } from "./factorings-details/FactoringDetailsHeader";
+// FactoringDetailsHeader — дочерний компонент
 import { FactoringSummarySection } from "./factorings-details/sections/FactoringSummarySection";
+// FactoringSummarySection — дочерний компонент
 import { FactoringCargoSection } from "./factorings-details/sections/FactoringCargoSection";
+// FactoringCargoSection — дочерний компонент
 import { FactoringFinanceSection } from "./factorings-details/sections/FactoringFinanceSection";
+// FactoringFinanceSection — дочерний компонент
 import { FactoringParticipantsSection } from "./factorings-details/sections/FactoringParticipantsSection";
+// FactoringParticipantsSection — дочерний компонент
 import { FactoringVerificationSection } from "./factorings-details/sections/FactoringVerificationSection";
+// FactoringVerificationSection — дочерний компонент
 import { FactoringDetailsActions } from "./factorings-details/FactoringDetailsActions";
+// FactoringDetailsActions — дочерний компонент
 import { FactoringPartiesRequisitesSection } from "./factorings-details/sections/FactoringPartiesRequisitesSection";
+// FactoringPartiesRequisitesSection — дочерний компонент
 import { LeadDetailsMap } from "../../customer-leads/ui/lead-details/LeadDetailsMap";
+// LeadDetailsMap — дочерний компонент
 import { fetchCustomerProfile } from "../../../features/profile-edit/profile.api";
+// fetchCustomerProfile — запросы к API
 import { mapProfileFromApi } from "../../../features/profile-edit/profile-form.helpers";
+// mapProfileFromApi — из profile-form.helpers
 import {
   buildFallbackLeadRoutePoints,
   buildLeadRoutePayload,
@@ -27,12 +42,26 @@ import {
   getEncodedPolylineFromRoute,
   getRoutesFromGeneratedRoute,
 } from "../../customer-leads/lib/route-polyline.helpers";
+// buildFallbackLeadRoutePoints, buildLeadRoutePayload, decodeRoutePolyline,
+//    getEncodedPolylineFromRoute, getRoutesFromGeneratedRoute — из route-polyline.helpers
 import { generateRoute } from "../../customer-leads/api/lead-route.repository";
+// generateRoute — запросы к API
 import { useCustomerMap } from "../../customer-map/model/useCustomerMap";
+// useCustomerMap — хук с логикой этого экрана
 import { useNavigate, useParams } from "react-router-dom";
+// react-router-dom: useNavigate, useParams — навигация и параметры маршрута
 import { DialogCloseButton } from "../../../shared/ui/DialogCloseButton";
+// DialogCloseButton — дочерний компонент
 import { AppDialog } from "../../../shared/ui/AppDialog";
+// AppDialog — дочерний компонент
 
+/**
+ * Возвращает идентификатора отображаемого вида факторинга.
+ *
+ * @param {*} factoring
+ * @param {string|number} [fallbackId]
+ * @returns {*}
+ */
 function getFactoringDisplayId(factoring, fallbackId = "") {
   return (
     factoring?.id ??
@@ -45,12 +74,35 @@ function getFactoringDisplayId(factoring, fallbackId = "") {
   );
 }
 
+/**
+ * Возвращает pathname from идентификатора факторинга.
+ *
+ * @param {string} pathname
+ * @returns {*}
+ */
 function getFactoringIdFromPathname(pathname) {
   const match = String(pathname).match(/\/customer\/factorings\/([^/?#]+)/);
 
   return match?.[1] ? decodeURIComponent(match[1]) : "";
 }
 
+/**
+ * Модальное окно подробностей факторинга.
+ *
+ * @param {object} props
+ * @param {object} [props.open]
+ * @param {object} [props.factoring]
+ * @param {object} [props.loading]
+ * @param {object} [props.error]
+ * @param {object} [props.initiatingSigning]
+ * @param {object} [props.signingError]
+ * @param {object} [props.isCancelling]
+ * @param {object} [props.cancelError]
+ * @param {object} [props.onClose]
+ * @param {object} [props.onInitiateSigning]
+ * @param {object} [props.onCancelFactoring]
+ * @returns {JSX.Element}
+ */
 export function FactoringDetailsModal({
   open,
   factoring,
@@ -146,7 +198,6 @@ export function FactoringDetailsModal({
 
         const encodedPolyline = getEncodedPolylineFromRoute(mainRoute);
         const decodedPoints = decodeRoutePolyline(encodedPolyline);
-
 
         if (!decodedPoints.length) {
           console.warn("Polyline факторинга не декодировался:", {

@@ -1,18 +1,27 @@
 import { useEffect, useLayoutEffect, useRef, useState } from 'react';
+// React: useEffect, useLayoutEffect, useRef, useState — локальное состояние, эффекты и
+//    мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 
 import { keyframes } from '@emotion/react';
+// Emotion: keyframes — настройка генерации стилей
 
 import { Alert, Box, IconButton, Typography } from '@mui/material';
+// MUI: Alert, Box, IconButton, Typography — готовые элементы вёрстки
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
+// Иконка CloseRounded из набора MUI
 
 import {
    REALTIME_NOTIFICATION_TOAST_OPEN_EVENT,
    useNotificationsStore,
 } from '../model/notifications.store';
+// REALTIME_NOTIFICATION_TOAST_OPEN_EVENT, useNotificationsStore — глобальное состояние
 import { EMAIL_VERIFICATION_MODAL_OPEN_EVENT } from '../../widgets/customer-verification/model/email-verification.helpers';
+// EMAIL_VERIFICATION_MODAL_OPEN_EVENT — из email-verification.helpers
 
 const NOTIFICATION_TITLE_KEYS = {
    error: 'common.severity.error',
@@ -80,6 +89,11 @@ const collapse = keyframes`
    }
 `;
 
+/**
+ * Вспомогательная функция: анимации уменьшенной предпочтений use.
+ *
+ * @returns {*}
+ */
 function usePrefersReducedMotion() {
    const [prefersReducedMotion, setPrefersReducedMotion] = useState(
       () =>
@@ -99,6 +113,22 @@ function usePrefersReducedMotion() {
    return prefersReducedMotion;
 }
 
+/**
+ * Компонент уведомления.
+ *
+ * @param {object} props
+ * @param {object} props.notification
+ * @param {boolean} props.isVisible
+ * @param {boolean} props.isPaused
+ * @param {boolean} props.prefersReducedMotion
+ * @param {Function} props.onExited
+ * @param {Function} props.onAutoClose
+ * @param {Function} props.onClick
+ * @param {Function} props.onCloseClick
+ * @param {boolean} props.isClickable
+ * @param {boolean} props.isEmailVerificationNotification
+ * @returns {JSX.Element}
+ */
 function NotificationToast({
    notification,
    isVisible,
@@ -260,6 +290,10 @@ NotificationToast.propTypes = {
    isEmailVerificationNotification: PropTypes.bool.isRequired,
 };
 
+/**
+ * Колонка уведомлений.
+ * @returns {JSX.Element}
+ */
 export function NotificationsColumn() {
    const { notifications, removeNotification } = useNotificationsStore();
    const [items, setItems] = useState(notifications);

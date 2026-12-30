@@ -41,6 +41,11 @@ export const mockManufacturersCatalog = [
    },
 ];
 
+/**
+ * Собирает links заказчика начального.
+ *
+ * @returns {*}
+ */
 function buildInitialCustomerLinks() {
    const links = new Map();
 
@@ -53,6 +58,11 @@ function buildInitialCustomerLinks() {
    return links;
 }
 
+/**
+ * Собирает links заказа начального.
+ *
+ * @returns {*}
+ */
 function buildInitialLeadLinks() {
    const links = new Map();
    const linkedManufacturers = Array.from(buildInitialCustomerLinks().keys());

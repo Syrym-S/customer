@@ -1,10 +1,21 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { ToggleButton, ToggleButtonGroup } from '@mui/material';
+// MUI: ToggleButton, ToggleButtonGroup — готовые элементы вёрстки
 
 export const STATS_VIEW_MODE_COUNT = 'count';
 export const STATS_VIEW_MODE_SUM = 'sum';
 
+/**
+ * Переключатель статистики дашборда.
+ *
+ * @param {object} props
+ * @param {string} props.value
+ * @param {Function} props.onChange
+ * @returns {JSX.Element}
+ */
 export function DashboardStatsViewToggle({ value, onChange }) {
    const { t } = useTranslation();
 

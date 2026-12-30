@@ -1,7 +1,12 @@
 import { useContext } from 'react';
+// React: useContext — локальное состояние, эффекты и мемоизация компонента
 
 import { PartnerContractsContext } from './PartnerContractsContext';
+// PartnerContractsContext — дочерний компонент
 
+/**
+ * @returns {object}
+ */
 export function usePartnerContractsContext() {
    const context = useContext(PartnerContractsContext);
 

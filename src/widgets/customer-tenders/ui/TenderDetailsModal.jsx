@@ -4,16 +4,27 @@ import {
     DialogTitle,
     Typography,
 } from '@mui/material';
+// MUI: Alert, DialogContent, DialogTitle, Typography — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 
 import { useTendersContext } from '../model/useTendersContext';
+// useTendersContext — хук с логикой этого экрана
 import { useEffect, useMemo, useState } from 'react';
+// React: useEffect, useMemo, useState — локальное состояние, эффекты и мемоизация
+//    компонента
 import { useCustomerMap } from '../../customer-map/model/useCustomerMap';
+// useCustomerMap — хук с логикой этого экрана
 import { LeadDetailsMap } from '../../customer-leads/ui/lead-details/LeadDetailsMap';
+// LeadDetailsMap — дочерний компонент
 import { DetailsSkeleton } from '../../../shared/ui/skeletons/DetailsSkeleton';
+// DetailsSkeleton — дочерний компонент
 import { TenderDetailsContent } from './tender-details/TenderDetailsContent';
+// TenderDetailsContent — дочерний компонент
 import { TenderDetailsHeader } from './tender-details/TenderDetailsHeader';
+// TenderDetailsHeader — дочерний компонент
 import { TenderDetailsEditActions } from './tender-details/TenderDetailsEditActions';
+// TenderDetailsEditActions — дочерний компонент
 import {
     buildFallbackLeadRoutePoints,
     buildLeadRoutePayload,
@@ -21,16 +32,30 @@ import {
     getEncodedPolylineFromRoute,
     getRoutesFromGeneratedRoute,
 } from '../../customer-leads/lib/route-polyline.helpers';
+// buildFallbackLeadRoutePoints, buildLeadRoutePayload, decodeRoutePolyline,
+//    getEncodedPolylineFromRoute, getRoutesFromGeneratedRoute — из route-polyline.helpers
 import { generateRoute } from '../../customer-leads/api/lead-route.repository';
+// generateRoute — запросы к API
 import {
     createTenderEditForm,
     mapTenderEditFormToApi,
 } from '../model/tender-edit-form.helpers';
+// createTenderEditForm, mapTenderEditFormToApi — из tender-edit-form.helpers
 import { TenderDetailsActions } from './tender-details/TenderDetailsActions';
+// TenderDetailsActions — дочерний компонент
 import { useNavigate, useParams } from 'react-router-dom';
+// react-router-dom: useNavigate, useParams — навигация и параметры маршрута
 import { DialogCloseButton } from '../../../shared/ui/DialogCloseButton';
+// DialogCloseButton — дочерний компонент
 import { AppDialog } from '../../../shared/ui/AppDialog';
+// AppDialog — дочерний компонент
 
+/**
+ * Возвращает ключа маршрута тендера.
+ *
+ * @param {*} lead
+ * @returns {*}
+ */
 function getTenderRouteKey(lead) {
     if (!lead?.id) {
         return '';
@@ -44,6 +69,10 @@ function getTenderRouteKey(lead) {
     });
 }
 
+/**
+ * Модальное окно подробностей тендера.
+ * @returns {JSX.Element}
+ */
 export function TenderDetailsModal() {
     const { t } = useTranslation();
 

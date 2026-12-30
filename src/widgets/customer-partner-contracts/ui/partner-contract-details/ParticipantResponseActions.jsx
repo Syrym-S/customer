@@ -1,16 +1,32 @@
 import { useState } from 'react';
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Button, Stack } from '@mui/material';
+// MUI: Button, Stack — готовые элементы вёрстки
 import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';
+// Иконка CheckCircleOutlined из набора MUI
 import HighlightOffIcon from '@mui/icons-material/HighlightOff';
+// Иконка HighlightOff из набора MUI
 
 import { ConfirmActionDialog } from './ConfirmActionDialog';
+// ConfirmActionDialog — дочерний компонент
 import {
    PARTICIPANT_STATUS,
    PARTNER_CONTRACT_ACTION,
 } from '../../model/partner-contracts.helpers';
+// PARTICIPANT_STATUS, PARTNER_CONTRACT_ACTION — из partner-contracts.helpers
 
+/**
+ * Блок действий участника.
+ *
+ * @param {object} props
+ * @param {string} [props.pendingAction]
+ * @param {Function} props.onRespond
+ * @returns {JSX.Element}
+ */
 export function ParticipantResponseActions({ pendingAction, onRespond }) {
    const { t } = useTranslation();
 

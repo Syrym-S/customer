@@ -1,14 +1,27 @@
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { useNavigate, useParams } from 'react-router-dom';
+// react-router-dom: useNavigate, useParams — навигация и параметры маршрута
 import { Alert, Box, Button, Pagination, Stack, Typography } from '@mui/material';
+// MUI: Alert, Box, Button, Pagination, Stack, Typography — готовые элементы вёрстки
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
+// Иконка AddRounded из набора MUI
 
 import { PageContainer } from '../../../shared/ui/PageContainer';
+// PageContainer — дочерний компонент
 import { CardsListSkeleton } from '../../../shared/ui/skeletons/CardsListSkeleton';
+// CardsListSkeleton — дочерний компонент
 import { PartnerContractsCardsList } from './PartnerContractsCardsList';
+// PartnerContractsCardsList — дочерний компонент
 import { PartnerContractModal } from './PartnerContractModal';
+// PartnerContractModal — дочерний компонент
 import { usePartnerContractsContext } from '../model/usePartnerContractsContext';
+// usePartnerContractsContext — хук с логикой этого экрана
 
+/**
+ * Список договоров партнёра.
+ * @returns {JSX.Element}
+ */
 export function PartnerContractsList() {
    const { t } = useTranslation();
 

@@ -1,11 +1,19 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Box, Button, Chip, Paper, Stack, Tooltip } from '@mui/material';
+// MUI: Box, Button, Chip, Paper, Stack, Tooltip — готовые элементы вёрстки
 import { DataGrid, GRID_CHECKBOX_SELECTION_COL_DEF } from '@mui/x-data-grid';
+// MUI DataGrid: DataGrid, GRID_CHECKBOX_SELECTION_COL_DEF — таблица с данными
 import LinkOffRoundedIcon from '@mui/icons-material/LinkOffRounded';
+// Иконка LinkOffRounded из набора MUI
 import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
+// Иконка CheckRounded из набора MUI
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
+// Иконка CloseRounded из набора MUI
 import UndoRoundedIcon from '@mui/icons-material/UndoRounded';
+// Иконка UndoRounded из набора MUI
 
 import {
    CLICKABLE_GRID_SX,
@@ -13,8 +21,12 @@ import {
    toSortString,
    toTimestamp,
 } from '../../../shared/helpers/data-grid.helpers';
+// CLICKABLE_GRID_SX, getZebraRowClassName, toSortString, toTimestamp — из
+//    data-grid.helpers
 import { useCoarsePointer } from '../../../shared/lib/useCoarsePointer';
+// useCoarsePointer — хук с логикой этого экрана
 import { formatLeadDate } from '../../customer-leads/model/lead.helpers';
+// formatLeadDate — из lead.helpers
 import {
    MANUFACTURER_ROW_STATUSES,
    getManufacturerBin,
@@ -25,7 +37,29 @@ import {
    getManufacturerRowStatusColor,
    getManufacturerRowStatusLabel,
 } from '../model/manufacturers.helpers';
+// MANUFACTURER_ROW_STATUSES, getManufacturerBin, getManufacturerId,
+//    getManufacturerLinkedAt, getManufacturerName, getManufacturerRowStatus,
+//    getManufacturerRowStatusColor, getManufacturerRowStatusLabel — из
+//    manufacturers.helpers
 
+/**
+ * Таблица производителей.
+ *
+ * @param {object} props
+ * @param {Array} props.manufacturers
+ * @param {Map} props.leadsCounts
+ * @param {object} props.selectionModel
+ * @param {Function} props.onSelectionModelChange
+ * @param {Function} props.onOpenDetails
+ * @param {Function} props.onOpenLeads
+ * @param {Function} props.onRemove
+ * @param {Function} props.onApprove
+ * @param {Function} props.onReject
+ * @param {Function} props.onWithdraw
+ * @param {boolean} [props.isSubmitting=false]
+ * @param {boolean} [props.isLoading=false]
+ * @returns {JSX.Element}
+ */
 export function ManufacturersTable({
    manufacturers,
    leadsCounts,

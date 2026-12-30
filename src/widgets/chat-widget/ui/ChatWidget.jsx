@@ -1,17 +1,33 @@
 import { useEffect } from "react";
+// React: useEffect — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Badge, Box, Fab, Grow, IconButton, Paper, Typography, useTheme } from "@mui/material";
+// MUI: Badge, Box, Fab, Grow, IconButton, Paper, Typography, useTheme — готовые элементы
+//    вёрстки
 import ChatBubbleRoundedIcon from "@mui/icons-material/ChatBubbleRounded";
+// Иконка ChatBubbleRounded из набора MUI
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
+// Иконка CloseRounded из набора MUI
 import RefreshRoundedIcon from "@mui/icons-material/RefreshRounded";
+// Иконка RefreshRounded из набора MUI
 import { useChatStore } from "../model/chat.store";
+// useChatStore — глобальное состояние
 import { getTotalUnreadCount } from "../model/chat.helpers";
+// getTotalUnreadCount — из chat.helpers
 import { ChatListView } from "./ChatListView";
+// ChatListView — дочерний компонент
 import { ChatListSkeleton } from '../../../shared/ui/skeletons/ChatListSkeleton';
+// ChatListSkeleton — дочерний компонент
 import { ChatDetailView } from "./ChatDetailView";
+// ChatDetailView — дочерний компонент
 
 const UNREAD_CHATS_POLL_INTERVAL_MS = 60 * 1000;
 
+/**
+ * Виджет чата.
+ * @returns {JSX.Element}
+ */
 export function ChatWidget() {
   const { t } = useTranslation();
 

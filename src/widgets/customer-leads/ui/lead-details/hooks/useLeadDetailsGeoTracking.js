@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+// React: useCallback, useEffect, useRef, useState — локальное состояние, эффекты и
+//    мемоизация компонента
 
 import {
    buildLiveGeoPoint,
@@ -6,14 +8,18 @@ import {
    mergeGeoPointsById,
    normalizeGeoPoints,
 } from '../../../../../utils/geologic';
+// buildLiveGeoPoint, hasGeoTrackMovement, mergeGeoPointsById, normalizeGeoPoints — из
+//    geologic
 import {
    normalizePolylinePoints,
    openLeadGeoTrackingConnection,
 } from '../../../../../utils/geoTrackingV2';
+// normalizePolylinePoints, openLeadGeoTrackingConnection — из geoTrackingV2
 import {
    isLeadTrackingActive,
    isWaitingForDriverApplicable,
 } from '../../../model/lead.helpers';
+// isLeadTrackingActive, isWaitingForDriverApplicable — из lead.helpers
 import {
    GEO_TRACKING_STATE_LOADING,
    GEO_TRACKING_STATE_MISSING,
@@ -21,7 +27,14 @@ import {
    GEO_TRACKING_STATE_TRACKED,
    GEO_TRACKING_STATE_UNAVAILABLE,
 } from '../../../model/geo-tracking.helpers';
+// GEO_TRACKING_STATE_LOADING, GEO_TRACKING_STATE_MISSING, GEO_TRACKING_STATE_NO_MOVEMENT,
+//    GEO_TRACKING_STATE_TRACKED, GEO_TRACKING_STATE_UNAVAILABLE — из geo-tracking.helpers
 
+/**
+ * @param {string|number|null|undefined} leadId
+ * @param {string|null|undefined} leadStatus
+ * @returns {{ geoPoints: number[][], geoCurrentPoint: number[]|null, geoTrackingState: string, isWaitingForDriver: boolean, resetGeoTracking: () => void }}
+ */
 export function useLeadDetailsGeoTracking(leadId, leadStatus) {
    const [geoPoints, setGeoPoints] = useState([]);
    const [geoCurrentPoint, setGeoCurrentPoint] = useState(null);

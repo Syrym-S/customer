@@ -1,7 +1,11 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { Box, Paper, Stack, Tooltip } from '@mui/material';
+// MUI: Box, Paper, Stack, Tooltip — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { DataGrid } from '@mui/x-data-grid';
+// MUI DataGrid: DataGrid — таблица с данными
 
 import {
    CLICKABLE_GRID_SX,
@@ -11,8 +15,12 @@ import {
    toTimestamp,
    truncateId,
 } from '../../../shared/helpers/data-grid.helpers';
+// CLICKABLE_GRID_SX, getZebraRowClassName, toNumberOrNull, toSortString, toTimestamp,
+//    truncateId — из data-grid.helpers
 import { paletteKeyToColorPath } from '../../../shared/helpers/status-color.helpers';
+// paletteKeyToColorPath — из status-color.helpers
 import { StatusDot } from '../../../shared/ui/StatusDot';
+// StatusDot — дочерний компонент
 import {
    formatDate,
    formatMoney,
@@ -25,15 +33,39 @@ import {
    getVerificationColor,
    getVerificationLabel,
 } from '../model/factorings.helpers';
+// formatDate, formatMoney, getFactoringLineTypeColor, getFactoringLineTypeLabel,
+//    getFactoringStatusColor, getFactoringStatusLabel, getPartyBin, getPartyFio,
+//    getVerificationColor, getVerificationLabel — из factorings.helpers
 
+/**
+ * Возвращает подписи company.
+ *
+ * @param {*} company
+ * @returns {*}
+ */
 function getCompanyLabel(company) {
    return company?.company_name || '-';
 }
 
+/**
+ * Возвращает bin company.
+ *
+ * @param {*} company
+ * @returns {*}
+ */
 function getCompanyBin(company) {
    return getPartyBin(company) || '-';
 }
 
+/**
+ * Таблица факторингов.
+ *
+ * @param {object} props
+ * @param {Array} props.factorings
+ * @param {Function} [props.onOpenDetails]
+ * @param {boolean} [props.isLoading=false]
+ * @returns {JSX.Element}
+ */
 export function FactoringsTable({ factorings, onOpenDetails, isLoading = false }) {
    const { t } = useTranslation();
 

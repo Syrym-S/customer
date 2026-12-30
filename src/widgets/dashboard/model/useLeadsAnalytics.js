@@ -1,14 +1,21 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+// React: useCallback, useEffect, useRef, useState — локальное состояние, эффекты и
+//    мемоизация компонента
 
 import {
    notificationDomainEventNames,
    subscribeToNotificationDomainEvent,
 } from '../../../shared/model/notification-domain-events';
+// notificationDomainEventNames, subscribeToNotificationDomainEvent — из
+//    notification-domain-events
 import { fetchLeadsAnalytics } from '../api/analytics.repository';
+// fetchLeadsAnalytics — запросы к API
 import { mapAnalyticsResponseFromApi } from './analytics.adapter';
+// mapAnalyticsResponseFromApi — приведение ответа API к модели
 
 const REFETCH_DEBOUNCE_MS = 400;
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 
 const LOAD_ERROR_KEY = 'dashboard.analytics.loadFailed';
 
@@ -17,6 +24,10 @@ const REFRESH_EVENT_NAMES = [
    notificationDomainEventNames.shippingChanged,
 ];
 
+/**
+ * @param {{ period?: string, from?: string, to?: string, groupBy?: string, page?: number, perPage?: number }} input
+ * @returns {{ data: import('./analytics.adapter.js').object|null, isLoading: boolean, error: string|null, retry: () => void }}
+ */
 export function useLeadsAnalytics({ period, from, to, groupBy, page, perPage }) {
    const [data, setData] = useState(null);
    const [isLoading, setIsLoading] = useState(true);

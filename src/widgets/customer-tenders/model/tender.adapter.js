@@ -3,8 +3,17 @@ import {
    cargoVolumeField,
    leadTransportationFields,
 } from '../../customer-leads/model/lead-transportation.helpers';
+// cargoVolumeBackendToM3, cargoVolumeField, leadTransportationFields — из
+//    lead-transportation.helpers
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 
+/**
+ * Форматирует для показа location тендера.
+ *
+ * @param {*} location
+ * @returns {string}
+ */
 function formatTenderLocation(location) {
    if (!location) {
       return '';
@@ -40,6 +49,12 @@ function formatTenderLocation(location) {
    return '';
 }
 
+/**
+ * Приводит к единому виду api from location тендера.
+ *
+ * @param {*} location
+ * @returns {string|object}
+ */
 function normalizeTenderLocationFromApi(location) {
    if (!location) {
       return '';
@@ -92,6 +107,13 @@ function normalizeTenderLocationFromApi(location) {
    };
 }
 
+/**
+ * Приводит к единому виду api from точки маршрута тендера.
+ *
+ * @param {*} [waypoint]
+ * @param {number} index
+ * @returns {object}
+ */
 function normalizeTenderWaypointFromApi(waypoint = {}, index) {
    const normalizedLocation = normalizeTenderLocationFromApi(waypoint);
 
@@ -102,6 +124,12 @@ function normalizeTenderWaypointFromApi(waypoint = {}, index) {
    };
 }
 
+/**
+ * Приводит к единому виду api from точек маршрута тендера.
+ *
+ * @param {Array} waypoints
+ * @returns {Array}
+ */
 function normalizeTenderWaypointsFromApi(waypoints) {
    if (!Array.isArray(waypoints)) {
       return [];
@@ -110,6 +138,12 @@ function normalizeTenderWaypointsFromApi(waypoints) {
    return waypoints.map(normalizeTenderWaypointFromApi);
 }
 
+/**
+ * Приводит к единому виду api from груза тендера.
+ *
+ * @param {*} [cargo]
+ * @returns {object}
+ */
 function normalizeTenderCargoFromApi(cargo = {}) {
    const description =
       cargo.description ?? cargo.context ?? cargo.comment ?? '';
@@ -131,6 +165,12 @@ function normalizeTenderCargoFromApi(cargo = {}) {
    };
 }
 
+/**
+ * Преобразует api from грузов заказа тендера.
+ *
+ * @param {*} lead
+ * @returns {Array}
+ */
 function mapTenderLeadCargosFromApi(lead) {
    if (!Array.isArray(lead?.cargos)) {
       return [];
@@ -139,6 +179,12 @@ function mapTenderLeadCargosFromApi(lead) {
    return lead.cargos.map(normalizeTenderCargoFromApi);
 }
 
+/**
+ * Преобразует api from заказа тендера.
+ *
+ * @param {*} lead
+ * @returns {object|null}
+ */
 function mapTenderLeadFromApi(lead) {
    if (!lead) {
       return null;
@@ -173,6 +219,10 @@ function mapTenderLeadFromApi(lead) {
    };
 }
 
+/**
+ * @param {object|null} tender
+ * @returns {object|null}
+ */
 export function mapTenderFromApi(tender) {
    if (!tender) {
       return null;
@@ -219,6 +269,10 @@ export function mapTenderFromApi(tender) {
    };
 }
 
+/**
+ * @param {object} response
+ * @returns {object}
+ */
 export function mapTendersListFromApi(response) {
    const items = Array.isArray(response?.results) ? response.results : [];
 
@@ -230,6 +284,12 @@ export function mapTendersListFromApi(response) {
    };
 }
 
+/**
+ * Возвращает идентификатора заказа short.
+ *
+ * @param {string|number} id
+ * @returns {string}
+ */
 function getShortLeadId(id) {
    if (!id) {
       return '';
@@ -238,6 +298,10 @@ function getShortLeadId(id) {
    return String(id).slice(-6);
 }
 
+/**
+ * @param {object} item
+ * @returns {object}
+ */
 export function mapTenderLeadSearchItemFromApi(item) {
    const from = item.from || '';
    const to = item.to || '';
@@ -286,6 +350,10 @@ export function mapTenderLeadSearchItemFromApi(item) {
    };
 }
 
+/**
+ * @param {object} response
+ * @returns {object}
+ */
 export function mapTenderLeadsSearchFromApi(response) {
    const results = Array.isArray(response?.results) ? response.results : [];
 
@@ -297,6 +365,12 @@ export function mapTenderLeadsSearchFromApi(response) {
    };
 }
 
+/**
+ * Возвращает path from названия file.
+ *
+ * @param {string} path
+ * @returns {*}
+ */
 function getFileNameFromPath(path) {
    if (!path || typeof path !== 'string') {
       return '';
@@ -308,6 +382,13 @@ function getFileNameFromPath(path) {
    return parts[parts.length - 1] || '';
 }
 
+/**
+ * Преобразует api from file заказа тендера.
+ *
+ * @param {*} apiFile
+ * @param {number} index
+ * @returns {object}
+ */
 function mapTenderLeadFileFromApi(apiFile, index) {
    const sourceUrl = apiFile.fileUrl || apiFile.url || '';
    const sourcePath = apiFile.path || '';
@@ -346,6 +427,10 @@ function mapTenderLeadFileFromApi(apiFile, index) {
    };
 }
 
+/**
+ * @param {object|object[]} response
+ * @returns {object[]}
+ */
 export function mapTenderLeadDocumentsResponseFromApi(response) {
    const files = Array.isArray(response)
       ? response
@@ -354,6 +439,12 @@ export function mapTenderLeadDocumentsResponseFromApi(response) {
    return Array.isArray(files) ? files.map(mapTenderLeadFileFromApi) : [];
 }
 
+/**
+ * Преобразует api from документов заказа тендера.
+ *
+ * @param {*} apiLead
+ * @returns {Array}
+ */
 function mapTenderLeadDocumentsFromApi(apiLead) {
    const files =
       apiLead.files ??

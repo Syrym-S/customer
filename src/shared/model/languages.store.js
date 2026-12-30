@@ -1,9 +1,16 @@
 import { create } from 'zustand';
+// zustand: create — глобальное хранилище состояния
 
 import { fetchLanguagesApi } from '../api/languages.api';
+// fetchLanguagesApi — запросы к API
 import { DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES, normalizeLanguage } from '../i18n/language';
+// DEFAULT_LANGUAGE, SUPPORTED_LANGUAGES, normalizeLanguage — из language
 import i18n from '../i18n';
+// i18n — вспомогательная функция модуля
 
+/**
+ * Хранилище списка доступных языков интерфейса.
+ */
 export const useLanguagesStore = create((set, get) => ({
    availableLanguages: SUPPORTED_LANGUAGES,
    isLoaded: false,

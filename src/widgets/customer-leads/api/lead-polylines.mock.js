@@ -1,8 +1,12 @@
 import polyline from '@mapbox/polyline';
+// polyline: декодирование сжатой геометрии маршрута
 
 import { leadPolylineStatuses } from './lead-polylines.api';
+// leadPolylineStatuses — запросы к API
 import { buildFallbackLeadRoutePoints } from '../lib/route-polyline.helpers';
+// buildFallbackLeadRoutePoints — из route-polyline.helpers
 import { getLeadId, isLeadTrackingActive } from '../model/lead.helpers';
+// getLeadId, isLeadTrackingActive — из lead.helpers
 
 const MOCK_FALLBACK_POINTS = [
    [52.2873, 76.9674],
@@ -11,12 +15,24 @@ const MOCK_FALLBACK_POINTS = [
 
 const MOCK_TRAVELLED_RATIO = 0.6;
 
+/**
+ * Возвращает points маршрута mock.
+ *
+ * @param {*} lead
+ * @returns {*}
+ */
 function getMockRoutePoints(lead) {
    const fallbackPoints = buildFallbackLeadRoutePoints(lead);
 
    return fallbackPoints.length >= 2 ? fallbackPoints : MOCK_FALLBACK_POINTS;
 }
 
+/**
+ * Вспомогательная функция: points маршрута interpolate.
+ *
+ * @param {Array} points
+ * @returns {*}
+ */
 function interpolateRoutePoints(points) {
    const densePoints = [];
 
@@ -38,6 +54,10 @@ function interpolateRoutePoints(points) {
    return densePoints;
 }
 
+/**
+ * @param {object[]} leads
+ * @returns {Promise<object[]>}
+ */
 export async function fetchLeadPolylinesMock(leads) {
    return leads.map((lead) => {
       const leadId = String(getLeadId(lead));

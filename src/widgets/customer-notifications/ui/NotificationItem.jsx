@@ -1,8 +1,12 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 
 import { alpha, Box, ButtonBase, Typography } from '@mui/material';
+// MUI: alpha, Box, ButtonBase, Typography — готовые элементы вёрстки
 import ChevronRightRoundedIcon from '@mui/icons-material/ChevronRightRounded';
+// Иконка ChevronRightRounded из набора MUI
 
 import {
     formatNotificationDate,
@@ -11,12 +15,23 @@ import {
     getNotificationTitle,
     isNotificationUnread,
 } from '../model/notifications.helpers';
+// formatNotificationDate, getNotificationCreatedAt, getNotificationDescription,
+//    getNotificationTitle, isNotificationUnread — из notifications.helpers
 import { NotificationIcon } from './NotificationIcon';
+// NotificationIcon — дочерний компонент
 
 // One card shared by the dropdown preview and the drawer, so the two lists
 // cannot drift apart. Colours and radii come from the app theme (including
 // its own `radius` scale) rather than hardcoded values, so the block stays
 // inside the existing design system.
+/**
+ * Элемент уведомления.
+ *
+ * @param {object} props
+ * @param {object} props.notification
+ * @param {Function} props.onOpen
+ * @returns {JSX.Element}
+ */
 export function NotificationItem({ notification, onOpen }) {
     const { t } = useTranslation();
 

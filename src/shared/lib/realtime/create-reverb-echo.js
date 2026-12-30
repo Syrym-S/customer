@@ -1,5 +1,7 @@
 import Echo from 'laravel-echo';
+// laravel-echo: подписка на серверные события
 import Pusher from 'pusher-js';
+// pusher-js: WebSocket-транспорт, требуется Laravel Echo
 
 window.Pusher = Pusher;
 
@@ -7,6 +9,16 @@ const REVERB_WSS_PORT = 443;
 const REVERB_FORCE_TLS = true;
 const REVERB_DEFAULT_TRANSPORTS = ['ws', 'wss'];
 
+/**
+ * @param {object} options
+ * @param {string} options.key
+ * @param {string} options.wsHost
+ * @param {string} options.authEndpoint
+ * @param {string} [options.token]
+ * @param {Record<string, string>} [options.authHeaders]
+ * @param {string[]} [options.enabledTransports]
+ * @returns {import('laravel-echo').default}
+ */
 export function createReverbEcho({
    key,
    wsHost,
@@ -45,6 +57,10 @@ export function createReverbEcho({
    });
 }
 
+/**
+ * @param {string|null|undefined} value
+ * @returns {string}
+ */
 export function normalizeReverbWsHost(value) {
    const rawHost = String(value || '').trim();
 
@@ -61,6 +77,11 @@ export function normalizeReverbWsHost(value) {
    }
 }
 
+/**
+ * @param {object|null|undefined} echo
+ * @param {string} [logLabel]
+ * @returns {void}
+ */
 export function disconnectReverbEcho(echo, logLabel = 'Reverb') {
    if (!echo) {
       return;

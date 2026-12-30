@@ -1,9 +1,20 @@
 const DOMAIN_TYPE_PATTERN = /^[a-z0-9_]+(\.[a-z0-9_-]+)*$/;
 
+/**
+ * @param {object|null|undefined} payload
+ * @returns {boolean}
+ */
 export function isNotificationPayloadShape(payload) {
     return Boolean(payload?.theme && payload?.message);
 }
 
+/**
+ * Realtime and push payloads wrap the notification at different depths
+ * depending on the transport, so every known nesting is probed in turn.
+ *
+ * @param {object|null|undefined} payload
+ * @returns {object|null}
+ */
 export function extractNotificationFromPayload(payload) {
     if (!payload) {
         return null;
@@ -48,6 +59,10 @@ export function extractNotificationFromPayload(payload) {
     return null;
 }
 
+/**
+ * @param {object|null|undefined} notification
+ * @returns {string}
+ */
 export function resolveNotificationType(notification) {
     const candidates = [
         notification?.type,
@@ -67,6 +82,10 @@ export function resolveNotificationType(notification) {
     return domainType || candidates[0] || '';
 }
 
+/**
+ * @param {object} notification
+ * @returns {object}
+ */
 export function normalizeNotificationPayload(notification) {
     const fallbackId = [
         notification.type,

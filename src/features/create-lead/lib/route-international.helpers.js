@@ -9,6 +9,10 @@ const kazakhstanNames = new Set([
     'қазақстан республикасы',
 ]);
 
+/**
+ * @param {object} [form]
+ * @returns {boolean}
+ */
 export function isInternationalRoute(form = {}) {
     const points = [
         form.from_location,

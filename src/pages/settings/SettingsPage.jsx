@@ -1,5 +1,7 @@
 import { useEffect, useState } from "react";
+// React: useEffect, useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import {
   Accordion,
   AccordionDetails,
@@ -15,21 +17,35 @@ import {
   Switch,
   Typography,
 } from "@mui/material";
+// MUI: Accordion, AccordionDetails, AccordionSummary, Alert, Checkbox, Collapse, Divider,
+//    FormControlLabel, FormGroup, Paper, Stack, Switch, Typography — готовые элементы
+//    вёрстки
 import ExpandMoreOutlinedIcon from "@mui/icons-material/ExpandMoreOutlined";
+// Иконка ExpandMoreOutlined из набора MUI
 
 import { PageContainer } from "../../shared/ui/PageContainer";
+// PageContainer — дочерний компонент
 import {
   notifyError,
   notifySuccess,
 } from "../../shared/model/notifications.store";
+// notifyError, notifySuccess — глобальное состояние
 import { DEFAULT_LANGUAGE } from "../../shared/i18n/language";
+// DEFAULT_LANGUAGE — из language
 import { LanguageSwitcher } from "../../shared/ui/LanguageSwitcher";
+// LanguageSwitcher — дочерний компонент
 import { usePushNotificationsStore } from "../../widgets/customer-notifications/model/push-notifications.store";
+// usePushNotificationsStore — глобальное состояние
 import {
   MAIL_NOTIFICATION_CATEGORIES,
   useMailNotificationsStore,
 } from "../../widgets/customer-notifications/model/mail-notifications.store";
+// MAIL_NOTIFICATION_CATEGORIES, useMailNotificationsStore — глобальное состояние
 
+/**
+ * Страница настроек.
+ * @returns {JSX.Element}
+ */
 export function SettingsPage() {
   const { t, i18n } = useTranslation();
   const [isLanguageExpanded, setIsLanguageExpanded] = useState(false);

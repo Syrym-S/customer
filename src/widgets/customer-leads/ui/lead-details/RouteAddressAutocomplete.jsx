@@ -1,18 +1,40 @@
 import { Autocomplete, Box, CircularProgress, TextField } from '@mui/material';
+// MUI: Autocomplete, Box, CircularProgress, TextField — готовые элементы вёрстки
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useEffect, useState } from 'react';
+// React: useEffect, useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 
 import {
    getRouteHistoryEntryKey,
    readRouteHistoryPoint,
    removeRouteHistoryEntry,
 } from '../../../../shared/lib/route-history.storage';
+// getRouteHistoryEntryKey, readRouteHistoryPoint, removeRouteHistoryEntry — из
+//    route-history.storage
 import { HistoryOption } from '../../../../shared/ui/HistoryOption';
+// HistoryOption — дочерний компонент
 import { renderHistoryGroup } from '../../../../shared/ui/renderHistoryGroup';
+// renderHistoryGroup — вспомогательная функция модуля
 
 const MIN_SEARCH_LENGTH = 2;
 
+/**
+ * Компонент маршрута.
+ *
+ * @param {object} props
+ * @param {'from'|'to'} props.point
+ * @param {string} props.label
+ * @param {string} [props.value]
+ * @param {string} [props.inputValue]
+ * @param {Array} [props.options]
+ * @param {boolean} [props.isLoading]
+ * @param {Function} props.onInputChange
+ * @param {Function} props.onSelect
+ * @returns {JSX.Element}
+ */
 export function RouteAddressAutocomplete({
    point,
    label,

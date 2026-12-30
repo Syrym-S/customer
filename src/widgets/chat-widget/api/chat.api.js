@@ -1,5 +1,11 @@
 import { apiClient } from "../../../shared/api/api-client";
+// apiClient — из api-client
 
+/**
+ * @param {string|number} entityId
+ * @param {string} [chatType]
+ * @returns {Promise<object>}
+ */
 export async function fetchLeadChatMessagesApi(entityId, chatType = "lead") {
   const response = await apiClient.get(
     `/customer/v1/leads/${entityId}/chat/messages`,
@@ -9,6 +15,10 @@ export async function fetchLeadChatMessagesApi(entityId, chatType = "lead") {
   return response.data;
 }
 
+/**
+ * @param {number} [page]
+ * @returns {Promise<object>}
+ */
 export async function fetchLeadChatsListApi(page = 1) {
   const response = await apiClient.get("/customer/v1/chats", {
     params: { page },
@@ -17,6 +27,12 @@ export async function fetchLeadChatsListApi(page = 1) {
   return response.data;
 }
 
+/**
+ * @param {string|number} leadId
+ * @param {string} [chatType]
+ * @param {{ signal?: AbortSignal }} [options]
+ * @returns {Promise<object>}
+ */
 export async function fetchLeadChatWsTokenApi(leadId, chatType = "lead", { signal } = {}) {
   const response = await apiClient.get(
     `/customer/v1/leads/${leadId}/chat/token`,
@@ -26,7 +42,15 @@ export async function fetchLeadChatWsTokenApi(leadId, chatType = "lead", { signa
   return response.data;
 }
 
-// UNCONFIRMED: file[] multipart attachment upload not verified end-to-end against a real response.
+// UNCONFIRMED: file[] multipart attachment upload not verified end-to-end against a real
+//    response.
+/**
+ * @param {string|number} entityId
+ * @param {string} text
+ * @param {File[]} [attachments]
+ * @param {string} [chatType]
+ * @returns {Promise<object>}
+ */
 export async function sendLeadChatMessageApi(entityId, text, attachments = [], chatType = "lead") {
   const message = (text ?? "").trim();
 
@@ -59,6 +83,12 @@ export async function sendLeadChatMessageApi(entityId, text, attachments = [], c
   return response.data;
 }
 
+/**
+ * @param {string|number} entityId
+ * @param {string|number} attachmentId
+ * @param {string} [chatType]
+ * @returns {Promise<Blob>}
+ */
 export async function fetchLeadChatAttachmentBlobApi(entityId, attachmentId, chatType = "lead") {
   const response = await apiClient.get(
     `/customer/v1/leads/${entityId}/chat/attachments/${attachmentId}`,
@@ -68,6 +98,12 @@ export async function fetchLeadChatAttachmentBlobApi(entityId, attachmentId, cha
   return response.data;
 }
 
+/**
+ * @param {string|number} leadId
+ * @param {string|number} messageId
+ * @param {string} [chatType]
+ * @returns {Promise<object>}
+ */
 export async function deleteLeadChatMessageApi(leadId, messageId, chatType = "lead") {
   const response = await apiClient.delete(
     `/customer/v1/leads/${leadId}/chat/messages/${messageId}`,
@@ -77,6 +113,13 @@ export async function deleteLeadChatMessageApi(leadId, messageId, chatType = "le
   return response.data;
 }
 
+/**
+ * @param {string|number} leadId
+ * @param {string|number} messageId
+ * @param {string} newText
+ * @param {string} [chatType]
+ * @returns {Promise<object>}
+ */
 export async function editLeadChatMessageApi(leadId, messageId, newText, chatType = "lead") {
   const response = await apiClient.put(
     `/customer/v1/leads/${leadId}/chat/messages/${messageId}`,
@@ -88,6 +131,11 @@ export async function editLeadChatMessageApi(leadId, messageId, newText, chatTyp
 }
 
 // UNCONFIRMED: response shape not confirmed (not parsed, body ignored either way).
+/**
+ * @param {string|number} leadId
+ * @param {string} [chatType]
+ * @returns {Promise<object>}
+ */
 export async function markLeadChatAsReadApi(leadId, chatType = "lead") {
   const response = await apiClient.post(
     `/customer/v1/leads/${leadId}/chat/messages/read`,
@@ -97,6 +145,11 @@ export async function markLeadChatAsReadApi(leadId, chatType = "lead") {
   return response.data;
 }
 
+/**
+ * @param {string|number} leadId
+ * @param {string} [chatType]
+ * @returns {Promise<object>}
+ */
 export async function fetchLeadChatParticipantsApi(leadId, chatType = "lead") {
   const response = await apiClient.get(
     `/customer/v1/leads/${leadId}/chat/participants`,
@@ -106,6 +159,10 @@ export async function fetchLeadChatParticipantsApi(leadId, chatType = "lead") {
   return response.data;
 }
 
+/**
+ * @param {number} [page]
+ * @returns {Promise<object>}
+ */
 export async function fetchSupportChatMessagesApi(page = 1) {
   const response = await apiClient.get("/customer/v1/support-chat/messages", {
     params: { page },
@@ -114,6 +171,11 @@ export async function fetchSupportChatMessagesApi(page = 1) {
   return response.data;
 }
 
+/**
+ * @param {string} text
+ * @param {File[]} [attachments]
+ * @returns {Promise<object>}
+ */
 export async function sendSupportChatMessageApi(text, attachments = []) {
   const message = (text ?? "").trim();
 
@@ -138,6 +200,11 @@ export async function sendSupportChatMessageApi(text, attachments = []) {
   return response.data;
 }
 
+/**
+ * @param {string|number} messageId
+ * @param {string} newText
+ * @returns {Promise<object>}
+ */
 export async function editSupportChatMessageApi(messageId, newText) {
   const response = await apiClient.put(
     `/customer/v1/support-chat/messages/${messageId}`,
@@ -147,18 +214,29 @@ export async function editSupportChatMessageApi(messageId, newText) {
   return response.data;
 }
 
+/**
+ * @param {string|number} messageId
+ * @returns {Promise<object>}
+ */
 export async function deleteSupportChatMessageApi(messageId) {
   const response = await apiClient.delete(`/customer/v1/support-chat/messages/${messageId}`);
 
   return response.data;
 }
 
+/**
+ * @returns {Promise<object>}
+ */
 export async function markSupportChatAsReadApi() {
   const response = await apiClient.post("/customer/v1/support-chat/messages/read");
 
   return response.data;
 }
 
+/**
+ * @param {string|number} attachmentId
+ * @returns {Promise<Blob>}
+ */
 export async function fetchSupportChatAttachmentBlobApi(attachmentId) {
   const response = await apiClient.get(
     `/customer/v1/support-chat/attachments/${attachmentId}`,
@@ -168,12 +246,20 @@ export async function fetchSupportChatAttachmentBlobApi(attachmentId) {
   return response.data;
 }
 
+/**
+ * @param {{ signal?: AbortSignal }} [options]
+ * @returns {Promise<object>}
+ */
 export async function fetchSupportChatWsTokenApi({ signal } = {}) {
   const response = await apiClient.get("/customer/v1/support-chat/token", { signal });
 
   return response.data;
 }
 
+/**
+ * @param {object} attachment
+ * @returns {Promise<Blob>}
+ */
 export async function fetchChatAttachmentBlobApi(attachment) {
   if (attachment?.chatType === "support") {
     return fetchSupportChatAttachmentBlobApi(attachment.id);

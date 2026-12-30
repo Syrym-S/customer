@@ -1,10 +1,14 @@
 import { fetchNotificationWsTokenApi } from '../../api/notifications-ws.api';
+// fetchNotificationWsTokenApi — запросы к API
 import { extractNotificationFromPayload } from '../notification-payload';
+// extractNotificationFromPayload — из notification-payload
 import {
     DEFAULT_NOTIFICATION_WS_URL,
     debugNotificationRealtime,
     getNotificationRealtimeConfig,
 } from '../notification-realtime-config';
+// DEFAULT_NOTIFICATION_WS_URL, debugNotificationRealtime, getNotificationRealtimeConfig —
+//    из notification-realtime-config
 
 const MAX_RECONNECT_DELAY_MS = 30000;
 const BASE_RECONNECT_DELAY_MS = 1000;
@@ -21,6 +25,12 @@ const AUTH_FAILURE_MESSAGE_MARKERS = [
     'unauthorized',
 ];
 
+/**
+ * Приводит к единому виду url ws уведомления.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 function normalizeNotificationWsUrl(value) {
     if (!value) {
         return DEFAULT_NOTIFICATION_WS_URL;
@@ -36,16 +46,34 @@ function normalizeNotificationWsUrl(value) {
     return url.toString();
 }
 
+/**
+ * Возвращает url ws.
+ *
+ * @returns {*}
+ */
 function getWsUrl() {
     const { ws } = getNotificationRealtimeConfig();
 
     return normalizeNotificationWsUrl(ws || DEFAULT_NOTIFICATION_WS_URL);
 }
 
+/**
+ * Возвращает сообщения ошибки.
+ *
+ * @param {*} error
+ * @param {string} fallbackMessage
+ * @returns {*}
+ */
 function getErrorMessage(error, fallbackMessage) {
     return error?.response?.data?.message || error?.message || fallbackMessage;
 }
 
+/**
+ * Проверяет ответа API token falsy.
+ *
+ * @param {*} response
+ * @returns {*}
+ */
 function isFalsyTokenResponse(response) {
     return (
         !response ||
@@ -55,12 +83,24 @@ function isFalsyTokenResponse(response) {
     );
 }
 
+/**
+ * Проверяет полезной нагрузки allowed access.
+ *
+ * @param {*} payload
+ * @returns {*}
+ */
 function isAccessAllowedPayload(payload) {
     return (
         String(payload?.message || '').toLowerCase() === ACCESS_ALLOWED_MESSAGE
     );
 }
 
+/**
+ * Проверяет полезной нагрузки control.
+ *
+ * @param {*} payload
+ * @returns {*}
+ */
 function isControlPayload(payload) {
     return CONTROL_MESSAGE_TYPES.has(
         String(payload?.type || '')
@@ -69,6 +109,12 @@ function isControlPayload(payload) {
     );
 }
 
+/**
+ * Проверяет полезной нагрузки failed авторизации.
+ *
+ * @param {*} payload
+ * @returns {*}
+ */
 function isAuthFailedPayload(payload) {
     if (!payload || payload.type !== WS_ERROR_MESSAGE_TYPE) {
         return false;
@@ -81,6 +127,10 @@ function isAuthFailedPayload(payload) {
     );
 }
 
+/**
+ * @param {{ wsUrl: string, token: string }} input
+ * @returns {WebSocket}
+ */
 export function connectNotificationWS({ wsUrl, token }) {
     if (!wsUrl) {
         throw new Error('Notification WS URL not configured');
@@ -97,6 +147,11 @@ export function connectNotificationWS({ wsUrl, token }) {
     return new WebSocket(url.toString());
 }
 
+/**
+ * @param {WebSocket} ws
+ * @param {import('../notification-transport.js').object} [handlers]
+ * @returns {void}
+ */
 export function bindNotificationWS(ws, handlers = {}) {
     const {
         onOpen,
@@ -161,10 +216,17 @@ export function bindNotificationWS(ws, handlers = {}) {
     };
 }
 
+/**
+ * @returns {boolean}
+ */
 export function isRawWsNotificationTransportConfigured() {
     return Boolean(getWsUrl());
 }
 
+/**
+ * @param {import('../notification-transport.js').object} handlers
+ * @returns {{ close: () => void }}
+ */
 export function openRawWsNotificationTransport({
     onOpen,
     onClose,

@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
+// React: useEffect, useMemo, useState — локальное состояние, эффекты и мемоизация
+//    компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import {
    Alert,
    Box,
@@ -11,13 +15,18 @@ import {
    Typography,
    useMediaQuery,
 } from '@mui/material';
+// MUI: Alert, Box, Button, Chip, Pagination, Stack, Typography, useMediaQuery — готовые
+//    элементы вёрстки
 import LinkRoundedIcon from '@mui/icons-material/LinkRounded';
+// Иконка LinkRounded из набора MUI
 import LinkOffRoundedIcon from '@mui/icons-material/LinkOffRounded';
+// Иконка LinkOffRounded из набора MUI
 
 import {
    EMPTY_ROW_SELECTION,
    getSelectedRowIds,
 } from '../../../shared/helpers/data-grid.helpers';
+// EMPTY_ROW_SELECTION, getSelectedRowIds — из data-grid.helpers
 import {
    MANUFACTURER_LEADS_PER_PAGE,
    MANUFACTURER_LINK_FILTERS,
@@ -27,16 +36,37 @@ import {
    paginate,
    searchLeads,
 } from '../model/manufacturers.helpers';
+// MANUFACTURER_LEADS_PER_PAGE, MANUFACTURER_LINK_FILTERS, filterLeadsByManufacturer,
+//    getManufacturerId, hasAttachedManufacturer, paginate, searchLeads — из
+//    manufacturers.helpers
 import { useManufacturerLinkActions } from '../model/useManufacturerLinkActions';
+// useManufacturerLinkActions — хук с логикой этого экрана
 import { ManufacturerLeadsFilters } from './ManufacturerLeadsFilters';
+// ManufacturerLeadsFilters — дочерний компонент
 import { ManufacturerLeadsTable } from './ManufacturerLeadsTable';
+// ManufacturerLeadsTable — дочерний компонент
 import { ManufacturerLeadDetailsModal } from './ManufacturerLeadDetailsModal';
+// ManufacturerLeadDetailsModal — дочерний компонент
 import { AttachManufacturerModal } from './AttachManufacturerModal';
+// AttachManufacturerModal — дочерний компонент
 
 const ALL_STATUSES_VALUE = 'all';
 
 export const ALL_MANUFACTURERS_VALUE = 'all';
 
+/**
+ * Вкладка заказов производителя.
+ *
+ * @param {object} props
+ * @param {Array} props.leads
+ * @param {boolean} [props.isLoading]
+ * @param {string} [props.error]
+ * @param {Function} props.reloadLeads
+ * @param {Array} props.manufacturerOptions
+ * @param {string} props.manufacturerFilter
+ * @param {Function} props.onManufacturerFilterChange
+ * @returns {JSX.Element}
+ */
 export function ManufacturerLeadsTab({
    leads,
    isLoading,

@@ -1,3 +1,6 @@
+/**
+ * @returns {string|number|null}
+ */
 export function getCurrentUserId() {
    const appData = window?.APP_DATA || {};
 

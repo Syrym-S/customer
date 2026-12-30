@@ -1,14 +1,38 @@
 import AddOutlinedIcon from '@mui/icons-material/AddOutlined';
+// Иконка AddOutlined из набора MUI
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import GroupsOutlinedIcon from '@mui/icons-material/GroupsOutlined';
+// Иконка GroupsOutlined из набора MUI
 import { Box, Button, CircularProgress, Stack, Typography } from '@mui/material';
+// MUI: Box, Button, CircularProgress, Stack, Typography — готовые элементы вёрстки
 import { useEffect, useMemo, useState } from 'react';
+// React: useEffect, useMemo, useState — локальное состояние, эффекты и мемоизация
+//    компонента
 import { INITIAL_VISIBLE_COUNT } from '../components/tender-participants.helpers';
+// INITIAL_VISIBLE_COUNT — из tender-participants.helpers
 import { TenderDetailsSection } from './TenderDetailsSection';
+// TenderDetailsSection — дочерний компонент
 import { TenderParticipantsAddForm } from '../components/TenderParticipantsAddForm';
+// TenderParticipantsAddForm — дочерний компонент
 import { TenderParticipantsList } from '../components/TenderParticipantsList';
+// TenderParticipantsList — дочерний компонент
 import { useTenderParticipantForwarders } from '../components/useTenderParticipantForwarders';
+// useTenderParticipantForwarders — хук с логикой этого экрана
 
+/**
+ * Секция участников тендера.
+ *
+ * @param {object} props
+ * @param {object} [props.participants=[]]
+ * @param {object} [props.maxParticipants]
+ * @param {object} [props.tenderStatus]
+ * @param {object} [props.isActionLoading=false]
+ * @param {object} [props.isLoading=false]
+ * @param {object} [props.onDeleteParticipant]
+ * @param {object} [props.onAddParticipants]
+ * @returns {JSX.Element}
+ */
 export function TenderParticipantsSection({
     participants = [],
     maxParticipants,

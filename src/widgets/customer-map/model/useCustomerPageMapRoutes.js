@@ -1,6 +1,9 @@
 import { useEffect, useMemo, useState } from 'react';
+// React: useEffect, useMemo, useState — локальное состояние, эффекты и мемоизация
+//    компонента
 
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 
 import {
    buildLiveGeoPoint,
@@ -8,26 +11,36 @@ import {
    mergeGeoPointsById,
    normalizeGeoPoints,
 } from '../../../utils/geologic';
+// buildLiveGeoPoint, geoPointToLatLng, mergeGeoPointsById, normalizeGeoPoints — из
+//    geologic
 import {
    normalizePolylinePoints,
    openGeoTrackingChannel,
 } from '../../../utils/geoTrackingV2';
+// normalizePolylinePoints, openGeoTrackingChannel — из geoTrackingV2
 
 import { leadPolylineStatuses } from '../../customer-leads/api/lead-polylines.api';
+// leadPolylineStatuses — запросы к API
 import { fetchLeadPolylines } from '../../customer-leads/api/lead-polylines.repository';
+// fetchLeadPolylines — запросы к API
 import { generateRoute } from '../../customer-leads/api/lead-route.repository';
+// generateRoute — запросы к API
 import {
    buildLeadRoutePayload,
    decodeRoutePolyline,
    getEncodedPolylineFromRoute,
    getRoutesFromGeneratedRoute,
 } from '../../customer-leads/lib/route-polyline.helpers';
+// buildLeadRoutePayload, decodeRoutePolyline, getEncodedPolylineFromRoute,
+//    getRoutesFromGeneratedRoute — из route-polyline.helpers
 import {
    getLeadId,
    isLeadTrackingActive,
 } from '../../customer-leads/model/lead.helpers';
+// getLeadId, isLeadTrackingActive — из lead.helpers
 
 import { resolveDriverFacing } from './customer-map.helpers';
+// resolveDriverFacing — из customer-map.helpers
 
 import {
    buildLeadPolylinesRequestKey,
@@ -37,7 +50,16 @@ import {
    setCachedLeadPolylineEntry,
    updateCachedLeadGeoRoute,
 } from './lead-polylines-cache';
+// buildLeadPolylinesRequestKey, deleteCachedLeadPolylineEntry,
+//    fetchLeadPolylinesWithRequestCache, getCachedLeadPolylineEntry,
+//    setCachedLeadPolylineEntry, updateCachedLeadGeoRoute — из lead-polylines-cache
 
+/**
+ * Собирает ключа заказов.
+ *
+ * @param {*} leads
+ * @returns {*}
+ */
 function buildLeadsKey(leads) {
    return leads
       .filter((lead) => Boolean(getLeadId(lead)))
@@ -45,6 +67,13 @@ function buildLeadsKey(leads) {
       .join('|');
 }
 
+/**
+ * Вспомогательная функция: маршрута to заказа attach.
+ *
+ * @param {*} route
+ * @param {*} lead
+ * @returns {object|null}
+ */
 function attachLeadToRoute(route, lead) {
    if (!route) {
       return null;
@@ -56,6 +85,13 @@ function attachLeadToRoute(route, lead) {
    };
 }
 
+/**
+ * Вспомогательная функция: маршрута upsert.
+ *
+ * @param {*} prevRoutes
+ * @param {*} nextRoute
+ * @returns {Array}
+ */
 function upsertRoute(prevRoutes, nextRoute) {
    const routeIndex = prevRoutes.findIndex(
       (route) => String(route.id) === String(nextRoute.id),
@@ -70,6 +106,13 @@ function upsertRoute(prevRoutes, nextRoute) {
    );
 }
 
+/**
+ * Собирает маршрута planned.
+ *
+ * @param {string|number} leadId
+ * @param {*} encodedRoutePolyline
+ * @returns {object|null}
+ */
 function buildPlannedRoute(leadId, encodedRoutePolyline) {
    const points = decodeRoutePolyline(encodedRoutePolyline);
 
@@ -83,6 +126,13 @@ function buildPlannedRoute(leadId, encodedRoutePolyline) {
    };
 }
 
+/**
+ * Собирает маршрута геотрекинга.
+ *
+ * @param {string|number} leadId
+ * @param {Array} rawPoints
+ * @returns {object|null}
+ */
 function buildGeoRoute(leadId, rawPoints) {
    if (!rawPoints.length) {
       return null;
@@ -99,6 +149,12 @@ function buildGeoRoute(leadId, rawPoints) {
    };
 }
 
+/**
+ * Проверяет статуса polyline failed.
+ *
+ * @param {*} status
+ * @returns {*}
+ */
 function isFailedPolylineStatus(status) {
    return (
       status === leadPolylineStatuses.FORBIDDEN ||
@@ -106,10 +162,22 @@ function isFailedPolylineStatus(status) {
    );
 }
 
+/**
+ * Проверяет статуса failure service tracking.
+ *
+ * @param {*} status
+ * @returns {boolean}
+ */
 function isTrackingServiceFailureStatus(status) {
    return status === leadPolylineStatuses.NO_TRACKING;
 }
 
+/**
+ * Вспомогательная функция: маршрута planned fallback generate.
+ *
+ * @param {*} lead
+ * @returns {Promise<object|null>}
+ */
 async function generateFallbackPlannedRoute(lead) {
    const payload = buildLeadRoutePayload(lead);
 
@@ -142,6 +210,12 @@ async function generateFallbackPlannedRoute(lead) {
    };
 }
 
+/**
+ * Вспомогательная функция: routes planned fallback generate.
+ *
+ * @param {*} leadsToLoad
+ * @returns {*}
+ */
 function generateFallbackPlannedRoutes(leadsToLoad) {
    return Promise.all(
       leadsToLoad.map(async (lead) => {
@@ -159,6 +233,12 @@ function generateFallbackPlannedRoutes(leadsToLoad) {
    );
 }
 
+/**
+ * Определяет сообщения ошибки request.
+ *
+ * @param {*} requestError
+ * @returns {*}
+ */
 function resolveRequestErrorMessage(requestError) {
    return (
       requestError?.response?.data?.message ||
@@ -167,6 +247,10 @@ function resolveRequestErrorMessage(requestError) {
    );
 }
 
+/**
+ * @param {object[]} leads
+ * @returns {{ routes: object[], geoRoutes: object[], isMapRoutesLoading: boolean, mapRoutesError: string|null }}
+ */
 export function useCustomerPageMapRoutes(leads) {
    const [routes, setRoutes] = useState([]);
    const [geoRoutes, setGeoRoutes] = useState([]);

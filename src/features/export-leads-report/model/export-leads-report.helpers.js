@@ -1,5 +1,8 @@
 const REPORT_TIMEZONE = 'Asia/Almaty';
 
+/**
+ * @returns {string}
+ */
 export function getTodayDateInputValue() {
    return new Intl.DateTimeFormat('en-CA', {
       timeZone: REPORT_TIMEZONE,
@@ -9,6 +12,11 @@ export function getTodayDateInputValue() {
    }).format(new Date());
 }
 
+/**
+ * @param {string} dateFrom
+ * @param {string} dateTo
+ * @returns {boolean}
+ */
 export function isDateRangeValid(dateFrom, dateTo) {
    if (!dateFrom || !dateTo) {
       return false;
@@ -17,6 +25,12 @@ export function isDateRangeValid(dateFrom, dateTo) {
    return dateFrom <= dateTo;
 }
 
+/**
+ * Возвращает disposition content from имени файла.
+ *
+ * @param {*} contentDisposition
+ * @returns {*}
+ */
 function getFilenameFromContentDisposition(contentDisposition) {
    if (!contentDisposition) {
       return null;
@@ -27,6 +41,12 @@ function getFilenameFromContentDisposition(contentDisposition) {
    return match ? decodeURIComponent(match[1]) : null;
 }
 
+/**
+ * @param {string|null|undefined} contentDisposition
+ * @param {string} dateFrom
+ * @param {string} dateTo
+ * @returns {string}
+ */
 export function getExportReportFilename(contentDisposition, dateFrom, dateTo) {
    return (
       getFilenameFromContentDisposition(contentDisposition) ||
@@ -34,6 +54,11 @@ export function getExportReportFilename(contentDisposition, dateFrom, dateTo) {
    );
 }
 
+/**
+ * @param {Blob} blob
+ * @param {string} filename
+ * @returns {void}
+ */
 export function downloadBlob(blob, filename) {
    const objectUrl = URL.createObjectURL(blob);
    const link = document.createElement('a');
@@ -46,6 +71,11 @@ export function downloadBlob(blob, filename) {
    URL.revokeObjectURL(objectUrl);
 }
 
+/**
+ * @param {object} error
+ * @param {string} fallbackMessage
+ * @returns {Promise<string>}
+ */
 export async function parseBlobErrorMessage(error, fallbackMessage) {
    const data = error?.response?.data;
 

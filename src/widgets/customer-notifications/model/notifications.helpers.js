@@ -1,12 +1,20 @@
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import { formatApiDateTime } from '../../../shared/helpers/date.helpers';
+// formatApiDateTime — из date.helpers
 import { appBasename } from '../../../shared/api/api-client';
+// appBasename — из api-client
 
 import {
     getNotificationMessageText,
     getNotificationThemeText,
 } from '../lib/notification-texts';
+// getNotificationMessageText, getNotificationThemeText — из notification-texts
 
+/**
+ * @param {object|object[]|null|undefined} response
+ * @returns {object[]}
+ */
 export function normalizeNotificationsResponse(response) {
     if (Array.isArray(response)) {
         return response;
@@ -35,6 +43,10 @@ export function normalizeNotificationsResponse(response) {
     return [];
 }
 
+/**
+ * @param {object|null|undefined} response
+ * @returns {object|null}
+ */
 export function normalizeNotificationDetailsResponse(response) {
     if (!response) {
         return null;
@@ -55,10 +67,18 @@ export function normalizeNotificationDetailsResponse(response) {
     return response;
 }
 
+/**
+ * @param {object|null|undefined} notification
+ * @returns {string}
+ */
 export function getNotificationId(notification) {
     return notification?.id || '';
 }
 
+/**
+ * @param {object|null|undefined} notification
+ * @returns {string}
+ */
 export function getNotificationTitle(notification) {
     return (
         getNotificationThemeText(notification) ||
@@ -66,6 +86,10 @@ export function getNotificationTitle(notification) {
     );
 }
 
+/**
+ * @param {object|null|undefined} notification
+ * @returns {string}
+ */
 export function getNotificationDescription(notification) {
     return (
         getNotificationMessageText(notification) ||
@@ -73,14 +97,26 @@ export function getNotificationDescription(notification) {
     );
 }
 
+/**
+ * @param {object|null|undefined} notification
+ * @returns {string}
+ */
 export function getNotificationCreatedAt(notification) {
     return notification?.created_at || '';
 }
 
+/**
+ * @param {object|null|undefined} notification
+ * @returns {string}
+ */
 export function getNotificationLink(notification) {
     return notification?.link || '';
 }
 
+/**
+ * @param {object|null|undefined} notification
+ * @returns {boolean}
+ */
 export function isRealtimeOnlyNotification(notification) {
     return notification?.is_realtime_only === true;
 }
@@ -97,6 +133,12 @@ const CUSTOMER_ENTITY_PATH_SEGMENTS = {
 
 const CUSTOMER_PATH_PREFIX = '/customer';
 
+/**
+ * Убирает базового пути app.
+ *
+ * @param {string} pathname
+ * @returns {*}
+ */
 function stripAppBasename(pathname) {
     if (appBasename === '/' || !appBasename) {
         return pathname;
@@ -111,6 +153,10 @@ function stripAppBasename(pathname) {
         : pathname;
 }
 
+/**
+ * @param {string|null|undefined} pathname
+ * @returns {string}
+ */
 export function resolveCustomerNotificationAppPath(pathname) {
     const normalizedPathname = stripAppBasename(String(pathname || ''));
 
@@ -135,10 +181,18 @@ export function resolveCustomerNotificationAppPath(pathname) {
     return '';
 }
 
+/**
+ * @param {object|null|undefined} notification
+ * @returns {boolean}
+ */
 export function isNotificationUnread(notification) {
     return notification?.is_viewed === false;
 }
 
+/**
+ * @param {string|null|undefined} value
+ * @returns {string}
+ */
 export function formatNotificationDate(value) {
     return formatApiDateTime(value, i18n.t("common.empty.dateNotSpecified"));
 }

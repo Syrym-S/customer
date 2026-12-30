@@ -1,15 +1,34 @@
 import { useEffect, useState } from 'react';
+// React: useEffect, useState — локальное состояние, эффекты и мемоизация компонента
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { Alert, Box, DialogContent, Divider } from '@mui/material';
+// MUI: Alert, Box, DialogContent, Divider — готовые элементы вёрстки
 
 import { DialogCloseButton } from '../../../shared/ui/DialogCloseButton';
+// DialogCloseButton — дочерний компонент
 import { LeadDetailsReadOnlyModal } from '../../customer-leads/ui/lead-details/LeadDetailsReadOnlyModal';
+// LeadDetailsReadOnlyModal — дочерний компонент
 import { ForwarderInfoColumn } from './forwarder-details/ForwarderInfoColumn';
+// ForwarderInfoColumn — дочерний компонент
 import { ForwarderLeadsColumn } from './forwarder-details/ForwarderLeadsColumn';
+// ForwarderLeadsColumn — дочерний компонент
 import { getForwarderId } from '../model/forwarders.helpers';
+// getForwarderId — из forwarders.helpers
 import { useForwarderDetails } from '../model/useForwarderDetails';
+// useForwarderDetails — хук с логикой этого экрана
 import { AppDialog } from '../../../shared/ui/AppDialog';
+// AppDialog — дочерний компонент
 
+/**
+ * Модальное окно подробностей экспедитора.
+ *
+ * @param {object} props
+ * @param {boolean} props.open
+ * @param {object} [props.forwarder]
+ * @param {Function} props.onClose
+ * @returns {JSX.Element}
+ */
 export function ForwarderDetailsModal({ open, forwarder: listForwarder, onClose }) {
     const {
         forwarder,

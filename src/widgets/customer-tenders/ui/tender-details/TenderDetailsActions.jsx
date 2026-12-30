@@ -5,15 +5,30 @@ import {
    DialogContentText,
    DialogTitle,
 } from '@mui/material';
+// MUI: Button, DialogActions, DialogContent, DialogContentText, DialogTitle — готовые
+//    элементы вёрстки
 import i18n from '../../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PlayArrowOutlinedIcon from '@mui/icons-material/PlayArrowOutlined';
+// Иконка PlayArrowOutlined из набора MUI
 import BlockOutlinedIcon from '@mui/icons-material/BlockOutlined';
+// Иконка BlockOutlined из набора MUI
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { tenderPropType } from '../../model/tenders.prop-types';
+// tenderPropType — из tenders.prop-types
 import { useState } from 'react';
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import { AppDialog } from '../../../../shared/ui/AppDialog';
+// AppDialog — дочерний компонент
 
+/**
+ * Возвращает config action confirm.
+ *
+ * @returns {object}
+ */
 function getConfirmActionConfig() {
    return {
       cancel: {
@@ -26,6 +41,19 @@ function getConfirmActionConfig() {
    };
 }
 
+/**
+ * Блок действий подробностей тендера.
+ *
+ * @param {object} props
+ * @param {object} [props.tender]
+ * @param {boolean} props.isEditing
+ * @param {boolean} [props.isSaving=false]
+ * @param {boolean} [props.isActionLoading=false]
+ * @param {Function} props.onSave
+ * @param {Function} [props.onStartTender]
+ * @param {Function} [props.onCancelTender]
+ * @returns {JSX.Element}
+ */
 export function TenderDetailsActions({
    tender,
    isEditing,

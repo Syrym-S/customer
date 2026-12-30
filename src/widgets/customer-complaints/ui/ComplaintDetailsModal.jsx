@@ -4,22 +4,38 @@ import {
    Stack,
    Typography,
 } from '@mui/material';
+// MUI: DialogContent, DialogTitle, Stack, Typography — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { useNavigate, useParams } from 'react-router-dom';
+// react-router-dom: useNavigate, useParams — навигация и параметры маршрута
 
 import { DialogCloseButton } from '../../../shared/ui/DialogCloseButton';
+// DialogCloseButton — дочерний компонент
 import { StatusDot } from '../../../shared/ui/StatusDot';
+// StatusDot — дочерний компонент
 import { useComplaintsContext } from '../model/useComplaintsContext';
+// useComplaintsContext — хук с логикой этого экрана
 import {
    getComplaintStatusColor,
    getComplaintStatusLabel,
 } from '../model/complaints.helpers';
+// getComplaintStatusColor, getComplaintStatusLabel — из complaints.helpers
 import { ComplaintRequestSection } from './complaints-details/sections/ComplaintRequestSection';
+// ComplaintRequestSection — дочерний компонент
 import { ComplaintTargetSection } from './complaints-details/sections/ComplaintTargetSection';
+// ComplaintTargetSection — дочерний компонент
 import { ComplaintResponseSection } from './complaints-details/sections/ComplaintResponseSection';
+// ComplaintResponseSection — дочерний компонент
 import { ComplaintFilesSection } from './complaints-details/sections/ComplaintFilesSection';
+// ComplaintFilesSection — дочерний компонент
 import { AppDialog } from '../../../shared/ui/AppDialog';
+// AppDialog — дочерний компонент
 
+/**
+ * Модальное окно подробностей претензии.
+ * @returns {JSX.Element}
+ */
 export function ComplaintDetailsModal() {
    const { t } = useTranslation();
 

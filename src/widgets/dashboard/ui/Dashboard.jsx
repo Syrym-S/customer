@@ -1,17 +1,31 @@
 import { useState } from "react";
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import { Box } from "@mui/material";
+// MUI: Box — готовые элементы вёрстки
 import { useLeadsContext } from "../../customer-leads/model/useLeadsContext";
+// useLeadsContext — хук с логикой этого экрана
 import { DashboardMap } from "./DashboardMap";
+// DashboardMap — дочерний компонент
 import { DashboardAnalyticsSection } from "./DashboardAnalyticsSection";
+// DashboardAnalyticsSection — дочерний компонент
 import { DashboardStats } from "./DashboardStats";
+// DashboardStats — дочерний компонент
 import { DashboardLeadsList } from "./DashboardLeadsList";
+// DashboardLeadsList — дочерний компонент
 import { DashboardTendersSection } from "./DashboardTendersSection";
+// DashboardTendersSection — дочерний компонент
 import { DashboardFactoringsSection } from "./DashboardFactoringsSection";
+// DashboardFactoringsSection — дочерний компонент
 import {
   isFactoringEnabled,
   isTenderEnabled,
 } from "../../../shared/config/feature-flags";
+// isFactoringEnabled, isTenderEnabled — из feature-flags
 
+/**
+ * Компонент дашборда.
+ * @returns {JSX.Element}
+ */
 export function Dashboard() {
   const { leads, isLoading, error } = useLeadsContext();
 

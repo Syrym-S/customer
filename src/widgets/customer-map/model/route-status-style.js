@@ -1,4 +1,5 @@
 import { ROUTE_CASING_PANE_NAME } from './customer-map.constants';
+// ROUTE_CASING_PANE_NAME — из customer-map.constants
 
 export const ROUTE_CASING_COLOR = '#ffffff';
 
@@ -12,6 +13,12 @@ const CASING_OPACITY = 0.85;
 const SELECTED_WEIGHT_BONUS = 2;
 const HIGHLIGHTED_WEIGHT_BONUS = 1;
 
+/**
+ * Вспомогательная функция: fixed.
+ *
+ * @param {*} hex
+ * @returns {*}
+ */
 function fixed(hex) {
    return () => hex;
 }
@@ -75,6 +82,11 @@ const routeStatusStyles = {
    },
 };
 
+/**
+ * @param {string} status
+ * @param {object} theme
+ * @returns {{ color: string, weight: number, opacity: number, dashArray: string|null }}
+ */
 export function getRouteStatusStyle(status, theme) {
    const entry = routeStatusStyles[status] || routeStatusStyles.new;
 
@@ -86,6 +98,10 @@ export function getRouteStatusStyle(status, theme) {
    };
 }
 
+/**
+ * @param {{ status: string, theme: object, isSelected?: boolean, isHighlighted?: boolean, isDimmed?: boolean, isGeo?: boolean, isGeoOverlaid?: boolean }} input
+ * @returns {object}
+ */
 export function getRoutePathStyle({
    status,
    theme,

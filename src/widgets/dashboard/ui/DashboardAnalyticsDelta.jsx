@@ -1,7 +1,11 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { Box, Typography } from '@mui/material';
+// MUI: Box, Typography — готовые элементы вёрстки
 import ArrowUpwardRoundedIcon from '@mui/icons-material/ArrowUpwardRounded';
+// Иконка ArrowUpwardRounded из набора MUI
 import ArrowDownwardRoundedIcon from '@mui/icons-material/ArrowDownwardRounded';
+// Иконка ArrowDownwardRounded из набора MUI
 
 const DELTA_COLOR = {
    up: 'success.main',
@@ -9,6 +13,13 @@ const DELTA_COLOR = {
    flat: 'text.disabled',
 };
 
+/**
+ * Компонент аналитики дашборда.
+ *
+ * @param {object} props
+ * @param {object} [props.delta]
+ * @returns {JSX.Element}
+ */
 export function DashboardAnalyticsDelta({ delta }) {
    if (!delta || delta.percent === null) {
       return null;

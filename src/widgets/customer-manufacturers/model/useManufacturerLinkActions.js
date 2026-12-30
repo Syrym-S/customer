@@ -1,5 +1,7 @@
 import { useCallback, useState } from 'react';
+// React: useCallback, useState — локальное состояние, эффекты и мемоизация компонента
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 
 import {
    attachManufacturer,
@@ -7,11 +9,21 @@ import {
    detachManufacturer,
    detachManufacturerFromLead,
 } from '../api/manufacturers.repository';
+// attachManufacturer, attachManufacturerToLead, detachManufacturer,
+//    detachManufacturerFromLead — запросы к API
 import {
    notifyError,
    notifySuccess,
 } from '../../../shared/model/notifications.store';
+// notifyError, notifySuccess — глобальное состояние
 
+/**
+ * Возвращает сообщения ошибки request.
+ *
+ * @param {*} error
+ * @param {*} fallback
+ * @returns {*}
+ */
 function getRequestErrorMessage(error, fallback) {
    return (
       error.response?.data?.message ||
@@ -21,16 +33,33 @@ function getRequestErrorMessage(error, fallback) {
    );
 }
 
+/**
+ * Возвращает подписи заказов.
+ *
+ * @param {number} count
+ * @returns {*}
+ */
 function getLeadsLabel(count) {
    return i18n.t('common.shipmentCount', { count });
 }
 
+/**
+ * Возвращает сообщения rejection first.
+ *
+ * @param {*} results
+ * @param {*} fallback
+ * @returns {*}
+ */
 function getFirstRejectionMessage(results, fallback) {
    const rejected = results.find((result) => result.status === 'rejected');
 
    return rejected ? getRequestErrorMessage(rejected.reason, fallback) : fallback;
 }
 
+/**
+ * @param {{ onSuccess?: () => void|Promise<void> }} [options]
+ * @returns {{ attachLeads: (...args: any[]) => Promise<boolean>, detachLeads: (...args: any[]) => Promise<boolean>, addManufacturer: (...args: any[]) => Promise<boolean>, removeManufacturer: (...args: any[]) => Promise<boolean>, isSubmitting: boolean }}
+ */
 export function useManufacturerLinkActions({ onSuccess } = {}) {
    const [isSubmitting, setIsSubmitting] = useState(false);
 

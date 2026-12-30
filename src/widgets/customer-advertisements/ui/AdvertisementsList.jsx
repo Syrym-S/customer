@@ -1,5 +1,7 @@
 import { useState } from 'react';
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import {
    Alert,
    Box,
@@ -8,22 +10,37 @@ import {
    ToggleButtonGroup,
    Typography,
 } from '@mui/material';
+// MUI: Alert, Box, Stack, ToggleButton, ToggleButtonGroup, Typography — готовые элементы
+//    вёрстки
 import ViewListRoundedIcon from '@mui/icons-material/ViewListRounded';
+// Иконка ViewListRounded из набора MUI
 import GridViewRoundedIcon from '@mui/icons-material/GridViewRounded';
+// Иконка GridViewRounded из набора MUI
 
 import { CardsListSkeleton } from '../../../shared/ui/skeletons/CardsListSkeleton';
+// CardsListSkeleton — дочерний компонент
 import { LeadsPagination } from '../../customer-leads/ui/LeadsPagination';
+// LeadsPagination — дочерний компонент
 import { useAdvertisementsContext } from '../model/useAdvertisementsContext';
+// useAdvertisementsContext — хук с логикой этого экрана
 import { AdvertisementCard } from './AdvertisementCard';
+// AdvertisementCard — дочерний компонент
 import { AdvertisementDetailsModal } from './AdvertisementDetailsModal';
+// AdvertisementDetailsModal — дочерний компонент
 import { AdvertisementsTable } from './AdvertisementsTable';
+// AdvertisementsTable — дочерний компонент
 import { CreateAdvertisementButton } from './CreateAdvertisementButton';
+// CreateAdvertisementButton — дочерний компонент
 
 const ADVERTISEMENTS_VIEW_MODES = {
    TABLE: 'table',
    CARDS: 'cards',
 };
 
+/**
+ * Список объявлений.
+ * @returns {JSX.Element}
+ */
 export function AdvertisementsList() {
    const { t } = useTranslation();
 

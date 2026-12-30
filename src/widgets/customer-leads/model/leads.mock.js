@@ -1,4 +1,5 @@
 import { leadTransportationFields } from './lead-transportation.helpers';
+// leadTransportationFields — из lead-transportation.helpers
 
 const mockRoutes = [
    {
@@ -440,6 +441,12 @@ const mockTnvedCodes = [
    { code: '8504211000', name: 'Трансформаторы мощностью не более 50 кВА' },
 ];
 
+/**
+ * Собирает груза mock.
+ *
+ * @param {number} index
+ * @returns {object}
+ */
 function buildMockCargo(index) {
    const base = {
       name: `Груз заявки #${33249585 + index}`,
@@ -472,6 +479,12 @@ function buildMockCargo(index) {
 // "now" (instead of one fixed historical date) so date-windowed views
 // (e.g. the complaints target picker's "last 30 days" filter) have a
 // realistic, non-empty mix of in-window and out-of-window leads.
+/**
+ * Собирает at созданного заказа mock.
+ *
+ * @param {number} index
+ * @returns {object}
+ */
 function buildMockLeadCreatedAt(index) {
    const daysAgo = index % 60;
    const date = new Date();

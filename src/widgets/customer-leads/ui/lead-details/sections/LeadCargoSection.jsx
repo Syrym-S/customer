@@ -9,38 +9,65 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
+// MUI: Autocomplete, Box, Button, CircularProgress, IconButton, MenuItem, Stack,
+//    TextField, Typography — готовые элементы вёрстки
 import i18n from "../../../../../shared/i18n";
+// i18n — вспомогательная функция модуля
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from "prop-types";
+// PropTypes: проверка типов входящих пропсов
 
 import AddRoundedIcon from "@mui/icons-material/AddRounded";
+// Иконка AddRounded из набора MUI
 import DeleteOutlineRoundedIcon from "@mui/icons-material/DeleteOutlineRounded";
+// Иконка DeleteOutlineRounded из набора MUI
 import LocalShippingOutlinedIcon from "@mui/icons-material/LocalShippingOutlined";
+// Иконка LocalShippingOutlined из набора MUI
 
 import { DetailSection } from "../components/DetailSection";
+// DetailSection — дочерний компонент
 import { InfoBadge } from "../components/InfoBadge";
+// InfoBadge — дочерний компонент
 import { useEffect, useMemo, useState } from "react";
+// React: useEffect, useMemo, useState — локальное состояние, эффекты и мемоизация
+//    компонента
 import { formatAmount } from "../../../../../shared/helpers/currency-format.helpers";
+// formatAmount — из currency-format.helpers
 import {
   fetchCustomerCargoTypesApi,
   searchCustomerCargoTypesApi,
 } from "../../../api/cargo-types.api";
+// fetchCustomerCargoTypesApi, searchCustomerCargoTypesApi — запросы к API
 import { CurrencyAutocomplete } from "../../../../../features/create-lead/ui/create-lead-modal/components/CurrencyAutocomplete";
+// CurrencyAutocomplete — дочерний компонент
 import { TnvedCodeAutocomplete } from "../../../../customer-tnved/ui/TnvedCodeAutocomplete";
+// TnvedCodeAutocomplete — дочерний компонент
 import { SearchHistoryField } from "../../../../../shared/ui/SearchHistoryField";
+// SearchHistoryField — дочерний компонент
 import { searchHistoryBuckets } from "../../../../../shared/lib/search-history.storage";
+// searchHistoryBuckets — из search-history.storage
 import {
   isFinishedLead,
   isCancelledLead,
   isEmergencyLead,
   isFinishedEmergencyLead,
 } from "../../../model/lead.helpers";
+// isFinishedLead, isCancelledLead, isEmergencyLead, isFinishedEmergencyLead — из
+//    lead.helpers
 import {
   computeCargoVolumeM3,
   formatCargoVolumeM3,
 } from "../../../model/lead-transportation.helpers";
+// computeCargoVolumeM3, formatCargoVolumeM3 — из lead-transportation.helpers
 import { NumericTextField } from "../../../../../shared/ui/NumericTextField";
+// NumericTextField — дочерний компонент
 
+/**
+ * Создаёт груза заказа пустого.
+ *
+ * @returns {object}
+ */
 function createEmptyLeadCargo() {
   return {
     name: "",
@@ -57,10 +84,22 @@ function createEmptyLeadCargo() {
   };
 }
 
+/**
+ * Возвращает грузов заказа.
+ *
+ * @param {*} lead
+ * @returns {*}
+ */
 function getLeadCargos(lead) {
   return Array.isArray(lead.cargos) ? lead.cargos : [];
 }
 
+/**
+ * Возвращает грузов edit.
+ *
+ * @param {*} editForm
+ * @returns {*}
+ */
 function getEditCargos(editForm) {
   if (Array.isArray(editForm.cargos) && editForm.cargos.length) {
     return editForm.cargos;
@@ -69,14 +108,32 @@ function getEditCargos(editForm) {
   return [createEmptyLeadCargo()];
 }
 
+/**
+ * Проверяет значения.
+ *
+ * @param {*} value
+ * @returns {boolean}
+ */
 function hasValue(value) {
   return value !== null && value !== undefined && value !== "";
 }
 
+/**
+ * Возвращает отображаемого вида weight груза.
+ *
+ * @param {*} cargo
+ * @returns {*}
+ */
 function getCargoWeightDisplay(cargo) {
   return hasValue(cargo.weight_kg) ? i18n.t("common.units.kg", { value: cargo.weight_kg }) : i18n.t("common.empty.notSpecifiedN");
 }
 
+/**
+ * Возвращает отображаемого вида габаритов груза.
+ *
+ * @param {*} cargo
+ * @returns {*}
+ */
 function getCargoDimensionsDisplay(cargo) {
   const length = cargo.length_cm;
   const width = cargo.width_cm;
@@ -93,10 +150,29 @@ function getCargoDimensionsDisplay(cargo) {
   });
 }
 
+/**
+ * Возвращает отображаемого вида volume груза.
+ *
+ * @param {*} cargo
+ * @returns {*}
+ */
 function getCargoVolumeDisplay(cargo) {
   return formatCargoVolumeM3(cargo.volume_m3) || i18n.t("common.empty.notSpecifiedN");
 }
 
+/**
+ * Секция груза заказа.
+ *
+ * @param {object} props
+ * @param {object} props.lead
+ * @param {boolean} props.isEditing
+ * @param {object} props.editForm
+ * @param {Function} props.onEditChange
+ * @param {Function} [props.onDeleteCargo]
+ * @param {number} [props.deletingCargoIndex=null]
+ * @param {boolean} [props.hidePrice=false]
+ * @returns {JSX.Element}
+ */
 export function LeadCargoSection({
   lead,
   isEditing,

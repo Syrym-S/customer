@@ -1,4 +1,5 @@
 import { createHistoryStore } from './history-storage';
+// createHistoryStore — из history-storage
 
 const STORAGE_KEY_PREFIX = 'customer_search_history';
 const MAX_QUERY_LENGTH = 120;
@@ -18,6 +19,12 @@ export const searchHistoryBuckets = {
    CARGO_NAME: 'cargo_name',
 };
 
+/**
+ * Приводит к единому виду запроса.
+ *
+ * @param {*} entry
+ * @returns {string|null}
+ */
 function normalizeQuery(entry) {
    if (typeof entry !== 'string') {
       return null;
@@ -32,6 +39,12 @@ function normalizeQuery(entry) {
    return normalizedQuery.slice(0, MAX_QUERY_LENGTH);
 }
 
+/**
+ * Возвращает ключа запроса.
+ *
+ * @param {*} entry
+ * @returns {boolean}
+ */
 function getQueryKey(entry) {
    return typeof entry === 'string' ? entry.toLowerCase() : '';
 }
@@ -43,14 +56,28 @@ const searchHistoryStore = createHistoryStore({
    getEntryKey: getQueryKey,
 });
 
+/**
+ * @param {string} bucket
+ * @returns {string[]}
+ */
 export function readSearchHistory(bucket) {
    return searchHistoryStore.read(bucket);
 }
 
+/**
+ * @param {string} bucket
+ * @param {string} query
+ * @returns {string[]}
+ */
 export function pushSearchHistoryEntry(bucket, query) {
    return searchHistoryStore.push(bucket, query);
 }
 
+/**
+ * @param {string} bucket
+ * @param {string[]} queries
+ * @returns {void}
+ */
 export function pushSearchHistoryEntries(bucket, queries) {
    if (!Array.isArray(queries)) {
       return;
@@ -61,14 +88,27 @@ export function pushSearchHistoryEntries(bucket, queries) {
    });
 }
 
+/**
+ * @param {string} bucket
+ * @param {string} query
+ * @returns {string[]}
+ */
 export function removeSearchHistoryEntry(bucket, query) {
    return searchHistoryStore.remove(bucket, query);
 }
 
+/**
+ * @returns {void}
+ */
 export function clearSearchHistory() {
    searchHistoryStore.clear();
 }
 
+/**
+ * @param {string[]} history
+ * @param {string|null|undefined} query
+ * @returns {string[]}
+ */
 export function filterSearchHistory(history, query) {
    const normalizedQuery = String(query ?? '').trim().toLowerCase();
 

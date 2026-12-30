@@ -1,15 +1,30 @@
 /* eslint-disable react/prop-types */
 import { useState } from "react";
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import i18n from "../../../shared/i18n";
+// i18n — вспомогательная функция модуля
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Box, CircularProgress, Typography } from "@mui/material";
+// MUI: Box, CircularProgress, Typography — готовые элементы вёрстки
 import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
+// Иконка DescriptionOutlined из набора MUI
 import InsertDriveFileOutlinedIcon from "@mui/icons-material/InsertDriveFileOutlined";
+// Иконка InsertDriveFileOutlined из набора MUI
 
 import { useContractStore, attemptContractSigning } from "../../../shared/model/contract.store";
+// useContractStore, attemptContractSigning — глобальное состояние
 import { notifyError } from "../../../shared/model/notifications.store";
+// notifyError — глобальное состояние
 import { formatApiDate } from "../../../shared/helpers/date.helpers";
+// formatApiDate — из date.helpers
 
+/**
+ * Классифицирует ошибки подписания.
+ *
+ * @param {*} error
+ * @returns {*}
+ */
 function classifySigningError(error) {
   const status = error.response?.status;
   const message = error.response?.data?.message;
@@ -24,6 +39,12 @@ function classifySigningError(error) {
 // The signed contract has no separate download endpoint — its content comes
 // back as base64 in the same GET /customer/profile/v1/documents response
 // used for the registration/employer documents (context: "contract").
+/**
+ * Скачивает документа договора.
+ *
+ * @param {*} contractDocument
+ * @returns {void}
+ */
 function downloadContractDocument(contractDocument) {
   if (!contractDocument?.content) {
     notifyError(i18n.t("profile.contract.unavailable"));
@@ -52,6 +73,13 @@ function downloadContractDocument(contractDocument) {
   URL.revokeObjectURL(objectUrl);
 }
 
+/**
+ * Карточка документа договора.
+ *
+ * @param {object} props
+ * @param {object} [props.documents]
+ * @returns {JSX.Element}
+ */
 export function ContractDocumentCard({ documents }) {
   const { t } = useTranslation();
 

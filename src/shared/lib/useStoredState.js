@@ -1,5 +1,14 @@
 import { useEffect, useState } from 'react';
+// React: useEffect, useState — локальное состояние, эффекты и мемоизация компонента
 
+/**
+ * Читает значения сохранённого.
+ *
+ * @param {string} key
+ * @param {*} fallbackValue
+ * @param {boolean} isValidValue
+ * @returns {*}
+ */
 function readStoredValue(key, fallbackValue, isValidValue) {
    try {
       const rawValue = window.localStorage.getItem(key);
@@ -16,6 +25,13 @@ function readStoredValue(key, fallbackValue, isValidValue) {
    }
 }
 
+/**
+ * Записывает значения сохранённого.
+ *
+ * @param {string} key
+ * @param {*} value
+ * @returns {boolean}
+ */
 function writeStoredValue(key, value) {
    try {
       window.localStorage.setItem(key, JSON.stringify(value));
@@ -26,6 +42,13 @@ function writeStoredValue(key, value) {
    }
 }
 
+/**
+ * @template T
+ * @param {string} key
+ * @param {T} fallbackValue
+ * @param {(value: unknown) => boolean} [isValidValue]
+ * @returns {[T, import('react').object>]}
+ */
 export function useStoredState(key, fallbackValue, isValidValue = () => true) {
    const [value, setValue] = useState(() =>
       readStoredValue(key, fallbackValue, isValidValue),

@@ -1,10 +1,26 @@
 import { useEffect, useRef, useState } from 'react';
+// React: useEffect, useRef, useState — локальное состояние, эффекты и мемоизация
+//    компонента
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Box, IconButton, Link, Tooltip } from '@mui/material';
+// MUI: Box, IconButton, Link, Tooltip — готовые элементы вёрстки
 import ContentCopyRoundedIcon from '@mui/icons-material/ContentCopyRounded';
+// Иконка ContentCopyRounded из набора MUI
 import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
+// Иконка CheckRounded из набора MUI
 
+/**
+ * Компонент контакта копируемого.
+ *
+ * @param {object} props
+ * @param {'phone'|'email'} props.type
+ * @param {string} [props.value]
+ * @param {string} [props.placeholder]
+ * @returns {JSX.Element}
+ */
 export function CopyableContact({ type, value, placeholder }) {
    const { t } = useTranslation();
 

@@ -1,10 +1,13 @@
 import { create } from 'zustand';
+// zustand: create — глобальное хранилище состояния
 
 import { deletePushTokenApi, savePushTokenApi } from '../api/push.api';
+// deletePushTokenApi, savePushTokenApi — запросы к API
 import {
    fetchCustomerProfile,
    updateCustomerProfile,
 } from '../../../features/profile-edit/profile.api';
+// fetchCustomerProfile, updateCustomerProfile — запросы к API
 import {
    deleteWebPushToken,
    getWebPushPermission,
@@ -12,11 +15,22 @@ import {
    refreshWebPushToken,
    requestWebPushToken,
 } from '../../../services/firebase';
+// deleteWebPushToken, getWebPushPermission, isWebPushSupported, refreshWebPushToken,
+//    requestWebPushToken — из firebase
 
+/**
+ * Читает enabled push.
+ *
+ * @param {*} profile
+ * @returns {boolean}
+ */
 function readPushEnabled(profile) {
    return Boolean(profile?.push_enabled ?? profile?.data?.push_enabled);
 }
 
+/**
+ * Хранилище подписки на push-уведомления в браузере.
+ */
 export const usePushNotificationsStore = create((set, get) => ({
    isSupported: false,
    permission: 'default',

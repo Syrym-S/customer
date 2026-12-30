@@ -1,8 +1,17 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 
 import { Box, Typography } from '@mui/material';
+// MUI: Box, Typography — готовые элементы вёрстки
 
+/**
+ * Проверяет документа pdf.
+ *
+ * @param {*} document
+ * @returns {*}
+ */
 function isPdfDocument(document) {
    const fileType = document?.fileType || '';
    const fileName = document?.fileName || '';
@@ -12,6 +21,12 @@ function isPdfDocument(document) {
    );
 }
 
+/**
+ * Проверяет документа image.
+ *
+ * @param {*} document
+ * @returns {*}
+ */
 function isImageDocument(document) {
    const fileType = document?.fileType || '';
    const fileName = document?.fileName?.toLowerCase() || '';
@@ -25,6 +40,12 @@ function isImageDocument(document) {
    );
 }
 
+/**
+ * Проверяет документа video.
+ *
+ * @param {*} document
+ * @returns {*}
+ */
 function isVideoDocument(document) {
    const fileType = document?.fileType || '';
    const fileName = document?.fileName?.toLowerCase() || '';
@@ -38,10 +59,23 @@ function isVideoDocument(document) {
    );
 }
 
+/**
+ * Проверяет url preview.
+ *
+ * @param {*} document
+ * @returns {boolean}
+ */
 function hasPreviewUrl(document) {
    return Boolean(document?.fileUrl && document.fileUrl !== '#');
 }
 
+/**
+ * Предпросмотр документа.
+ *
+ * @param {object} props
+ * @param {object} [props.document]
+ * @returns {JSX.Element}
+ */
 export function DocumentPreview({ document }) {
    const { t } = useTranslation();
 
@@ -145,6 +179,13 @@ export function DocumentPreview({ document }) {
    );
 }
 
+/**
+ * Компонент заглушки предпросмотра.
+ *
+ * @param {object} props
+ * @param {string} props.text
+ * @returns {JSX.Element}
+ */
 function PreviewFallback({ text }) {
    return (
       <Box

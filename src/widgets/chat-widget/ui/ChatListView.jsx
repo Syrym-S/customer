@@ -1,7 +1,12 @@
 import { useEffect, useRef } from "react";
+// React: useEffect, useRef — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Alert, Badge, Box, CircularProgress, Tab, Tabs, Typography } from "@mui/material";
+// MUI: Alert, Badge, Box, CircularProgress, Tab, Tabs, Typography — готовые элементы
+//    вёрстки
 import { useChatStore } from "../model/chat.store";
+// useChatStore — глобальное состояние
 import {
   formatRelativeTime,
   getCategoryUnreadCount,
@@ -9,12 +14,21 @@ import {
   getLastMessage,
   truncateText,
 } from "../model/chat.helpers";
+// formatRelativeTime, getCategoryUnreadCount, getChatsByCategory, getLastMessage,
+//    truncateText — из chat.helpers
 import { CHAT_CATEGORIES } from "../model/chat.mock";
+// CHAT_CATEGORIES — мок-данные для режима без бэкенда
 import { CounterpartAvatar } from "./CounterpartAvatar";
+// CounterpartAvatar — дочерний компонент
 import { ChatListSkeleton } from '../../../shared/ui/skeletons/ChatListSkeleton';
+// ChatListSkeleton — дочерний компонент
 
 const LOAD_MORE_LEAD_CHATS_SCROLL_THRESHOLD_PX = 80;
 
+/**
+ * Представление чата.
+ * @returns {JSX.Element}
+ */
 export function ChatListView() {
   const { t } = useTranslation();
 

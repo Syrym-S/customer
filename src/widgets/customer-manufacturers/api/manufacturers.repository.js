@@ -1,5 +1,7 @@
 import { isMockApi } from '../../../shared/config/api.config';
+// isMockApi — из api.config
 import { normalizeManufacturer } from '../model/manufacturers.helpers';
+// normalizeManufacturer — из manufacturers.helpers
 import {
    approveManufacturerRequestApi,
    attachManufacturerApi,
@@ -11,6 +13,10 @@ import {
    rejectManufacturerRequestApi,
    searchManufacturersApi,
 } from './manufacturers.api';
+// approveManufacturerRequestApi, attachManufacturerApi, attachManufacturerToLeadApi,
+//    detachManufacturerApi, detachManufacturerFromLeadApi, fetchManufacturerRequestsApi,
+//    fetchMyManufacturersApi, rejectManufacturerRequestApi, searchManufacturersApi —
+//    запросы к API
 import {
    approveManufacturerRequestMock,
    attachManufacturerMock,
@@ -23,7 +29,15 @@ import {
    rejectManufacturerRequestMock,
    searchManufacturersMock,
 } from './manufacturers.mock-api';
+// approveManufacturerRequestMock, attachManufacturerMock, attachManufacturerToLeadMock,
+//    detachManufacturerFromLeadMock, detachManufacturerMock,
+//    fetchManufacturerRequestsMock, fetchMyManufacturersMock, getMockLeadManufacturer,
+//    rejectManufacturerRequestMock, searchManufacturersMock — запросы к API
 
+/**
+ * @param {string} query
+ * @returns {Promise<object>}
+ */
 export function searchManufacturers(query) {
    if (isMockApi) {
       return searchManufacturersMock(query);
@@ -32,6 +46,9 @@ export function searchManufacturers(query) {
    return searchManufacturersApi(query);
 }
 
+/**
+ * @returns {Promise<object>}
+ */
 export function fetchMyManufacturers() {
    if (isMockApi) {
       return fetchMyManufacturersMock();
@@ -40,6 +57,9 @@ export function fetchMyManufacturers() {
    return fetchMyManufacturersApi();
 }
 
+/**
+ * @returns {Promise<object>}
+ */
 export function fetchManufacturerRequests() {
    if (isMockApi) {
       return fetchManufacturerRequestsMock();
@@ -48,6 +68,10 @@ export function fetchManufacturerRequests() {
    return fetchManufacturerRequestsApi();
 }
 
+/**
+ * @param {string|number} manufacturerId
+ * @returns {Promise<object>}
+ */
 export function approveManufacturerRequest(manufacturerId) {
    if (isMockApi) {
       return approveManufacturerRequestMock(manufacturerId);
@@ -56,6 +80,10 @@ export function approveManufacturerRequest(manufacturerId) {
    return approveManufacturerRequestApi(manufacturerId);
 }
 
+/**
+ * @param {string|number} manufacturerId
+ * @returns {Promise<object>}
+ */
 export function rejectManufacturerRequest(manufacturerId) {
    if (isMockApi) {
       return rejectManufacturerRequestMock(manufacturerId);
@@ -64,6 +92,10 @@ export function rejectManufacturerRequest(manufacturerId) {
    return rejectManufacturerRequestApi(manufacturerId);
 }
 
+/**
+ * @param {string|number} manufacturerId
+ * @returns {Promise<object>}
+ */
 export function attachManufacturer(manufacturerId) {
    if (isMockApi) {
       return attachManufacturerMock(manufacturerId);
@@ -72,6 +104,10 @@ export function attachManufacturer(manufacturerId) {
    return attachManufacturerApi(manufacturerId);
 }
 
+/**
+ * @param {string|number} manufacturerId
+ * @returns {Promise<object>}
+ */
 export function detachManufacturer(manufacturerId) {
    if (isMockApi) {
       return detachManufacturerMock(manufacturerId);
@@ -80,6 +116,11 @@ export function detachManufacturer(manufacturerId) {
    return detachManufacturerApi(manufacturerId);
 }
 
+/**
+ * @param {string|number} leadId
+ * @param {string|number} manufacturerId
+ * @returns {Promise<object>}
+ */
 export function attachManufacturerToLead(leadId, manufacturerId) {
    if (isMockApi) {
       return attachManufacturerToLeadMock(leadId, manufacturerId);
@@ -88,6 +129,10 @@ export function attachManufacturerToLead(leadId, manufacturerId) {
    return attachManufacturerToLeadApi(leadId, manufacturerId);
 }
 
+/**
+ * @param {string|number} leadId
+ * @returns {Promise<object>}
+ */
 export function detachManufacturerFromLead(leadId) {
    if (isMockApi) {
       return detachManufacturerFromLeadMock(leadId);
@@ -96,6 +141,10 @@ export function detachManufacturerFromLead(leadId) {
    return detachManufacturerFromLeadApi(leadId);
 }
 
+/**
+ * @param {object[]} leads
+ * @returns {object[]}
+ */
 export function withLeadManufacturers(leads) {
    if (isMockApi) {
       return leads.map((lead) => ({

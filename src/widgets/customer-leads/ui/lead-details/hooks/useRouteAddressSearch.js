@@ -1,6 +1,12 @@
 import { useEffect, useState } from 'react';
+// React: useEffect, useState — локальное состояние, эффекты и мемоизация компонента
 import { searchGeocode } from '../../../../../features/create-lead/api/geocoding.api';
+// searchGeocode — запросы к API
 
+/**
+ * @param {{ inputValue: string, currentValue?: unknown }} input
+ * @returns {{ options: object[], setOptions: (options: object[]) => void, isLoading: boolean }}
+ */
 export function useRouteAddressSearch({ inputValue, currentValue }) {
    const [options, setOptions] = useState([]);
    const [isLoading, setIsLoading] = useState(false);

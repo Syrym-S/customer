@@ -1,13 +1,28 @@
 import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
+// Иконка DeleteOutlineRounded из набора MUI
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Box, Chip, IconButton, Stack, Typography } from '@mui/material';
+// MUI: Box, Chip, IconButton, Stack, Typography — готовые элементы вёрстки
 
 import {
     formatDateTime,
     getParticipantForwarderId,
     getParticipantTypeLabel,
 } from './tender-participants.helpers';
+// formatDateTime, getParticipantForwarderId, getParticipantTypeLabel — из
+//    tender-participants.helpers
 
+/**
+ * Элемент участника тендера.
+ *
+ * @param {object} props
+ * @param {object} [props.participant]
+ * @param {object} [props.tenderStatus]
+ * @param {object} [props.isActionLoading]
+ * @param {object} [props.onDeleteParticipant]
+ * @returns {JSX.Element}
+ */
 export function TenderParticipantItem({
     participant,
     tenderStatus,

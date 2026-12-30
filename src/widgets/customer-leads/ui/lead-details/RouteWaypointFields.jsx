@@ -10,10 +10,15 @@ import {
    Select,
    TextField,
 } from '@mui/material';
+// MUI: Box, Button, CircularProgress, FormControl, FormHelperText, IconButton, InputLabel,
+//    MenuItem, Select, TextField — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Controller } from 'react-hook-form';
+// react-hook-form: Controller — форма и её валидация
 
 import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
+// Иконка DeleteOutlineRounded из набора MUI
 import {
    getEndAtMin,
    getStartAtMin,
@@ -21,13 +26,34 @@ import {
    validateEndAtOwnStart,
    validateStartAtChain,
 } from '../../../../features/create-lead/lib/point-schedule.helpers';
+// getEndAtMin, getStartAtMin, hasWaypointCoordinates, validateEndAtOwnStart,
+//    validateStartAtChain — из point-schedule.helpers
 import {
    getWaypointPointKey,
    setValueOptions,
 } from '../../model/lead-route-editor.helpers';
+// getWaypointPointKey, setValueOptions — из lead-route-editor.helpers
 
 const dateFieldSx = { flex: 1, minWidth: 160 };
 
+/**
+ * Компонент точки маршрута маршрута.
+ *
+ * @param {object} props
+ * @param {object} [props.waypoints]
+ * @param {object} [props.activeMapPoint]
+ * @param {object} [props.loadingPoints]
+ * @param {object} [props.setActiveMapPoint]
+ * @param {object} [props.setValue]
+ * @param {object} [props.clearWaypointPoint]
+ * @param {object} [props.handleRemoveWaypoint]
+ * @param {object} [props.control]
+ * @param {object} [props.errors]
+ * @param {object} [props.form]
+ * @param {object} [props.pointScheduleFields]
+ * @param {object} [props.trigger]
+ * @returns {JSX.Element}
+ */
 export function RouteWaypointFields({
    waypoints,
    activeMapPoint,

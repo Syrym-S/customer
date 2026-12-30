@@ -182,6 +182,12 @@ export const tnvedTree = [
 
 let nextTnvedId = 1;
 
+/**
+ * Вспомогательная функция: ids ТН ВЭД assign.
+ *
+ * @param {*} nodes
+ * @returns {void}
+ */
 function assignTnvedIds(nodes) {
    nodes.forEach((node) => {
       node.id = nextTnvedId;
@@ -195,6 +201,10 @@ function assignTnvedIds(nodes) {
 
 assignTnvedIds(tnvedTree);
 
+/**
+ * @param {object[]} [tree]
+ * @returns {object[]}
+ */
 export function flattenTnvedLeaves(tree = tnvedTree) {
    const leaves = [];
 

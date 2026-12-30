@@ -1,7 +1,18 @@
+/**
+ * Убирает нулей leading.
+ *
+ * @param {*} integerPart
+ * @returns {string}
+ */
 function stripLeadingZeros(integerPart) {
    return integerPart.replace(/^0+(?=\d)/, '');
 }
 
+/**
+ * @param {string|number|null|undefined} value
+ * @param {number} [decimals]
+ * @returns {string}
+ */
 export function sanitizeDecimalInput(value, decimals = 2) {
    const cleaned = String(value ?? '')
       .replace(',', '.')
@@ -26,6 +37,10 @@ export function sanitizeDecimalInput(value, decimals = 2) {
    return `${normalizedInteger}.${fractionPart}`;
 }
 
+/**
+ * @param {string|number|null|undefined} value
+ * @returns {string}
+ */
 export function sanitizeIntegerInput(value) {
    return sanitizeDecimalInput(value, 0);
 }

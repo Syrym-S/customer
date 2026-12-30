@@ -1,6 +1,10 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { useCallback, useEffect, useMemo, useState } from 'react';
+// React: useCallback, useEffect, useMemo, useState — локальное состояние, эффекты и
+//    мемоизация компонента
 
 import {
    closeAdvertisement,
@@ -9,10 +13,20 @@ import {
    fetchAdvertisements,
    updateAdvertisement,
 } from '../api/advertisements.repository';
+// closeAdvertisement, deleteAdvertisement, fetchAdvertisement, fetchAdvertisements,
+//    updateAdvertisement — запросы к API
 import { AdvertisementsContext } from './AdvertisementsContext';
+// AdvertisementsContext — дочерний компонент
 
 const DEFAULT_PER_PAGE = 10;
 
+/**
+ * Провайдер контекста объявлений.
+ *
+ * @param {object} props
+ * @param {React.ReactNode} props.children
+ * @returns {JSX.Element}
+ */
 export function AdvertisementsProvider({ children }) {
    const { t } = useTranslation();
 

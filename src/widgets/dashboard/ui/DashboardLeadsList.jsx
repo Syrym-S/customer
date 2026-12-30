@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
+// React: useEffect, useMemo, useState — локальное состояние, эффекты и мемоизация
+//    компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import {
     Alert,
     Box,
@@ -9,10 +12,27 @@ import {
     Stack,
     Typography,
 } from "@mui/material";
+// MUI: Alert, Box, Divider, Pagination, Paper, Stack, Typography — готовые элементы
+//    вёрстки
 import { DashboardLeadItem } from "./DashboardLeadItem";
+// DashboardLeadItem — дочерний компонент
 
 const DASHBOARD_LEADS_PER_PAGE = 5;
 
+/**
+ * Список заказов дашборда.
+ *
+ * @param {object} props
+ * @param {object} [props.leads=[]]
+ * @param {object} [props.isLoading=false]
+ * @param {object} [props.error=null]
+ * @param {object} [props.selectedLeadId]
+ * @param {object} [props.hoveredLeadId]
+ * @param {object} [props.onSelectLead]
+ * @param {object} [props.onHoverLead]
+ * @param {object} [props.onLeaveLead]
+ * @returns {JSX.Element}
+ */
 export function DashboardLeadsList({
     leads = [],
     isLoading = false,

@@ -1,18 +1,31 @@
 import { apiClient } from "../../shared/api/api-client";
+// apiClient — из api-client
 import i18n from "../../shared/i18n";
+// i18n — вспомогательная функция модуля
 
+/**
+ * @returns {Promise<object>}
+ */
 export async function fetchCustomerProfile() {
   const response = await apiClient.get("/customer/profile/v1/get");
 
   return response.data;
 }
 
+/**
+ * @param {object} payload
+ * @returns {Promise<object>}
+ */
 export async function updateCustomerProfile(payload) {
   const response = await apiClient.post("/customer/profile/v1/update", payload);
 
   return response.data;
 }
 
+/**
+ * @param {string} language
+ * @returns {Promise<object>}
+ */
 export async function updateCustomerProfileLanguage(language) {
   const response = await apiClient.post(
     "/customer/profile/v1/update",
@@ -23,6 +36,10 @@ export async function updateCustomerProfileLanguage(language) {
   return response.data;
 }
 
+/**
+ * @param {object} payload
+ * @returns {Promise<object>}
+ */
 export async function updateCustomerMailSettings(payload) {
   const response = await apiClient.post(
     "/customer/profile/v1/update",
@@ -33,6 +50,10 @@ export async function updateCustomerMailSettings(payload) {
   return response.data;
 }
 
+/**
+ * @param {File} file
+ * @returns {Promise<object>}
+ */
 export async function uploadCustomerAvatar(file) {
   const formData = new FormData();
 
@@ -52,12 +73,19 @@ export async function uploadCustomerAvatar(file) {
   return response.data;
 }
 
+/**
+ * @returns {Promise<object>}
+ */
 export async function deleteCustomerAvatar() {
   const response = await apiClient.delete("/customer/profile/v1/avatar");
 
   return response.data;
 }
 
+/**
+ * @param {string} password
+ * @returns {Promise<object>}
+ */
 export async function deleteCustomerAccount(password) {
   const response = await apiClient.post("/customer/profile/v1/delete", {
     password,
@@ -66,12 +94,19 @@ export async function deleteCustomerAccount(password) {
   return response.data;
 }
 
+/**
+ * @returns {Promise<object[]>}
+ */
 export async function getLegalDocumentsApi() {
   const response = await apiClient.get("/customer/profile/v1/documents");
 
   return response.data.documents;
 }
 
+/**
+ * @param {{ registrationDocumentFile?: File|null, employerDocumentFile?: File|null }} files
+ * @returns {Promise<object|null>}
+ */
 export async function updateProfileDocuments({
   registrationDocumentFile,
   employerDocumentFile,

@@ -1,16 +1,30 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Box, Button, Paper, Tooltip } from '@mui/material';
+// MUI: Box, Button, Paper, Tooltip — готовые элементы вёрстки
 import { DataGrid } from '@mui/x-data-grid';
+// MUI DataGrid: DataGrid — таблица с данными
 
 import { getZebraRowClassName } from '../../../shared/helpers/data-grid.helpers';
+// getZebraRowClassName — из data-grid.helpers
 import { StatusDot } from '../../../shared/ui/StatusDot';
+// StatusDot — дочерний компонент
 import {
    getDisplayLeadStatusLabel,
    getDisplayLeadStatusStyles,
 } from '../../customer-leads/model/lead.helpers';
+// getDisplayLeadStatusLabel, getDisplayLeadStatusStyles — из lead.helpers
 
+/**
+ * Возвращает подписи location.
+ *
+ * @param {*} location
+ * @returns {*}
+ */
 function getLocationLabel(location) {
    if (!location) {
       return i18n.t("common.empty.invalidData");
@@ -23,6 +37,20 @@ function getLocationLabel(location) {
    return location.address || location.name || location.title || i18n.t("common.empty.invalidData");
 }
 
+/**
+ * Таблица заказов.
+ *
+ * @param {object} props
+ * @param {Array} props.leads
+ * @param {object} props.selectionModel
+ * @param {Function} props.onSelectionModelChange
+ * @param {string} [props.rowActionLabel='']
+ * @param {Function} [props.onRowAction]
+ * @param {boolean} [props.isRowActionDisabled=false]
+ * @param {string} [props.noRowsLabel]
+ * @param {number} [props.height=320]
+ * @returns {JSX.Element}
+ */
 export function CompactLeadsGrid({
    leads,
    selectionModel,

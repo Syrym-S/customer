@@ -1,6 +1,10 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+// React: useEffect, useLayoutEffect, useRef, useState — локальное состояние, эффекты и
+//    мемоизация компонента
 import i18n from "../../../shared/i18n";
+// i18n — вспомогательная функция модуля
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import {
   Box,
   Button,
@@ -15,17 +19,31 @@ import {
   Typography,
   useTheme,
 } from "@mui/material";
+// MUI: Box, Button, CircularProgress, DialogActions, DialogContent, DialogContentText,
+//    DialogTitle, IconButton, TextField, Tooltip, Typography, useTheme — готовые элементы
+//    вёрстки
 import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
+// Иконка ArrowBackRounded из набора MUI
 import SendRoundedIcon from "@mui/icons-material/SendRounded";
+// Иконка SendRounded из набора MUI
 import AttachFileRoundedIcon from "@mui/icons-material/AttachFileRounded";
+// Иконка AttachFileRounded из набора MUI
 import InsertDriveFileOutlinedIcon from "@mui/icons-material/InsertDriveFileOutlined";
+// Иконка InsertDriveFileOutlined из набора MUI
 import DeleteOutlineRoundedIcon from "@mui/icons-material/DeleteOutlineRounded";
+// Иконка DeleteOutlineRounded из набора MUI
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
+// Иконка EditOutlined из набора MUI
 import CheckRoundedIcon from "@mui/icons-material/CheckRounded";
+// Иконка CheckRounded из набора MUI
 import CloseRoundedIcon from "@mui/icons-material/CloseRounded";
+// Иконка CloseRounded из набора MUI
 import DoneAllRoundedIcon from "@mui/icons-material/DoneAllRounded";
+// Иконка DoneAllRounded из набора MUI
 import { useChatStore } from "../model/chat.store";
+// useChatStore — глобальное состояние
 import { CHAT_ROLE_ID, getChatRoleLabelById } from "../model/chat.mappers";
+// CHAT_ROLE_ID, getChatRoleLabelById — приведение ответа API к модели
 import {
   CHAT_ATTACHMENT_MAX_COUNT,
   formatFileSize,
@@ -35,13 +53,22 @@ import {
   isImageAttachment,
   validateChatAttachmentFile,
 } from "../model/chat.helpers";
+// CHAT_ATTACHMENT_MAX_COUNT, formatFileSize, formatRelativeTime, getLoadedMessages,
+//    hasMoreMessages, isImageAttachment, validateChatAttachmentFile — из chat.helpers
 import { createMockAttachmentId } from "../model/chat.mock";
+// createMockAttachmentId — мок-данные для режима без бэкенда
 import { fetchChatAttachmentBlobApi, fetchSupportChatWsTokenApi } from "../api/chat.api";
+// fetchChatAttachmentBlobApi, fetchSupportChatWsTokenApi — запросы к API
 import { openLeadChatConnection } from "../lib/chat-ws";
+// openLeadChatConnection — из chat-ws
 import { notifyError } from "../../../shared/model/notifications.store";
+// notifyError — глобальное состояние
 import { CounterpartDetailsModal } from "./CounterpartDetailsModal";
+// CounterpartDetailsModal — дочерний компонент
 import { CounterpartAvatar } from "./CounterpartAvatar";
+// CounterpartAvatar — дочерний компонент
 import { AppDialog } from "../../../shared/ui/AppDialog";
+// AppDialog — дочерний компонент
 
 const LOAD_OLDER_SCROLL_THRESHOLD_PX = 80;
 const MARK_AS_READ_DEBOUNCE_MS = 1200;
@@ -54,6 +81,12 @@ const FACTORING_SENDER_NAME_COLOR_BY_ROLE_ID = {
 const FACTORING_SENDER_RELABEL_INTERVAL = 8;
 
 // Grouping key is role_id (forwarder/factor are the only two non-own senders).
+/**
+ * Вычисляет flags подписи sender факторинга.
+ *
+ * @param {*} messages
+ * @returns {*}
+ */
 function computeFactoringSenderLabelFlags(messages) {
   const shouldShowLabel = new Array(messages.length).fill(false);
   let previousRoleId = undefined;
@@ -86,10 +119,23 @@ function computeFactoringSenderLabelFlags(messages) {
   return shouldShowLabel;
 }
 
+/**
+ * Проверяет вложения backed server.
+ *
+ * @param {*} attachment
+ * @returns {boolean}
+ */
 function isServerBackedAttachment(attachment) {
   return Boolean(attachment?.chatType);
 }
 
+/**
+ * Вспомогательная функция: url object вложения use.
+ *
+ * @param {*} attachment
+ * @param {object} options
+ * @returns {*}
+ */
 function useAttachmentObjectUrl(attachment, { enabled }) {
   const [objectUrl, setObjectUrl] = useState(null);
   const [status, setStatus] = useState(enabled ? "loading" : "idle");
@@ -143,6 +189,14 @@ function useAttachmentObjectUrl(attachment, { enabled }) {
   return { objectUrl, status };
 }
 
+/**
+ * Компонент вложения.
+ *
+ * @param {object} props
+ * @param {object} [props.attachment]
+ * @param {object} [props.onOpen]
+ * @returns {JSX.Element}
+ */
 function ServerImageAttachment({ attachment, onOpen }) {
   const { t } = useTranslation();
 
@@ -207,6 +261,14 @@ function ServerImageAttachment({ attachment, onOpen }) {
   );
 }
 
+/**
+ * Компонент вложения файла.
+ *
+ * @param {object} props
+ * @param {object} [props.attachment]
+ * @param {object} [props.isMine]
+ * @returns {JSX.Element}
+ */
 function ServerFileAttachment({ attachment, isMine }) {
   const [isDownloading, setIsDownloading] = useState(false);
 
@@ -291,6 +353,13 @@ function ServerFileAttachment({ attachment, isMine }) {
   );
 }
 
+/**
+ * Представление подробностей чата.
+ *
+ * @param {object} props
+ * @param {object} [props.chat]
+ * @returns {JSX.Element}
+ */
 export function ChatDetailView({ chat }) {
   const { t } = useTranslation();
   const theme = useTheme();

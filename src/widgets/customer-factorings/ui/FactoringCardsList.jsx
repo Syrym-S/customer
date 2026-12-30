@@ -1,7 +1,18 @@
 import { Box, Stack, Typography } from '@mui/material';
+// MUI: Box, Stack, Typography — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { FactoringCard } from './FactoringCard';
+// FactoringCard — дочерний компонент
 
+/**
+ * Список карточек факторинга.
+ *
+ * @param {object} props
+ * @param {object} [props.factorings]
+ * @param {object} [props.onOpenDetails]
+ * @returns {JSX.Element}
+ */
 export function FactoringCardsList({ factorings, onOpenDetails }) {
     const { t } = useTranslation();
 

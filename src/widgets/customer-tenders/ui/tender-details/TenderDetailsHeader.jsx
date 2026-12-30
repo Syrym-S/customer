@@ -1,15 +1,27 @@
 import { Box, Stack, Typography } from '@mui/material';
+// MUI: Box, Stack, Typography — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { tenderPropType } from '../../model/tenders.prop-types';
+// tenderPropType — из tenders.prop-types
 
 import {
    getTimeLeft,
    getTenderStatusLabel,
    tenderStatusStyles,
 } from '../../model/tender.helpers';
+// getTimeLeft, getTenderStatusLabel, tenderStatusStyles — из tender.helpers
 import { StatusDot } from '../../../../shared/ui/StatusDot';
+// StatusDot — дочерний компонент
 
+/**
+ * Возвращает идентификатора compact.
+ *
+ * @param {string|number} id
+ * @returns {*}
+ */
 function getCompactId(id) {
    const normalizedId = String(id || '—');
 
@@ -20,6 +32,13 @@ function getCompactId(id) {
    return `${normalizedId.slice(0, 8)}…${normalizedId.slice(-4)}`;
 }
 
+/**
+ * Шапка подробностей тендера.
+ *
+ * @param {object} props
+ * @param {object} props.tender
+ * @returns {JSX.Element}
+ */
 export function TenderDetailsHeader({ tender }) {
    const { t } = useTranslation();
 
@@ -143,6 +162,13 @@ export function TenderDetailsHeader({ tender }) {
    );
 }
 
+/**
+ * Бейдж остатка времени.
+ *
+ * @param {object} props
+ * @param {React.ReactNode} [props.value]
+ * @returns {JSX.Element}
+ */
 function TimeLeftBadge({ value }) {
    const { t } = useTranslation();
 

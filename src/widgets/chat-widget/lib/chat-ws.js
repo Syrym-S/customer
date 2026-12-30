@@ -1,15 +1,29 @@
 import Echo from "laravel-echo";
+// laravel-echo: подписка на серверные события
 import Pusher from "pusher-js";
+// pusher-js: WebSocket-транспорт, требуется Laravel Echo
 import { fetchLeadChatWsTokenApi } from "../api/chat.api";
+// fetchLeadChatWsTokenApi — запросы к API
 
 window.Pusher = Pusher;
 
+/**
+ * Возвращает config ws чата.
+ *
+ * @returns {*}
+ */
 function getChatWsConfig() {
   return window.ChatWS_Config || null;
 }
 
 const MAX_AUTH_RETRIES = 2;
 
+/**
+ * Проверяет ошибки авторизации channel.
+ *
+ * @param {*} subscriptionError
+ * @returns {*}
+ */
 function isChannelAuthError(subscriptionError) {
   const status = subscriptionError?.status;
   return (
@@ -17,6 +31,18 @@ function isChannelAuthError(subscriptionError) {
   );
 }
 
+/**
+ * @param {object} options
+ * @param {string|number} options.leadId
+ * @param {string} [options.chatType]
+ * @param {(options: { signal?: AbortSignal }) => Promise<object>} options.fetchToken
+ * @param {(payload: object) => void} [options.onMessageSent]
+ * @param {(payload: object) => void} [options.onMessageUpdated]
+ * @param {(payload: object) => void} [options.onMessageDeleted]
+ * @param {(payload: object) => void} [options.onMessagesRead]
+ * @param {(error: unknown) => void} [options.onError]
+ * @returns {{ close: () => void }}
+ */
 export function openLeadChatConnection({
   leadId,
   chatType = "lead",

@@ -1,12 +1,29 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Box, Paper, Skeleton, Typography } from '@mui/material';
+// MUI: Box, Paper, Skeleton, Typography — готовые элементы вёрстки
 
 import { formatAmount } from '../../../shared/helpers/currency-format.helpers';
+// formatAmount — из currency-format.helpers
 import { calcDeltaValue } from '../model/analytics.helpers';
+// calcDeltaValue — из analytics.helpers
 import { STATS_VIEW_MODE_SUM } from './DashboardStatsViewToggle';
+// STATS_VIEW_MODE_SUM — из DashboardStatsViewToggle
 import { DashboardAnalyticsDelta } from './DashboardAnalyticsDelta';
+// DashboardAnalyticsDelta — дочерний компонент
 
+/**
+ * Компонент карточек валюты аналитики дашборда.
+ *
+ * @param {object} props
+ * @param {object[]} props.currencies
+ * @param {object} [props.previous]
+ * @param {string} props.viewMode
+ * @param {boolean} [props.loading]
+ * @returns {JSX.Element}
+ */
 export function DashboardAnalyticsCurrencyCards({ currencies, previous, viewMode, loading }) {
    const { t } = useTranslation();
 

@@ -1,13 +1,32 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Box, Button, Stack, Typography } from '@mui/material';
+// MUI: Box, Button, Stack, Typography — готовые элементы вёрстки
 import CallOutlinedIcon from '@mui/icons-material/CallOutlined';
+// Иконка CallOutlined из набора MUI
 import MailOutlineRoundedIcon from '@mui/icons-material/MailOutlineRounded';
+// Иконка MailOutlineRounded из набора MUI
 
+/**
+ * Приводит к единому виду телефона.
+ *
+ * @param {*} phone
+ * @returns {string}
+ */
 function normalizePhone(phone) {
    return String(phone ?? '').replace(/[^+\d]/g, '');
 }
 
+/**
+ * Компонент объявления.
+ *
+ * @param {object} props
+ * @param {object} [props.contacts]
+ * @param {'buttons'|'text'} [props.variant='buttons']
+ * @returns {JSX.Element}
+ */
 export function AdvertisementContacts({ contacts, variant = 'buttons' }) {
    const { t } = useTranslation();
 

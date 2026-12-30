@@ -1,11 +1,18 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Box, Chip, Divider, Stack, Typography } from '@mui/material';
+// MUI: Box, Chip, Divider, Stack, Typography — готовые элементы вёрстки
 
 import { StatusDot } from '../../../../shared/ui/StatusDot';
+// StatusDot — дочерний компонент
 import { CopyableContact } from '../../../../shared/ui/CopyableContact';
+// CopyableContact — дочерний компонент
 import { formatPhoneInput } from '../../../../shared/helpers/phone-format.helpers';
+// formatPhoneInput — из phone-format.helpers
 import { paletteKeyToColorPath } from '../../../../shared/helpers/status-color.helpers';
+// paletteKeyToColorPath — из status-color.helpers
 import {
    formatDateTime,
    getParticipantAddress,
@@ -19,7 +26,19 @@ import {
    isParticipantMe,
    isParticipantOwner,
 } from '../../model/partner-contracts.helpers';
+// formatDateTime, getParticipantAddress, getParticipantBin, getParticipantFio,
+//    getParticipantName, getParticipantPhone, getParticipantRoleLabel,
+//    getParticipantStatusColor, getParticipantStatusLabel, isParticipantMe,
+//    isParticipantOwner — из partner-contracts.helpers
 
+/**
+ * Строка реквизита.
+ *
+ * @param {object} props
+ * @param {string} props.label
+ * @param {React.ReactNode} props.value
+ * @returns {JSX.Element}
+ */
 function RequisiteRow({ label, value }) {
    return (
       <Box
@@ -53,6 +72,15 @@ RequisiteRow.propTypes = {
    value: PropTypes.node.isRequired,
 };
 
+/**
+ * Карточка участника.
+ *
+ * @param {object} props
+ * @param {object} props.participant
+ * @param {React.ReactNode} [props.actions]
+ * @param {boolean} [props.signable]
+ * @returns {JSX.Element}
+ */
 export function ParticipantCard({ participant, actions, signable }) {
    const { t } = useTranslation();
 

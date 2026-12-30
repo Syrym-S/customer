@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
+// React: useEffect, useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 
 import {
    Box,
@@ -9,10 +12,22 @@ import {
    Stack,
    Typography,
 } from '@mui/material';
+// MUI: Box, Chip, CircularProgress, Stack, Typography — готовые элементы вёрстки
 import AccountBalanceOutlinedIcon from '@mui/icons-material/AccountBalanceOutlined';
+// Иконка AccountBalanceOutlined из набора MUI
 
 import { fetchTaxationRegime } from '../api/kgd-taxation.repository';
+// fetchTaxationRegime — запросы к API
 
+/**
+ * Информационный блок режима налогообложения.
+ *
+ * @param {object} props
+ * @param {'driver'|'forwarder'|'factor'|'customer'} props.role
+ * @param {string|number} [props.entityId]
+ * @param {string} [props.label]
+ * @returns {JSX.Element}
+ */
 export function TaxationRegimeInfo({ role, entityId, label }) {
    const { t } = useTranslation();
 

@@ -1,6 +1,9 @@
 import { useMemo } from 'react';
+// React: useMemo — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import {
    Alert,
    Box,
@@ -12,26 +15,54 @@ import {
    Stack,
    Typography,
 } from '@mui/material';
+// MUI: Alert, Box, Button, Chip, CircularProgress, DialogActions, DialogContent, Stack,
+//    Typography — готовые элементы вёрстки
 import LinkRoundedIcon from '@mui/icons-material/LinkRounded';
+// Иконка LinkRounded из набора MUI
 import LinkOffRoundedIcon from '@mui/icons-material/LinkOffRounded';
+// Иконка LinkOffRounded из набора MUI
 
 import { DialogCloseButton } from '../../../shared/ui/DialogCloseButton';
+// DialogCloseButton — дочерний компонент
 import { useCustomerMap } from '../../customer-map/model/useCustomerMap';
+// useCustomerMap — хук с логикой этого экрана
 import { createLeadEditForm } from '../../customer-leads/model/lead-edit-form.helpers';
+// createLeadEditForm — из lead-edit-form.helpers
 import { LeadDetailsHeader } from '../../customer-leads/ui/lead-details/LeadDetailsHeader';
+// LeadDetailsHeader — дочерний компонент
 import { LeadDetailsMap } from '../../customer-leads/ui/lead-details/LeadDetailsMap';
+// LeadDetailsMap — дочерний компонент
 import { LeadDetailsContent } from '../../customer-leads/ui/lead-details/LeadDetailsContent';
+// LeadDetailsContent — дочерний компонент
 import { useLeadDetailsData } from '../../customer-leads/ui/lead-details/hooks/useLeadDetailsData';
+// useLeadDetailsData — хук с логикой этого экрана
 import { useLeadDetailsRoute } from '../../customer-leads/ui/lead-details/hooks/useLeadDetailsRoute';
+// useLeadDetailsRoute — хук с логикой этого экрана
 import { useLeadDetailsGeoTracking } from '../../customer-leads/ui/lead-details/hooks/useLeadDetailsGeoTracking';
+// useLeadDetailsGeoTracking — хук с логикой этого экрана
 import { useLeadDetailsDocuments } from '../../customer-leads/ui/lead-details/hooks/useLeadDetailsDocuments';
+// useLeadDetailsDocuments — хук с логикой этого экрана
 import {
    getLeadManufacturerName,
    getManufacturerBin,
    hasAttachedManufacturer,
 } from '../model/manufacturers.helpers';
+// getLeadManufacturerName, getManufacturerBin, hasAttachedManufacturer — из
+//    manufacturers.helpers
 import { AppDialog } from '../../../shared/ui/AppDialog';
+// AppDialog — дочерний компонент
 
+/**
+ * Модальное окно подробностей заказа производителя.
+ *
+ * @param {object} props
+ * @param {object} [props.lead]
+ * @param {boolean} [props.isSubmitting=false]
+ * @param {Function} props.onClose
+ * @param {Function} props.onAttach
+ * @param {Function} props.onDetach
+ * @returns {JSX.Element}
+ */
 export function ManufacturerLeadDetailsModal({
    lead,
    isSubmitting = false,

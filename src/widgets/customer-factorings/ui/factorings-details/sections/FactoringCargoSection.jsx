@@ -1,13 +1,21 @@
 import { Box, Stack, Typography } from '@mui/material';
+// MUI: Box, Stack, Typography — готовые элементы вёрстки
 import i18n from '../../../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 
 import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
+// Иконка LocalShippingOutlined из набора MUI
 
 import { DetailSection } from '../components/DetailSection';
+// DetailSection — дочерний компонент
 import { InfoBadge } from '../components/InfoBadge';
+// InfoBadge — дочерний компонент
 import { formatAmount } from '../../../../../shared/helpers/currency-format.helpers';
+// formatAmount — из currency-format.helpers
 import {
     formatCargoVolumeM3,
     getCompositionTypeLabel,
@@ -15,11 +23,25 @@ import {
     getPackagingTypeLabel,
     getTransportTypeLabel,
 } from '../../../../customer-leads/model/lead-transportation.helpers';
+// formatCargoVolumeM3, getCompositionTypeLabel, getLoadingTypeLabel,
+//    getPackagingTypeLabel, getTransportTypeLabel — из lead-transportation.helpers
 
+/**
+ * Проверяет значения.
+ *
+ * @param {*} value
+ * @returns {boolean}
+ */
 function hasValue(value) {
     return value !== null && value !== undefined && value !== '';
 }
 
+/**
+ * Возвращает отображаемого вида габаритов груза.
+ *
+ * @param {*} cargo
+ * @returns {*}
+ */
 function getCargoDimensionsDisplay(cargo) {
     const length = cargo.length_cm;
     const width = cargo.width_cm;
@@ -36,6 +58,13 @@ function getCargoDimensionsDisplay(cargo) {
    });
 }
 
+/**
+ * Секция груза факторинга.
+ *
+ * @param {object} props
+ * @param {object} [props.factoring]
+ * @returns {JSX.Element}
+ */
 export function FactoringCargoSection({ factoring }) {
     const { t } = useTranslation();
 

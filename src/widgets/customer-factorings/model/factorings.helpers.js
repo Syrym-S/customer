@@ -1,7 +1,15 @@
 import { formatAmount } from '../../../shared/helpers/currency-format.helpers';
+// formatAmount — из currency-format.helpers
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import { formatApiDateTime } from '../../../shared/helpers/date.helpers';
+// formatApiDateTime — из date.helpers
 
+/**
+ * @param {number|string|null|undefined} amount
+ * @param {string} [currency]
+ * @returns {string}
+ */
 export function formatMoney(amount, currency = 'KZT') {
     const formattedAmount = formatAmount(amount);
 
@@ -12,6 +20,10 @@ export function formatMoney(amount, currency = 'KZT') {
     return `${formattedAmount} ${currency || 'KZT'}`;
 }
 
+/**
+ * @param {number|string|null|undefined} value
+ * @returns {string}
+ */
 export function formatPercent(value) {
     if (value === null || value === undefined || value === '') {
         return i18n.t("common.empty.notSpecifiedN");
@@ -20,10 +32,18 @@ export function formatPercent(value) {
     return `${(Number(value) * 100).toFixed(1)}%`;
 }
 
+/**
+ * @param {Date|number|string|object|null|undefined} value
+ * @returns {string}
+ */
 export function formatDate(value) {
     return formatApiDateTime(value, i18n.t("common.empty.notSpecifiedN"));
 }
 
+/**
+ * @param {string|null|undefined} status
+ * @returns {string}
+ */
 export function getFactoringStatusLabel(status) {
     const labels = {
         new: i18n.t("enums.factoringStatus.new"),
@@ -36,6 +56,10 @@ export function getFactoringStatusLabel(status) {
     return labels[status] || status || i18n.t("common.empty.notSpecifiedN");
 }
 
+/**
+ * @param {string|null|undefined} status
+ * @returns {string}
+ */
 export function getFactoringStatusColor(status) {
     const colors = {
         new: 'info',
@@ -48,10 +72,18 @@ export function getFactoringStatusColor(status) {
     return colors[status] || 'default';
 }
 
+/**
+ * @param {boolean|null|undefined} value
+ * @returns {string}
+ */
 export function getVerificationLabel(value) {
     return value ? i18n.t("enums.verification.confirmed") : i18n.t("enums.verification.notConfirmed");
 }
 
+/**
+ * @param {boolean|null|undefined} value
+ * @returns {string}
+ */
 export function getVerificationColor(value) {
     return value ? 'success' : 'default';
 }
@@ -64,30 +96,54 @@ export function getVerificationColor(value) {
 // FactoringsProvider.jsx's existing lookup, extracted here so both places
 // share one implementation instead of two copies of the same fallback
 // chain.
+/**
+ * @param {object|null|undefined} factoring
+ * @returns {string|number}
+ */
 export function getFactoringLeadId(factoring) {
     return (
         factoring?.lead_id || factoring?.leadId || factoring?.lead?.id || ''
     );
 }
 
+/**
+ * @param {object|null|undefined} party
+ * @returns {string}
+ */
 export function getPartyBin(party) {
     return party?.company_bin || '';
 }
 
+/**
+ * @param {object|null|undefined} party
+ * @returns {string}
+ */
 export function getPartyFio(party) {
     return party?.person_fio || '';
 }
 
+/**
+ * @param {object|null|undefined} party
+ * @returns {string}
+ */
 export function getPartyPhone(party) {
     return party?.person_phone || '';
 }
 
 // `is_line: true` marks a closed factoring (it has its own factoring-line
 // document/signature), returned both in the factorings list and details.
+/**
+ * @param {boolean|null|undefined} isLine
+ * @returns {string}
+ */
 export function getFactoringLineTypeLabel(isLine) {
     return isLine ? i18n.t("enums.factoringLine.closed") : i18n.t("enums.factoringLine.open");
 }
 
+/**
+ * @param {boolean|null|undefined} isLine
+ * @returns {string}
+ */
 export function getFactoringLineTypeColor(isLine) {
     return isLine ? 'secondary' : 'default';
 }

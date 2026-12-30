@@ -1,5 +1,11 @@
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 
+/**
+ * @param {number|string|null|undefined} lat
+ * @param {number|string|null|undefined} lng
+ * @returns {boolean}
+ */
 export function hasPoint(lat, lng) {
    return (
       lat !== '' &&
@@ -11,10 +17,20 @@ export function hasPoint(lat, lng) {
    );
 }
 
+/**
+ * Возвращает точек маршрута.
+ *
+ * @param {*} form
+ * @returns {*}
+ */
 function getWaypoints(form) {
    return Array.isArray(form.waypoints) ? form.waypoints : [];
 }
 
+/**
+ * @param {{ routePoints?: number[][], markers?: object[] }} input
+ * @returns {string}
+ */
 export function buildRouteFitBoundsKey({ routePoints = [], markers = [] }) {
    return [
       routePoints.length,
@@ -25,6 +41,10 @@ export function buildRouteFitBoundsKey({ routePoints = [], markers = [] }) {
       .join('|');
 }
 
+/**
+ * @param {object} form
+ * @returns {object[]}
+ */
 export function getRouteMarkers(form) {
    const markers = [];
 
@@ -65,6 +85,10 @@ export function getRouteMarkers(form) {
    return markers;
 }
 
+/**
+ * @param {object} form
+ * @returns {number[][]}
+ */
 export function getRoutePoints(form) {
    const points = [];
 

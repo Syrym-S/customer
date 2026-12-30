@@ -1,13 +1,24 @@
 import { useCallback, useMemo, useState } from 'react';
+// React: useCallback, useMemo, useState — локальное состояние, эффекты и мемоизация
+//    компонента
 import i18n from '../../../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import { fetchForwardersApi } from '../../../../../features/create-lead/api/forwarders.api';
+// fetchForwardersApi — запросы к API
 import { FORWARDERS_PER_PAGE } from '../../../../customer-forwarders/model/forwarders.helpers';
+// FORWARDERS_PER_PAGE — из forwarders.helpers
 import {
     filterForwardersLocally,
     getParticipantForwarderId,
     normalizeForwardersOptions,
 } from './tender-participants.helpers';
+// filterForwardersLocally, getParticipantForwarderId, normalizeForwardersOptions — из
+//    tender-participants.helpers
 
+/**
+ * @param {{ participants?: object[], selectedForwarders?: object[], inputValue?: string }} input
+ * @returns {{ forwarderOptions: object[], isForwardersLoaded: boolean, isForwardersLoading: boolean, searchError: string, setSearchError: (message: string) => void, loadForwarders: (...args: any[]) => Promise<void> }}
+ */
 export function useTenderParticipantForwarders({
     participants = [],
     selectedForwarders = [],

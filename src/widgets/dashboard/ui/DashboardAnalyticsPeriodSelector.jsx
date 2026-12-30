@@ -1,6 +1,9 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { useState } from 'react';
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import {
    Box,
    Button,
@@ -12,11 +15,29 @@ import {
    Tooltip,
    Typography,
 } from '@mui/material';
+// MUI: Box, Button, IconButton, MenuItem, MenuList, Popover, TextField, Tooltip,
+//    Typography — готовые элементы вёрстки
 import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
+// Иконка CalendarMonthOutlined из набора MUI
 
 import { CUSTOM_ANALYTICS_PERIOD } from '../model/analytics.config';
+// CUSTOM_ANALYTICS_PERIOD — из analytics.config
 import { isCustomAnalyticsPeriod } from '../model/analytics.helpers';
+// isCustomAnalyticsPeriod — из analytics.helpers
 
+/**
+ * Компонент периода аналитики дашборда.
+ *
+ * @param {object} props
+ * @param {string} props.value
+ * @param {object[]} props.periods
+ * @param {object} [props.fallbackRange]
+ * @param {string} props.label
+ * @param {string} [props.tooltip]
+ * @param {string} props.ariaLabel
+ * @param {Function} props.onChange
+ * @returns {JSX.Element}
+ */
 export function DashboardAnalyticsPeriodSelector({
    value,
    periods,

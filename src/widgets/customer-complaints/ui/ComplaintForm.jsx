@@ -1,6 +1,9 @@
 import { useState } from 'react';
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import {
    Alert,
    Button,
@@ -11,17 +14,30 @@ import {
    TextField,
    Typography,
 } from '@mui/material';
+// MUI: Alert, Button, DialogActions, DialogContent, DialogTitle, Stack, TextField,
+//    Typography — готовые элементы вёрстки
 
 import { createComplaint } from '../api/complaints.api';
+// createComplaint — запросы к API
 import { useComplaintsContext } from '../model/useComplaintsContext';
+// useComplaintsContext — хук с логикой этого экрана
 import {
    COMPLAINT_REQUEST_MAX_LENGTH,
    validateComplaintAttachments,
 } from '../model/complaints.helpers';
+// COMPLAINT_REQUEST_MAX_LENGTH, validateComplaintAttachments — из complaints.helpers
 import { ComplaintTargetPicker } from './ComplaintTargetPicker';
+// ComplaintTargetPicker — дочерний компонент
 import { ComplaintAttachmentsField } from './ComplaintAttachmentsField';
+// ComplaintAttachmentsField — дочерний компонент
 import { AppDialog } from '../../../shared/ui/AppDialog';
+// AppDialog — дочерний компонент
 
+/**
+ * Создаёт state начального.
+ *
+ * @returns {object}
+ */
 function createInitialState() {
    return {
       request: '',
@@ -30,6 +46,14 @@ function createInitialState() {
    };
 }
 
+/**
+ * Форма претензии.
+ *
+ * @param {object} props
+ * @param {boolean} props.open
+ * @param {Function} props.onClose
+ * @returns {JSX.Element}
+ */
 export function ComplaintForm({ open, onClose }) {
    const { t } = useTranslation();
 

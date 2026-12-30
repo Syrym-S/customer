@@ -1,9 +1,22 @@
 import { Box, TableCell, TableRow, Typography, alpha } from '@mui/material';
+// MUI: Box, TableCell, TableRow, Typography, alpha — готовые элементы вёрстки
 import ExpandMoreRoundedIcon from '@mui/icons-material/ExpandMoreRounded';
+// Иконка ExpandMoreRounded из набора MUI
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 
 const LEVEL_INDENT_PX = 24;
 
+/**
+ * Строка ТН ВЭД.
+ *
+ * @param {object} props
+ * @param {object} props.node
+ * @param {number} props.level
+ * @param {boolean} [props.isHighlighted]
+ * @param {object} [props.isOdd]
+ * @returns {JSX.Element}
+ */
 export function TnvedRow({ node, level, isHighlighted, isOdd }) {
    const hasChildren = Array.isArray(node.children) && node.children.length > 0;
 

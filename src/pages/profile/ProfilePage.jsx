@@ -1,6 +1,9 @@
 import { useEffect, useState } from "react";
+// React: useEffect, useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { FormSkeleton } from '../../shared/ui/skeletons/FormSkeleton';
+// FormSkeleton — дочерний компонент
 
 import {
   Alert,
@@ -18,8 +21,13 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
+// MUI: Alert, Box, Button, DialogActions, DialogContent, DialogContentText, DialogTitle,
+//    IconButton, InputAdornment, MenuItem, Paper, Stack, TextField, Typography — готовые
+//    элементы вёрстки
 import Visibility from "@mui/icons-material/Visibility";
+// Иконка Visibility из набора MUI
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
+// Иконка VisibilityOff из набора MUI
 
 import {
   DOCUMENT_ISSUED_BY_OPTIONS,
@@ -28,7 +36,10 @@ import {
   mapProfileFromApi,
   validateProfileForm,
 } from "../../features/profile-edit/profile-form.helpers";
+// DOCUMENT_ISSUED_BY_OPTIONS, initialProfileForm, mapProfileFormToChangedApi,
+//    mapProfileFromApi, validateProfileForm — из profile-form.helpers
 import { getTodayDateInputValue } from "../../features/create-lead/lib/point-schedule.helpers";
+// getTodayDateInputValue — из point-schedule.helpers
 import {
   fetchCustomerProfile,
   updateCustomerProfile,
@@ -38,22 +49,37 @@ import {
   updateProfileDocuments,
   getLegalDocumentsApi,
 } from "../../features/profile-edit/profile.api";
+// fetchCustomerProfile, updateCustomerProfile, uploadCustomerAvatar, deleteCustomerAvatar,
+//    deleteCustomerAccount, updateProfileDocuments, getLegalDocumentsApi — запросы к API
 import { notifySuccess } from "../../shared/model/notifications.store";
+// notifySuccess — глобальное состояние
 import { useContractStore } from "../../shared/model/contract.store";
+// useContractStore — глобальное состояние
 import { getAuthLoginUrl } from "../../shared/api/api-client";
+// getAuthLoginUrl — из api-client
 import {
   getAvatarFromUploadResponse,
   notifyProfilePhotoUpdated,
 } from "../../widgets/customer-profile/model/profile-photo.helpers";
+// getAvatarFromUploadResponse, notifyProfilePhotoUpdated — из profile-photo.helpers
 import { ProfilePhotoUploader } from "../../widgets/customer-profile/ui/ProfilePhotoUploader";
+// ProfilePhotoUploader — дочерний компонент
 import { EmailVerificationStatus } from "../../widgets/customer-verification/ui/EmailVerificationStatus";
 // import { TaxationRegimeInfo } from "../../shared/kgd-taxation/ui/TaxationRegimeInfo";
 // import { getCurrentUserId } from "../../shared/helpers/current-user.helpers";
 import { ProfileDocumentUpdateField } from "../../widgets/customer-profile/ui/ProfileDocumentUpdateField";
+// ProfileDocumentUpdateField — дочерний компонент
 import { ContractDocumentCard } from "../../widgets/customer-profile/ui/ContractDocumentCard";
+// ContractDocumentCard — дочерний компонент
 import { PageContainer } from "../../shared/ui/PageContainer";
+// PageContainer — дочерний компонент
 import { AppDialog } from "../../shared/ui/AppDialog";
+// AppDialog — дочерний компонент
 
+/**
+ * Страница профиля.
+ * @returns {JSX.Element}
+ */
 export function ProfilePage() {
   const { t } = useTranslation();
 

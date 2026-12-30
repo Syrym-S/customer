@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
+// React: useEffect, useMemo, useState — локальное состояние, эффекты и мемоизация
+//    компонента
 import i18n from '../../../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import {
    Autocomplete,
    Box,
@@ -7,15 +10,37 @@ import {
    TextField,
    Typography,
 } from '@mui/material';
+// MUI: Autocomplete, Box, CircularProgress, TextField, Typography — готовые элементы
+//    вёрстки
 import {
    fetchCustomerCurrenciesApi,
    searchCustomerCurrenciesApi,
 } from '../../../api/currencies.api';
+// fetchCustomerCurrenciesApi, searchCustomerCurrenciesApi — запросы к API
 
+/**
+ * Возвращает подписи валюты.
+ *
+ * @param {*} option
+ * @returns {*}
+ */
 function getCurrencyLabel(option) {
    return option?.code || '';
 }
 
+/**
+ * Компонент валюты.
+ *
+ * @param {object} props
+ * @param {object} [props.value]
+ * @param {object} [props.onChange]
+ * @param {object} [props.label]
+ * @param {object} [props.disabled=false]
+ * @param {object} [props.size='small']
+ * @param {object} [props.fullWidth=true]
+ * @param {object} [props.sx]
+ * @returns {JSX.Element}
+ */
 export function CurrencyAutocomplete({
    value,
    onChange,

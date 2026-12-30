@@ -1,11 +1,19 @@
 import axios from 'axios';
+// axios: HTTP-клиент для запросов к API
 
 import { fetchNotificationWsTokenApi } from './notifications-ws.api';
+// fetchNotificationWsTokenApi — запросы к API
 import { getNotificationRealtimeConfig } from '../lib/notification-realtime-config';
+// getNotificationRealtimeConfig — из notification-realtime-config
 
 // Сервис уведомлений живёт на своём хосте и не знает про WP-сессию, поэтому
 // запросы идут мимо apiClient: вместо nonce и cookie — Bearer-токен, который
 // выдаёт WP по /notif/v1/token (тот же, что авторизует сокет).
+/**
+ * Собирает config request.
+ *
+ * @returns {Promise<object>}
+ */
 async function buildRequestConfig() {
    const { push, role } = getNotificationRealtimeConfig();
 
@@ -24,6 +32,10 @@ async function buildRequestConfig() {
    };
 }
 
+/**
+ * @param {string} pushToken
+ * @returns {Promise<object>}
+ */
 export async function savePushTokenApi(pushToken) {
    const { endpoint, role, headers } = await buildRequestConfig();
 
@@ -36,6 +48,10 @@ export async function savePushTokenApi(pushToken) {
    return response.data;
 }
 
+/**
+ * @param {string} pushToken
+ * @returns {Promise<object>}
+ */
 export async function deletePushTokenApi(pushToken) {
    const { endpoint, role, headers } = await buildRequestConfig();
 

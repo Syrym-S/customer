@@ -1,9 +1,14 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Avatar, Box, Skeleton, Stack, Typography } from '@mui/material';
+// MUI: Avatar, Box, Skeleton, Stack, Typography — готовые элементы вёрстки
 
 import { CopyableContact } from '../../../../shared/ui/CopyableContact';
+// CopyableContact — дочерний компонент
 import { ForwarderDataGroup } from './ForwarderDataGroup';
+// ForwarderDataGroup — дочерний компонент
 import {
     getForwarderAccount,
     getForwarderAddress,
@@ -17,7 +22,17 @@ import {
     getForwarderInitials,
     getForwarderPhone,
 } from '../../model/forwarders.helpers';
+// getForwarderAccount, getForwarderAddress, getForwarderAvatarUrl, getForwarderBik,
+//    getForwarderBin, getForwarderCompanyName, getForwarderEmail, getForwarderFio,
+//    getForwarderIin, getForwarderInitials, getForwarderPhone — из forwarders.helpers
 
+/**
+ * Шапка сведений экспедитора.
+ *
+ * @param {object} props
+ * @param {object} [props.forwarder]
+ * @returns {JSX.Element}
+ */
 function ForwarderInfoHeader({ forwarder }) {
     const avatarUrl = getForwarderAvatarUrl(forwarder);
 
@@ -75,6 +90,10 @@ ForwarderInfoHeader.propTypes = {
     forwarder: PropTypes.object,
 };
 
+/**
+ * Скелетон-заглушка на время загрузки сведений экспедитора.
+ * @returns {JSX.Element}
+ */
 function ForwarderInfoSkeleton() {
     const { t } = useTranslation();
 
@@ -105,6 +124,14 @@ function ForwarderInfoSkeleton() {
     );
 }
 
+/**
+ * Колонка сведений экспедитора.
+ *
+ * @param {object} props
+ * @param {object} [props.forwarder]
+ * @param {boolean} [props.loading]
+ * @returns {JSX.Element}
+ */
 export function ForwarderInfoColumn({ forwarder, loading }) {
     const { t } = useTranslation();
 

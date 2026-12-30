@@ -1,6 +1,9 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useState } from 'react';
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import {
    Box,
    Button,
@@ -9,12 +12,23 @@ import {
    DialogContentText,
    DialogTitle,
 } from '@mui/material';
+// MUI: Box, Button, DialogActions, DialogContent, DialogContentText, DialogTitle — готовые
+//    элементы вёрстки
 import BlockOutlinedIcon from '@mui/icons-material/BlockOutlined';
+// Иконка BlockOutlined из набора MUI
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
+// Иконка DeleteOutlined из набора MUI
 
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import { AppDialog } from '../../../shared/ui/AppDialog';
+// AppDialog — дочерний компонент
 
+/**
+ * Возвращает config action confirm.
+ *
+ * @returns {object}
+ */
 function getConfirmActionConfig() {
    return {
       close: {
@@ -34,6 +48,20 @@ function getConfirmActionConfig() {
    };
 }
 
+/**
+ * Блок действий подробностей объявления.
+ *
+ * @param {object} props
+ * @param {boolean} [props.isClosed=false]
+ * @param {boolean} [props.isEditing=false]
+ * @param {boolean} [props.isSaving=false]
+ * @param {boolean} [props.isSaveDisabled=false]
+ * @param {boolean} [props.isActionLoading=false]
+ * @param {Function} [props.onSave]
+ * @param {Function} [props.onCloseAdvertisement]
+ * @param {Function} [props.onDeleteAdvertisement]
+ * @returns {JSX.Element}
+ */
 export function AdvertisementDetailsActions({
    isClosed = false,
    isEditing = false,

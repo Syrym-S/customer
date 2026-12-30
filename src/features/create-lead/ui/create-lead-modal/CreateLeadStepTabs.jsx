@@ -1,8 +1,21 @@
 import { Box, Typography } from '@mui/material';
+// MUI: Box, Typography — готовые элементы вёрстки
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 
 const COMPACT_STEPS_QUERY = '@media (max-width: 670px)';
 
+/**
+ * Переключатель вкладок шага заказа.
+ *
+ * @param {object} props
+ * @param {string[]} props.steps
+ * @param {number} props.activeStep
+ * @param {number} props.maxAvailableStep
+ * @param {Function} props.hasStepErrors
+ * @param {Function} props.onStepClick
+ * @returns {JSX.Element}
+ */
 export function CreateLeadStepTabs({
    steps,
    activeStep,

@@ -1,19 +1,39 @@
 import { useState } from "react";
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Badge, Button, CircularProgress } from "@mui/material";
+// MUI: Badge, Button, CircularProgress — готовые элементы вёрстки
 import ChatBubbleOutlineRoundedIcon from "@mui/icons-material/ChatBubbleOutlineRounded";
+// Иконка ChatBubbleOutlineRounded из набора MUI
 import PropTypes from "prop-types";
+// PropTypes: проверка типов входящих пропсов
 
 import { useChatStore } from "../../../chat-widget/model/chat.store";
+// useChatStore — глобальное состояние
 import {
   getEntityChats,
   getTotalUnreadCount,
 } from "../../../chat-widget/model/chat.helpers";
+// getEntityChats, getTotalUnreadCount — из chat.helpers
 import { fetchCustomerFactoringById } from "../../api/factorings.api";
+// fetchCustomerFactoringById — запросы к API
 import { getFactoringLeadId } from "../../model/factorings.helpers";
+// getFactoringLeadId — из factorings.helpers
 import { notifyError } from "../../../../shared/model/notifications.store";
+// notifyError — глобальное состояние
 import { truncateId } from "../../../../shared/helpers/data-grid.helpers";
+// truncateId — из data-grid.helpers
 
+/**
+ * Кнопка чата факторинга.
+ *
+ * @param {object} props
+ * @param {string|number} props.factoringId
+ * @param {object} [props.factoring]
+ * @param {Function} [props.onClose]
+ * @returns {JSX.Element}
+ */
 export function FactoringChatButton({ factoringId, factoring, onClose }) {
   const { t } = useTranslation();
 

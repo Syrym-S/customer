@@ -2,8 +2,16 @@ import {
    formatDateToTenderApiDateTime,
    parseTenderApiDateTime,
 } from './tender.helpers';
+// formatDateToTenderApiDateTime, parseTenderApiDateTime — из tender.helpers
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 
+/**
+ * Вспомогательная функция: part даты pad.
+ *
+ * @param {*} value
+ * @returns {string}
+ */
 function padDatePart(value) {
    return String(value).padStart(2, '0');
 }
@@ -13,6 +21,12 @@ function padDatePart(value) {
 // this back to UTC). parseTenderApiDateTime resolves the string to the
 // correct absolute instant; a datetime-local input displays local time to
 // the viewer, so we read that instant back via the *local* getters here.
+/**
+ * Форматирует для показа input to time даты api.
+ *
+ * @param {*} value
+ * @returns {string}
+ */
 function formatApiDateTimeToInput(value) {
    const date = parseTenderApiDateTime(value);
 
@@ -35,6 +49,12 @@ function formatApiDateTimeToInput(value) {
 // formatDateToTenderApiDateTime re-expresses that instant as Asia/Almaty
 // wall-clock time — what the backend actually validates against — mirroring
 // CreateTenderModal.jsx's formatDateTimeForTenderApi.
+/**
+ * Форматирует для показа api to time даты input.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 function formatInputDateTimeToApi(value) {
    if (!value) {
       return '';
@@ -43,6 +63,12 @@ function formatInputDateTimeToApi(value) {
    return formatDateToTenderApiDateTime(new Date(value));
 }
 
+/**
+ * Приводит к единому виду текста.
+ *
+ * @param {*} value
+ * @returns {string}
+ */
 function normalizeText(value) {
    if (value === null || value === undefined) {
       return '';
@@ -55,6 +81,10 @@ function normalizeText(value) {
    return String(value).trim().replace(/\s+/g, ' ');
 }
 
+/**
+ * @param {object|string|null|undefined} value
+ * @returns {string}
+ */
 export function normalizeLocationValue(value) {
    if (value === null || value === undefined) {
       return '';
@@ -97,6 +127,12 @@ export function normalizeLocationValue(value) {
    return '';
 }
 
+/**
+ * Приводит к единому виду number.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 function normalizeNumber(value) {
    if (value === '' || value === null || value === undefined) {
       return null;
@@ -107,12 +143,22 @@ function normalizeNumber(value) {
    return Number.isNaN(numberValue) ? null : numberValue;
 }
 
+/**
+ * Приводит к единому виду валюты.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 function normalizeCurrency(value) {
    const currency = normalizeText(value).toUpperCase();
 
    return currency || 'KZT';
 }
 
+/**
+ * @param {object|null|undefined} tender
+ * @returns {{ name: string, endDateTime: string, publicationType: string, maxParticipants: number, from_location: string, to_location: string, cargos: object[], summ: number|string, currency: string, vat: string }}
+ */
 export function createTenderEditForm(tender) {
    if (!tender) {
       return {
@@ -153,6 +199,11 @@ export function createTenderEditForm(tender) {
    };
 }
 
+/**
+ * @param {ReturnType<typeof createTenderEditForm>} editForm
+ * @param {object} currentTender
+ * @returns {object}
+ */
 export function mapTenderEditFormToApi(editForm, currentTender) {
    const payload = {};
 

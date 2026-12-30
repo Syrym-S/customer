@@ -1,12 +1,25 @@
 import { formatDateToTenderApiDateTime } from '../../../widgets/customer-tenders/model/tender.helpers';
+// formatDateToTenderApiDateTime — из tender.helpers
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 
+/**
+ * Walks a dotted path such as `waypoints.0.startAt` into the form object.
+ *
+ * @param {object} form
+ * @param {string} fieldPath
+ * @returns {any}
+ */
 export function getFormFieldValue(form, fieldPath) {
     return fieldPath
         .split('.')
         .reduce((value, key) => (value == null ? value : value[key]), form);
 }
 
+/**
+ * @param {object[]} waypoints
+ * @returns {object[]}
+ */
 export function buildPointScheduleFields(waypoints) {
     return [
         { startField: 'fromStartAt', endField: 'fromEndAt' },
@@ -18,10 +31,20 @@ export function buildPointScheduleFields(waypoints) {
     ];
 }
 
+/**
+ * Приводит к единому виду даты расписания.
+ *
+ * @param {*} value
+ * @returns {boolean}
+ */
 function normalizeScheduleDate(value) {
     return typeof value === 'string' && value.trim() ? value.trim() : '';
 }
 
+/**
+ * @param {object} form
+ * @returns {Array<{ point_index: number, start_at?: string, end_at?: string }>}
+ */
 export function buildPointSchedulesPayload(form) {
     const waypoints = Array.isArray(form.waypoints) ? form.waypoints : [];
     const points = buildPointScheduleFields(waypoints);
@@ -50,6 +73,10 @@ export function buildPointSchedulesPayload(form) {
         .filter((schedule) => schedule.start_at || schedule.end_at);
 }
 
+/**
+ * @param {object|null|undefined} waypoint
+ * @returns {boolean}
+ */
 export function hasWaypointCoordinates(waypoint) {
     return (
         waypoint?.lat !== '' &&
@@ -61,10 +88,22 @@ export function hasWaypointCoordinates(waypoint) {
     );
 }
 
+/**
+ * @param {object[]} pointScheduleFields
+ * @param {string} fieldName
+ * @param {'startField'|'endField'} role
+ * @returns {number}
+ */
 export function getPointScheduleIndex(pointScheduleFields, fieldName, role) {
     return pointScheduleFields.findIndex((point) => point[role] === fieldName);
 }
 
+/**
+ * @param {object} form
+ * @param {object[]} pointScheduleFields
+ * @param {string} fieldName
+ * @returns {string|undefined}
+ */
 export function getStartAtMin(form, pointScheduleFields, fieldName) {
     const pointIndex = getPointScheduleIndex(
         pointScheduleFields,
@@ -81,6 +120,12 @@ export function getStartAtMin(form, pointScheduleFields, fieldName) {
     return getFormFieldValue(form, previousEndField) || undefined;
 }
 
+/**
+ * @param {object} form
+ * @param {object[]} pointScheduleFields
+ * @param {string} fieldName
+ * @returns {string|undefined}
+ */
 export function getEndAtMin(form, pointScheduleFields, fieldName) {
     const pointIndex = getPointScheduleIndex(
         pointScheduleFields,
@@ -97,10 +142,17 @@ export function getEndAtMin(form, pointScheduleFields, fieldName) {
     return getFormFieldValue(form, ownStartField) || undefined;
 }
 
+/**
+ * @returns {string}
+ */
 export function getTodayDateInputValue() {
     return formatDateToTenderApiDateTime(new Date()).split(' ')[0];
 }
 
+/**
+ * @param {string} value
+ * @returns {true|string}
+ */
 export function validateNotBeforeToday(value) {
     if (!value) {
         return true;
@@ -112,6 +164,12 @@ export function validateNotBeforeToday(value) {
     );
 }
 
+/**
+ * @param {object} form
+ * @param {object[]} pointScheduleFields
+ * @param {string} fieldName
+ * @returns {(value: string) => true|string}
+ */
 export function validateStartAtChain(form, pointScheduleFields, fieldName) {
     return (value) => {
         const pointIndex = getPointScheduleIndex(
@@ -138,6 +196,12 @@ export function validateStartAtChain(form, pointScheduleFields, fieldName) {
     };
 }
 
+/**
+ * @param {object} form
+ * @param {object[]} pointScheduleFields
+ * @param {string} fieldName
+ * @returns {(value: string) => true|string}
+ */
 export function validateEndAtOwnStart(form, pointScheduleFields, fieldName) {
     return (value) => {
         const pointIndex = getPointScheduleIndex(
@@ -164,6 +228,10 @@ export function validateEndAtOwnStart(form, pointScheduleFields, fieldName) {
     };
 }
 
+/**
+ * @param {object[]} pointScheduleFields
+ * @returns {string[]}
+ */
 export function getPointScheduleFieldOrder(pointScheduleFields) {
     return pointScheduleFields.flatMap((point) => [
         point.startField,
@@ -171,6 +239,12 @@ export function getPointScheduleFieldOrder(pointScheduleFields) {
     ]);
 }
 
+/**
+ * @param {object} form
+ * @param {object[]} pointScheduleFields
+ * @param {string} fieldName
+ * @returns {boolean}
+ */
 export function isDateFieldDisabled(form, pointScheduleFields, fieldName) {
     const fieldOrder = getPointScheduleFieldOrder(pointScheduleFields);
     const fieldIndex = fieldOrder.indexOf(fieldName);
@@ -184,6 +258,11 @@ export function isDateFieldDisabled(form, pointScheduleFields, fieldName) {
         .some((precedingField) => !getFormFieldValue(form, precedingField));
 }
 
+/**
+ * @param {object[]} pointScheduleFields
+ * @param {string} fieldName
+ * @returns {string|null}
+ */
 export function getStartAtChangeDependentField(pointScheduleFields, fieldName) {
     const pointIndex = getPointScheduleIndex(
         pointScheduleFields,
@@ -194,6 +273,11 @@ export function getStartAtChangeDependentField(pointScheduleFields, fieldName) {
     return pointIndex !== -1 ? pointScheduleFields[pointIndex].endField : null;
 }
 
+/**
+ * @param {object[]} pointScheduleFields
+ * @param {string} fieldName
+ * @returns {string|null}
+ */
 export function getEndAtChangeDependentField(pointScheduleFields, fieldName) {
     const pointIndex = getPointScheduleIndex(
         pointScheduleFields,
@@ -206,6 +290,11 @@ export function getEndAtChangeDependentField(pointScheduleFields, fieldName) {
         : null;
 }
 
+/**
+ * @param {object[]|null|undefined} pointSchedules
+ * @param {number} pointIndex
+ * @returns {object|null}
+ */
 export function getPointScheduleByIndex(pointSchedules, pointIndex) {
     if (!Array.isArray(pointSchedules)) {
         return null;
@@ -218,6 +307,10 @@ export function getPointScheduleByIndex(pointSchedules, pointIndex) {
     );
 }
 
+/**
+ * @param {string|null|undefined} value
+ * @returns {string}
+ */
 export function getScheduleDateOnly(value) {
     if (!value || typeof value !== 'string') {
         return '';
@@ -226,6 +319,12 @@ export function getScheduleDateOnly(value) {
     return value.split(' ')[0];
 }
 
+/**
+ * Приводит к единому виду сравнения for расписания точки.
+ *
+ * @param {*} schedule
+ * @returns {object}
+ */
 function normalizePointScheduleForCompare(schedule) {
     return {
         point_index: schedule?.point_index ?? null,
@@ -234,6 +333,11 @@ function normalizePointScheduleForCompare(schedule) {
     };
 }
 
+/**
+ * @param {object[]|null|undefined} nextSchedules
+ * @param {object[]|null|undefined} currentSchedules
+ * @returns {boolean}
+ */
 export function havePointSchedulesChanged(nextSchedules, currentSchedules) {
     const next = (Array.isArray(nextSchedules) ? nextSchedules : [])
         .map(normalizePointScheduleForCompare)

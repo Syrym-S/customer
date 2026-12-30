@@ -3,8 +3,17 @@ import {
    cargoVolumeField,
    leadTransportationFields,
 } from './lead-transportation.helpers';
+// cargoVolumeBackendToM3, cargoVolumeField, leadTransportationFields — из
+//    lead-transportation.helpers
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 
+/**
+ * Возвращает path from названия file.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 function getFileNameFromPath(value) {
    if (!value) return '';
 
@@ -14,6 +23,12 @@ function getFileNameFromPath(value) {
    return decodeURIComponent(parts[parts.length - 1] || '');
 }
 
+/**
+ * Приводит к единому виду значения типа груза.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 function normalizeCargoTypeValue(value) {
    if (!value) {
       return i18n.t("common.empty.notSpecifiedM");
@@ -32,6 +47,12 @@ function normalizeCargoTypeValue(value) {
    return String(value);
 }
 
+/**
+ * Приводит к единому виду цены api.
+ *
+ * @param {*} value
+ * @returns {boolean|null}
+ */
 function normalizeApiPrice(value) {
    if (value === '' || value === null || value === undefined) {
       return null;
@@ -46,6 +67,12 @@ function normalizeApiPrice(value) {
    return number === 0 ? null : number;
 }
 
+/**
+ * Преобразует заказа from экспедитора.
+ *
+ * @param {*} apiLead
+ * @returns {object}
+ */
 function mapForwarderFromLead(apiLead) {
    const forwarderRaw =
       apiLead.forwarder ||
@@ -87,6 +114,13 @@ function mapForwarderFromLead(apiLead) {
    };
 }
 
+/**
+ * Преобразует api from file заказа.
+ *
+ * @param {*} apiFile
+ * @param {number} index
+ * @returns {object}
+ */
 function mapLeadFileFromApi(apiFile, index) {
    const fileNameFromUrl = getFileNameFromPath(apiFile.url);
    const fileNameFromPath = getFileNameFromPath(apiFile.path);
@@ -116,6 +150,10 @@ function mapLeadFileFromApi(apiFile, index) {
    };
 }
 
+/**
+ * @param {object|object[]} response
+ * @returns {object[]}
+ */
 export function mapLeadDocumentsResponseFromApi(response) {
    const files = Array.isArray(response)
       ? response
@@ -124,6 +162,12 @@ export function mapLeadDocumentsResponseFromApi(response) {
    return Array.isArray(files) ? files.map(mapLeadFileFromApi) : [];
 }
 
+/**
+ * Преобразует api from документов заказа.
+ *
+ * @param {*} apiLead
+ * @returns {Array}
+ */
 function mapLeadDocumentsFromApi(apiLead) {
    const files =
       apiLead.files ??
@@ -139,6 +183,12 @@ function mapLeadDocumentsFromApi(apiLead) {
    return files.map(mapLeadFileFromApi);
 }
 
+/**
+ * Приводит к единому виду текста.
+ *
+ * @param {*} value
+ * @returns {string}
+ */
 function normalizeText(value) {
    if (value === null || value === undefined) {
       return '';
@@ -147,10 +197,22 @@ function normalizeText(value) {
    return String(value).trim();
 }
 
+/**
+ * Возвращает description груза.
+ *
+ * @param {*} apiCargo
+ * @returns {*}
+ */
 function getCargoDescription(apiCargo) {
    return apiCargo?.context ?? apiCargo?.comment ?? apiCargo?.description ?? '';
 }
 
+/**
+ * Приводит к единому виду api from ТН ВЭД.
+ *
+ * @param {*} apiCargo
+ * @returns {*}
+ */
 function normalizeTnvedFromApi(apiCargo) {
    if (apiCargo?.tnved?.code) {
       return apiCargo.tnved;
@@ -161,6 +223,12 @@ function normalizeTnvedFromApi(apiCargo) {
    return code ? { code, name: '' } : null;
 }
 
+/**
+ * Приводит к единому виду api from груза.
+ *
+ * @param {*} [apiCargo]
+ * @returns {object}
+ */
 function normalizeCargoFromApi(apiCargo = {}) {
    const type = normalizeCargoTypeValue(apiCargo.type);
    const name = normalizeText(apiCargo.name) || type || i18n.t("common.empty.notSpecifiedM");
@@ -188,6 +256,12 @@ function normalizeCargoFromApi(apiCargo = {}) {
    };
 }
 
+/**
+ * Преобразует api from грузов заказа.
+ *
+ * @param {*} apiLead
+ * @returns {Array}
+ */
 function mapLeadCargosFromApi(apiLead) {
    if (!Array.isArray(apiLead.cargos)) {
       return [];
@@ -196,6 +270,13 @@ function mapLeadCargosFromApi(apiLead) {
    return apiLead.cargos.map((cargo) => normalizeCargoFromApi(cargo));
 }
 
+/**
+ * Приводит к единому виду api from точки маршрута.
+ *
+ * @param {*} [waypoint]
+ * @param {number} index
+ * @returns {object}
+ */
 function normalizeWaypointFromApi(waypoint = {}, index) {
    const lat = waypoint.lat ?? waypoint.latitude ?? null;
    const lon = waypoint.lon ?? waypoint.lng ?? waypoint.longitude ?? null;
@@ -221,6 +302,12 @@ function normalizeWaypointFromApi(waypoint = {}, index) {
    };
 }
 
+/**
+ * Преобразует api from точек маршрута заказа.
+ *
+ * @param {*} apiLead
+ * @returns {Array}
+ */
 function mapLeadWaypointsFromApi(apiLead) {
    const waypoints = apiLead.waypoints ?? apiLead.route?.waypoints ?? [];
 
@@ -231,6 +318,10 @@ function mapLeadWaypointsFromApi(apiLead) {
    return waypoints.map(normalizeWaypointFromApi);
 }
 
+/**
+ * @param {object} apiLead
+ * @returns {object}
+ */
 export function mapLeadFromApi(apiLead) {
    const cargos = mapLeadCargosFromApi(apiLead);
    const waypoints = mapLeadWaypointsFromApi(apiLead);
@@ -315,6 +406,10 @@ export function mapLeadFromApi(apiLead) {
    };
 }
 
+/**
+ * @param {object} response
+ * @returns {object}
+ */
 export function mapLeadsResponseFromApi(response) {
    return {
       leads: Array.isArray(response.results)
@@ -326,6 +421,10 @@ export function mapLeadsResponseFromApi(response) {
    };
 }
 
+/**
+ * @param {object} response
+ * @returns {object|null}
+ */
 export function mapLeadDetailsResponseFromApi(response) {
    return response?.data ? mapLeadFromApi(response.data) : null;
 }

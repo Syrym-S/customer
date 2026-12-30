@@ -1,9 +1,22 @@
 import BlockOutlinedIcon from '@mui/icons-material/BlockOutlined';
+// Иконка BlockOutlined из набора MUI
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import SupportAgentOutlinedIcon from '@mui/icons-material/SupportAgentOutlined';
+// Иконка SupportAgentOutlined из набора MUI
 import LogoutOutlinedIcon from '@mui/icons-material/LogoutOutlined';
+// Иконка LogoutOutlined из набора MUI
 import { Box, Button, Paper, Stack, Typography } from '@mui/material';
+// MUI: Box, Button, Paper, Stack, Typography — готовые элементы вёрстки
 
+/**
+ * Компонент экрана блокировки.
+ *
+ * @param {object} props
+ * @param {object} [props.onLogout]
+ * @param {object} [props.onAppeal]
+ * @returns {JSX.Element}
+ */
 export function BannedScreen({ onLogout, onAppeal }) {
     const { t } = useTranslation();
 

@@ -2,11 +2,17 @@ import {
    isFactoringEnabled,
    isTenderEnabled,
 } from '../../../shared/config/feature-flags';
+// isFactoringEnabled, isTenderEnabled — из feature-flags
 import { leadsScopes } from '../../customer-leads/model/leads-scope.constants';
+// leadsScopes — из leads-scope.constants
 import { buildLeadsPath } from '../../customer-leads/model/leads-url-params';
+// buildLeadsPath — из leads-url-params
 import { buildTendersPath } from '../../customer-tenders/model/tenders-url-params';
+// buildTendersPath — из tenders-url-params
 import { fetchCustomerStats } from '../api/stats.repository';
+// fetchCustomerStats — запросы к API
 import { mapStatsResponseFromApi } from './stats.adapter';
+// mapStatsResponseFromApi — приведение ответа API к модели
 
 export const STATS_PERIODS = [
    { value: 'day', labelKey: 'dashboard.stats.today' },
@@ -28,6 +34,12 @@ const TENDER_CARD_IDS = ['tenders-active'];
 // пользователя нет. Группа "за период" состоит из одной факторинговой
 // плитки, поэтому при выключенном флаге отпадает целиком — отсюда
 // отбрасывание пустых групп и пересчёт columns под оставшиеся карточки.
+/**
+ * Применяет flags feature.
+ *
+ * @param {*} groups
+ * @returns {*}
+ */
 function applyFeatureFlags(groups) {
    if (isFactoringEnabled && isTenderEnabled) {
       return groups;

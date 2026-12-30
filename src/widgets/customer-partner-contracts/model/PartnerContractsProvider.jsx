@@ -1,6 +1,10 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useCallback, useEffect, useMemo, useState } from 'react';
+// React: useCallback, useEffect, useMemo, useState — локальное состояние, эффекты и
+//    мемоизация компонента
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 
 import {
    acceptPartnerContract,
@@ -11,11 +15,16 @@ import {
    leavePartnerContract,
    resendPartnerContract,
 } from '../api/partner-contracts.api';
+// acceptPartnerContract, createPartnerContract, denyPartnerContract, fetchPartnerContract,
+//    fetchPartnerContracts, leavePartnerContract, resendPartnerContract — запросы к API
 import { PartnerContractsContext } from './PartnerContractsContext';
+// PartnerContractsContext — дочерний компонент
 import {
    notificationDomainEventNames,
    subscribeToNotificationDomainEvent,
 } from '../../../shared/model/notification-domain-events';
+// notificationDomainEventNames, subscribeToNotificationDomainEvent — из
+//    notification-domain-events
 import {
    PARTICIPANT_STATUS,
    PARTNER_CONTRACT_ACTION,
@@ -25,9 +34,20 @@ import {
    normalizePartnerContractsResponse,
    unwrapPartnerContract,
 } from './partner-contracts.helpers';
+// PARTICIPANT_STATUS, PARTNER_CONTRACT_ACTION, getPartnerContractId,
+//    getPartnerContractsTotal, isPartnerContractSignable,
+//    normalizePartnerContractsResponse, unwrapPartnerContract — из
+//    partner-contracts.helpers
 
 const PER_PAGE = 20;
 
+/**
+ * Провайдер контекста договоров партнёра.
+ *
+ * @param {object} props
+ * @param {React.ReactNode} props.children
+ * @returns {JSX.Element}
+ */
 export function PartnerContractsProvider({ children }) {
    const { t } = useTranslation();
 

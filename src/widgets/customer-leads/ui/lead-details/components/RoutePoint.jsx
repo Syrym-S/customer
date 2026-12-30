@@ -1,6 +1,9 @@
 import { Box, Chip, Typography } from '@mui/material';
+// MUI: Box, Chip, Typography — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 
 const passedChipStyle = {
    borderColor: 'success.main',
@@ -52,6 +55,19 @@ const routePointChipSx = {
    height: 22,
 };
 
+/**
+ * Компонент точки маршрута.
+ *
+ * @param {object} props
+ * @param {string} props.label
+ * @param {string} [props.value]
+ * @param {React.ReactNode} props.icon
+ * @param {boolean} [props.isPassed]
+ * @param {string} [props.typeLabel]
+ * @param {'warning'|'secondary'|'info'|'primary'} [props.typeColor]
+ * @param {string} [props.date]
+ * @returns {JSX.Element}
+ */
 export function RoutePoint({
    label,
    value,

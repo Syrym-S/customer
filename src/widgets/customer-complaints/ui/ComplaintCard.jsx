@@ -1,15 +1,28 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { Box, Stack, Typography } from '@mui/material';
+// MUI: Box, Stack, Typography — готовые элементы вёрстки
 
 import { StatusDot } from '../../../shared/ui/StatusDot';
+// StatusDot — дочерний компонент
 import { formatDate } from '../../customer-factorings/model/factorings.helpers';
+// formatDate — из factorings.helpers
 import {
    getComplaintStatusColor,
    getComplaintStatusLabel,
    getComplaintTargetLabel,
    getComplaintTargetTypeLabel,
 } from '../model/complaints.helpers';
+// getComplaintStatusColor, getComplaintStatusLabel, getComplaintTargetLabel,
+//    getComplaintTargetTypeLabel — из complaints.helpers
 
+/**
+ * Вспомогательная функция: truncate.
+ *
+ * @param {string} text
+ * @param {number} [maxLength]
+ * @returns {*}
+ */
 function truncate(text, maxLength = 140) {
    if (!text || text.length <= maxLength) {
       return text || '';
@@ -18,6 +31,14 @@ function truncate(text, maxLength = 140) {
    return `${text.slice(0, maxLength).trimEnd()}…`;
 }
 
+/**
+ * Карточка претензии.
+ *
+ * @param {object} props
+ * @param {object} props.complaint
+ * @param {Function} props.onOpen
+ * @returns {JSX.Element}
+ */
 export function ComplaintCard({ complaint, onOpen }) {
    const targetLabel = getComplaintTargetLabel(complaint.target);
    const targetTypeLabel = getComplaintTargetTypeLabel(complaint.target);

@@ -1,22 +1,42 @@
 import { alpha, Box, Stack, Typography } from '@mui/material';
+// MUI: alpha, Box, Stack, Typography — готовые элементы вёрстки
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
+// Иконка LocalShippingOutlined из набора MUI
 import {
    getTimeLeft,
    getPublicationTypeLabel,
    getTenderStatusLabel,
    tenderStatusStyles,
 } from '../model/tender.helpers';
+// getTimeLeft, getPublicationTypeLabel, getTenderStatusLabel, tenderStatusStyles — из
+//    tender.helpers
 import { useTendersContext } from '../model/useTendersContext';
+// useTendersContext — хук с логикой этого экрана
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { tenderPropType } from '../model/tenders.prop-types';
+// tenderPropType — из tenders.prop-types
 import { normalizeLocationValue } from '../model/tender-edit-form.helpers';
+// normalizeLocationValue — из tender-edit-form.helpers
 import { StatusDot } from '../../../shared/ui/StatusDot';
+// StatusDot — дочерний компонент
 import { getShortLocationLabel } from '../../../shared/helpers/data-grid.helpers';
+// getShortLocationLabel — из data-grid.helpers
 import { formatAmount } from '../../../shared/helpers/currency-format.helpers';
+// formatAmount — из currency-format.helpers
 import { CardRouteLine } from '../../../shared/ui/CardRouteLine';
+// CardRouteLine — дочерний компонент
 
+/**
+ * Возвращает подписи summary груза.
+ *
+ * @param {Array} cargos
+ * @returns {*}
+ */
 function getCargoSummaryLabel(cargos) {
    if (!Array.isArray(cargos) || cargos.length === 0) {
       return null;
@@ -37,10 +57,23 @@ function getCargoSummaryLabel(cargos) {
       : countLabel;
 }
 
+/**
+ * Возвращает подписи count участников.
+ *
+ * @param {number} count
+ * @returns {*}
+ */
 function getParticipantsCountLabel(count) {
    return i18n.t('tenders.participantCount', { count: Number(count) || 0 });
 }
 
+/**
+ * Карточка тендера.
+ *
+ * @param {object} props
+ * @param {object} props.tender
+ * @returns {JSX.Element}
+ */
 export function TenderCard({ tender }) {
    const { t } = useTranslation();
    const { openTenderDetails } = useTendersContext();
@@ -233,6 +266,13 @@ export function TenderCard({ tender }) {
    );
 }
 
+/**
+ * Компонент бейджа компактного.
+ *
+ * @param {object} props
+ * @param {React.ReactNode} [props.label]
+ * @returns {JSX.Element}
+ */
 function MiniPill({ label }) {
    return (
       <Box
@@ -261,6 +301,16 @@ function MiniPill({ label }) {
    );
 }
 
+/**
+ * Бейдж сведений.
+ *
+ * @param {object} props
+ * @param {string} props.label
+ * @param {string|number} [props.value]
+ * @param {boolean} [props.accent=false]
+ * @param {object} [props.sx={}]
+ * @returns {JSX.Element}
+ */
 function InfoBadge({ label, value, accent = false, sx = {} }) {
    const { t } = useTranslation();
 
@@ -300,6 +350,13 @@ function InfoBadge({ label, value, accent = false, sx = {} }) {
    );
 }
 
+/**
+ * Бейдж остатка времени.
+ *
+ * @param {object} props
+ * @param {React.ReactNode} [props.value]
+ * @returns {JSX.Element}
+ */
 function TimeLeftBadge({ value }) {
    const { t } = useTranslation();
 

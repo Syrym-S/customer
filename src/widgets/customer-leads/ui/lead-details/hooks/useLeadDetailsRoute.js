@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react';
+// React: useEffect, useState — локальное состояние, эффекты и мемоизация компонента
 
 import {
    buildFallbackLeadRoutePoints,
@@ -7,8 +8,15 @@ import {
    getEncodedPolylineFromRoute,
    getRoutesFromGeneratedRoute,
 } from '../../../lib/route-polyline.helpers';
+// buildFallbackLeadRoutePoints, buildLeadRoutePayload, decodeRoutePolyline,
+//    getEncodedPolylineFromRoute, getRoutesFromGeneratedRoute — из route-polyline.helpers
 import { generateRoute } from '../../../api/lead-route.repository';
+// generateRoute — запросы к API
 
+/**
+ * @param {object|null|undefined} leadDetails
+ * @returns {{ route: object|null, routePoints: number[][], isRouteLoading: boolean, resetRoute: () => void }}
+ */
 export function useLeadDetailsRoute(leadDetails) {
    const [route, setRoute] = useState(null);
    const [routePoints, setRoutePoints] = useState([]);

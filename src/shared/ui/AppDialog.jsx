@@ -1,5 +1,7 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { Dialog } from '@mui/material';
+// MUI: Dialog — готовые элементы вёрстки
 
 // Единая обёртка над MUI Dialog с правилом закрытия модальных окон:
 //
@@ -18,6 +20,16 @@ import { Dialog } from '@mui/material';
 // и занимает весь вьюпорт, поэтому щелчок мимо Paper попадает именно в него.
 // Проверка target === currentTarget отсекает двойные щелчки внутри самой модалки
 // (они всплывают до container, но с target на вложенном элементе).
+/**
+ * Диалоговое окно приложения.
+ *
+ * @param {object} props
+ * @param {Function} [props.onClose]
+ * @param {object} [props.slotProps]
+ * @param {React.ReactNode} [props.children]
+ * @param {object} props.rest Остальные пропсы пробрасываются дальше.
+ * @returns {JSX.Element}
+ */
 export function AppDialog({ onClose, slotProps, children, ...rest }) {
    function handleClose(event, reason) {
       if (reason === 'backdropClick') {

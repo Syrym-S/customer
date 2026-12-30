@@ -1,6 +1,9 @@
 import { Box, Chip, Paper, Stack, Typography } from '@mui/material';
+// MUI: Box, Chip, Paper, Stack, Typography — готовые элементы вёрстки
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import {
     getForwarderAccount,
     getForwarderAddress,
@@ -12,8 +15,20 @@ import {
     getForwarderIin,
     getForwarderPhone,
 } from '../model/forwarders.helpers';
+// getForwarderAccount, getForwarderAddress, getForwarderBik, getForwarderBin,
+//    getForwarderCompanyName, getForwarderFio, getForwarderId, getForwarderIin,
+//    getForwarderPhone — из forwarders.helpers
 import { ForwarderInviteLink } from './ForwarderInviteLink';
+// ForwarderInviteLink — дочерний компонент
 
+/**
+ * Карточка экспедитора.
+ *
+ * @param {object} props
+ * @param {object} props.forwarder
+ * @param {Function} props.onOpenDetails
+ * @returns {JSX.Element}
+ */
 export function ForwarderCard({ forwarder, onOpenDetails }) {
     const { t } = useTranslation();
 
@@ -179,6 +194,16 @@ ForwarderCard.propTypes = {
     onOpenDetails: PropTypes.func.isRequired,
 };
 
+/**
+ * Бейдж сведений.
+ *
+ * @param {object} props
+ * @param {string} props.label
+ * @param {React.ReactNode} [props.value]
+ * @param {object} [props.sx]
+ * @param {boolean} [props.multiline=false]
+ * @returns {JSX.Element}
+ */
 function InfoBadge({ label, value, sx, multiline = false }) {
     return (
         <Box

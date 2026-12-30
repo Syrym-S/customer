@@ -1,5 +1,10 @@
 import { apiClient } from '../../../shared/api/api-client';
+// apiClient — из api-client
 
+/**
+ * @param {object} payload
+ * @returns {Promise<object>}
+ */
 export async function generateRouteApi(payload) {
    try {
       const response = await apiClient.post('/routing/v4/generate', payload);

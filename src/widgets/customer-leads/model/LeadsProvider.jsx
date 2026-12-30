@@ -1,20 +1,37 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { useCallback, useEffect, useMemo, useState } from 'react';
+// React: useCallback, useEffect, useMemo, useState — локальное состояние, эффекты и
+//    мемоизация компонента
 
 import { fetchCustomerLeads } from '../api/leads.repository';
+// fetchCustomerLeads — запросы к API
 import { mapLeadsResponseFromApi } from './lead.adapter';
+// mapLeadsResponseFromApi — приведение ответа API к модели
 import { isDraftLead } from './lead.helpers';
+// isDraftLead — из lead.helpers
 import { LeadsContext } from './LeadsContext';
+// LeadsContext — дочерний компонент
 import { leadsScopes } from './leads-scope.constants';
+// leadsScopes — из leads-scope.constants
 import {
    notificationDomainEventNames,
    subscribeToNotificationDomainEvent,
 } from '../../../shared/model/notification-domain-events';
+// notificationDomainEventNames, subscribeToNotificationDomainEvent — из
+//    notification-domain-events
 
 const DEFAULT_PER_PAGE = 10;
 const SEARCH_DEBOUNCE_MS = 450;
 
+/**
+ * Сортирует first drafts with заказов.
+ *
+ * @param {*} leads
+ * @returns {*}
+ */
 function sortLeadsWithDraftsFirst(leads) {
    return [...leads].sort((a, b) => {
       const draftRank = (lead) => (isDraftLead(lead) ? 0 : 1);
@@ -26,6 +43,15 @@ function sortLeadsWithDraftsFirst(leads) {
 // The orders page opens on the full list, while the dashboard shows an
 // "active orders" block — hence the scope is the mount's choice, not a default
 // baked into the provider.
+/**
+ * Провайдер контекста заказов.
+ *
+ * @param {object} props
+ * @param {React.ReactNode} props.children
+ * @param {object} [props.initialScope=leadsScopes.ALL]
+ * @param {string} [props.initialStatus='']
+ * @returns {JSX.Element}
+ */
 export function LeadsProvider({
    children,
    initialScope = leadsScopes.ALL,

@@ -1,5 +1,7 @@
 import { apiClient } from '../../../shared/api/api-client';
+// apiClient — из api-client
 import { isMockApi } from '../../../shared/config/api.config';
+// isMockApi — из api.config
 import {
    acceptPartnerContractMock,
    createPartnerContractMock,
@@ -11,6 +13,10 @@ import {
    leavePartnerContractMock,
    resendPartnerContractMock,
 } from './partner-contracts.mock-api';
+// acceptPartnerContractMock, createPartnerContractMock, denyPartnerContractMock,
+//    fetchPartnerContractCounterpartiesMock, fetchPartnerContractFileMock,
+//    fetchPartnerContractMock, fetchPartnerContractsMock, leavePartnerContractMock,
+//    resendPartnerContractMock — запросы к API
 
 const BASE_PATH = '/customer/v1/agreements';
 
@@ -20,6 +26,10 @@ const MULTIPART_HEADERS = {
    },
 };
 
+/**
+ * @param {{ page?: number, perPage?: number }} [pagination]
+ * @returns {Promise<object>}
+ */
 export async function fetchPartnerContracts({ page = 1, perPage = 20 } = {}) {
    if (isMockApi) {
       return fetchPartnerContractsMock({ page, perPage });
@@ -35,6 +45,10 @@ export async function fetchPartnerContracts({ page = 1, perPage = 20 } = {}) {
    return response.data;
 }
 
+/**
+ * @param {{ q?: string, limit?: number }} [query]
+ * @returns {Promise<object>}
+ */
 export async function fetchPartnerContractCounterparties({ q = '', limit = 20 } = {}) {
    if (isMockApi) {
       return fetchPartnerContractCounterpartiesMock({ q, limit });
@@ -50,6 +64,10 @@ export async function fetchPartnerContractCounterparties({ q = '', limit = 20 } 
    return response.data;
 }
 
+/**
+ * @param {string|number} contractId
+ * @returns {Promise<object>}
+ */
 export async function fetchPartnerContract(contractId) {
    if (isMockApi) {
       return fetchPartnerContractMock(contractId);
@@ -60,6 +78,10 @@ export async function fetchPartnerContract(contractId) {
    return response.data;
 }
 
+/**
+ * @param {string|number} contractId
+ * @returns {Promise<object>}
+ */
 export async function fetchPartnerContractFile(contractId) {
    if (isMockApi) {
       return fetchPartnerContractFileMock(contractId);
@@ -72,6 +94,10 @@ export async function fetchPartnerContractFile(contractId) {
    return response.data;
 }
 
+/**
+ * @param {{ title: string, file: File, participants?: Array<string|number>, isSignable?: boolean }} input
+ * @returns {Promise<object>}
+ */
 export async function createPartnerContract({
    title,
    file,
@@ -100,6 +126,10 @@ export async function createPartnerContract({
    return response.data;
 }
 
+/**
+ * @param {string|number} contractId
+ * @returns {Promise<object>}
+ */
 export async function acceptPartnerContract(contractId) {
    if (isMockApi) {
       return acceptPartnerContractMock(contractId);
@@ -110,6 +140,10 @@ export async function acceptPartnerContract(contractId) {
    return response.data;
 }
 
+/**
+ * @param {string|number} contractId
+ * @returns {Promise<object>}
+ */
 export async function denyPartnerContract(contractId) {
    if (isMockApi) {
       return denyPartnerContractMock(contractId);
@@ -120,6 +154,11 @@ export async function denyPartnerContract(contractId) {
    return response.data;
 }
 
+/**
+ * @param {string|number} contractId
+ * @param {{ file?: File|null }} [options]
+ * @returns {Promise<object>}
+ */
 export async function resendPartnerContract(contractId, { file } = {}) {
    if (isMockApi) {
       return resendPartnerContractMock(contractId, { file });
@@ -144,6 +183,10 @@ export async function resendPartnerContract(contractId, { file } = {}) {
    return response.data;
 }
 
+/**
+ * @param {string|number} contractId
+ * @returns {Promise<object>}
+ */
 export async function leavePartnerContract(contractId) {
    if (isMockApi) {
       return leavePartnerContractMock(contractId);

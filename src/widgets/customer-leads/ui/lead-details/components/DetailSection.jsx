@@ -1,6 +1,17 @@
 import { Box, Typography } from '@mui/material';
+// MUI: Box, Typography — готовые элементы вёрстки
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 
+/**
+ * Секция подробностей.
+ *
+ * @param {object} props
+ * @param {React.ReactNode} props.icon
+ * @param {string} props.title
+ * @param {React.ReactNode} props.children
+ * @returns {JSX.Element}
+ */
 export function DetailSection({ icon, title, children }) {
    return (
       <Box

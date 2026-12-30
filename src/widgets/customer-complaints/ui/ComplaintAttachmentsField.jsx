@@ -1,6 +1,10 @@
 import { useEffect, useRef, useState } from 'react';
+// React: useEffect, useRef, useState — локальное состояние, эффекты и мемоизация
+//    компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import {
    Alert,
    Box,
@@ -9,13 +13,21 @@ import {
    Stack,
    Typography,
 } from '@mui/material';
+// MUI: Alert, Box, Button, IconButton, Stack, Typography — готовые элементы вёрстки
 import AttachFileOutlined from '@mui/icons-material/AttachFileOutlined';
+// Иконка AttachFileOutlined из набора MUI
 import CloseOutlined from '@mui/icons-material/CloseOutlined';
+// Иконка CloseOutlined из набора MUI
 import ImageOutlined from '@mui/icons-material/ImageOutlined';
+// Иконка ImageOutlined из набора MUI
 import VideocamOutlined from '@mui/icons-material/VideocamOutlined';
+// Иконка VideocamOutlined из набора MUI
 import PictureAsPdfOutlined from '@mui/icons-material/PictureAsPdfOutlined';
+// Иконка PictureAsPdfOutlined из набора MUI
 import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
+// Иконка DescriptionOutlined из набора MUI
 import VisibilityOutlined from '@mui/icons-material/VisibilityOutlined';
+// Иконка VisibilityOutlined из набора MUI
 
 import {
    COMPLAINT_ATTACHMENT_MAX_COUNT,
@@ -25,7 +37,16 @@ import {
    isPreviewableVideo,
    validateComplaintAttachmentFile,
 } from '../model/complaints.helpers';
+// COMPLAINT_ATTACHMENT_MAX_COUNT, COMPLAINT_ATTACHMENT_MAX_SIZE_MB, formatFileSize,
+//    isPreviewableImage, isPreviewableVideo, validateComplaintAttachmentFile — из
+//    complaints.helpers
 
+/**
+ * Возвращает icon типа file.
+ *
+ * @param {*} file
+ * @returns {*}
+ */
 function getFileTypeIcon(file) {
    if (file.type?.startsWith('image/')) {
       return <ImageOutlined fontSize="small" />;
@@ -46,6 +67,14 @@ function getFileTypeIcon(file) {
 // created lazily — only once the user clicks "Просмотр" — and revoked as
 // soon as the row unmounts/is removed, so selecting files never eagerly
 // allocates blob URLs for large videos/images (per spec).
+/**
+ * Строка вложения.
+ *
+ * @param {object} props
+ * @param {object} props.attachment
+ * @param {Function} props.onRemove
+ * @returns {JSX.Element}
+ */
 function PendingAttachmentRow({ attachment, onRemove }) {
    const { t } = useTranslation();
 
@@ -150,6 +179,14 @@ PendingAttachmentRow.propTypes = {
 
 let attachmentIdCounter = 0;
 
+/**
+ * Поле ввода вложений претензии.
+ *
+ * @param {object} props
+ * @param {object[]} props.attachments
+ * @param {Function} props.onChange
+ * @returns {JSX.Element}
+ */
 export function ComplaintAttachmentsField({ attachments, onChange }) {
    const { t } = useTranslation();
 

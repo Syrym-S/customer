@@ -1,10 +1,19 @@
 import { Box } from '@mui/material';
+// MUI: Box — готовые элементы вёрстки
 import { Outlet } from 'react-router-dom';
+// react-router-dom: Outlet — навигация и параметры маршрута
 
 import logoSrc from '../../../../assets/logo.png';
+// ../../../../assets/logo.png — статический ресурс
 import { SupportContacts } from '../../../shared/ui/SupportContacts';
+// SupportContacts — дочерний компонент
 import { LanguageSwitcher } from '../../../shared/ui/LanguageSwitcher';
+// LanguageSwitcher — дочерний компонент
 
+/**
+ * Макет заказа публичной ссылки.
+ * @returns {JSX.Element}
+ */
 export function SharedLeadLayout() {
    return (
       <Box sx={{ minHeight: '100vh' }}>

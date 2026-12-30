@@ -1,10 +1,21 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 
 import { alpha, Box, Skeleton, Typography } from '@mui/material';
+// MUI: alpha, Box, Skeleton, Typography — готовые элементы вёрстки
 import NotificationsNoneOutlinedIcon from '@mui/icons-material/NotificationsNoneOutlined';
+// Иконка NotificationsNoneOutlined из набора MUI
 
 // Placeholder shown while the list loads and when it comes back empty.
+/**
+ * Компонент уведомления.
+ *
+ * @param {object} props
+ * @param {boolean} [props.loading=false]
+ * @returns {JSX.Element}
+ */
 export function NotificationState({ loading = false }) {
     const { t } = useTranslation();
 

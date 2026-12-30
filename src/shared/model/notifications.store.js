@@ -1,17 +1,31 @@
 import { create } from 'zustand';
+// zustand: create — глобальное хранилище состояния
 import i18n from '../i18n';
+// i18n — вспомогательная функция модуля
 import {
    getNotificationMessageText,
    getNotificationThemeText,
 } from '../../widgets/customer-notifications/lib/notification-texts';
+// getNotificationMessageText, getNotificationThemeText — из notification-texts
 
 export const REALTIME_NOTIFICATION_TOAST_OPEN_EVENT =
    'realtime-notification-toast:open';
 
+/**
+ * Создаёт идентификатора уведомления.
+ *
+ * @returns {string}
+ */
 function createNotificationId() {
    return `${Date.now()}-${Math.random().toString(16).slice(2)}`;
 }
 
+/**
+ * Логирует уведомления.
+ *
+ * @param {*} notification
+ * @returns {void}
+ */
 function logNotification(notification) {
    const logPayload = {
       title: notification.title,
@@ -30,6 +44,9 @@ function logNotification(notification) {
    }
 }
 
+/**
+ * Хранилище всплывающих уведомлений (тостов).
+ */
 export const useNotificationsStore = create((set) => ({
    notifications: [],
 
@@ -72,6 +89,11 @@ export const useNotificationsStore = create((set) => ({
    },
 }));
 
+/**
+ * @param {string} message
+ * @param {object} [meta]
+ * @returns {string}
+ */
 export function notifyError(message, meta) {
    return useNotificationsStore.getState().addNotification({
       type: 'error',
@@ -80,6 +102,11 @@ export function notifyError(message, meta) {
    });
 }
 
+/**
+ * @param {string} message
+ * @param {object} [meta]
+ * @returns {string}
+ */
 export function notifyWarning(message, meta) {
    return useNotificationsStore.getState().addNotification({
       type: 'warning',
@@ -88,6 +115,11 @@ export function notifyWarning(message, meta) {
    });
 }
 
+/**
+ * @param {string} message
+ * @param {object} [meta]
+ * @returns {string}
+ */
 export function notifySuccess(message, meta) {
    return useNotificationsStore.getState().addNotification({
       type: 'success',
@@ -96,6 +128,10 @@ export function notifySuccess(message, meta) {
    });
 }
 
+/**
+ * @param {object|null|undefined} notification
+ * @returns {string|null}
+ */
 export function notifyRealtimeNotification(notification) {
    if (!notification?.message && !notification?.theme) {
       return null;
@@ -117,6 +153,9 @@ export function notifyRealtimeNotification(notification) {
    });
 }
 
+/**
+ * @returns {string|null}
+ */
 export function notifyEmailVerificationRequired() {
    const { notifications, addNotification } = useNotificationsStore.getState();
 
@@ -140,6 +179,9 @@ export function notifyEmailVerificationRequired() {
    });
 }
 
+/**
+ * @returns {void}
+ */
 export function removeEmailVerificationNotification() {
    const { notifications, removeNotification } =
       useNotificationsStore.getState();

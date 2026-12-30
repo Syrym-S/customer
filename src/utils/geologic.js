@@ -1,5 +1,12 @@
 import { apiClient } from '../shared/api/api-client';
+// apiClient — из api-client
 
+/**
+ * Приводит к единому виду number.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 function normalizeNumber(value) {
    if (value === null || value === undefined || value === '') {
       return null;
@@ -10,6 +17,13 @@ function normalizeNumber(value) {
    return Number.isNaN(numberValue) ? null : numberValue;
 }
 
+/**
+ * Приводит к единому виду точки геотрекинга.
+ *
+ * @param {*} point
+ * @param {number} index
+ * @returns {object|null}
+ */
 function normalizeGeoPoint(point, index) {
    const latitude = normalizeNumber(
       point?.latitude ?? point?.lat ?? point?.coords?.latitude,
@@ -42,6 +56,12 @@ function normalizeGeoPoint(point, index) {
 // inside it, so callers have to pass the event payload through. Older events
 // (and the decoded polyline) have no time at all — then the caller decides on
 // a fallback.
+/**
+ * Определяет at recorded event геотрекинга.
+ *
+ * @param {*} eventData
+ * @returns {*}
+ */
 export function resolveGeoEventRecordedAt(eventData) {
    return (
       eventData?.recorded_at ??
@@ -53,6 +73,13 @@ export function resolveGeoEventRecordedAt(eventData) {
    );
 }
 
+/**
+ * Собирает точки геотрекинга live.
+ *
+ * @param {*} coords
+ * @param {*} eventData
+ * @returns {object}
+ */
 export function buildLiveGeoPoint(coords, eventData) {
    return {
       ...coords,
@@ -61,6 +88,12 @@ export function buildLiveGeoPoint(coords, eventData) {
    };
 }
 
+/**
+ * Приводит к единому виду points геотрекинга.
+ *
+ * @param {Array} points
+ * @returns {*}
+ */
 export function normalizeGeoPoints(points) {
    return (points || [])
       .map(normalizeGeoPoint)
@@ -81,6 +114,13 @@ export function normalizeGeoPoints(points) {
       });
 }
 
+/**
+ * Объединяет идентификатора by points геотрекинга.
+ *
+ * @param {Array} prevPoints
+ * @param {Array} nextPoints
+ * @returns {*}
+ */
 export function mergeGeoPointsById(prevPoints, nextPoints) {
    const pointsMap = new Map();
 
@@ -106,12 +146,24 @@ export function mergeGeoPointsById(prevPoints, nextPoints) {
    });
 }
 
+/**
+ * Вспомогательная функция: lng lat to точки геотрекинга.
+ *
+ * @param {*} point
+ * @returns {Array}
+ */
 export function geoPointToLatLng(point) {
    return [point.latitude, point.longitude];
 }
 
 export const MIN_GEO_TRACK_POINTS = 2;
 
+/**
+ * Считает points геотрекинга distinct.
+ *
+ * @param {Array} points
+ * @returns {*}
+ */
 export function countDistinctGeoPoints(points) {
    const positions = new Set(
       (points || []).map((point) => `${point.latitude},${point.longitude}`),
@@ -120,10 +172,22 @@ export function countDistinctGeoPoints(points) {
    return positions.size;
 }
 
+/**
+ * Проверяет movement track геотрекинга.
+ *
+ * @param {Array} points
+ * @returns {*}
+ */
 export function hasGeoTrackMovement(points) {
    return countDistinctGeoPoints(points) >= MIN_GEO_TRACK_POINTS;
 }
 
+/**
+ * Проверяет ответа API геотрекинга falsy.
+ *
+ * @param {*} response
+ * @returns {*}
+ */
 function isFalsyGeoResponse(response) {
    return (
       !response ||

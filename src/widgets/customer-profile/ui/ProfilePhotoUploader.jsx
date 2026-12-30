@@ -1,6 +1,9 @@
 import { useState } from 'react';
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 
 import {
     Avatar,
@@ -10,11 +13,27 @@ import {
     Stack,
     Typography,
 } from '@mui/material';
+// MUI: Avatar, Box, CircularProgress, IconButton, Stack, Typography — готовые элементы
+//    вёрстки
 import PhotoCameraOutlinedIcon from '@mui/icons-material/PhotoCameraOutlined';
+// Иконка PhotoCameraOutlined из набора MUI
 import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
+// Иконка DeleteOutlineRounded из набора MUI
 
 import { AvatarCropModal } from './AvatarCropModal';
+// AvatarCropModal — дочерний компонент
 
+/**
+ * Компонент фотографии профиля.
+ *
+ * @param {object} props
+ * @param {string} [props.value]
+ * @param {boolean} [props.disabled]
+ * @param {boolean} [props.isLoading]
+ * @param {Function} props.onChange
+ * @param {Function} props.onRemove
+ * @returns {JSX.Element}
+ */
 export function ProfilePhotoUploader({
     value,
     disabled,

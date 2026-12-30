@@ -1,5 +1,7 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import {
    Button,
    DialogActions,
@@ -7,9 +9,26 @@ import {
    DialogContentText,
    DialogTitle,
 } from '@mui/material';
+// MUI: Button, DialogActions, DialogContent, DialogContentText, DialogTitle — готовые
+//    элементы вёрстки
 
 import { AppDialog } from '../../../../shared/ui/AppDialog';
+// AppDialog — дочерний компонент
 
+/**
+ * Диалоговое окно подтверждения действия.
+ *
+ * @param {object} props
+ * @param {boolean} props.open
+ * @param {string} props.title
+ * @param {string} props.question
+ * @param {string} [props.confirmLabel]
+ * @param {string} [props.confirmColor='primary']
+ * @param {boolean} [props.busy]
+ * @param {Function} props.onClose
+ * @param {Function} props.onConfirm
+ * @returns {JSX.Element}
+ */
 export function ConfirmActionDialog({
    open,
    title,

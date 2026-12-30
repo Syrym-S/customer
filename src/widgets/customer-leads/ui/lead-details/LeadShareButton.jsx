@@ -1,5 +1,7 @@
 import { useState } from 'react';
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import {
    Alert,
    Button,
@@ -12,17 +14,32 @@ import {
    Tooltip,
    Typography,
 } from '@mui/material';
+// MUI: Alert, Button, DialogActions, DialogContent, DialogContentText, IconButton,
+//    TextField, DialogTitle, Tooltip, Typography — готовые элементы вёрстки
 import IosShareRoundedIcon from '@mui/icons-material/IosShareRounded';
+// Иконка IosShareRounded из набора MUI
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 
 import { getLeadShareLinkApi } from '../../api/leads.api';
+// getLeadShareLinkApi — запросы к API
 import { notifyError } from '../../../../shared/model/notifications.store';
+// notifyError — глобальное состояние
 import { AppDialog } from '../../../../shared/ui/AppDialog';
+// AppDialog — дочерний компонент
 import {
    formatApiDate,
    parseApiDate,
 } from '../../../../shared/helpers/date.helpers';
+// formatApiDate, parseApiDate — из date.helpers
 
+/**
+ * Кнопка заказа.
+ *
+ * @param {object} props
+ * @param {string|number} props.leadId
+ * @returns {JSX.Element}
+ */
 export function LeadShareButton({ leadId }) {
    const { t } = useTranslation();
 

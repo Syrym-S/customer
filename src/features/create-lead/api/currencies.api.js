@@ -1,5 +1,12 @@
 import { apiClient } from "../../../shared/api/api-client";
+// apiClient — из api-client
 
+/**
+ * Возвращает ответа API from валют.
+ *
+ * @param {*} response
+ * @returns {*}
+ */
 function getCurrenciesFromResponse(response) {
    const data = response?.data ?? response;
 
@@ -22,6 +29,10 @@ function getCurrenciesFromResponse(response) {
    return [];
 }
 
+/**
+ * @param {object|string|null|undefined} currency
+ * @returns {object|null}
+ */
 export function normalizeCurrencyOption(currency) {
    if (!currency) {
       return null;
@@ -52,18 +63,29 @@ export function normalizeCurrencyOption(currency) {
    };
 }
 
+/**
+ * @param {object|object[]|null|undefined} response
+ * @returns {object[]}
+ */
 export function normalizeCurrenciesResponse(response) {
    return getCurrenciesFromResponse(response)
       .map(normalizeCurrencyOption)
       .filter(Boolean);
 }
 
+/**
+ * @returns {Promise<object[]>}
+ */
 export async function fetchCustomerCurrenciesApi() {
    const response = await apiClient.get('/customer/v1/currencies');
 
    return normalizeCurrenciesResponse(response);
 }
 
+/**
+ * @param {string} search
+ * @returns {Promise<object[]>}
+ */
 export async function searchCustomerCurrenciesApi(search) {
    const response = await apiClient.get('/customer/v1/currencies/search', {
       params: {

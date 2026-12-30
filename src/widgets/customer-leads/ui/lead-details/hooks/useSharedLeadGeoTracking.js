@@ -1,4 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+// React: useCallback, useEffect, useRef, useState — локальное состояние, эффекты и
+//    мемоизация компонента
 
 import {
    buildLiveGeoPoint,
@@ -6,11 +8,15 @@ import {
    mergeGeoPointsById,
    normalizeGeoPoints,
 } from '../../../../../utils/geologic';
+// buildLiveGeoPoint, hasGeoTrackMovement, mergeGeoPointsById, normalizeGeoPoints — из
+//    geologic
 import {
    normalizePolylinePoints,
    openGeoTrackingConnection,
 } from '../../../../../utils/geoTrackingV2';
+// normalizePolylinePoints, openGeoTrackingConnection — из geoTrackingV2
 import { isWaitingForDriverApplicable } from '../../../model/lead.helpers';
+// isWaitingForDriverApplicable — из lead.helpers
 import {
    GEO_TRACKING_STATE_LOADING,
    GEO_TRACKING_STATE_MISSING,
@@ -18,6 +24,8 @@ import {
    GEO_TRACKING_STATE_TRACKED,
    GEO_TRACKING_STATE_UNAVAILABLE,
 } from '../../../model/geo-tracking.helpers';
+// GEO_TRACKING_STATE_LOADING, GEO_TRACKING_STATE_MISSING, GEO_TRACKING_STATE_NO_MOVEMENT,
+//    GEO_TRACKING_STATE_TRACKED, GEO_TRACKING_STATE_UNAVAILABLE — из geo-tracking.helpers
 
 // Public/unauthenticated counterpart of useLeadDetailsGeoTracking.js — same
 // shape/return value, but driven by the shared-lead response's
@@ -30,6 +38,10 @@ import {
 //     returns websocket.channel/auth_endpoint for live updates.
 //  3. Live updates are an Echo/Reverb subscription, not a raw WebSocket.
 //  4. Every incoming data.coords is appended to the tracked line.
+/**
+ * @param {object|null|undefined} lead
+ * @returns {{ geoPoints: number[][], geoCurrentPoint: number[]|null, geoTrackingState: string, isWaitingForDriver: boolean, resetGeoTracking: () => void }}
+ */
 export function useSharedLeadGeoTracking(lead) {
    const [geoPoints, setGeoPoints] = useState([]);
    const [geoCurrentPoint, setGeoCurrentPoint] = useState(null);

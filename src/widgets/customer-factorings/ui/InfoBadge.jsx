@@ -1,6 +1,18 @@
 import { Box, Typography } from '@mui/material';
+// MUI: Box, Typography — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 
+/**
+ * Бейдж сведений.
+ *
+ * @param {object} props
+ * @param {object} [props.label]
+ * @param {object} [props.value]
+ * @param {object} [props.accent=false]
+ * @param {object} [props.sx={}]
+ * @returns {JSX.Element}
+ */
 export function InfoBadge({ label, value, accent = false, sx = {} }) {
     const { t } = useTranslation();
 

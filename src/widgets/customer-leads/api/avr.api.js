@@ -10,13 +10,22 @@
 //   POST /wp-json/customer/avr/v1/{lead_id}/sign (empty body)
 //        -> { session_id, status, sign_url, expires_at }
 import { apiClient } from '../../../shared/api/api-client';
+// apiClient — из api-client
 
+/**
+ * @param {string|number} leadId
+ * @returns {Promise<object>}
+ */
 export async function fetchAvrStatusApi(leadId) {
    const response = await apiClient.get(`/customer/avr/v1/${leadId}`);
 
    return response.data;
 }
 
+/**
+ * @param {string|number} leadId
+ * @returns {Promise<object>}
+ */
 export async function signAvrDocumentApi(leadId) {
    const response = await apiClient.post(`/customer/avr/v1/${leadId}/sign`);
 

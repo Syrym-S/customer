@@ -1,5 +1,10 @@
 import { apiClient } from '../../../shared/api/api-client';
+// apiClient — из api-client
 
+/**
+ * @param {{ period?: string, from?: string, to?: string, groupBy?: string, page?: number, perPage?: number }} [params]
+ * @returns {Promise<object>}
+ */
 export async function fetchLeadsAnalyticsApi({
    period,
    from,

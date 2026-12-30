@@ -1,5 +1,7 @@
 import { useState } from 'react';
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 
 import {
     Alert,
@@ -10,20 +12,34 @@ import {
     ToggleButtonGroup,
     Typography,
 } from '@mui/material';
+// MUI: Alert, Box, Pagination, Stack, ToggleButton, ToggleButtonGroup, Typography —
+//    готовые элементы вёрстки
 import ViewListRoundedIcon from '@mui/icons-material/ViewListRounded';
+// Иконка ViewListRounded из набора MUI
 import GridViewRoundedIcon from '@mui/icons-material/GridViewRounded';
+// Иконка GridViewRounded из набора MUI
 import { useFactoringsContext } from '../model/useFactoringsContext';
+// useFactoringsContext — хук с логикой этого экрана
 import { FactoringCardsList } from './FactoringCardsList';
+// FactoringCardsList — дочерний компонент
 import { CardsListSkeleton } from '../../../shared/ui/skeletons/CardsListSkeleton';
+// CardsListSkeleton — дочерний компонент
 import { FactoringDetailsModal } from './FactoringDetailsModal';
+// FactoringDetailsModal — дочерний компонент
 import { FactoringsTable } from './FactoringsTable';
+// FactoringsTable — дочерний компонент
 import { PageContainer } from '../../../shared/ui/PageContainer';
+// PageContainer — дочерний компонент
 
 const FACTORINGS_VIEW_MODES = {
     TABLE: 'table',
     CARDS: 'cards',
 };
 
+/**
+ * Компонент факторингов.
+ * @returns {JSX.Element}
+ */
 export function FactoringsContent() {
     const { t } = useTranslation();
 

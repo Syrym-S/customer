@@ -1,4 +1,5 @@
 import { leadTransportationFields } from '../model/lead-transportation.helpers';
+// leadTransportationFields — из lead-transportation.helpers
 
 const mockLeadParams = {
    [leadTransportationFields.loadingType]: [
@@ -28,6 +29,9 @@ const mockLeadParams = {
    ],
 };
 
+/**
+ * @returns {Promise<object>}
+ */
 export async function fetchLeadParamsMock() {
    return mockLeadParams;
 }

@@ -1,15 +1,26 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Box, Stack, Tooltip, Typography } from '@mui/material';
+// MUI: Box, Stack, Tooltip, Typography — готовые элементы вёрстки
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
+// Иконка DescriptionOutlined из набора MUI
 import PersonOutlineRoundedIcon from '@mui/icons-material/PersonOutlineRounded';
+// Иконка PersonOutlineRounded из набора MUI
 import CallOutlinedIcon from '@mui/icons-material/CallOutlined';
+// Иконка CallOutlined из набора MUI
 import MailOutlineRoundedIcon from '@mui/icons-material/MailOutlineRounded';
+// Иконка MailOutlineRounded из набора MUI
 
 import { StatusDot } from '../../../shared/ui/StatusDot';
+// StatusDot — дочерний компонент
 import { CopyableContact } from '../../../shared/ui/CopyableContact';
+// CopyableContact — дочерний компонент
 import { formatPhoneInput } from '../../../shared/helpers/phone-format.helpers';
+// formatPhoneInput — из phone-format.helpers
 import { paletteKeyToColorPath } from '../../../shared/helpers/status-color.helpers';
+// paletteKeyToColorPath — из status-color.helpers
 import {
    formatDateTime,
    getOrderedParticipants,
@@ -28,7 +39,20 @@ import {
    isParticipantOwner,
    isPartnerContractActive,
 } from '../model/partner-contracts.helpers';
+// formatDateTime, getOrderedParticipants, getParticipantFio, getParticipantId,
+//    getParticipantName, getParticipantPhone, getParticipantRoleLabel,
+//    getParticipantStatusColor, getParticipantStatusLabel, getPartnerContractFullName,
+//    getPartnerContractName, getPartnerContractStatusColor, getPartnerContractStatusLabel,
+//    isParticipantMe, isParticipantOwner, isPartnerContractActive — из
+//    partner-contracts.helpers
 
+/**
+ * Компонент участника.
+ *
+ * @param {object} props
+ * @param {object} props.participant
+ * @returns {JSX.Element}
+ */
 function ParticipantContacts({ participant }) {
    const { t } = useTranslation();
 
@@ -114,6 +138,14 @@ ParticipantContacts.propTypes = {
    participant: PropTypes.object.isRequired,
 };
 
+/**
+ * Карточка договора партнёра.
+ *
+ * @param {object} props
+ * @param {object} props.contract
+ * @param {Function} props.onOpenDetails
+ * @returns {JSX.Element}
+ */
 export function PartnerContractCard({ contract, onOpenDetails }) {
    const { t } = useTranslation();
 

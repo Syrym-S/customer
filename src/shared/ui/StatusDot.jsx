@@ -1,5 +1,7 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { Box } from '@mui/material';
+// MUI: Box — готовые элементы вёрстки
 
 // Minimal status indicator: a small colored dot + plain label, no chip
 // container/border/background. The dot is the sole color-carrier — `color`
@@ -8,6 +10,17 @@ import { Box } from '@mui/material';
 // never decides colors itself. The label inherits the surrounding text
 // color/weight by default (per-domain call sites don't tint it), matching
 // how a status reads inline in a dense table row or a card.
+/**
+ * Компонент индикатора статуса.
+ *
+ * @param {object} props
+ * @param {React.ReactNode} props.label
+ * @param {string} props.color
+ * @param {number} [props.size=7]
+ * @param {object} [props.sx]
+ * @param {object} [props.labelSx]
+ * @returns {JSX.Element}
+ */
 export function StatusDot({ label, color, size = 7, sx, labelSx }) {
    return (
       <Box

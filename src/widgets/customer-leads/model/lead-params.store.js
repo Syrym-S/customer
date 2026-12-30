@@ -1,7 +1,10 @@
 import { useEffect } from 'react';
+// React: useEffect — локальное состояние, эффекты и мемоизация компонента
 import { create } from 'zustand';
+// zustand: create — глобальное хранилище состояния
 
 import { fetchLeadParams } from '../api/lead-params.repository';
+// fetchLeadParams — запросы к API
 
 const emptyOptions = {
    loadingType: [],
@@ -10,6 +13,9 @@ const emptyOptions = {
    transportType: [],
 };
 
+/**
+ * Хранилище справочников заявки: типы погрузки, упаковки, состава и транспорта.
+ */
 export const useLeadParamsStore = create((set, get) => ({
    options: emptyOptions,
    status: 'idle',
@@ -36,6 +42,9 @@ export const useLeadParamsStore = create((set, get) => ({
 
 // Fetches the four option lists once per session (cached in the store) and
 // keeps the consuming component subscribed to them.
+/**
+ * @returns {import('../api/lead-params.api.js').object}
+ */
 export function useLeadParamsOptions() {
    const options = useLeadParamsStore((state) => state.options);
    const ensureLeadParamsLoaded = useLeadParamsStore(

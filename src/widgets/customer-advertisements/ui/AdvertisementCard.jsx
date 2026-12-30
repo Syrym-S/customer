@@ -1,5 +1,7 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import {
    alpha,
    Box,
@@ -8,12 +10,18 @@ import {
    Typography,
    useTheme,
 } from '@mui/material';
+// MUI: alpha, Box, Stack, Tooltip, Typography, useTheme — готовые элементы вёрстки
 import ScheduleRoundedIcon from '@mui/icons-material/ScheduleRounded';
+// Иконка ScheduleRounded из набора MUI
 import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
+// Иконка LocalShippingOutlined из набора MUI
 import HourglassBottomRoundedIcon from '@mui/icons-material/HourglassBottomRounded';
+// Иконка HourglassBottomRounded из набора MUI
 
 import { StatusDot } from '../../../shared/ui/StatusDot';
+// StatusDot — дочерний компонент
 import { CardRouteLine } from '../../../shared/ui/CardRouteLine';
+// CardRouteLine — дочерний компонент
 import {
    formatAdvertisementScheduleDateTime,
    getAdvertisementLeadNumberLabel,
@@ -22,7 +30,18 @@ import {
    getAdvertisementStatusLabel,
    isAdvertisementClosed,
 } from '../model/advertisement.helpers';
+// formatAdvertisementScheduleDateTime, getAdvertisementLeadNumberLabel,
+//    getAdvertisementPriceLabel, getAdvertisementStatusColor, getAdvertisementStatusLabel,
+//    isAdvertisementClosed — из advertisement.helpers
 
+/**
+ * Карточка объявления.
+ *
+ * @param {object} props
+ * @param {object} props.advertisement
+ * @param {Function} [props.onOpen]
+ * @returns {JSX.Element}
+ */
 export function AdvertisementCard({ advertisement, onOpen }) {
    const { t } = useTranslation();
    const theme = useTheme();

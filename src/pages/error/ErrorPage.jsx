@@ -3,10 +3,18 @@ import {
   useNavigate,
   useRouteError,
 } from "react-router-dom";
+// react-router-dom: isRouteErrorResponse, useNavigate, useRouteError — навигация и
+//    параметры маршрута
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 
 import { ErrorScreen } from "../../shared/ui/ErrorScreen";
+// ErrorScreen — дочерний компонент
 
+/**
+ * Страница ошибки.
+ * @returns {JSX.Element}
+ */
 export function ErrorPage() {
   const { t } = useTranslation();
 

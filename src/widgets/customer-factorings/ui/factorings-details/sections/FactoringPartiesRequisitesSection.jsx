@@ -8,13 +8,24 @@ import {
     TableRow,
     Typography,
 } from '@mui/material';
+// MUI: Box, CircularProgress, Table, TableBody, TableCell, TableContainer, TableRow,
+//    Typography — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import {
     getPartyBin,
     getPartyFio,
     getPartyPhone,
 } from '../../../model/factorings.helpers';
+// getPartyBin, getPartyFio, getPartyPhone — из factorings.helpers
 
+/**
+ * Таблица данных стороны.
+ *
+ * @param {object} props
+ * @param {object} [props.rows]
+ * @returns {JSX.Element}
+ */
 function PartyDataTable({ rows }) {
     const { t } = useTranslation();
 
@@ -59,6 +70,16 @@ function PartyDataTable({ rows }) {
     );
 }
 
+/**
+ * Секция реквизитов факторинга.
+ *
+ * @param {object} props
+ * @param {object} [props.factoring]
+ * @param {object} [props.customerProfile]
+ * @param {object} [props.isCustomerProfileLoading]
+ * @param {object} [props.customerProfileLoadFailed]
+ * @returns {JSX.Element}
+ */
 export function FactoringPartiesRequisitesSection({
     factoring,
     customerProfile,

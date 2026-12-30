@@ -1,14 +1,27 @@
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 
 import {
     formatCoordinatesLabel,
     formatNominatimAddress,
 } from '../lib/geocoding.helpers';
+// formatCoordinatesLabel, formatNominatimAddress — из geocoding.helpers
 
+/**
+ * Возвращает языка geocoding.
+ *
+ * @returns {*}
+ */
 function getGeocodingLanguage() {
     return i18n.resolvedLanguage || i18n.language || 'ru';
 }
 
+/**
+ * @param {number} lat
+ * @param {number} lng
+ * @param {{ signal?: AbortSignal }} [options]
+ * @returns {Promise<object>}
+ */
 export async function reverseGeocode(lat, lng, options = {}) {
     try {
         const url = new URL('https://nominatim.openstreetmap.org/reverse');
@@ -49,6 +62,11 @@ export async function reverseGeocode(lat, lng, options = {}) {
     }
 }
 
+/**
+ * @param {string|null|undefined} query
+ * @param {{ signal?: AbortSignal }} [options]
+ * @returns {Promise<Array<object & { lat: number, lng: number }>>}
+ */
 export async function searchGeocode(query, options = {}) {
     const trimmedQuery = String(query ?? '').trim();
 

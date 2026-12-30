@@ -1,19 +1,31 @@
 import { Box, Divider, Stack } from '@mui/material';
+// MUI: Box, Divider, Stack — готовые элементы вёрстки
 import i18n from '../../../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
+// Иконка LocationOnOutlined из набора MUI
 import TripOriginIcon from '@mui/icons-material/TripOrigin';
+// Иконка TripOrigin из набора MUI
 
 import { InfoBadge } from '../components/InfoBadge';
+// InfoBadge — дочерний компонент
 import { StepSection } from '../components/StepSection';
+// StepSection — дочерний компонент
 import { formatAmount } from '../../../../../shared/helpers/currency-format.helpers';
+// formatAmount — из currency-format.helpers
 import { RoutePoint } from '../../../../../widgets/customer-leads/ui/lead-details/components/RoutePoint';
+// RoutePoint — дочерний компонент
 import {
     formatScheduleDatePart,
     getWaypointTypeChipColor,
     getWaypointTypeLabel,
 } from '../../../../../widgets/customer-leads/model/lead-route.helpers';
+// formatScheduleDatePart, getWaypointTypeChipColor, getWaypointTypeLabel — из
+//    lead-route.helpers
 import {
     formatCargoVolumeM3,
     getCompositionTypeLabel,
@@ -21,7 +33,16 @@ import {
     getPackagingTypeLabel,
     getTransportTypeLabel,
 } from '../../../../../widgets/customer-leads/model/lead-transportation.helpers';
+// formatCargoVolumeM3, getCompositionTypeLabel, getLoadingTypeLabel,
+//    getPackagingTypeLabel, getTransportTypeLabel — из lead-transportation.helpers
 
+/**
+ * Возвращает отображаемого вида location.
+ *
+ * @param {*} location
+ * @param {*} fallback
+ * @returns {*}
+ */
 function getLocationDisplay(location, fallback) {
     if (location?.address) {
         return location.address;
@@ -30,14 +51,33 @@ function getLocationDisplay(location, fallback) {
     return fallback || i18n.t("common.empty.notSpecifiedN");
 }
 
+/**
+ * Возвращает грузов формы.
+ *
+ * @param {*} form
+ * @returns {*}
+ */
 function getFormCargos(form) {
     return Array.isArray(form.cargos) ? form.cargos : [];
 }
 
+/**
+ * Возвращает точек маршрута формы.
+ *
+ * @param {*} form
+ * @returns {*}
+ */
 function getFormWaypoints(form) {
     return Array.isArray(form.waypoints) ? form.waypoints : [];
 }
 
+/**
+ * Возвращает подписи даты точки формы.
+ *
+ * @param {*} startAt
+ * @param {*} endAt
+ * @returns {*}
+ */
 function getFormPointDateLabel(startAt, endAt) {
     const startLabel = formatScheduleDatePart(startAt);
     const endLabel = formatScheduleDatePart(endAt);
@@ -49,6 +89,12 @@ function getFormPointDateLabel(startAt, endAt) {
     return startLabel || endLabel || null;
 }
 
+/**
+ * Возвращает отображаемого вида габаритов.
+ *
+ * @param {*} cargo
+ * @returns {*}
+ */
 function getDimensionsDisplay(cargo) {
     const length = cargo.length_cm;
     const width = cargo.width_cm;
@@ -65,6 +111,14 @@ function getDimensionsDisplay(cargo) {
    });
 }
 
+/**
+ * Компонент шага подтверждения.
+ *
+ * @param {object} props
+ * @param {object} props.form
+ * @param {boolean} [props.showForwarderSection=true]
+ * @returns {JSX.Element}
+ */
 export function ConfirmStep({ form, showForwarderSection = true }) {
     const { t } = useTranslation();
 

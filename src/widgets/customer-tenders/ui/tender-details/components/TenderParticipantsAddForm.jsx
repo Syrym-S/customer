@@ -9,8 +9,28 @@ import {
     TextField,
     Typography,
 } from '@mui/material';
+// MUI: Alert, Autocomplete, Box, Button, Chip, CircularProgress, Stack, TextField,
+//    Typography — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 
+/**
+ * Форма участников тендера.
+ *
+ * @param {object} props
+ * @param {object} [props.inputValue]
+ * @param {object} [props.selectedForwarders]
+ * @param {object} [props.forwarderOptions]
+ * @param {object} [props.isForwardersLoaded]
+ * @param {object} [props.isForwardersLoading]
+ * @param {object} [props.searchError]
+ * @param {object} [props.isActionLoading]
+ * @param {object} [props.onInputChange]
+ * @param {object} [props.onSelectedForwardersChange]
+ * @param {object} [props.onSubmit]
+ * @param {object} [props.onCancel]
+ * @returns {JSX.Element}
+ */
 export function TenderParticipantsAddForm({
     inputValue,
     selectedForwarders,

@@ -1,12 +1,30 @@
 import { useEffect, useRef } from "react";
+// React: useEffect, useRef — локальное состояние, эффекты и мемоизация компонента
 import PropTypes from "prop-types";
+// PropTypes: проверка типов входящих пропсов
 import { useMap } from "react-leaflet";
+// react-leaflet: useMap — карта и слои на ней
 import L from "leaflet";
+// Leaflet: ядро карты (иконки, границы, проекции)
 import {
    buildFitBoundsKey,
    buildFitBoundsPoints,
 } from "../model/customer-map.helpers";
+// buildFitBoundsKey, buildFitBoundsPoints — из customer-map.helpers
 
+/**
+ * Компонент маршрута подгонки границ.
+ *
+ * @param {object} props
+ * @param {Array} [props.routePoints]
+ * @param {Array} [props.geoRoutePoints]
+ * @param {Array} [props.routes]
+ * @param {Array} [props.geoRoutes]
+ * @param {Array} [props.markers=[]]
+ * @param {string} [props.fitBoundsKey]
+ * @param {Array} [props.fitBoundsPoints=[]]
+ * @returns {JSX.Element}
+ */
 export function FitRouteBounds({
    routePoints,
    geoRoutePoints,

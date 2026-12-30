@@ -1,14 +1,23 @@
 import { useState } from 'react';
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Box, Button } from '@mui/material';
+// MUI: Box, Button — готовые элементы вёрстки
 import FileDownloadOutlinedIcon from '@mui/icons-material/FileDownloadOutlined';
+// Иконка FileDownloadOutlined из набора MUI
 
 import { ExportLeadsReportModal } from './ExportLeadsReportModal';
+// ExportLeadsReportModal — дочерний компонент
 
 // Ниже 350px полная подпись не влезает в строку и кнопка становится
 // двухэтажной, поэтому там остаётся одно существительное.
 const NARROW_QUERY = '@media (max-width: 349.95px)';
 
+/**
+ * Кнопка отчёта заказов выгрузки.
+ * @returns {JSX.Element}
+ */
 export function ExportLeadsReportButton() {
    const { t } = useTranslation();
 

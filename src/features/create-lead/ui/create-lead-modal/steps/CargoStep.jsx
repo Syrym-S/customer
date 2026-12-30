@@ -14,27 +14,52 @@ import {
    Stack,
    Typography,
 } from '@mui/material';
+// MUI: Autocomplete, Box, CircularProgress, FormControl, FormControlLabel, InputLabel,
+//    MenuItem, Select, Switch, TextField, Button, IconButton, Stack, Typography — готовые
+//    элементы вёрстки
 import i18n from '../../../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import AddRoundedIcon from '@mui/icons-material/AddRounded';
+// Иконка AddRounded из набора MUI
 import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
+// Иконка DeleteOutlineRounded из набора MUI
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { Controller, useFieldArray, useWatch } from 'react-hook-form';
+// react-hook-form: Controller, useFieldArray, useWatch — форма и её валидация
 
 import { StepSection } from '../components/StepSection';
+// StepSection — дочерний компонент
 import { useEffect, useMemo, useState } from 'react';
+// React: useEffect, useMemo, useState — локальное состояние, эффекты и мемоизация
+//    компонента
 import {
    fetchCustomerCargoTypesApi,
    searchCustomerCargoTypesApi,
 } from '../../../../../widgets/customer-leads/api/cargo-types.api';
+// fetchCustomerCargoTypesApi, searchCustomerCargoTypesApi — запросы к API
 import { CurrencyAutocomplete } from '../components/CurrencyAutocomplete';
+// CurrencyAutocomplete — дочерний компонент
 import { TnvedCodeAutocomplete } from '../../../../../widgets/customer-tnved/ui/TnvedCodeAutocomplete';
+// TnvedCodeAutocomplete — дочерний компонент
 import { SearchHistoryField } from '../../../../../shared/ui/SearchHistoryField';
+// SearchHistoryField — дочерний компонент
 import { searchHistoryBuckets } from '../../../../../shared/lib/search-history.storage';
+// searchHistoryBuckets — из search-history.storage
 import { computeCargoVolumeM3 } from '../../../../../widgets/customer-leads/model/lead-transportation.helpers';
+// computeCargoVolumeM3 — из lead-transportation.helpers
 import { useLeadParamsOptions } from '../../../../../widgets/customer-leads/model/lead-params.store';
+// useLeadParamsOptions — глобальное состояние
 import { NumericTextField } from '../../../../../shared/ui/NumericTextField';
+// NumericTextField — дочерний компонент
 
+/**
+ * Создаёт груза пустого.
+ *
+ * @returns {object}
+ */
 function createEmptyCargo() {
    return {
       name: '',
@@ -51,6 +76,16 @@ function createEmptyCargo() {
    };
 }
 
+/**
+ * Компонент шага груза.
+ *
+ * @param {object} props
+ * @param {object} props.control
+ * @param {object} props.errors
+ * @param {Function} props.setValue
+ * @param {Function} props.getValues
+ * @returns {JSX.Element}
+ */
 export function CargoStep({ control, errors, setValue, getValues }) {
    const { t } = useTranslation();
 

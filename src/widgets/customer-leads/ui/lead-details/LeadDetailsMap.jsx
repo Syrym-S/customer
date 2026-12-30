@@ -1,30 +1,69 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import i18n from '../../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Box, CircularProgress, Typography } from '@mui/material';
+// MUI: Box, CircularProgress, Typography — готовые элементы вёрстки
 
 import { CustomerMapView } from '../../../customer-map/ui/CustomerMapView';
+// CustomerMapView — дочерний компонент
 import {
    getLocationDescription,
    getLocationPosition,
 } from '../../model/lead-details-map.helpers';
+// getLocationDescription, getLocationPosition — из lead-details-map.helpers
 import { formatLeadDate, isLeadTrackingActive } from '../../model/lead.helpers';
+// formatLeadDate, isLeadTrackingActive — из lead.helpers
 import {
    GEO_TRACKING_STATES,
    GEO_TRACKING_STATE_LOADING,
    resolveGeoTrackingNotice,
 } from '../../model/geo-tracking.helpers';
+// GEO_TRACKING_STATES, GEO_TRACKING_STATE_LOADING, resolveGeoTrackingNotice — из
+//    geo-tracking.helpers
 import { getWaypointTypeLabel } from '../../model/lead-route.helpers';
+// getWaypointTypeLabel — из lead-route.helpers
 import { resolveDriverFacing } from '../../../customer-map/model/customer-map.helpers';
+// resolveDriverFacing — из customer-map.helpers
 
+/**
+ * Возвращает линии state passed.
+ *
+ * @param {*} location
+ * @returns {*}
+ */
 function getPassedStateLine(location) {
    return location?.is_passed ? i18n.t("enums.verificationCheck.passedMark") : i18n.t("enums.verificationCheck.notPassed");
 }
 
+/**
+ * Дополняет state passed.
+ *
+ * @param {*} description
+ * @param {*} location
+ * @returns {string}
+ */
 function withPassedState(description, location) {
    return `${description} · ${getPassedStateLine(location)}`;
 }
 
+/**
+ * Карта подробностей заказа.
+ *
+ * @param {object} props
+ * @param {object} props.map
+ * @param {object} props.lead
+ * @param {object} [props.route]
+ * @param {Array} [props.routePoints=[]]
+ * @param {object[]} [props.geoPoints=[]]
+ * @param {object} [props.geoCurrentPoint=null]
+ * @param {object} [props.geoTrackingState]
+ * @param {boolean} [props.showGeoTrackingNotice=false]
+ * @param {boolean} [props.isRouteLoading=false]
+ * @returns {JSX.Element}
+ */
 export function LeadDetailsMap({
    map,
    lead,

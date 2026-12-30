@@ -1,12 +1,24 @@
 import { Box, Chip, DialogTitle, Stack, Typography } from '@mui/material';
+// MUI: Box, Chip, DialogTitle, Stack, Typography — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import {
     getFactoringStatusColor,
     getFactoringStatusLabel,
 } from '../../model/factorings.helpers';
+// getFactoringStatusColor, getFactoringStatusLabel — из factorings.helpers
 import { paletteKeyToColorPath } from '../../../../shared/helpers/status-color.helpers';
+// paletteKeyToColorPath — из status-color.helpers
 import { StatusDot } from '../../../../shared/ui/StatusDot';
+// StatusDot — дочерний компонент
 
+/**
+ * Шапка подробностей факторинга.
+ *
+ * @param {object} props
+ * @param {object} [props.factoring]
+ * @returns {JSX.Element}
+ */
 export function FactoringDetailsHeader({ factoring }) {
     const { t } = useTranslation();
 

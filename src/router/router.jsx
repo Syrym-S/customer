@@ -1,20 +1,36 @@
 import { createBrowserRouter, Navigate } from "react-router-dom";
+// react-router-dom: createBrowserRouter, Navigate — навигация и параметры маршрута
 
 import { AppLayout } from "../widgets/app-layout/AppLayout";
+// AppLayout — дочерний компонент
 import { DashboardPage } from "../pages/dashboard/DashboardPage";
+// DashboardPage — дочерний компонент
 import { LeadsPage } from "../pages/leads/LeadsPage";
+// LeadsPage — дочерний компонент
 import { ProfilePage } from "../pages/profile/ProfilePage";
+// ProfilePage — дочерний компонент
 import { TenderPage } from "../pages/tender/TenderPage";
+// TenderPage — дочерний компонент
 import { FactoringsPage } from "../pages/factorings/FactoringsPage";
+// FactoringsPage — дочерний компонент
 import { ForwardersPage } from "../pages/forwarders/ForwardersPage";
+// ForwardersPage — дочерний компонент
 import { ManufacturersPage } from "../pages/manufacturers/ManufacturersPage";
+// ManufacturersPage — дочерний компонент
 import { TnvedPage } from "../pages/tnved/TnvedPage";
+// TnvedPage — дочерний компонент
 import { ComplaintsPage } from "../pages/complaints/ComplaintsPage";
+// ComplaintsPage — дочерний компонент
 import { AdvertisementsPage } from "../pages/advertisements/AdvertisementsPage";
+// AdvertisementsPage — дочерний компонент
 import { SettingsPage } from "../pages/settings/SettingsPage";
+// SettingsPage — дочерний компонент
 import { PartnerContractsPage } from "../pages/partner-contracts/PartnerContractsPage";
+// PartnerContractsPage — дочерний компонент
 import { ErrorPage } from "../pages/error/ErrorPage";
+// ErrorPage — дочерний компонент
 import { appBasename } from "../shared/api/api-client";
+// appBasename — из api-client
 import {
   isAdvertisementsEnabled,
   isFactoringEnabled,
@@ -22,6 +38,8 @@ import {
   isPartnerContractsEnabled,
   isTenderEnabled,
 } from "../shared/config/feature-flags";
+// isAdvertisementsEnabled, isFactoringEnabled, isManufacturersEnabled,
+//    isPartnerContractsEnabled, isTenderEnabled — из feature-flags
 
 // Раздел, скрытый флагом, остаётся в роутере, но отдаёт редирект на дашборд:
 // прямая ссылка и переход из уведомления не должны открывать выключенный

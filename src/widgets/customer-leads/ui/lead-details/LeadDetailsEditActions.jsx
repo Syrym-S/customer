@@ -1,11 +1,18 @@
 import { Box, Button, IconButton, Tooltip } from '@mui/material';
+// MUI: Box, Button, IconButton, Tooltip — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
+// Иконка EditOutlined из набора MUI
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 
 import { LeadShareButton } from './LeadShareButton';
+// LeadShareButton — дочерний компонент
 import { LeadChatButton } from './LeadChatButton';
+// LeadChatButton — дочерний компонент
 import { LeadDeliveryChatButton } from './LeadDeliveryChatButton';
+// LeadDeliveryChatButton — дочерний компонент
 import {
    isFinishedLead,
    isCancelledLead,
@@ -15,6 +22,8 @@ import {
    isFinishedEmergencyLead,
    isSignAvrLead,
 } from '../../model/lead.helpers';
+// isFinishedLead, isCancelledLead, isDraftLead, isDraftPublishable, isEmergencyLead,
+//    isFinishedEmergencyLead, isSignAvrLead — из lead.helpers
 
 const ACTIONS_ROW_BREAKPOINT = 480;
 
@@ -32,6 +41,20 @@ const ACTIONS_ROW_SX = (theme) => ({
    },
 });
 
+/**
+ * Блок действий подробностей заказа.
+ *
+ * @param {object} props
+ * @param {object} [props.lead]
+ * @param {string|number} [props.leadId]
+ * @param {boolean} props.isEditing
+ * @param {Function} props.onStartEdit
+ * @param {Function} props.onCancelEdit
+ * @param {Function} [props.onClose]
+ * @param {Function} [props.onPublishDraft]
+ * @param {boolean} [props.isPublishing=false]
+ * @returns {JSX.Element}
+ */
 export function LeadDetailsEditActions({
    lead,
    leadId,

@@ -1,10 +1,26 @@
 import PropTypes from "prop-types";
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 
 import { Box, IconButton, Typography } from "@mui/material";
+// MUI: Box, IconButton, Typography — готовые элементы вёрстки
 import DeleteOutlineOutlinedIcon from "@mui/icons-material/DeleteOutlineOutlined";
+// Иконка DeleteOutlineOutlined из набора MUI
 import InsertDriveFileOutlinedIcon from "@mui/icons-material/InsertDriveFileOutlined";
+// Иконка InsertDriveFileOutlined из набора MUI
 
+/**
+ * Карточка документа заказа.
+ *
+ * @param {object} props
+ * @param {object} props.document
+ * @param {Function} props.onOpen
+ * @param {Function} props.onDelete
+ * @param {boolean} [props.isDeleting=false]
+ * @param {boolean} [props.canDelete=true]
+ * @returns {JSX.Element}
+ */
 export function LeadDocumentCard({
   document,
   onOpen,

@@ -1,6 +1,8 @@
 import { create } from 'zustand';
+// zustand: create — глобальное хранилище состояния
 
 import { checkContractStatus, initiateContractSigning, fetchFeatureFlags } from '../api/contract.api';
+// checkContractStatus, initiateContractSigning, fetchFeatureFlags — запросы к API
 
 // Set in sessionStorage right before redirecting the tab to Aitu's sign_url,
 // and checked on next app mount (see useContractGate.js) so a real redirect
@@ -13,6 +15,9 @@ export const CONTRACT_SIGN_REDIRECT_MARKER_KEY = 'contract_sign_redirect_pending
 // check must stay active when its source is missing, not silently disable.
 const DEFAULT_IS_CONTRACT_GATE_ENABLED = true;
 
+/**
+ * Хранилище состояния договора-оферты: показ модалки подписания и её статус.
+ */
 export const useContractStore = create((set, get) => ({
    hasValidContract: null,
 
@@ -96,6 +101,9 @@ export const useContractStore = create((set, get) => ({
 // { type: 'already-signed' } if the backend says it's already signed
 // (updates the store itself in that case). Any other error is rethrown for
 // the caller to classify/display.
+/**
+ * @returns {Promise<{ type: 'redirecting'|'already-signed' }>}
+ */
 export async function attemptContractSigning() {
    try {
       const data = await initiateContractSigning();

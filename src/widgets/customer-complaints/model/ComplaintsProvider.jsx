@@ -1,11 +1,23 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { useCallback, useEffect, useMemo, useState } from 'react';
+// React: useCallback, useEffect, useMemo, useState — локальное состояние, эффекты и
+//    мемоизация компонента
 
 import { fetchComplaints } from '../api/complaints.api';
+// fetchComplaints — запросы к API
 import { ComplaintsContext } from './ComplaintsContext';
+// ComplaintsContext — дочерний компонент
 
-
+/**
+ * Провайдер контекста претензий.
+ *
+ * @param {object} props
+ * @param {React.ReactNode} props.children
+ * @returns {JSX.Element}
+ */
 export function ComplaintsProvider({ children }) {
    const { t } = useTranslation();
 

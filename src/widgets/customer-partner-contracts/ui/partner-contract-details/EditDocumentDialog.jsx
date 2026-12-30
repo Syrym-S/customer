@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
+// React: useEffect, useState — локальное состояние, эффекты и мемоизация компонента
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import {
    Alert,
    Button,
@@ -10,10 +13,15 @@ import {
    Stack,
    Typography,
 } from '@mui/material';
+// MUI: Alert, Button, DialogActions, DialogContent, DialogTitle, Stack, Typography —
+//    готовые элементы вёрстки
 import FileUploadOutlinedIcon from '@mui/icons-material/FileUploadOutlined';
+// Иконка FileUploadOutlined из набора MUI
 
 import { AppDialog } from '../../../../shared/ui/AppDialog';
+// AppDialog — дочерний компонент
 import { DialogCloseButton } from '../../../../shared/ui/DialogCloseButton';
+// DialogCloseButton — дочерний компонент
 import {
    PARTNER_CONTRACT_FILE_ACCEPT,
    PARTNER_CONTRACT_FILE_MAX_SIZE_MB,
@@ -21,7 +29,21 @@ import {
    isPartnerContractSignable,
    validatePartnerContractFile,
 } from '../../model/partner-contracts.helpers';
+// PARTNER_CONTRACT_FILE_ACCEPT, PARTNER_CONTRACT_FILE_MAX_SIZE_MB, formatFileSize,
+//    isPartnerContractSignable, validatePartnerContractFile — из partner-contracts.helpers
 
+/**
+ * Диалоговое окно документа.
+ *
+ * @param {object} props
+ * @param {boolean} props.open
+ * @param {object} [props.contract]
+ * @param {boolean} [props.busy]
+ * @param {string} [props.error]
+ * @param {Function} props.onClose
+ * @param {Function} props.onSave
+ * @returns {JSX.Element}
+ */
 export function EditDocumentDialog({ open, contract, busy, error, onClose, onSave }) {
    const { t } = useTranslation();
 

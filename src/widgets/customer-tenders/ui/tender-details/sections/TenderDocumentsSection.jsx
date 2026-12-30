@@ -1,10 +1,17 @@
 import { useState } from 'react';
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
+// Иконка DescriptionOutlined из набора MUI
 import InsertDriveFileOutlinedIcon from '@mui/icons-material/InsertDriveFileOutlined';
+// Иконка InsertDriveFileOutlined из набора MUI
 import OpenInNewOutlinedIcon from '@mui/icons-material/OpenInNewOutlined';
+// Иконка OpenInNewOutlined из набора MUI
 import DownloadOutlinedIcon from '@mui/icons-material/DownloadOutlined';
+// Иконка DownloadOutlined из набора MUI
 import {
    Box,
    Button,
@@ -16,11 +23,22 @@ import {
    Tooltip,
    Typography,
 } from '@mui/material';
+// MUI: Box, Button, DialogActions, DialogContent, DialogTitle, IconButton, Stack, Tooltip,
+//    Typography — готовые элементы вёрстки
 
 import { TenderDetailsSection } from './TenderDetailsSection';
+// TenderDetailsSection — дочерний компонент
 import { tenderDocumentPropType } from '../../../model/tenders.prop-types';
+// tenderDocumentPropType — из tenders.prop-types
 import { AppDialog } from '../../../../../shared/ui/AppDialog';
+// AppDialog — дочерний компонент
 
+/**
+ * Проверяет документа pdf.
+ *
+ * @param {*} document
+ * @returns {boolean}
+ */
 function isPdfDocument(document) {
    const fileType = document?.fileType || '';
    const fileName = document?.fileName?.toLowerCase() || '';
@@ -28,6 +46,12 @@ function isPdfDocument(document) {
    return fileType === 'application/pdf' || fileName.endsWith('.pdf');
 }
 
+/**
+ * Проверяет документа image.
+ *
+ * @param {*} document
+ * @returns {*}
+ */
 function isImageDocument(document) {
    const fileType = document?.fileType || '';
    const fileName = document?.fileName?.toLowerCase() || '';
@@ -41,6 +65,12 @@ function isImageDocument(document) {
    );
 }
 
+/**
+ * Проверяет документа video.
+ *
+ * @param {*} document
+ * @returns {*}
+ */
 function isVideoDocument(document) {
    const fileType = document?.fileType || '';
    const fileName = document?.fileName?.toLowerCase() || '';
@@ -54,10 +84,23 @@ function isVideoDocument(document) {
    );
 }
 
+/**
+ * Проверяет url preview.
+ *
+ * @param {*} document
+ * @returns {boolean}
+ */
 function hasPreviewUrl(document) {
    return Boolean(document?.fileUrl && document.fileUrl !== '#');
 }
 
+/**
+ * Предпросмотр документа тендера.
+ *
+ * @param {object} props
+ * @param {object} props.document
+ * @returns {JSX.Element}
+ */
 function TenderDocumentPreview({ document }) {
    const { t } = useTranslation();
 
@@ -161,6 +204,13 @@ function TenderDocumentPreview({ document }) {
    );
 }
 
+/**
+ * Компонент заглушки предпросмотра.
+ *
+ * @param {object} props
+ * @param {string} props.text
+ * @returns {JSX.Element}
+ */
 function PreviewFallback({ text }) {
    return (
       <Box
@@ -184,6 +234,14 @@ function PreviewFallback({ text }) {
    );
 }
 
+/**
+ * Диалоговое окно предпросмотра документа тендера.
+ *
+ * @param {object} props
+ * @param {object} [props.document]
+ * @param {Function} props.onClose
+ * @returns {JSX.Element}
+ */
 function TenderDocumentPreviewDialog({ document, onClose }) {
    const { t } = useTranslation();
 
@@ -268,6 +326,14 @@ function TenderDocumentPreviewDialog({ document, onClose }) {
    );
 }
 
+/**
+ * Карточка документа тендера.
+ *
+ * @param {object} props
+ * @param {object} props.document
+ * @param {Function} props.onOpen
+ * @returns {JSX.Element}
+ */
 function TenderDocumentCard({ document, onOpen }) {
    const { t } = useTranslation();
 
@@ -355,6 +421,13 @@ function TenderDocumentCard({ document, onOpen }) {
    );
 }
 
+/**
+ * Секция документов тендера.
+ *
+ * @param {object} props
+ * @param {object[]} [props.documents=[]]
+ * @returns {JSX.Element}
+ */
 export function TenderDocumentsSection({ documents = [] }) {
    const { t } = useTranslation();
 

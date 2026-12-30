@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
+// React: useEffect, useMemo, useState — локальное состояние, эффекты и мемоизация
+//    компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import {
    Autocomplete,
    Box,
@@ -7,18 +10,39 @@ import {
    TextField,
    Typography,
 } from '@mui/material';
+// MUI: Autocomplete, Box, CircularProgress, TextField, Typography — готовые элементы
+//    вёрстки
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 
 import { searchTnvedCodes } from '../api/tnved.repository';
+// searchTnvedCodes — запросы к API
 import {
    getTnvedHistoryEntryKey,
    pushTnvedHistoryEntry,
    readTnvedHistory,
    removeTnvedHistoryEntry,
 } from '../../../shared/lib/tnved-history.storage';
+// getTnvedHistoryEntryKey, pushTnvedHistoryEntry, readTnvedHistory,
+//    removeTnvedHistoryEntry — из tnved-history.storage
 import { HistoryOption } from '../../../shared/ui/HistoryOption';
+// HistoryOption — дочерний компонент
 import { renderHistoryGroup } from '../../../shared/ui/renderHistoryGroup';
+// renderHistoryGroup — вспомогательная функция модуля
 
+/**
+ * Компонент ТН ВЭД.
+ *
+ * @param {object} props
+ * @param {object} [props.value]
+ * @param {Function} props.onChange
+ * @param {string} [props.label=null]
+ * @param {boolean} [props.error=false]
+ * @param {string} [props.helperText='']
+ * @param {string} [props.size='small']
+ * @param {boolean} [props.fullWidth=true]
+ * @returns {JSX.Element}
+ */
 export function TnvedCodeAutocomplete({
    value,
    onChange,

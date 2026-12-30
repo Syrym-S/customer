@@ -1,17 +1,34 @@
 import { useEffect, useMemo, useState } from 'react';
+// React: useEffect, useMemo, useState — локальное состояние, эффекты и мемоизация
+//    компонента
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Autocomplete, CircularProgress, TextField } from '@mui/material';
+// MUI: Autocomplete, CircularProgress, TextField — готовые элементы вёрстки
 
 import { fetchPartnerContractCounterparties } from '../../api/partner-contracts.api';
+// fetchPartnerContractCounterparties — запросы к API
 import { normalizeCounterpartiesResponse } from '../../model/partner-contracts.helpers';
+// normalizeCounterpartiesResponse — из partner-contracts.helpers
 import {
    getCounterpartyId,
    getCounterpartyLabel,
 } from '../../model/partner-contract-draft.helpers';
+// getCounterpartyId, getCounterpartyLabel — из partner-contract-draft.helpers
 
 const SEARCH_DELAY = 350;
 
+/**
+ * Выбор значения контрагента.
+ *
+ * @param {object} props
+ * @param {Array} props.selectedIds
+ * @param {boolean} [props.disabled]
+ * @param {Function} props.onSelect
+ * @returns {JSX.Element}
+ */
 export function CounterpartyPicker({ selectedIds, disabled, onSelect }) {
    const { t } = useTranslation();
 

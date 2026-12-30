@@ -1,7 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
+// React: useCallback, useEffect, useMemo, useState — локальное состояние, эффекты и
+//    мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { TendersContext } from "./TendersContext";
+// TendersContext — дочерний компонент
 import PropTypes from "prop-types";
+// PropTypes: проверка типов входящих пропсов
 import {
   acceptTenderBet,
   addTenderParticipant,
@@ -14,20 +19,38 @@ import {
   startCustomerTender,
   updateCustomerTender,
 } from "../api/tender.api";
+// acceptTenderBet, addTenderParticipant, cancelCustomerTender, createCustomerTender,
+//    deleteTenderParticipant, fetchCustomerTenderById, fetchCustomerTenders,
+//    fetchTenderLeadFiles, startCustomerTender, updateCustomerTender — запросы к API
 import {
   mapTenderFromApi,
   mapTenderLeadDocumentsResponseFromApi,
   mapTendersListFromApi,
 } from "./tender.adapter";
+// mapTenderFromApi, mapTenderLeadDocumentsResponseFromApi, mapTendersListFromApi —
+//    приведение ответа API к модели
 import {
   notificationDomainEventNames,
   subscribeToNotificationDomainEvent,
 } from "../../../shared/model/notification-domain-events";
+// notificationDomainEventNames, subscribeToNotificationDomainEvent — из
+//    notification-domain-events
 import { ALL_TENDER_STATUSES_VALUE } from "./tenders-url-params";
+// ALL_TENDER_STATUSES_VALUE — из tenders-url-params
 
 const DEFAULT_PER_PAGE = 10;
 const SEARCH_DEBOUNCE_MS = 450;
 
+/**
+ * Провайдер контекста тендеров.
+ *
+ * @param {object} props
+ * @param {React.ReactNode} props.children
+ * @param {string} [props.initialPublicationType="all"]
+ * @param {number} [props.initialPerPage=DEFAULT_PER_PAGE]
+ * @param {string} [props.initialStatus]
+ * @returns {JSX.Element}
+ */
 export function TendersProvider({
   children,
   initialPublicationType = "all",

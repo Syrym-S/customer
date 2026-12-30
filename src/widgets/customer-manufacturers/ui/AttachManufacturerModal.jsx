@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
+// React: useEffect, useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import {
    Button,
    DialogActions,
@@ -13,14 +16,31 @@ import {
    Stack,
    Typography,
 } from '@mui/material';
+// MUI: Button, DialogActions, DialogContent, DialogTitle, FormControl, InputLabel,
+//    MenuItem, Select, Stack, Typography — готовые элементы вёрстки
 
 import {
    getManufacturerBin,
    getManufacturerId,
    getManufacturerName,
 } from '../model/manufacturers.helpers';
+// getManufacturerBin, getManufacturerId, getManufacturerName — из manufacturers.helpers
 import { AppDialog } from '../../../shared/ui/AppDialog';
+// AppDialog — дочерний компонент
 
+/**
+ * Модальное окно производителя.
+ *
+ * @param {object} props
+ * @param {boolean} props.open
+ * @param {Array} props.leadIds
+ * @param {Array} props.manufacturers
+ * @param {string} [props.currentManufacturerId='']
+ * @param {boolean} [props.isSubmitting=false]
+ * @param {Function} props.onClose
+ * @param {Function} props.onSubmit
+ * @returns {JSX.Element}
+ */
 export function AttachManufacturerModal({
    open,
    leadIds,

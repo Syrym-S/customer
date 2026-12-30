@@ -1,20 +1,43 @@
 import { useMemo } from 'react';
+// React: useMemo — локальное состояние, эффекты и мемоизация компонента
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { Alert, DialogContent } from '@mui/material';
+// MUI: Alert, DialogContent — готовые элементы вёрстки
 
 import { DialogCloseButton } from '../../../../shared/ui/DialogCloseButton';
+// DialogCloseButton — дочерний компонент
 import { DetailsSkeleton } from '../../../../shared/ui/skeletons/DetailsSkeleton';
+// DetailsSkeleton — дочерний компонент
 import { useCustomerMap } from '../../../customer-map/model/useCustomerMap';
+// useCustomerMap — хук с логикой этого экрана
 import { createLeadEditForm } from '../../model/lead-edit-form.helpers';
+// createLeadEditForm — из lead-edit-form.helpers
 import { LeadDetailsHeader } from './LeadDetailsHeader';
+// LeadDetailsHeader — дочерний компонент
 import { LeadDetailsMap } from './LeadDetailsMap';
+// LeadDetailsMap — дочерний компонент
 import { LeadDetailsContent } from './LeadDetailsContent';
+// LeadDetailsContent — дочерний компонент
 import { useLeadDetailsData } from './hooks/useLeadDetailsData';
+// useLeadDetailsData — хук с логикой этого экрана
 import { useLeadDetailsRoute } from './hooks/useLeadDetailsRoute';
+// useLeadDetailsRoute — хук с логикой этого экрана
 import { useLeadDetailsGeoTracking } from './hooks/useLeadDetailsGeoTracking';
+// useLeadDetailsGeoTracking — хук с логикой этого экрана
 import { useLeadDetailsDocuments } from './hooks/useLeadDetailsDocuments';
+// useLeadDetailsDocuments — хук с логикой этого экрана
 import { AppDialog } from '../../../../shared/ui/AppDialog';
+// AppDialog — дочерний компонент
 
+/**
+ * Модальное окно подробностей заказа.
+ *
+ * @param {object} props
+ * @param {object} [props.lead]
+ * @param {Function} props.onClose
+ * @returns {JSX.Element}
+ */
 export function LeadDetailsReadOnlyModal({ lead, onClose }) {
    const map = useCustomerMap();
 

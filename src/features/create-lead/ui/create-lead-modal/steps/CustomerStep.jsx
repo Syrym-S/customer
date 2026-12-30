@@ -1,10 +1,23 @@
 import { Box, TextField } from '@mui/material';
+// MUI: Box, TextField — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { Controller } from 'react-hook-form';
+// react-hook-form: Controller — форма и её валидация
 
 import { StepSection } from '../components/StepSection';
+// StepSection — дочерний компонент
 
+/**
+ * Компонент шага заказчика.
+ *
+ * @param {object} props
+ * @param {object} props.control
+ * @param {object} props.errors
+ * @returns {JSX.Element}
+ */
 export function CustomerStep({ control, errors }) {
    const { t } = useTranslation();
 

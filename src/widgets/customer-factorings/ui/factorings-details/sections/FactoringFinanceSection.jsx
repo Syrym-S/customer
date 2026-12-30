@@ -1,11 +1,24 @@
 import { Box } from '@mui/material';
+// MUI: Box — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { DetailSection } from '../components/DetailSection';
+// DetailSection — дочерний компонент
 import { InfoBadge } from '../components/InfoBadge';
+// InfoBadge — дочерний компонент
 
 import AccountBalanceWalletOutlinedIcon from '@mui/icons-material/AccountBalanceWalletOutlined';
+// Иконка AccountBalanceWalletOutlined из набора MUI
 import { formatMoney, formatPercent } from '../../../model/factorings.helpers';
+// formatMoney, formatPercent — из factorings.helpers
 
+/**
+ * Секция факторинга.
+ *
+ * @param {object} props
+ * @param {object} [props.factoring]
+ * @returns {JSX.Element}
+ */
 export function FactoringFinanceSection({ factoring }) {
     const { t } = useTranslation();
 

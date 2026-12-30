@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+// React: useCallback, useEffect, useRef, useState — локальное состояние, эффекты и
+//    мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import {
     alpha,
     Alert,
@@ -11,8 +14,12 @@ import {
     Popover,
     Typography,
 } from '@mui/material';
+// MUI: alpha, Alert, Badge, Box, Button, Chip, IconButton, Popover, Typography — готовые
+//    элементы вёрстки
 import NotificationsNoneOutlinedIcon from '@mui/icons-material/NotificationsNoneOutlined';
+// Иконка NotificationsNoneOutlined из набора MUI
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
+// Иконка ArrowForwardRounded из набора MUI
 import {
     getNotificationId,
     isNotificationUnread,
@@ -20,26 +27,45 @@ import {
     normalizeNotificationDetailsResponse,
     normalizeNotificationsResponse,
 } from '../model/notifications.helpers';
+// getNotificationId, isNotificationUnread, isRealtimeOnlyNotification,
+//    normalizeNotificationDetailsResponse, normalizeNotificationsResponse — из
+//    notifications.helpers
 import {
     fetchCustomerNotificationByIdApi,
     fetchCustomerNotificationsApi,
 } from '../api/notifications.api';
+// fetchCustomerNotificationByIdApi, fetchCustomerNotificationsApi — запросы к API
 import { NotificationDetailsModal } from './NotificationDetailsModal';
+// NotificationDetailsModal — дочерний компонент
 import {
     isNotificationsRealtimeConfigured,
     openNotificationsRealtimeConnection,
 } from '../lib/notification-transport';
+// isNotificationsRealtimeConfigured, openNotificationsRealtimeConnection — из
+//    notification-transport
 import { publishNotificationDomainEvent } from '../../../shared/model/notification-domain-events';
+// publishNotificationDomainEvent — из notification-domain-events
 import { useCloseOnRouteChange } from '../../../shared/model/useCloseOnRouteChange';
+// useCloseOnRouteChange — хук с логикой этого экрана
 import { useChatStore } from '../../chat-widget/model/chat.store';
+// useChatStore — глобальное состояние
 import {
     notifyRealtimeNotification,
     REALTIME_NOTIFICATION_TOAST_OPEN_EVENT,
 } from '../../../shared/model/notifications.store';
+// notifyRealtimeNotification, REALTIME_NOTIFICATION_TOAST_OPEN_EVENT — глобальное
+//    состояние
 import { NotificationsColumn } from './NotificationsColumn';
+// NotificationsColumn — дочерний компонент
 import { NotificationItem } from './NotificationItem';
+// NotificationItem — дочерний компонент
 import { NotificationState } from './NotificationState';
+// NotificationState — дочерний компонент
 
+/**
+ * Компонент уведомлений.
+ * @returns {JSX.Element}
+ */
 export function Notifications() {
     const { t } = useTranslation();
 

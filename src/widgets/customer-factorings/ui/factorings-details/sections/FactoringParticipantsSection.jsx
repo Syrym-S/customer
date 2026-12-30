@@ -1,15 +1,31 @@
 import { Box, CircularProgress, Typography } from '@mui/material';
+// MUI: Box, CircularProgress, Typography — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { DetailSection } from '../components/DetailSection';
+// DetailSection — дочерний компонент
 import { InfoBadge } from '../components/InfoBadge';
+// InfoBadge — дочерний компонент
 
 import BusinessOutlinedIcon from '@mui/icons-material/BusinessOutlined';
+// Иконка BusinessOutlined из набора MUI
 import {
     getPartyBin,
     getPartyFio,
     getPartyPhone,
 } from '../../../model/factorings.helpers';
+// getPartyBin, getPartyFio, getPartyPhone — из factorings.helpers
 
+/**
+ * Секция участников факторинга.
+ *
+ * @param {object} props
+ * @param {object} [props.factoring]
+ * @param {object} [props.customerProfile]
+ * @param {object} [props.isCustomerProfileLoading]
+ * @param {object} [props.customerProfileLoadFailed]
+ * @returns {JSX.Element}
+ */
 export function FactoringParticipantsSection({
     factoring,
     customerProfile,

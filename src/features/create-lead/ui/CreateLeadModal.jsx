@@ -1,33 +1,58 @@
 import { Box, DialogContent } from '@mui/material';
+// MUI: Box, DialogContent — готовые элементы вёрстки
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useEffect, useMemo, useRef, useState } from 'react';
+// React: useEffect, useMemo, useRef, useState — локальное состояние, эффекты и мемоизация
+//    компонента
 import { useForm, useWatch } from 'react-hook-form';
+// react-hook-form: useForm, useWatch — форма и её валидация
 import {
     mapCreatedLeadToUi,
     mapCreateLeadDocumentsToApiDocuments,
     mapCreateLeadFormToApi,
 } from '../model/create-lead.adapter';
+// mapCreatedLeadToUi, mapCreateLeadDocumentsToApiDocuments, mapCreateLeadFormToApi —
+//    приведение ответа API к модели
 import { CreateLeadActions } from './create-lead-modal/CreateLeadActions';
+// CreateLeadActions — дочерний компонент
 import { CreateLeadStepTabs } from './create-lead-modal/CreateLeadStepTabs';
+// CreateLeadStepTabs — дочерний компонент
 import { CreateLeadHeader } from './create-lead-modal/CreateLeadHeader';
+// CreateLeadHeader — дочерний компонент
 import { ForwarderStep } from './create-lead-modal/steps/ForwarderStep';
+// ForwarderStep — дочерний компонент
 import { CargoStep } from './create-lead-modal/steps/CargoStep';
+// CargoStep — дочерний компонент
 import { ConfirmStep } from './create-lead-modal/steps/ConfirmStep';
+// ConfirmStep — дочерний компонент
 import { RouteStep } from './create-lead-modal/steps/RouteStep';
+// RouteStep — дочерний компонент
 import { CreateLeadResultModal } from './create-lead-modal/components/CreateLeadResultModal';
+// CreateLeadResultModal — дочерний компонент
 import { useOptionalLeadsContext } from '../../../widgets/customer-leads/model/useOptionalLeadsContext';
+// useOptionalLeadsContext — хук с логикой этого экрана
 import { createLead } from '../api/create-lead.repository';
+// createLead — запросы к API
 import { DocumentsStep } from './create-lead-modal/steps/DocumentsStep';
+// DocumentsStep — дочерний компонент
 import { uploadLeadDocument } from '../../../widgets/customer-leads/api/lead-documents.api';
+// uploadLeadDocument — запросы к API
 import { buildPointScheduleFields } from '../lib/point-schedule.helpers';
+// buildPointScheduleFields — из point-schedule.helpers
 import { pushRouteHistoryFromForm } from '../../../shared/lib/route-history.storage';
+// pushRouteHistoryFromForm — из route-history.storage
 import {
     pushSearchHistoryEntries,
     searchHistoryBuckets,
 } from '../../../shared/lib/search-history.storage';
+// pushSearchHistoryEntries, searchHistoryBuckets — из search-history.storage
 import { AppDialog } from '../../../shared/ui/AppDialog';
+// AppDialog — дочерний компонент
 
 const STEP_DEFINITIONS = [
     { key: 'route', labelKey: 'createLead.steps.route' },
@@ -39,6 +64,11 @@ const STEP_DEFINITIONS = [
 
 const EMPTY_HIDDEN_STEPS = [];
 
+/**
+ * Создаёт груза начального.
+ *
+ * @returns {object}
+ */
 function createInitialCargo() {
     return {
         name: '',
@@ -55,6 +85,11 @@ function createInitialCargo() {
     };
 }
 
+/**
+ * Создаёт location начального.
+ *
+ * @returns {object}
+ */
 function createInitialLocation() {
     return {
         country: '',
@@ -64,6 +99,11 @@ function createInitialLocation() {
     };
 }
 
+/**
+ * Создаёт формы начального.
+ *
+ * @returns {object}
+ */
 function createInitialForm() {
     return {
         fromLocation: '',
@@ -111,6 +151,12 @@ const staticStepFieldsByKey = {
     confirm: [],
 };
 
+/**
+ * Возвращает полей step маршрута.
+ *
+ * @param {Array} waypoints
+ * @returns {Array}
+ */
 function getRouteStepFields(waypoints) {
     const normalizedWaypoints = Array.isArray(waypoints) ? waypoints : [];
     const points = buildPointScheduleFields(normalizedWaypoints);
@@ -123,6 +169,13 @@ function getRouteStepFields(waypoints) {
     ];
 }
 
+/**
+ * Возвращает ключа by полей step.
+ *
+ * @param {string} stepKey
+ * @param {*} formValues
+ * @returns {*}
+ */
 function getStepFieldsByKey(stepKey, formValues) {
     if (stepKey === 'route') {
         return getRouteStepFields(formValues.waypoints);
@@ -131,12 +184,25 @@ function getStepFieldsByKey(stepKey, formValues) {
     return staticStepFieldsByKey[stepKey] || [];
 }
 
+/**
+ * Возвращает ошибки поля вложенного.
+ *
+ * @param {*} errors
+ * @param {string} fieldName
+ * @returns {*}
+ */
 function getNestedFieldError(errors, fieldName) {
     return fieldName
         .split('.')
         .reduce((value, key) => (value ? value[key] : undefined), errors);
 }
 
+/**
+ * Возвращает идентификатора заказа созданного.
+ *
+ * @param {*} response
+ * @returns {*}
+ */
 function getCreatedLeadId(response) {
     return (
         response?.data?.id ||
@@ -148,6 +214,13 @@ function getCreatedLeadId(response) {
     );
 }
 
+/**
+ * Загружает на сервер документов заказа create.
+ *
+ * @param {string|number} leadId
+ * @param {*} [documents]
+ * @returns {Promise<void>}
+ */
 async function uploadCreateLeadDocuments(leadId, documents = []) {
     if (!leadId || !documents.length) {
         return;
@@ -163,6 +236,16 @@ async function uploadCreateLeadDocuments(leadId, documents = []) {
     }
 }
 
+/**
+ * Модальное окно заказа.
+ *
+ * @param {object} props
+ * @param {boolean} props.open
+ * @param {Function} props.onClose
+ * @param {string[]} [props.hiddenStepKeys=EMPTY_HIDDEN_STEPS]
+ * @param {Function} [props.onCreated]
+ * @returns {JSX.Element}
+ */
 export function CreateLeadModal({
     open,
     onClose,

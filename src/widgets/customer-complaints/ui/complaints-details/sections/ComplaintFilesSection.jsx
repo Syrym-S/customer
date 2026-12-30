@@ -1,13 +1,23 @@
 import { useState } from 'react';
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { Box, IconButton, Link, Stack, Typography } from '@mui/material';
+// MUI: Box, IconButton, Link, Stack, Typography — готовые элементы вёрстки
 import DescriptionOutlined from '@mui/icons-material/DescriptionOutlined';
+// Иконка DescriptionOutlined из набора MUI
 import ImageOutlined from '@mui/icons-material/ImageOutlined';
+// Иконка ImageOutlined из набора MUI
 import PictureAsPdfOutlined from '@mui/icons-material/PictureAsPdfOutlined';
+// Иконка PictureAsPdfOutlined из набора MUI
 import VideocamOutlined from '@mui/icons-material/VideocamOutlined';
+// Иконка VideocamOutlined из набора MUI
 import VisibilityOutlined from '@mui/icons-material/VisibilityOutlined';
+// Иконка VisibilityOutlined из набора MUI
 import DownloadOutlined from '@mui/icons-material/DownloadOutlined';
+// Иконка DownloadOutlined из набора MUI
 
 import {
    isImageFileName,
@@ -15,7 +25,15 @@ import {
    isPreviewableVideoByName,
    isVideoFileName,
 } from '../../../model/complaints.helpers';
+// isImageFileName, isPreviewableImageByName, isPreviewableVideoByName, isVideoFileName —
+//    из complaints.helpers
 
+/**
+ * Возвращает icon типа file.
+ *
+ * @param {string} name
+ * @returns {*}
+ */
 function getFileTypeIcon(name) {
    if (isImageFileName(name)) {
       return <ImageOutlined fontSize="small" />;
@@ -36,6 +54,13 @@ function getFileTypeIcon(name) {
 // mime type or size — so icon/preview eligibility goes off the file
 // extension here, unlike ComplaintAttachmentsField's pending (local File)
 // rows, which still have a real mime type to work with.
+/**
+ * Строка файла.
+ *
+ * @param {object} props
+ * @param {object} props.file
+ * @returns {JSX.Element}
+ */
 function FileRow({ file }) {
    const { t } = useTranslation();
 
@@ -105,6 +130,13 @@ FileRow.propTypes = {
    }).isRequired,
 };
 
+/**
+ * Секция претензии.
+ *
+ * @param {object} props
+ * @param {Array} [props.files]
+ * @returns {JSX.Element}
+ */
 export function ComplaintFilesSection({ files }) {
    const { t } = useTranslation();
 

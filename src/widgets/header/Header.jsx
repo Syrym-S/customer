@@ -18,21 +18,39 @@ import {
   MenuItem,
   Typography,
 } from "@mui/material";
+// MUI: alpha, Avatar, Box, Button, DialogActions, DialogContent, DialogContentText,
+//    DialogTitle, Drawer, IconButton, List, ListItemButton, ListItemText, Tooltip, Menu,
+//    MenuItem, Typography — готовые элементы вёрстки
 import logoSrc from "../../../assets/logo.png";
+// ../../../assets/logo.png — статический ресурс
 import CloseIcon from "@mui/icons-material/Close";
+// Иконка Close из набора MUI
 import MenuIcon from "@mui/icons-material/Menu";
+// Иконка Menu из набора MUI
 import { useEffect, useState } from "react";
+// React: useEffect, useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { useLocation, useNavigate } from "react-router-dom";
+// react-router-dom: useLocation, useNavigate — навигация и параметры маршрута
 import { logoutApi } from "../../shared/api/auth.api";
+// logoutApi — запросы к API
 import { clearUserHistory } from "../../shared/lib/user-history";
+// clearUserHistory — из user-history
 import { usePushNotificationsStore } from "../customer-notifications/model/push-notifications.store";
+// usePushNotificationsStore — глобальное состояние
 import { Notifications } from "../customer-notifications/ui/Notifications";
+// Notifications — дочерний компонент
 import { getCompactEmail } from "../../shared/helpers/helpers";
+// getCompactEmail — из helpers
 import { PROFILE_PHOTO_UPDATED_EVENT } from "../customer-profile/model/profile-photo.helpers";
+// PROFILE_PHOTO_UPDATED_EVENT — из profile-photo.helpers
 import { fetchCustomerProfile } from "../../features/profile-edit/profile.api";
+// fetchCustomerProfile — запросы к API
 import { getAuthLoginUrl } from "../../shared/api/api-client";
+// getAuthLoginUrl — из api-client
 import { CUSTOMER_NAV_WIDTH } from "../../shared/config/constants";
+// CUSTOMER_NAV_WIDTH — из constants
 import {
   isAdvertisementsEnabled,
   isFactoringEnabled,
@@ -40,21 +58,39 @@ import {
   isPartnerContractsEnabled,
   isTenderEnabled,
 } from "../../shared/config/feature-flags";
+// isAdvertisementsEnabled, isFactoringEnabled, isManufacturersEnabled,
+//    isPartnerContractsEnabled, isTenderEnabled — из feature-flags
 import DashboardOutlined from "@mui/icons-material/DashboardOutlined";
+// Иконка DashboardOutlined из набора MUI
 import PersonAddAltOutlined from "@mui/icons-material/PersonAddAltOutlined";
+// Иконка PersonAddAltOutlined из набора MUI
 import GavelOutlined from "@mui/icons-material/GavelOutlined";
+// Иконка GavelOutlined из набора MUI
 import AccountBalanceOutlined from "@mui/icons-material/AccountBalanceOutlined";
+// Иконка AccountBalanceOutlined из набора MUI
 import SwapHorizOutlined from "@mui/icons-material/SwapHorizOutlined";
+// Иконка SwapHorizOutlined из набора MUI
 import InventoryOutlined from "@mui/icons-material/InventoryOutlined";
+// Иконка InventoryOutlined из набора MUI
 import FactoryOutlined from "@mui/icons-material/FactoryOutlined";
+// Иконка FactoryOutlined из набора MUI
 import CampaignOutlined from "@mui/icons-material/CampaignOutlined";
+// Иконка CampaignOutlined из набора MUI
 import { SupportContacts } from "../../shared/ui/SupportContacts";
+// SupportContacts — дочерний компонент
 import { LanguageSwitcher } from "../../shared/ui/LanguageSwitcher";
+// LanguageSwitcher — дочерний компонент
 import { useChatStore } from "../chat-widget/model/chat.store";
+// useChatStore — глобальное состояние
 import { AppDialog } from "../../shared/ui/AppDialog";
+// AppDialog — дочерний компонент
 
 const BURGER_EASING = "cubic-bezier(0.32, 0.72, 0, 1)";
 
+/**
+ * Шапка шапки.
+ * @returns {JSX.Element}
+ */
 export function Header() {
   const { t } = useTranslation();
   const openSupportChat = useChatStore((state) => state.openSupportChat);

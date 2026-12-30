@@ -1,5 +1,7 @@
 import { isStaging } from '../../../shared/api/api-client';
+// isStaging — из api-client
 import { getCurrentUserId } from '../../../shared/helpers/current-user.helpers';
+// getCurrentUserId — из current-user.helpers
 
 export const NOTIFICATION_TRANSPORT_DRIVERS = {
     RAW_WS: 'raw-ws',
@@ -23,6 +25,9 @@ export const NOTIFICATION_CHANNEL_ROLE = 'customer';
 
 const BROADCASTING_AUTH_PATH = '/api/broadcasting/auth';
 
+/**
+ * @returns {boolean}
+ */
 export function isNotificationRealtimeConfigPresent() {
     const config = window.NotifWS_Config || window.NotificationWS_Config;
 
@@ -33,6 +38,9 @@ export function isNotificationRealtimeConfigPresent() {
     );
 }
 
+/**
+ * @returns {object}
+ */
 export function getNotificationRealtimeConfig() {
     const config = window.NotifWS_Config || window.NotificationWS_Config || {};
 
@@ -62,12 +70,22 @@ export function getNotificationRealtimeConfig() {
     };
 }
 
+/**
+ * Убирает prefix private.
+ *
+ * @param {*} channel
+ * @returns {string}
+ */
 function stripPrivatePrefix(channel) {
     return String(channel || '')
         .trim()
         .replace(/^private-/, '');
 }
 
+/**
+ * @param {string} [channelFromToken]
+ * @returns {string}
+ */
 export function resolveNotificationChannelName(channelFromToken = '') {
     const config = getNotificationRealtimeConfig();
     const explicitChannel = stripPrivatePrefix(
@@ -85,6 +103,9 @@ export function resolveNotificationChannelName(channelFromToken = '') {
     return `notifications.${config.role}.${config.userId}`;
 }
 
+/**
+ * @returns {string}
+ */
 export function resolveNotificationTransportDriver() {
     const { driver, reverbHost, reverbKey } = getNotificationRealtimeConfig();
 
@@ -103,10 +124,17 @@ export function resolveNotificationTransportDriver() {
     return NOTIFICATION_TRANSPORT_DRIVERS.RAW_WS;
 }
 
+/**
+ * @returns {boolean}
+ */
 export function isNotificationRealtimeDebugEnabled() {
     return getNotificationRealtimeConfig().debug;
 }
 
+/**
+ * @param {...unknown} args
+ * @returns {void}
+ */
 export function debugNotificationRealtime(...args) {
     if (isNotificationRealtimeDebugEnabled()) {
         console.log(...args);

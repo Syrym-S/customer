@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
+// React: useEffect, useMemo, useState — локальное состояние, эффекты и мемоизация
+//    компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import {
     Alert,
     Box,
@@ -11,16 +14,30 @@ import {
     Switch,
     Typography,
 } from '@mui/material';
+// MUI: Alert, Box, Divider, FormControlLabel, Pagination, Paper, Stack, Switch, Typography
+//    — готовые элементы вёрстки
 
 import { useTendersContext } from '../../customer-tenders/model/useTendersContext';
+// useTendersContext — хук с логикой этого экрана
 import { DashboardTenderItem } from './DashboardTenderItem';
+// DashboardTenderItem — дочерний компонент
 
 const DASHBOARD_TENDERS_PER_PAGE = 5;
 
+/**
+ * Возвращает типа publication тендера.
+ *
+ * @param {*} tender
+ * @returns {string}
+ */
 function getTenderPublicationType(tender) {
     return String(tender?.publication_type || '').toLowerCase();
 }
 
+/**
+ * Секция тендеров дашборда.
+ * @returns {JSX.Element}
+ */
 export function DashboardTendersSection() {
     const { t } = useTranslation();
 

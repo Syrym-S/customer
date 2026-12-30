@@ -1,17 +1,33 @@
 /* eslint-disable react/prop-types */
 import { Box, Chip, Divider, Paper, Stack, Typography } from "@mui/material";
+// MUI: Box, Chip, Divider, Paper, Stack, Typography — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import {
   getFactoringStatusColor,
   getFactoringStatusLabel,
   getPartyBin,
   getPartyFio,
 } from "../../customer-factorings/model/factorings.helpers";
+// getFactoringStatusColor, getFactoringStatusLabel, getPartyBin, getPartyFio — из
+//    factorings.helpers
 import { useFactoringsContext } from "../../customer-factorings/model/useFactoringsContext";
+// useFactoringsContext — хук с логикой этого экрана
 import { formatAmount } from "../../../shared/helpers/currency-format.helpers";
+// formatAmount — из currency-format.helpers
 import { paletteKeyToColorPath } from "../../../shared/helpers/status-color.helpers";
+// paletteKeyToColorPath — из status-color.helpers
 import { StatusDot } from "../../../shared/ui/StatusDot";
+// StatusDot — дочерний компонент
 
+/**
+ * Компонент текста сведений.
+ *
+ * @param {object} props
+ * @param {object} [props.label]
+ * @param {object} [props.value]
+ * @returns {JSX.Element}
+ */
 function InfoText({ label, value }) {
   const { t } = useTranslation();
 
@@ -35,6 +51,13 @@ function InfoText({ label, value }) {
   );
 }
 
+/**
+ * Элемент факторинга дашборда.
+ *
+ * @param {object} props
+ * @param {object} [props.factoring]
+ * @returns {JSX.Element}
+ */
 export function DashboardFactoringItem({ factoring }) {
   const { t } = useTranslation();
 

@@ -1,4 +1,5 @@
 import { isDraftLead, isLeadTripStarted } from './lead.helpers';
+// isDraftLead, isLeadTripStarted — из lead.helpers
 
 export const GEO_TRACKING_STATE_LOADING = 'loading';
 export const GEO_TRACKING_STATE_TRACKED = 'tracked';
@@ -37,6 +38,10 @@ const GEO_TRACKING_ABSENCE_NOTICES = [
    GEO_TRACKING_NOTICE_NOT_STARTED,
 ];
 
+/**
+ * @param {string|null|undefined} notice
+ * @returns {boolean}
+ */
 export function isGeoTrackingAbsenceNotice(notice) {
    return GEO_TRACKING_ABSENCE_NOTICES.includes(notice);
 }
@@ -55,14 +60,27 @@ const GEO_TRACKING_NOTICE_COLORS = {
    [GEO_TRACKING_NOTICE_UNAVAILABLE]: 'warning',
 };
 
+/**
+ * @param {string|null|undefined} notice
+ * @returns {string}
+ */
 export function getGeoTrackingNoticeColor(notice) {
    return GEO_TRACKING_NOTICE_COLORS[notice] || 'error';
 }
 
+/**
+ * @param {string|null|undefined} notice
+ * @returns {string}
+ */
 export function getGeoTrackingNoticeLabelKey(notice) {
    return GEO_TRACKING_NOTICE_LABEL_KEYS[notice] || '';
 }
 
+/**
+ * @param {object|null|undefined} lead
+ * @param {string} geoTrackingState
+ * @returns {string|null}
+ */
 export function resolveGeoTrackingNotice(lead, geoTrackingState) {
    if (geoTrackingState === GEO_TRACKING_STATE_UNAVAILABLE) {
       return GEO_TRACKING_NOTICE_UNAVAILABLE;

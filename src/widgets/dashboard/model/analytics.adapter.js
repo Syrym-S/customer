@@ -1,17 +1,41 @@
+/**
+ * Преобразует number.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 function toNumber(value) {
    const number = Number(value);
 
    return Number.isFinite(number) ? number : 0;
 }
 
+/**
+ * Преобразует string даты.
+ *
+ * @param {*} value
+ * @returns {boolean}
+ */
 function toDateString(value) {
    return typeof value === 'string' && value.trim() ? value.trim() : null;
 }
 
+/**
+ * Преобразует code валюты.
+ *
+ * @param {*} value
+ * @returns {string}
+ */
 function toCurrencyCode(value) {
    return String(value ?? '').trim().toUpperCase();
 }
 
+/**
+ * Преобразует bucket.
+ *
+ * @param {*} bucket
+ * @returns {object}
+ */
 function mapBucket(bucket) {
    return {
       key: bucket?.key ?? '',
@@ -23,6 +47,12 @@ function mapBucket(bucket) {
    };
 }
 
+/**
+ * Преобразует total валюты.
+ *
+ * @param {*} currency
+ * @returns {object}
+ */
 function mapCurrencyTotal(currency) {
    return {
       currency: toCurrencyCode(currency?.currency),
@@ -35,6 +65,12 @@ function mapCurrencyTotal(currency) {
    };
 }
 
+/**
+ * Преобразует валюты previous.
+ *
+ * @param {*} currency
+ * @returns {object}
+ */
 function mapPreviousCurrency(currency) {
    return {
       currency: toCurrencyCode(currency?.currency),
@@ -44,6 +80,12 @@ function mapPreviousCurrency(currency) {
    };
 }
 
+/**
+ * Преобразует previous.
+ *
+ * @param {*} previous
+ * @returns {object|null}
+ */
 function mapPrevious(previous) {
    if (!previous || typeof previous !== 'object') {
       return null;
@@ -58,6 +100,12 @@ function mapPrevious(previous) {
    };
 }
 
+/**
+ * Преобразует заказа.
+ *
+ * @param {*} lead
+ * @returns {object}
+ */
 function mapLead(lead) {
    const routeFrom = lead?.route?.from ?? '';
    const routeTo = lead?.route?.to ?? '';
@@ -71,6 +119,12 @@ function mapLead(lead) {
    };
 }
 
+/**
+ * Преобразует заказов.
+ *
+ * @param {*} leads
+ * @returns {object}
+ */
 function mapLeads(leads) {
    const source = leads && typeof leads === 'object' ? leads : {};
 
@@ -82,6 +136,10 @@ function mapLeads(leads) {
    };
 }
 
+/**
+ * @param {object|null|undefined} response
+ * @returns {object}
+ */
 export function mapAnalyticsResponseFromApi(response) {
    const payload =
       response?.data && typeof response.data === 'object'

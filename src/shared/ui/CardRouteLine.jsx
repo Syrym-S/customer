@@ -1,10 +1,26 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { alpha, Box, Stack, Tooltip, Typography, useTheme } from '@mui/material';
+// MUI: alpha, Box, Stack, Tooltip, Typography, useTheme — готовые элементы вёрстки
 import TripOriginIcon from '@mui/icons-material/TripOrigin';
+// Иконка TripOrigin из набора MUI
 import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
+// Иконка LocationOnOutlined из набора MUI
 import ArrowRightAltRoundedIcon from '@mui/icons-material/ArrowRightAltRounded';
+// Иконка ArrowRightAltRounded из набора MUI
 
+/**
+ * Компонент подписи точки маршрута.
+ *
+ * @param {object} props
+ * @param {React.ReactNode} props.icon
+ * @param {React.ReactNode} [props.label]
+ * @param {string} [props.title]
+ * @param {number} [props.fontWeight]
+ * @returns {JSX.Element}
+ */
 function RoutePointLabel({ icon, label, title, fontWeight }) {
    return (
       <Stack
@@ -36,6 +52,19 @@ function RoutePointLabel({ icon, label, title, fontWeight }) {
    );
 }
 
+/**
+ * Компонент маршрута карточки.
+ *
+ * @param {object} props
+ * @param {React.ReactNode} [props.fromLabel]
+ * @param {string} [props.fromTitle]
+ * @param {React.ReactNode} [props.toLabel]
+ * @param {string} [props.toTitle]
+ * @param {number} [props.waypointsCount=0]
+ * @param {number} [props.fontWeight=500]
+ * @param {object} [props.sx]
+ * @returns {JSX.Element}
+ */
 export function CardRouteLine({
    fromLabel,
    fromTitle,

@@ -2,13 +2,18 @@ import {
     createReverbEcho,
     disconnectReverbEcho,
 } from '../../../../shared/lib/realtime/create-reverb-echo';
+// createReverbEcho, disconnectReverbEcho — из create-reverb-echo
 import { fetchNotificationWsTokenApi } from '../../api/notifications-ws.api';
+// fetchNotificationWsTokenApi — запросы к API
 import { extractNotificationFromPayload } from '../notification-payload';
+// extractNotificationFromPayload — из notification-payload
 import {
     debugNotificationRealtime,
     getNotificationRealtimeConfig,
     resolveNotificationChannelName,
 } from '../notification-realtime-config';
+// debugNotificationRealtime, getNotificationRealtimeConfig, resolveNotificationChannelName
+//    — из notification-realtime-config
 
 const MAX_AUTH_RETRIES = 2;
 
@@ -17,6 +22,12 @@ const DEFAULT_NOTIFICATION_EVENT = 'notification';
 const BASE_RECONNECT_DELAY_MS = 1000;
 const MAX_RECONNECT_DELAY_MS = 30000;
 
+/**
+ * Проверяет ошибки авторизации channel.
+ *
+ * @param {*} subscriptionError
+ * @returns {*}
+ */
 function isChannelAuthError(subscriptionError) {
     const status = subscriptionError?.status;
 
@@ -26,6 +37,12 @@ function isChannelAuthError(subscriptionError) {
     );
 }
 
+/**
+ * Проверяет ответа API token falsy.
+ *
+ * @param {*} response
+ * @returns {*}
+ */
 function isFalsyTokenResponse(response) {
     return (
         !response ||
@@ -35,6 +52,12 @@ function isFalsyTokenResponse(response) {
     );
 }
 
+/**
+ * Читает полей ответа API token.
+ *
+ * @param {*} response
+ * @returns {*}
+ */
 function readTokenResponseFields(response) {
     const sources = [response, response?.data, response?.result].filter(
         (source) => source && typeof source === 'object',
@@ -60,12 +83,19 @@ function readTokenResponseFields(response) {
     };
 }
 
+/**
+ * @returns {boolean}
+ */
 export function isReverbNotificationTransportConfigured() {
     const { reverbHost, reverbKey } = getNotificationRealtimeConfig();
 
     return Boolean(reverbHost && reverbKey);
 }
 
+/**
+ * @param {import('../notification-transport.js').object} handlers
+ * @returns {{ close: () => void }}
+ */
 export function openReverbNotificationTransport({
     onOpen,
     onClose,

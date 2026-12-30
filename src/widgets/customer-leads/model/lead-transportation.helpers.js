@@ -1,4 +1,5 @@
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 
 export const leadTransportationFields = {
    loadingType: 'type_loading',
@@ -13,6 +14,12 @@ export const leadTransportationFields = {
 // response returns that same string. All four are optional.
 export const cargoVolumeField = 'volume';
 
+/**
+ * Приводит к единому виду значения transportation.
+ *
+ * @param {*} rawValue
+ * @returns {*}
+ */
 function normalizeTransportationValue(rawValue) {
    if (rawValue === null || rawValue === undefined) {
       return null;
@@ -23,28 +30,52 @@ function normalizeTransportationValue(rawValue) {
    return name || null;
 }
 
+/**
+ * @param {unknown} rawValue
+ * @returns {string|null}
+ */
 export function getTransportationOptionLabel(rawValue) {
    return normalizeTransportationValue(rawValue);
 }
 
+/**
+ * @param {unknown} rawValue
+ * @returns {string|null}
+ */
 export function getLoadingTypeLabel(rawValue) {
    return getTransportationOptionLabel(rawValue);
 }
 
+/**
+ * @param {unknown} rawValue
+ * @returns {string|null}
+ */
 export function getPackagingTypeLabel(rawValue) {
    return getTransportationOptionLabel(rawValue);
 }
 
+/**
+ * @param {unknown} rawValue
+ * @returns {string|null}
+ */
 export function getCompositionTypeLabel(rawValue) {
    return getTransportationOptionLabel(rawValue);
 }
 
+/**
+ * @param {unknown} rawValue
+ * @returns {string|null}
+ */
 export function getTransportTypeLabel(rawValue) {
    return getTransportationOptionLabel(rawValue);
 }
 
 // The value a Select bound to one of the four fields should be initialized
 // with when editing an existing lead.
+/**
+ * @param {unknown} rawValue
+ * @returns {string}
+ */
 export function getTransportationEditValue(rawValue) {
    return normalizeTransportationValue(rawValue) ?? '';
 }
@@ -53,6 +84,11 @@ export function getTransportationEditValue(rawValue) {
 // (e.g. it was set before the option was renamed/removed) — append it so
 // the Select can still show and keep it selected instead of silently
 // clearing it.
+/**
+ * @param {Array<{ value: string, label: string }>} [options]
+ * @param {string} [selectedValue]
+ * @returns {Array<{ value: string, label: string }>}
+ */
 export function getTransportationSelectOptions(options = [], selectedValue) {
    const normalizedSelectedValue = normalizeTransportationValue(selectedValue);
 
@@ -77,6 +113,10 @@ export function getTransportationSelectOptions(options = [], selectedValue) {
 // Converts a Select's value into the payload value. Empty/not selected
 // means the field is omitted from the payload entirely — the caller must
 // skip the key on null, it is never sent as null or the text "Не указан".
+/**
+ * @param {unknown} selectedValue
+ * @returns {string|null}
+ */
 export function getTransportationPayloadValue(selectedValue) {
    return normalizeTransportationValue(selectedValue);
 }
@@ -95,14 +135,30 @@ const CM3_PER_M3 = 1_000_000;
 // dimension fields are sent and disagree with each other.
 const CARGO_VOLUME_BACKEND_UNITS_PER_M3 = 1;
 
+/**
+ * Проверяет значения.
+ *
+ * @param {*} value
+ * @returns {boolean}
+ */
 function hasValue(value) {
    return value !== null && value !== undefined && value !== '';
 }
 
+/**
+ * Вспомогательная функция: m3 volume round.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 function roundVolumeM3(value) {
    return Math.round(value * 1000) / 1000;
 }
 
+/**
+ * @param {number|string|null|undefined} volumeM3
+ * @returns {number|null}
+ */
 export function cargoVolumeM3ToBackend(volumeM3) {
    if (!hasValue(volumeM3)) {
       return null;
@@ -117,6 +173,10 @@ export function cargoVolumeM3ToBackend(volumeM3) {
    return roundVolumeM3(number * CARGO_VOLUME_BACKEND_UNITS_PER_M3);
 }
 
+/**
+ * @param {number|string|null|undefined} volumeBackend
+ * @returns {number|null}
+ */
 export function cargoVolumeBackendToM3(volumeBackend) {
    if (!hasValue(volumeBackend)) {
       return null;
@@ -131,6 +191,12 @@ export function cargoVolumeBackendToM3(volumeBackend) {
    return roundVolumeM3(number / CARGO_VOLUME_BACKEND_UNITS_PER_M3);
 }
 
+/**
+ * @param {number|string|null|undefined} lengthCm
+ * @param {number|string|null|undefined} widthCm
+ * @param {number|string|null|undefined} heightCm
+ * @returns {number|null}
+ */
 export function computeCargoVolumeM3(lengthCm, widthCm, heightCm) {
    if (!hasValue(lengthCm) || !hasValue(widthCm) || !hasValue(heightCm)) {
       return null;
@@ -147,6 +213,10 @@ export function computeCargoVolumeM3(lengthCm, widthCm, heightCm) {
    return roundVolumeM3((length * width * height) / CM3_PER_M3);
 }
 
+/**
+ * @param {number|string|null|undefined} volumeM3
+ * @returns {string|null}
+ */
 export function formatCargoVolumeM3(volumeM3) {
    if (!hasValue(volumeM3)) {
       return null;

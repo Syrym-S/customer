@@ -1,6 +1,14 @@
 import { isValidElement } from 'react';
+// React: isValidElement — локальное состояние, эффекты и мемоизация компонента
 import { Box, Typography } from '@mui/material';
+// MUI: Box, Typography — готовые элементы вёрстки
 
+/**
+ * Преобразует значения пригодного к отрисовке.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 function toRenderableValue(value) {
     if (typeof value === 'string' || typeof value === 'number') {
         return value;
@@ -13,6 +21,16 @@ function toRenderableValue(value) {
     return '';
 }
 
+/**
+ * Бейдж сведений.
+ *
+ * @param {object} props
+ * @param {object} [props.label]
+ * @param {object} [props.value]
+ * @param {object} [props.accent]
+ * @param {object} [props.fullWidth]
+ * @returns {JSX.Element}
+ */
 export function InfoBadge({ label, value, accent, fullWidth }) {
     const renderableValue = toRenderableValue(value);
     const displayValue = renderableValue === '' ? '—' : renderableValue;

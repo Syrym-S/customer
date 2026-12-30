@@ -1,14 +1,21 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+// React: useCallback, useEffect, useRef, useState — локальное состояние, эффекты и
+//    мемоизация компонента
 
 import {
    notificationDomainEventNames,
    subscribeToNotificationDomainEvent,
 } from '../../../shared/model/notification-domain-events';
+// notificationDomainEventNames, subscribeToNotificationDomainEvent — из
+//    notification-domain-events
 import { customerStatsConfig } from './stats.config';
+// customerStatsConfig — из stats.config
 import { isSameStatsPeriod } from './stats.helpers';
+// isSameStatsPeriod — из stats.helpers
 
 const REFETCH_DEBOUNCE_MS = 400;
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 
 const LOAD_ERROR_KEY = 'dashboard.stats.loadFailed';
 
@@ -23,6 +30,11 @@ const IDLE_REFRESHING_SECTIONS = {
    factoringsPeriod: false,
 };
 
+/**
+ * @param {{ factoringsPeriod?: string|{ from: string, to: string } }} periods
+ * @param {typeof customerStatsConfig} [config]
+ * @returns {{ data: import('./stats.adapter.js').object|null, isLoading: boolean, isRefreshing: boolean, refreshingSections: Record<string, boolean>, error: string|null, retry: () => void }}
+ */
 export function useDashboardStats(
    { factoringsPeriod },
    config = customerStatsConfig,

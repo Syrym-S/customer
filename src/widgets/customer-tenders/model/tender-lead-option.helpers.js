@@ -1,13 +1,20 @@
 import { formatAmount } from '../../../shared/helpers/currency-format.helpers';
+// formatAmount — из currency-format.helpers
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import {
    getPointScheduleByIndex,
    getPointScheduleLabel,
 } from '../../customer-leads/model/lead-route.helpers';
+// getPointScheduleByIndex, getPointScheduleLabel — из lead-route.helpers
 
 const COUNTRY_PREFIX = 'Казахстан ';
 const COUNTRY_SUFFIX = ', Казахстан';
 
+/**
+ * @param {string|null|undefined} address
+ * @returns {string}
+ */
 export function stripCountryFromAddress(address) {
    if (typeof address !== 'string') {
       return '';
@@ -26,6 +33,10 @@ export function stripCountryFromAddress(address) {
    return result || address;
 }
 
+/**
+ * @param {number} count
+ * @returns {string}
+ */
 export function getStopsHint(count) {
    if (!count || count < 1) {
       return '';
@@ -34,6 +45,10 @@ export function getStopsHint(count) {
    return `+${i18n.t('tenders.stopCount', { count })}`;
 }
 
+/**
+ * @param {object|null|undefined} option
+ * @returns {string}
+ */
 export function getLeadOptionNumberLabel(option) {
    const number = Number(option?.num);
 
@@ -44,6 +59,10 @@ export function getLeadOptionNumberLabel(option) {
    return option?.shortId ? `#${option.shortId}` : '';
 }
 
+/**
+ * @param {object|null|undefined} option
+ * @returns {string}
+ */
 export function getLeadOptionCargoLabel(option) {
    const names = Array.isArray(option?.cargoNames) ? option.cargoNames : [];
 
@@ -54,6 +73,10 @@ export function getLeadOptionCargoLabel(option) {
    return names.length > 1 ? `${names[0]} +${names.length - 1}` : names[0];
 }
 
+/**
+ * @param {object|null|undefined} option
+ * @returns {Array<{ text: string, full: string }>}
+ */
 export function getLeadOptionRoute(option) {
    const fromFull = option?.from || '';
    const toFull = option?.to || '';
@@ -73,6 +96,10 @@ export function getLeadOptionRoute(option) {
    ];
 }
 
+/**
+ * @param {object|null|undefined} option
+ * @returns {string}
+ */
 export function getLeadOptionPriceLabel(option) {
    const price = Number(option?.price);
 
@@ -85,6 +112,10 @@ export function getLeadOptionPriceLabel(option) {
    return formattedAmount ? `${formattedAmount} KZT` : '';
 }
 
+/**
+ * @param {object|null|undefined} option
+ * @returns {string}
+ */
 export function getLeadOptionDateLabel(option) {
    const schedule = getPointScheduleByIndex(option?.pointSchedules, 0);
 

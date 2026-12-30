@@ -1,6 +1,15 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { Box, Typography } from '@mui/material';
+// MUI: Box, Typography — готовые элементы вёрстки
 
+/**
+ * Компонент документа.
+ *
+ * @param {object} props
+ * @param {string} props.text
+ * @returns {JSX.Element}
+ */
 export function DocumentPlaceholder({ text }) {
    return (
       <Box
@@ -29,6 +38,14 @@ DocumentPlaceholder.propTypes = {
    text: PropTypes.string.isRequired,
 };
 
+/**
+ * Компонент документа.
+ *
+ * @param {object} props
+ * @param {string} props.src
+ * @param {string} [props.title]
+ * @returns {JSX.Element}
+ */
 export function DocumentFrame({ src, title }) {
    return (
       <Box

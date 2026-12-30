@@ -1,12 +1,19 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 
 import { alpha, Box, Stack, Typography } from '@mui/material';
+// MUI: alpha, Box, Stack, Typography — готовые элементы вёрстки
 import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
+// Иконка LocalShippingOutlined из набора MUI
 
 import { useLeadsContext } from '../model/useLeadsContext';
+// useLeadsContext — хук с логикой этого экрана
 import { normalizeLocationValue } from '../model/lead-edit-form.helpers';
+// normalizeLocationValue — из lead-edit-form.helpers
 import {
    formatLeadDate,
    getDisplayLeadStatusLabel,
@@ -16,11 +23,24 @@ import {
    getLeadStatusStyles,
    isDraftLead,
 } from '../model/lead.helpers';
+// formatLeadDate, getDisplayLeadStatusLabel, getDisplayLeadStatusStyles,
+//    getLeadForwarderLabel, getLeadStatusLabel, getLeadStatusStyles, isDraftLead — из
+//    lead.helpers
 import { formatAmount } from '../../../shared/helpers/currency-format.helpers';
+// formatAmount — из currency-format.helpers
 import { StatusDot } from '../../../shared/ui/StatusDot';
+// StatusDot — дочерний компонент
 import { getShortLocationLabel } from '../../../shared/helpers/data-grid.helpers';
+// getShortLocationLabel — из data-grid.helpers
 import { CardRouteLine } from '../../../shared/ui/CardRouteLine';
+// CardRouteLine — дочерний компонент
 
+/**
+ * Возвращает подписи summary груза.
+ *
+ * @param {Array} cargos
+ * @returns {*}
+ */
 function getCargoSummaryLabel(cargos) {
    if (!Array.isArray(cargos) || cargos.length === 0) {
       return null;
@@ -56,6 +76,13 @@ const cardContainerSx = {
    },
 };
 
+/**
+ * Карточка заказа.
+ *
+ * @param {object} props
+ * @param {object} props.lead
+ * @returns {JSX.Element}
+ */
 export function LeadCard({ lead }) {
    const { t } = useTranslation();
    const { setOpenLead } = useLeadsContext();
@@ -212,6 +239,16 @@ export function LeadCard({ lead }) {
    );
 }
 
+/**
+ * Бейдж сведений.
+ *
+ * @param {object} props
+ * @param {string} props.label
+ * @param {string|number} [props.value]
+ * @param {boolean} [props.accent=false]
+ * @param {object} [props.sx={}]
+ * @returns {JSX.Element}
+ */
 function InfoBadge({ label, value, accent = false, sx = {} }) {
    const { t } = useTranslation();
 

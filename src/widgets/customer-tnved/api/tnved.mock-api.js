@@ -1,5 +1,13 @@
 import { flattenTnvedLeaves, tnvedTree } from '../model/tnved.mock';
+// flattenTnvedLeaves, tnvedTree — мок-данные для режима без бэкенда
 
+/**
+ * Вспомогательная функция: запроса matches node.
+ *
+ * @param {*} node
+ * @param {string} normalizedQuery
+ * @returns {boolean}
+ */
 function nodeMatchesQuery(node, normalizedQuery) {
    const codeMatches =
       node.code && node.code.toLowerCase().startsWith(normalizedQuery);
@@ -8,6 +16,13 @@ function nodeMatchesQuery(node, normalizedQuery) {
    return Boolean(codeMatches || nameMatches);
 }
 
+/**
+ * Отбирает node ТН ВЭД.
+ *
+ * @param {*} node
+ * @param {string} normalizedQuery
+ * @returns {*}
+ */
 function filterTnvedNode(node, normalizedQuery) {
    if (nodeMatchesQuery(node, normalizedQuery)) {
       return node;
@@ -28,6 +43,13 @@ function filterTnvedNode(node, normalizedQuery) {
    return { ...node, children: filteredChildren };
 }
 
+/**
+ * Отбирает tree ТН ВЭД.
+ *
+ * @param {*} tree
+ * @param {string} normalizedQuery
+ * @returns {*}
+ */
 function filterTnvedTree(tree, normalizedQuery) {
    if (!normalizedQuery) {
       return tree;
@@ -38,6 +60,13 @@ function filterTnvedTree(tree, normalizedQuery) {
       .filter(Boolean);
 }
 
+/**
+ * Вспомогательная функция: chains leaf flatten.
+ *
+ * @param {*} nodes
+ * @param {*} [chain]
+ * @returns {*}
+ */
 function flattenLeafChains(nodes, chain = []) {
    let chains = [];
 
@@ -54,6 +83,12 @@ function flattenLeafChains(nodes, chain = []) {
    return chains;
 }
 
+/**
+ * Собирает chains from tree.
+ *
+ * @param {*} chains
+ * @returns {*}
+ */
 function buildTreeFromChains(chains) {
    const roots = [];
    const rootMap = new Map();
@@ -103,6 +138,10 @@ function buildTreeFromChains(chains) {
    return roots;
 }
 
+/**
+ * @param {{ q?: string, page?: number, perPage?: number }} [params]
+ * @returns {Promise<{ results: object[], page: number, perPage: number, count: number }>}
+ */
 export async function fetchTnvedCatalogMock({ q, page = 1, perPage = 100 } = {}) {
    const normalizedQuery = String(q ?? '').trim().toLowerCase();
    const filteredTree = filterTnvedTree(tnvedTree, normalizedQuery);
@@ -120,6 +159,10 @@ export async function fetchTnvedCatalogMock({ q, page = 1, perPage = 100 } = {})
    };
 }
 
+/**
+ * @param {string} code
+ * @returns {{ code: string, name: string }|null}
+ */
 export function findTnvedByCodeMock(code) {
    const leaf = flattenTnvedLeaves(tnvedTree).find(
       (item) => item.code === code,
@@ -128,6 +171,11 @@ export function findTnvedByCodeMock(code) {
    return leaf ? { code: leaf.code, name: leaf.name } : null;
 }
 
+/**
+ * @param {string} q
+ * @param {number} [limit]
+ * @returns {Promise<Array<{ code: string, name: string }>>}
+ */
 export async function searchTnvedCodesMock(q, limit = 10) {
    const normalizedQuery = String(q ?? '').trim().toLowerCase();
    const cappedLimit = Math.min(limit ?? 10, 100);

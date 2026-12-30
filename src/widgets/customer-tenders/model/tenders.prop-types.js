@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 
 export const sxPropType = PropTypes.oneOfType([
    PropTypes.object,

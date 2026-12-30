@@ -1,10 +1,17 @@
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import {
   APP_TIMEZONE,
   getDateLocale,
   parseApiDate,
 } from '../../../shared/helpers/date.helpers';
+// APP_TIMEZONE, getDateLocale, parseApiDate — из date.helpers
 
+/**
+ * @param {string|null|undefined} text
+ * @param {number} [maxLength]
+ * @returns {string}
+ */
 export function truncateText(text, maxLength = 60) {
   if (!text) {
     return "";
@@ -17,6 +24,10 @@ export function truncateText(text, maxLength = 60) {
   return `${text.slice(0, maxLength).trimEnd()}…`;
 }
 
+/**
+ * @param {string|null|undefined} value
+ * @returns {string}
+ */
 export function formatRelativeTime(value) {
   if (!value) {
     return "";
@@ -68,6 +79,10 @@ export function formatRelativeTime(value) {
 // since the last list refresh, or a list refresh may have picked up a
 // message sent while this chat's WS connection was closed. Pick whichever
 // is actually newer rather than preferring one source outright.
+/**
+ * @param {object|null|undefined} chat
+ * @returns {object|null}
+ */
 export function getLastMessage(chat) {
   const lastFromMessages = chat?.messages?.length
     ? chat.messages[chat.messages.length - 1]
@@ -88,6 +103,12 @@ export function getLastMessage(chat) {
     : lastFromMessages;
 }
 
+/**
+ * @param {object[]} chats
+ * @param {string} entityType
+ * @param {string|number} entityId
+ * @returns {object[]}
+ */
 export function getEntityChats(chats, entityType, entityId) {
   if (!entityType || !entityId) {
     return [];
@@ -99,6 +120,12 @@ export function getEntityChats(chats, entityType, entityId) {
   );
 }
 
+/**
+ * @param {object[]} chats
+ * @param {string} entityType
+ * @param {string|number} entityId
+ * @returns {object|null}
+ */
 export function findMostRecentEntityChat(chats, entityType, entityId) {
   const entityChats = getEntityChats(chats, entityType, entityId);
 
@@ -113,6 +140,11 @@ export function findMostRecentEntityChat(chats, entityType, entityId) {
   );
 }
 
+/**
+ * @param {object[]} chats
+ * @param {string} categoryKey
+ * @returns {object[]}
+ */
 export function getChatsByCategory(chats, categoryKey) {
   return chats
     .filter((chat) => chat.categoryKey === categoryKey)
@@ -121,18 +153,34 @@ export function getChatsByCategory(chats, categoryKey) {
     );
 }
 
+/**
+ * @param {object[]} chats
+ * @param {string} categoryKey
+ * @returns {number}
+ */
 export function getCategoryUnreadCount(chats, categoryKey) {
   return chats
     .filter((chat) => chat.categoryKey === categoryKey)
     .reduce((sum, chat) => sum + (chat.unreadCount || 0), 0);
 }
 
+/**
+ * @param {object[]} chats
+ * @returns {number}
+ */
 export function getTotalUnreadCount(chats) {
   return chats.reduce((sum, chat) => sum + (chat.unreadCount || 0), 0);
 }
 
 export const CHAT_MESSAGES_PAGE_SIZE = 25;
 
+/**
+ * Определяет count loaded.
+ *
+ * @param {*} chat
+ * @param {*} pagination
+ * @returns {*}
+ */
 function resolveLoadedCount(chat, pagination) {
   return Math.min(
     pagination?.loadedCount ?? CHAT_MESSAGES_PAGE_SIZE,
@@ -140,11 +188,21 @@ function resolveLoadedCount(chat, pagination) {
   );
 }
 
+/**
+ * @param {object|null|undefined} chat
+ * @param {object|null|undefined} pagination
+ * @returns {object[]}
+ */
 export function getLoadedMessages(chat, pagination) {
   const loadedCount = resolveLoadedCount(chat, pagination);
   return chat.messages.slice(chat.messages.length - loadedCount);
 }
 
+/**
+ * @param {object|null|undefined} chat
+ * @param {object|null|undefined} pagination
+ * @returns {boolean}
+ */
 export function hasMoreMessages(chat, pagination) {
   const loadedCount = resolveLoadedCount(chat, pagination);
   return loadedCount < chat.messages.length;
@@ -179,10 +237,18 @@ export const CHAT_ATTACHMENT_MAX_SIZE_BYTES =
 
 export const CHAT_ATTACHMENT_MAX_COUNT = 5;
 
+/**
+ * @param {object|null|undefined} attachment
+ * @returns {boolean}
+ */
 export function isImageAttachment(attachment) {
   return Boolean(attachment?.fileType?.startsWith("image/"));
 }
 
+/**
+ * @param {number|null|undefined} size
+ * @returns {string}
+ */
 export function formatFileSize(size) {
   if (!size && size !== 0) {
     return "";
@@ -199,6 +265,10 @@ export function formatFileSize(size) {
   return i18n.t("common.units.megabytes", { value: (size / 1024 / 1024).toFixed(2) });
 }
 
+/**
+ * @param {File} file
+ * @returns {string}
+ */
 export function validateChatAttachmentFile(file) {
   const fileExtension = String(file.name || "")
     .split(".")
@@ -235,6 +305,12 @@ const AVATAR_PALETTE = [
   "#455A64",
 ];
 
+/**
+ * Убирает prefix формы legal аватара.
+ *
+ * @param {string} text
+ * @returns {*}
+ */
 function stripAvatarLegalFormPrefix(text) {
   const words = text.trim().split(/\s+/);
 
@@ -248,14 +324,28 @@ function stripAvatarLegalFormPrefix(text) {
   return text;
 }
 
+/**
+ * Убирает quotes аватара.
+ *
+ * @param {string} text
+ * @returns {string}
+ */
 function stripAvatarQuotes(text) {
   return text.replace(/[«»"']/g, "").trim();
 }
 
+/**
+ * @param {object|null|undefined} counterpart
+ * @returns {string}
+ */
 export function getCounterpartAvatarSource(counterpart) {
   return counterpart?.companyName || counterpart?.name || "";
 }
 
+/**
+ * @param {object|null|undefined} counterpart
+ * @returns {string}
+ */
 export function getCounterpartInitials(counterpart) {
   const raw = getCounterpartAvatarSource(counterpart);
 
@@ -288,6 +378,10 @@ export function getCounterpartInitials(counterpart) {
     .toUpperCase();
 }
 
+/**
+ * @param {object|null|undefined} counterpart
+ * @returns {string}
+ */
 export function getCounterpartAvatarColor(counterpart) {
   const source = getCounterpartAvatarSource(counterpart) || "?";
 

@@ -1,20 +1,40 @@
 import { useEffect, useMemo } from "react";
+// React: useEffect, useMemo — локальное состояние, эффекты и мемоизация компонента
 import { CacheProvider } from "@emotion/react";
+// Emotion: CacheProvider — настройка генерации стилей
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Box, CircularProgress, CssBaseline, ThemeProvider } from "@mui/material";
+// MUI: Box, CircularProgress, CssBaseline, ThemeProvider — готовые элементы вёрстки
 import { createAppTheme } from "./theme/theme";
+// createAppTheme — из theme
 import { createEmotionCache } from "./theme/createEmotionCache";
+// createEmotionCache — вспомогательная функция модуля
 import { getLanguageDirection } from "./shared/i18n/language";
+// getLanguageDirection — из language
 import { NotificationsColumn } from "./shared/ui/NotificationsColumn";
+// NotificationsColumn — дочерний компонент
 import { MobileViewportModal } from "./shared/ui/MobileViewportModal";
+// MobileViewportModal — дочерний компонент
 import { ContractGateModal } from "./shared/ui/ContractGateModal";
+// ContractGateModal — дочерний компонент
 import { useContractGate } from "./shared/model/useContractGate";
+// useContractGate — хук с логикой этого экрана
 import { useContractStore } from "./shared/model/contract.store";
+// useContractStore — глобальное состояние
 import { useLanguagesStore } from "./shared/model/languages.store";
+// useLanguagesStore — глобальное состояние
 import { subscribeProfileLanguageSync } from "./shared/model/profile-language.sync";
+// subscribeProfileLanguageSync — из profile-language.sync
 import { router } from "./router/router";
+// router — вспомогательная функция модуля
 import { RouterProvider } from "react-router-dom";
+// react-router-dom: RouterProvider — навигация и параметры маршрута
 
+/**
+ * Компонент приложения.
+ * @returns {JSX.Element}
+ */
 function App() {
   const { i18n } = useTranslation();
   const direction = getLanguageDirection(i18n.resolvedLanguage);

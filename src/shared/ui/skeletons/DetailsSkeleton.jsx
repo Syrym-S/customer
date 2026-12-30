@@ -1,10 +1,20 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 
 import { Box, Skeleton, Stack } from '@mui/material';
+// MUI: Box, Skeleton, Stack — готовые элементы вёрстки
 
 // Заглушка загрузки для тела модалки деталей. Каждый блок — одна секция:
 // иконка с заголовком, затем содержимое.
+/**
+ * Скелетон-заглушка на время загрузки подробностей.
+ *
+ * @param {object} props
+ * @param {number} [props.sections=3]
+ * @returns {JSX.Element}
+ */
 export function DetailsSkeleton({ sections = 3 }) {
    const { t } = useTranslation();
 

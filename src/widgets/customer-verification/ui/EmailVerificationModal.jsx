@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
+// React: useEffect, useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 
 import {
    Box,
@@ -11,17 +13,32 @@ import {
    Stack,
    Typography,
 } from '@mui/material';
+// MUI: Box, Alert, Button, DialogActions, DialogContent, DialogTitle, Stack, Typography —
+//    готовые элементы вёрстки
 import MarkEmailUnreadRoundedIcon from '@mui/icons-material/MarkEmailUnreadRounded';
+// Иконка MarkEmailUnreadRounded из набора MUI
 
 import { resendEmailVerification } from '../api/email-verification.api';
+// resendEmailVerification — запросы к API
 
 import {
    getEmailVerificationCooldownLeft,
    getResendVerificationMessage,
    startEmailVerificationCooldown,
 } from '../model/email-verification.helpers';
+// getEmailVerificationCooldownLeft, getResendVerificationMessage,
+//    startEmailVerificationCooldown — из email-verification.helpers
 import { AppDialog } from '../../../shared/ui/AppDialog';
+// AppDialog — дочерний компонент
 
+/**
+ * Модальное окно верификации.
+ *
+ * @param {object} props
+ * @param {object} [props.open]
+ * @param {object} [props.onClose]
+ * @returns {JSX.Element}
+ */
 export function EmailVerificationModal({ open, onClose }) {
    const { t } = useTranslation();
 

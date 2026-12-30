@@ -1,7 +1,11 @@
 import { useEffect, useState } from 'react';
+// React: useEffect, useState — локальное состояние, эффекты и мемоизация компонента
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import {
    Alert,
    Box,
@@ -16,17 +20,39 @@ import {
    Stack,
    Typography,
 } from '@mui/material';
+// MUI: Alert, Box, Button, CircularProgress, DialogActions, DialogContent, DialogTitle,
+//    List, ListItemButton, ListItemText, Stack, Typography — готовые элементы вёрстки
 
 import {
    getManufacturerBin,
    getManufacturerId,
    getManufacturerName,
 } from '../model/manufacturers.helpers';
+// getManufacturerBin, getManufacturerId, getManufacturerName — из manufacturers.helpers
 import { useManufacturersSearch } from '../model/useManufacturers';
+// useManufacturers — хук с логикой этого экрана
 import { SearchHistoryField } from '../../../shared/ui/SearchHistoryField';
+// SearchHistoryField — дочерний компонент
 import { searchHistoryBuckets } from '../../../shared/lib/search-history.storage';
+// searchHistoryBuckets — из search-history.storage
 import { AppDialog } from '../../../shared/ui/AppDialog';
+// AppDialog — дочерний компонент
 
+/**
+ * Модальное окно производителя.
+ *
+ * @param {object} props
+ * @param {boolean} props.open
+ * @param {Array} props.attachedIds
+ * @param {string} [props.title]
+ * @param {string} [props.submitLabel]
+ * @param {string} [props.submittingLabel]
+ * @param {string} [props.attachedLabel]
+ * @param {boolean} [props.isSubmitting=false]
+ * @param {Function} props.onClose
+ * @param {Function} props.onSubmit
+ * @returns {JSX.Element}
+ */
 export function AddManufacturerModal({
    open,
    attachedIds,

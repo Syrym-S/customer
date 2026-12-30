@@ -1,12 +1,26 @@
 import { useState } from 'react';
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Button, Chip, Stack, TextField, Typography } from '@mui/material';
+// MUI: Button, Chip, Stack, TextField, Typography — готовые элементы вёрстки
 import CheckCircleRoundedIcon from '@mui/icons-material/CheckCircleRounded';
+// Иконка CheckCircleRounded из набора MUI
 import {
     getForwarderInviteLink,
     isForwarderRegistered,
 } from '../model/forwarders.helpers';
+// getForwarderInviteLink, isForwarderRegistered — из forwarders.helpers
 
+/**
+ * Компонент приглашения экспедитора.
+ *
+ * @param {object} props
+ * @param {object} [props.forwarder]
+ * @param {object} [props.compact=false]
+ * @param {object} [props.onActionClick]
+ * @returns {JSX.Element}
+ */
 export function ForwarderInviteLink({
     forwarder,
     compact = false,

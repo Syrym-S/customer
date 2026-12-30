@@ -1,12 +1,15 @@
 import { initializeApp } from 'firebase/app';
+// Firebase: initializeApp — инициализация приложения
 import {
    deleteToken,
    getMessaging,
    getToken,
    isSupported,
 } from 'firebase/messaging';
+// Firebase Messaging: deleteToken, getMessaging, getToken, isSupported — push-уведомления
 
 import { appBasename } from '../shared/api/api-client';
+// appBasename — из api-client
 
 // Те же значения, что в public/firebase-messaging-sw.js: воркер не может
 // читать их отсюда, поэтому конфиг продублирован. Менять вместе.
@@ -35,6 +38,11 @@ export async function isWebPushSupported() {
    );
 }
 
+/**
+ * Возвращает разрешения push веб.
+ *
+ * @returns {string}
+ */
 export function getWebPushPermission() {
    return 'Notification' in window ? Notification.permission : 'denied';
 }
@@ -78,6 +86,11 @@ export async function deleteWebPushToken() {
    await deleteToken(getMessaging(app));
 }
 
+/**
+ * Вспомогательная функция: token retrieve.
+ *
+ * @returns {Promise<*>}
+ */
 async function retrieveToken() {
    const registration = await navigator.serviceWorker.register(
       SERVICE_WORKER_URL,

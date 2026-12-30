@@ -12,18 +12,32 @@ import {
     Select,
     TextField,
 } from '@mui/material';
+// MUI: Box, Button, Checkbox, CircularProgress, FormControl, FormControlLabel,
+//    FormHelperText, IconButton, InputLabel, MenuItem, Select, TextField — готовые
+//    элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
+// Иконка DeleteOutlineRounded из набора MUI
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { Controller } from 'react-hook-form';
+// react-hook-form: Controller — форма и её валидация
 
 import { CustomerMapView } from '../../../../../widgets/customer-map/ui/CustomerMapView';
+// CustomerMapView — дочерний компонент
 import { useCustomerMap } from '../../../../../widgets/customer-map/model/useCustomerMap';
+// useCustomerMap — хук с логикой этого экрана
 import { useRouteMapPicker } from '../../../model/useRouteMapPicker';
+// useRouteMapPicker — хук с логикой этого экрана
 import { StepSection } from '../components/StepSection';
+// StepSection — дочерний компонент
 import { RoutePointAutocomplete } from '../components/RoutePointAutocomplete';
+// RoutePointAutocomplete — дочерний компонент
 import { useEffect } from 'react';
+// React: useEffect — локальное состояние, эффекты и мемоизация компонента
 import { buildRouteFitBoundsKey } from '../../../lib/route-map.helpers';
+// buildRouteFitBoundsKey — из route-map.helpers
 import {
     buildPointScheduleFields,
     getEndAtChangeDependentField,
@@ -37,8 +51,24 @@ import {
     validateNotBeforeToday,
     validateStartAtChain,
 } from '../../../lib/point-schedule.helpers';
+// buildPointScheduleFields, getEndAtChangeDependentField, getEndAtMin,
+//    getStartAtChangeDependentField, getStartAtMin, getTodayDateInputValue,
+//    hasWaypointCoordinates, isDateFieldDisabled, validateEndAtOwnStart,
+//    validateNotBeforeToday, validateStartAtChain — из point-schedule.helpers
 import { isInternationalRoute } from '../../../lib/route-international.helpers';
+// isInternationalRoute — из route-international.helpers
 
+/**
+ * Компонент шага маршрута.
+ *
+ * @param {object} props
+ * @param {object} props.control
+ * @param {object} props.errors
+ * @param {object} props.form
+ * @param {Function} props.setValue
+ * @param {Function} props.trigger
+ * @returns {JSX.Element}
+ */
 export function RouteStep({ control, errors, form, setValue, trigger }) {
     const { t } = useTranslation();
 

@@ -3,6 +3,8 @@ import {
    MOCK_PARTNER_CONTRACT_COUNTERPARTIES,
    MOCK_SELF_ACCOUNT_ID,
 } from '../model/partner-contracts.mock';
+// MOCK_PARTNER_CONTRACTS, MOCK_PARTNER_CONTRACT_COUNTERPARTIES, MOCK_SELF_ACCOUNT_ID —
+//    мок-данные для режима без бэкенда
 
 const MOCK_DELAY = 350;
 
@@ -12,20 +14,44 @@ let contractsStore = structuredClone(MOCK_PARTNER_CONTRACTS);
 
 let counterpartiesStore = structuredClone(MOCK_PARTNER_CONTRACT_COUNTERPARTIES);
 
+/**
+ * Вспомогательная функция: delay.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 function delay(value) {
    return new Promise((resolve) => {
       setTimeout(() => resolve(value), MOCK_DELAY);
    });
 }
 
+/**
+ * Ищет договора.
+ *
+ * @param {string|number} contractId
+ * @returns {boolean}
+ */
 function findContract(contractId) {
    return contractsStore.find((contract) => contract.id === contractId) ?? null;
 }
 
+/**
+ * Ищет self.
+ *
+ * @param {*} contract
+ * @returns {*}
+ */
 function findSelf(contract) {
    return contract.participants.find((participant) => participant.is_me) ?? null;
 }
 
+/**
+ * Вспомогательная функция: статуса договора sync.
+ *
+ * @param {*} contract
+ * @returns {*}
+ */
 function syncContractStatus(contract) {
    if (!contract.is_active) {
       contract.status = 'inactive';
@@ -47,6 +73,12 @@ function syncContractStatus(contract) {
    return contract;
 }
 
+/**
+ * Собирает url sign.
+ *
+ * @param {*} contract
+ * @returns {string|null}
+ */
 function buildSignUrl(contract) {
    const self = findSelf(contract);
 
@@ -61,6 +93,12 @@ function buildSignUrl(contract) {
    return `${MOCK_SIGN_APP_URL}/${contract.id}`;
 }
 
+/**
+ * Дополняет state sign.
+ *
+ * @param {*} contract
+ * @returns {*}
+ */
 function withSignState(contract) {
    const payload = structuredClone(contract);
 
@@ -73,6 +111,13 @@ function withSignState(contract) {
    return payload;
 }
 
+/**
+ * Вспомогательная функция: сообщения with reject.
+ *
+ * @param {*} status
+ * @param {string} message
+ * @returns {*}
+ */
 function rejectWithMessage(status, message) {
    const error = new Error(message);
 
@@ -81,6 +126,13 @@ function rejectWithMessage(status, message) {
    return Promise.reject(error);
 }
 
+/**
+ * Собирает pdf mock.
+ *
+ * @param {*} title
+ * @param {*} subtitle
+ * @returns {*}
+ */
 function buildMockPdf(title, subtitle) {
    const escape = (value) => String(value).replace(/([\\()])/g, '\\$1');
 
@@ -128,6 +180,10 @@ function buildMockPdf(title, subtitle) {
    return new Blob([header + body + xref + trailer], { type: 'application/pdf' });
 }
 
+/**
+ * @param {{ page?: number, perPage?: number }} [pagination]
+ * @returns {Promise<object>}
+ */
 export function fetchPartnerContractsMock({ page = 1, perPage = 20 } = {}) {
    const start = (page - 1) * perPage;
 
@@ -139,6 +195,10 @@ export function fetchPartnerContractsMock({ page = 1, perPage = 20 } = {}) {
    });
 }
 
+/**
+ * @param {{ q?: string, limit?: number }} [query]
+ * @returns {Promise<object>}
+ */
 export function fetchPartnerContractCounterpartiesMock({ q = '', limit = 20 } = {}) {
    const query = q.trim().toLowerCase();
 
@@ -154,6 +214,10 @@ export function fetchPartnerContractCounterpartiesMock({ q = '', limit = 20 } = 
    return delay({ results: structuredClone(results) });
 }
 
+/**
+ * @param {string|number} contractId
+ * @returns {Promise<object>}
+ */
 export function fetchPartnerContractMock(contractId) {
    const contract = findContract(contractId);
 
@@ -164,6 +228,10 @@ export function fetchPartnerContractMock(contractId) {
    return delay({ data: withSignState(contract) });
 }
 
+/**
+ * @param {string|number} contractId
+ * @returns {Promise<object>}
+ */
 export function fetchPartnerContractFileMock(contractId) {
    const contract = findContract(contractId);
 
@@ -174,6 +242,10 @@ export function fetchPartnerContractFileMock(contractId) {
    return delay(buildMockPdf(contract.name, `Agreement id: ${contract.id}`));
 }
 
+/**
+ * @param {{ title?: string, file?: File|null, participants?: Array<string|number>, isSignable?: boolean }} input
+ * @returns {Promise<object>}
+ */
 export function createPartnerContractMock({
    title,
    file,
@@ -239,6 +311,13 @@ export function createPartnerContractMock({
    });
 }
 
+/**
+ * Вспомогательная функция: mock respond.
+ *
+ * @param {string|number} contractId
+ * @param {*} status
+ * @returns {*}
+ */
 function respondMock(contractId, status) {
    const contract = findContract(contractId);
 
@@ -264,14 +343,27 @@ function respondMock(contractId, status) {
    return delay({ data: withSignState(contract) });
 }
 
+/**
+ * @param {string|number} contractId
+ * @returns {Promise<object>}
+ */
 export function acceptPartnerContractMock(contractId) {
    return respondMock(contractId, 'accepted');
 }
 
+/**
+ * @param {string|number} contractId
+ * @returns {Promise<object>}
+ */
 export function denyPartnerContractMock(contractId) {
    return respondMock(contractId, 'denied');
 }
 
+/**
+ * @param {string|number} contractId
+ * @param {{ file?: File|null }} [options]
+ * @returns {Promise<object>}
+ */
 export function resendPartnerContractMock(contractId, { file } = {}) {
    const contract = findContract(contractId);
 
@@ -299,6 +391,10 @@ export function resendPartnerContractMock(contractId, { file } = {}) {
    return delay({ data: withSignState(contract) });
 }
 
+/**
+ * @param {string|number} contractId
+ * @returns {Promise<object>}
+ */
 export function leavePartnerContractMock(contractId) {
    const contract = findContract(contractId);
 

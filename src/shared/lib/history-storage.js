@@ -1,4 +1,5 @@
 import { getCurrentUserId } from '../helpers/current-user.helpers';
+// getCurrentUserId — из current-user.helpers
 
 const GUEST_SCOPE = 'guest';
 const DEFAULT_LIMIT = 8;
@@ -7,6 +8,11 @@ export const HISTORY_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 const registeredStores = new Set();
 
+/**
+ * Возвращает области хранения.
+ *
+ * @returns {boolean}
+ */
 function getScope() {
    const userId = getCurrentUserId();
 
@@ -15,6 +21,18 @@ function getScope() {
       : String(userId);
 }
 
+/**
+ * @template T
+ * @param {object} options
+ * @param {string} options.keyPrefix
+ * @param {string[]} [options.buckets]
+ * @param {(entry: unknown) => T|null} options.normalizeEntry
+ * @param {(entry: unknown) => string} options.getEntryKey
+ * @param {number} [options.limit]
+ * @param {number} [options.ttlMs]
+ * @returns {object} Хранилище с методами read, push, remove, clear,
+ *   getEntryKey и списком buckets.
+ */
 export function createHistoryStore({
    keyPrefix,
    buckets,
@@ -228,6 +246,9 @@ export function createHistoryStore({
    return store;
 }
 
+/**
+ * @returns {void}
+ */
 export function clearAllHistoryStores() {
    registeredStores.forEach((store) => {
       store.clear();

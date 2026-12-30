@@ -1,18 +1,42 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { Box, Paper, Skeleton, Typography } from '@mui/material';
+// MUI: Box, Paper, Skeleton, Typography — готовые элементы вёрстки
 
 import { DashboardSectionLink } from './DashboardSectionLink';
+// DashboardSectionLink — дочерний компонент
 
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { formatAmount } from '../../../shared/helpers/currency-format.helpers';
+// formatAmount — из currency-format.helpers
 import { STATS_VIEW_MODE_SUM } from './DashboardStatsViewToggle';
+// STATS_VIEW_MODE_SUM — из DashboardStatsViewToggle
 import { DashboardStatCurrencies } from './DashboardStatCurrencies';
+// DashboardStatCurrencies — дочерний компонент
 
 const CARD_HEIGHT = 156;
 const HEADER_HEIGHT = 40;
 const LABEL_LINE_HEIGHT = 20;
 const LABEL_MAX_LINES = 2;
 
+/**
+ * Карточка показателя дашборда.
+ *
+ * @param {object} props
+ * @param {string} props.label
+ * @param {string} props.unitKey
+ * @param {object} [props.section]
+ * @param {boolean} [props.showSums]
+ * @param {string} [props.viewMode]
+ * @param {boolean} [props.loading]
+ * @param {boolean} [props.refreshing]
+ * @param {React.ReactNode} [props.action]
+ * @param {string} [props.linkTo]
+ * @param {string} [props.linkLabel]
+ * @param {object} [props.sx]
+ * @returns {JSX.Element}
+ */
 export function DashboardStatCard({
    label,
    unitKey,

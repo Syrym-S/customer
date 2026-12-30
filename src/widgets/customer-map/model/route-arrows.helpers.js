@@ -1,8 +1,15 @@
 import L from 'leaflet';
+// Leaflet: ядро карты (иконки, границы, проекции)
 
 const ARROW_SPACING_PX = 160;
 const MAX_ARROWS = 24;
 
+/**
+ * @param {import('leaflet').Map} map
+ * @param {number[][]} positions
+ * @param {number} zoom
+ * @returns {Array<{ position: number[], angle: number }>}
+ */
 export function buildArrowPlacements(map, positions, zoom) {
    if (!Array.isArray(positions) || positions.length < 2) {
       return [];

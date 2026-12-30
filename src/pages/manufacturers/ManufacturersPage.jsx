@@ -1,28 +1,47 @@
 import { useCallback } from 'react';
+// React: useCallback — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Box, Stack, Tab, Tabs, Typography } from '@mui/material';
+// MUI: Box, Stack, Tab, Tabs, Typography — готовые элементы вёрстки
 import { useSearchParams } from 'react-router-dom';
+// react-router-dom: useSearchParams — навигация и параметры маршрута
 
 import { PageContainer } from '../../shared/ui/PageContainer';
+// PageContainer — дочерний компонент
 import {
    ALL_MANUFACTURERS_VALUE,
    ManufacturerLeadsTab,
 } from '../../widgets/customer-manufacturers/ui/ManufacturerLeadsTab';
+// ALL_MANUFACTURERS_VALUE, ManufacturerLeadsTab — из ManufacturerLeadsTab
 import { ManufacturerLinksTab } from '../../widgets/customer-manufacturers/ui/ManufacturerLinksTab';
+// ManufacturerLinksTab — дочерний компонент
 import { useMyManufacturers } from '../../widgets/customer-manufacturers/model/useManufacturers';
+// useManufacturers — хук с логикой этого экрана
 import { useLeadsPool } from '../../widgets/customer-manufacturers/model/useLeadsPool';
+// useLeadsPool — хук с логикой этого экрана
 
 const TABS = {
    LEADS: 'leads',
    MANUFACTURERS: 'manufacturers',
 };
 
+/**
+ * Возвращает вкладки активной.
+ *
+ * @param {number} searchParams
+ * @returns {boolean}
+ */
 function getActiveTab(searchParams) {
    return searchParams.get('tab') === TABS.MANUFACTURERS
       ? TABS.MANUFACTURERS
       : TABS.LEADS;
 }
 
+/**
+ * Страница производителей.
+ * @returns {JSX.Element}
+ */
 export function ManufacturersPage() {
    const { t } = useTranslation();
 

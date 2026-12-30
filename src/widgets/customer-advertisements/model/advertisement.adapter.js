@@ -1,5 +1,12 @@
 import { normalizeLocationValue } from '../../customer-leads/model/lead-edit-form.helpers';
+// normalizeLocationValue — из lead-edit-form.helpers
 
+/**
+ * Преобразует null or number.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 function toNumberOrNull(value) {
    if (value === null || value === undefined || value === '') {
       return null;
@@ -10,12 +17,24 @@ function toNumberOrNull(value) {
    return Number.isFinite(number) ? number : null;
 }
 
+/**
+ * Преобразует null or number positive.
+ *
+ * @param {*} value
+ * @returns {boolean}
+ */
 function toPositiveNumberOrNull(value) {
    const number = toNumberOrNull(value);
 
    return number !== null && number > 0 ? number : null;
 }
 
+/**
+ * Преобразует string time даты.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 function toDateTimeString(value) {
    if (!value) {
       return '';
@@ -32,6 +51,12 @@ function toDateTimeString(value) {
    return '';
 }
 
+/**
+ * Вспомогательная функция: частей location join.
+ *
+ * @param {Array} parts
+ * @returns {string}
+ */
 function joinLocationParts(parts) {
    const uniqueParts = [];
 
@@ -46,6 +71,12 @@ function joinLocationParts(parts) {
    return uniqueParts.join(', ');
 }
 
+/**
+ * Возвращает labels location.
+ *
+ * @param {*} location
+ * @returns {object}
+ */
 function getLocationLabels(location) {
    if (!location || typeof location !== 'object') {
       const label = normalizeLocationValue(location);
@@ -67,6 +98,12 @@ function getLocationLabels(location) {
    return { label: shortLabel, fullLabel };
 }
 
+/**
+ * Возвращает at start точки first.
+ *
+ * @param {*} apiLead
+ * @returns {*}
+ */
 function getFirstPointStartAt(apiLead) {
    const schedules = Array.isArray(apiLead?.point_schedules)
       ? apiLead.point_schedules.filter(Boolean)
@@ -83,6 +120,12 @@ function getFirstPointStartAt(apiLead) {
    return firstSchedule?.start_at || '';
 }
 
+/**
+ * Возвращает груза first.
+ *
+ * @param {*} apiLead
+ * @returns {*}
+ */
 function getFirstCargo(apiLead) {
    if (Array.isArray(apiLead?.cargos)) {
       return apiLead.cargos.find(Boolean) || null;
@@ -91,6 +134,12 @@ function getFirstCargo(apiLead) {
    return apiLead?.cargo || null;
 }
 
+/**
+ * Приводит к единому виду api from ТН ВЭД.
+ *
+ * @param {*} cargo
+ * @returns {string|null}
+ */
 function normalizeTnvedFromApi(cargo) {
    const code = String(cargo?.tnved?.code ?? cargo?.tnved_code ?? '').trim();
 
@@ -101,6 +150,12 @@ function normalizeTnvedFromApi(cargo) {
    return { code, name: String(cargo?.tnved?.name ?? '').trim() };
 }
 
+/**
+ * Преобразует api from details груза.
+ *
+ * @param {*} cargo
+ * @returns {object|null}
+ */
 function mapCargoDetailsFromApi(cargo) {
    if (!cargo) {
       return null;
@@ -120,6 +175,12 @@ function mapCargoDetailsFromApi(cargo) {
    };
 }
 
+/**
+ * Преобразует api from точек маршрута.
+ *
+ * @param {*} apiLead
+ * @returns {Array|object}
+ */
 function mapWaypointsFromApi(apiLead) {
    const waypoints = Array.isArray(apiLead?.waypoints)
       ? apiLead.waypoints.filter(Boolean)
@@ -136,6 +197,12 @@ function mapWaypointsFromApi(apiLead) {
    });
 }
 
+/**
+ * Преобразует api from schedules точки.
+ *
+ * @param {*} apiLead
+ * @returns {*}
+ */
 function mapPointSchedulesFromApi(apiLead) {
    const schedules = Array.isArray(apiLead?.point_schedules)
       ? apiLead.point_schedules.filter(Boolean)
@@ -150,6 +217,12 @@ function mapPointSchedulesFromApi(apiLead) {
       .sort((first, second) => first.pointIndex - second.pointIndex);
 }
 
+/**
+ * Вспомогательная функция: string filled first.
+ *
+ * @param {*} values
+ * @returns {*}
+ */
 function firstFilledString(values) {
    for (const value of values) {
       const text = String(value ?? '').trim();
@@ -162,6 +235,12 @@ function firstFilledString(values) {
    return '';
 }
 
+/**
+ * Преобразует api from contacts.
+ *
+ * @param {*} apiLead
+ * @returns {object|null}
+ */
 function mapContactsFromApi(apiLead) {
    const sources = [
       apiLead?.contacts,
@@ -196,6 +275,10 @@ function mapContactsFromApi(apiLead) {
    return { phone, email };
 }
 
+/**
+ * @param {object|null} apiLead
+ * @returns {object|null}
+ */
 export function mapAdvertisementLeadFromApi(apiLead) {
    if (!apiLead) {
       return null;
@@ -234,6 +317,10 @@ export function mapAdvertisementLeadFromApi(apiLead) {
    };
 }
 
+/**
+ * @param {object|null} apiAdvertisement
+ * @returns {object|null}
+ */
 export function mapAdvertisementFromApi(apiAdvertisement) {
    if (!apiAdvertisement) {
       return null;
@@ -252,6 +339,11 @@ export function mapAdvertisementFromApi(apiAdvertisement) {
    };
 }
 
+/**
+ * @param {object|object[]} data
+ * @param {{ page?: number, perPage?: number }} [fallback]
+ * @returns {object}
+ */
 export function mapAdvertisementsResponseFromApi(
    data,
    { page = 1, perPage = 10 } = {},
@@ -272,6 +364,10 @@ export function mapAdvertisementsResponseFromApi(
    };
 }
 
+/**
+ * @param {object|null} createdLead
+ * @returns {object|null}
+ */
 export function mapCreatedLeadToAdvertisementLead(createdLead) {
    return mapAdvertisementLeadFromApi(createdLead?.raw || createdLead);
 }

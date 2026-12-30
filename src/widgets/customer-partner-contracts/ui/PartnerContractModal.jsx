@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
+// React: useEffect, useState — локальное состояние, эффекты и мемоизация компонента
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import {
    Alert,
    Box,
@@ -12,15 +15,25 @@ import {
    Stack,
    Typography,
 } from '@mui/material';
+// MUI: Alert, Box, Button, DialogActions, DialogContent, DialogTitle, Divider, Stack,
+//    Typography — готовые элементы вёрстки
 
 import { AppDialog } from '../../../shared/ui/AppDialog';
+// AppDialog — дочерний компонент
 import { DialogCloseButton } from '../../../shared/ui/DialogCloseButton';
+// DialogCloseButton — дочерний компонент
 import { StatusDot } from '../../../shared/ui/StatusDot';
+// StatusDot — дочерний компонент
 import { paletteKeyToColorPath } from '../../../shared/helpers/status-color.helpers';
+// paletteKeyToColorPath — из status-color.helpers
 import { ParticipantsColumn } from './partner-contract-details/ParticipantsColumn';
+// ParticipantsColumn — дочерний компонент
 import { CreateParticipantsColumn } from './partner-contract-details/CreateParticipantsColumn';
+// CreateParticipantsColumn — дочерний компонент
 import { ContractDocumentColumn } from './partner-contract-details/ContractDocumentColumn';
+// ContractDocumentColumn — дочерний компонент
 import { CreateDocumentColumn } from './partner-contract-details/CreateDocumentColumn';
+// CreateDocumentColumn — дочерний компонент
 import {
    PARTNER_CONTRACT_MAX_COUNTERPARTIES,
    formatDateTime,
@@ -29,12 +42,37 @@ import {
    getPartnerContractTitle,
    isPartnerContractActive,
 } from '../model/partner-contracts.helpers';
+// PARTNER_CONTRACT_MAX_COUNTERPARTIES, formatDateTime, getPartnerContractStatusColor,
+//    getPartnerContractStatusLabel, getPartnerContractTitle, isPartnerContractActive — из
+//    partner-contracts.helpers
 import {
    getCounterpartyId,
    validatePartnerContractDraft,
    validatePartnerContractTitle,
 } from '../model/partner-contract-draft.helpers';
+// getCounterpartyId, validatePartnerContractDraft, validatePartnerContractTitle — из
+//    partner-contract-draft.helpers
 
+/**
+ * Модальное окно договора партнёра.
+ *
+ * @param {object} props
+ * @param {boolean} props.open
+ * @param {'view'|'create'} props.mode
+ * @param {object} [props.contract]
+ * @param {boolean} [props.loading]
+ * @param {string} [props.error]
+ * @param {string} [props.pendingAction]
+ * @param {string} [props.actionError]
+ * @param {boolean} [props.submitting]
+ * @param {string} [props.submitError]
+ * @param {Function} props.onClose
+ * @param {Function} [props.onRespond]
+ * @param {Function} [props.onResend]
+ * @param {Function} [props.onLeave]
+ * @param {Function} [props.onSubmit]
+ * @returns {JSX.Element}
+ */
 export function PartnerContractModal({
    open,
    mode,
