@@ -5,13 +5,19 @@ import {
    MenuItem,
    Select,
 } from '@mui/material';
+// MUI: Box, FormControl, InputLabel, MenuItem, Select — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 
 import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
+// Иконка LocalShippingOutlined из набора MUI
 
 import { DetailSection } from '../components/DetailSection';
+// DetailSection — дочерний компонент
 import { InfoBadge } from '../components/InfoBadge';
+// InfoBadge — дочерний компонент
 import {
    getCompositionTypeLabel,
    getLoadingTypeLabel,
@@ -19,8 +25,22 @@ import {
    getTransportationSelectOptions,
    getTransportTypeLabel,
 } from '../../../model/lead-transportation.helpers';
+// getCompositionTypeLabel, getLoadingTypeLabel, getPackagingTypeLabel,
+//    getTransportationSelectOptions, getTransportTypeLabel — из
+//    lead-transportation.helpers
 import { useLeadParamsOptions } from '../../../model/lead-params.store';
+// useLeadParamsOptions — глобальное состояние
 
+/**
+ * Секция перевозки заказа.
+ *
+ * @param {object} props
+ * @param {object} props.lead
+ * @param {boolean} props.isEditing
+ * @param {object} props.editForm
+ * @param {Function} props.onEditChange
+ * @returns {JSX.Element}
+ */
 export function LeadTransportationSection({
    lead,
    isEditing,

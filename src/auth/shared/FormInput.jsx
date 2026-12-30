@@ -1,9 +1,30 @@
 import { forwardRef, useState } from "react";
+// React: forwardRef, useState — локальное состояние, эффекты и мемоизация компонента
 import { IconButton, InputAdornment, TextField } from "@mui/material";
+// MUI: IconButton, InputAdornment, TextField — готовые элементы вёрстки
 import VisibilityIcon from "@mui/icons-material/Visibility";
+// Иконка Visibility из набора MUI
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
+// Иконка VisibilityOff из набора MUI
 import { useAuthTranslation } from "../i18n/useAuthTranslation";
+// useAuthTranslation — хук с логикой этого экрана
 
+/**
+ * Поле ввода формы: текстовое поле с переключателем видимости пароля и
+ * переводом текста подсказки.
+ *
+ * @param {object} props
+ * @param {object} [props.inputRef] Внешняя ссылка на DOM-элемент поля, имеет приоритет над ref.
+ * @param {string} [props.type="text"] Тип поля; при "password" добавляется кнопка показа пароля.
+ * @param {boolean} [props.fullWidth=true] Растягивать ли поле на всю ширину контейнера.
+ * @param {string} [props.margin="normal"] Внешние отступы поля.
+ * @param {object} [props.slotProps] Пропсы вложенных слотов MUI TextField.
+ * @param {object} [props.sx] Дополнительные стили поля.
+ * @param {string} [props.helperText] Ключ перевода для подсказки под полем.
+ * @param {object} props.props Остальные пропсы пробрасываются в TextField.
+ * @param {object} ref Ссылка от forwardRef, используется если не передан inputRef.
+ * @returns {JSX.Element}
+ */
 const FormInput = forwardRef(function FormInput({
   inputRef,
   type = "text",

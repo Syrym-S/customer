@@ -1,19 +1,35 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Box, Stack, Typography } from '@mui/material';
+// MUI: Box, Stack, Typography — готовые элементы вёрстки
 
 import { StatusDot } from '../../../../shared/ui/StatusDot';
+// StatusDot — дочерний компонент
 import { CardRouteLine } from '../../../../shared/ui/CardRouteLine';
+// CardRouteLine — дочерний компонент
 import {
     getDisplayLeadStatusLabel,
     getDisplayLeadStatusStyles,
 } from '../../../customer-leads/model/lead.helpers';
+// getDisplayLeadStatusLabel, getDisplayLeadStatusStyles — из lead.helpers
 import {
     getForwarderLeadCargoLabel,
     getForwarderLeadDates,
     getForwarderLeadRoute,
 } from '../../model/forwarder-leads.helpers';
+// getForwarderLeadCargoLabel, getForwarderLeadDates, getForwarderLeadRoute — из
+//    forwarder-leads.helpers
 
+/**
+ * Элемент заказа.
+ *
+ * @param {object} props
+ * @param {string} props.label
+ * @param {React.ReactNode} [props.value]
+ * @returns {JSX.Element}
+ */
 function LeadMetaItem({ label, value }) {
     return (
         <Box sx={{ minWidth: 0 }}>
@@ -50,6 +66,14 @@ LeadMetaItem.propTypes = {
     value: PropTypes.node,
 };
 
+/**
+ * Карточка заказа экспедитора.
+ *
+ * @param {object} props
+ * @param {object} props.lead
+ * @param {Function} props.onOpen
+ * @returns {JSX.Element}
+ */
 export function ForwarderLeadCard({ lead, onOpen }) {
     const { t } = useTranslation();
 

@@ -1,8 +1,12 @@
 import { Component } from "react";
+// React: Component — локальное состояние, эффекты и мемоизация компонента
 import PropTypes from "prop-types";
+// PropTypes: проверка типов входящих пропсов
 
 import { ErrorScreen } from "./ErrorScreen";
+// ErrorScreen — дочерний компонент
 import i18n from "../i18n";
+// i18n — вспомогательная функция модуля
 
 export class AppErrorBoundary extends Component {
   constructor(props) {

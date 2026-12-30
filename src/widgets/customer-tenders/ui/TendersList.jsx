@@ -6,26 +6,45 @@ import {
    ToggleButtonGroup,
    Typography,
 } from '@mui/material';
+// MUI: Alert, Box, Stack, ToggleButton, ToggleButtonGroup, Typography — готовые элементы
+//    вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import ViewListRoundedIcon from '@mui/icons-material/ViewListRounded';
+// Иконка ViewListRounded из набора MUI
 import GridViewRoundedIcon from '@mui/icons-material/GridViewRounded';
+// Иконка GridViewRounded из набора MUI
 
 import { SearchHistoryField } from '../../../shared/ui/SearchHistoryField';
+// SearchHistoryField — дочерний компонент
 import { searchHistoryBuckets } from '../../../shared/lib/search-history.storage';
+// searchHistoryBuckets — из search-history.storage
 import { TenderCard } from './TenderCard';
+// TenderCard — дочерний компонент
 import { CardsListSkeleton } from '../../../shared/ui/skeletons/CardsListSkeleton';
+// CardsListSkeleton — дочерний компонент
 import { TenderDetailsModal } from './TenderDetailsModal';
+// TenderDetailsModal — дочерний компонент
 import { useTendersContext } from '../model/useTendersContext';
+// useTendersContext — хук с логикой этого экрана
 import { TendersPagination } from './TendersPagination';
+// TendersPagination — дочерний компонент
 import { useState } from 'react';
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import { TendersTable } from './TendersTable';
+// TendersTable — дочерний компонент
 import { CreateTenderButton } from './CreateTenderButton';
+// CreateTenderButton — дочерний компонент
 
 const TENDERS_VIEW_MODES = {
    TABLE: 'table',
    CARDS: 'cards',
 };
 
+/**
+ * Список тендеров.
+ * @returns {JSX.Element}
+ */
 export function TendersList() {
    const { t } = useTranslation();
 

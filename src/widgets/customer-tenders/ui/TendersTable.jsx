@@ -1,24 +1,42 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { Box, Paper, Tooltip } from '@mui/material';
+// MUI: Box, Paper, Tooltip — готовые элементы вёрстки
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { DataGrid } from '@mui/x-data-grid';
+// MUI DataGrid: DataGrid — таблица с данными
 import { useTendersContext } from '../model/useTendersContext';
+// useTendersContext — хук с логикой этого экрана
 import {
    getShortLocationLabel,
    getZebraRowClassName,
    toNumberOrNull,
    toSortString,
 } from '../../../shared/helpers/data-grid.helpers';
+// CLICKABLE_GRID_SX, getShortLocationLabel, getZebraRowClassName, toNumberOrNull,
+//    toSortString — из data-grid.helpers
 import { StatusDot } from '../../../shared/ui/StatusDot';
+// StatusDot — дочерний компонент
 import {
    getTenderCargoTypeLabel,
    getTenderTotalCargoWeight,
    getTenderStatusLabel,
    tenderStatusStyles,
 } from '../model/tender.helpers';
+// getTenderCargoTypeLabel, getTenderTotalCargoWeight, getTenderStatusLabel,
+//    tenderStatusStyles — из tender.helpers
 import { formatAmount } from '../../../shared/helpers/currency-format.helpers';
+// formatAmount — из currency-format.helpers
 
+/**
+ * Бейдж статуса тендера.
+ *
+ * @param {*} location
+ * @returns {*}
+ */
 function getLocationLabel(location) {
    if (!location) {
       return i18n.t("common.empty.invalidData");
@@ -31,6 +49,13 @@ function getLocationLabel(location) {
    return location.address || location.name || location.title || i18n.t("common.empty.invalidData");
 }
 
+/**
+ * Возвращает подписи money.
+ *
+ * @param {*} amount
+ * @param {*} currency
+ * @returns {string}
+ */
 function getMoneyLabel(amount, currency) {
    const formattedAmount = formatAmount(amount);
 
@@ -41,18 +66,43 @@ function getMoneyLabel(amount, currency) {
    return `${formattedAmount} ${currency || ''}`.trim();
 }
 
+/**
+ * Возвращает значения заказа.
+ *
+ * @param {*} tender
+ * @param {*} field
+ * @returns {*}
+ */
 function getLeadValue(tender, field) {
    return tender?.lead?.[field] || tender?.[field] || null;
 }
 
+/**
+ * Возвращает num заказа тендера.
+ *
+ * @param {*} tender
+ * @returns {*}
+ */
 function getTenderLeadNum(tender) {
    return tender?.lead?.num ?? tender?.num ?? null;
 }
 
+/**
+ * Возвращает цены тендера.
+ *
+ * @param {*} tender
+ * @returns {*}
+ */
 function getTenderPrice(tender) {
    return tender?.summ || tender?.price || tender?.lead?.summ || tender?.lead?.price;
 }
 
+/**
+ * Возвращает count bets тендера.
+ *
+ * @param {*} tender
+ * @returns {*}
+ */
 function getTenderBetsCount(tender) {
    const betsCount = Number(tender?.bets_count);
 
@@ -63,6 +113,13 @@ function getTenderBetsCount(tender) {
    return Array.isArray(tender?.bets) ? tender.bets.length : 0;
 }
 
+/**
+ * Возвращает location short тендера.
+ *
+ * @param {*} tender
+ * @param {*} field
+ * @returns {*}
+ */
 function getTenderShortLocation(tender, field) {
    const location = getLeadValue(tender, field);
 
@@ -72,12 +129,25 @@ function getTenderShortLocation(tender, field) {
    );
 }
 
+/**
+ * Возвращает значения sort weight total тендера.
+ *
+ * @param {*} tender
+ * @returns {*}
+ */
 function getTenderTotalWeightSortValue(tender) {
    const totalWeight = getTenderTotalCargoWeight(tender);
 
    return totalWeight > 0 ? totalWeight : null;
 }
 
+/**
+ * Бейдж статуса тендера.
+ *
+ * @param {object} props
+ * @param {object} [props.status]
+ * @returns {JSX.Element}
+ */
 function TenderStatusChip({ status }) {
    const label =
       getTenderStatusLabel(status) || status || i18n.t("common.empty.notSpecifiedM");
@@ -86,6 +156,14 @@ function TenderStatusChip({ status }) {
    return <StatusDot label={label} color={styles.color} />;
 }
 
+/**
+ * Таблица тендеров.
+ *
+ * @param {object} props
+ * @param {Array} props.tenders
+ * @param {boolean} [props.isLoading=false]
+ * @returns {JSX.Element}
+ */
 export function TendersTable({ tenders, isLoading = false }) {
    const { t } = useTranslation();
 

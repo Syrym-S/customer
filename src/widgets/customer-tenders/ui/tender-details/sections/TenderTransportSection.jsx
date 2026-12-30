@@ -1,22 +1,35 @@
 import { Box, Stack, Typography } from '@mui/material';
+// MUI: Box, Stack, Typography — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import ArrowRightAltRoundedIcon from '@mui/icons-material/ArrowRightAltRounded';
+// Иконка ArrowRightAltRounded из набора MUI
 import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
+// Иконка LocationOnOutlined из набора MUI
 import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
+// Иконка LocalShippingOutlined из набора MUI
 import RouteOutlinedIcon from '@mui/icons-material/RouteOutlined';
+// Иконка RouteOutlined из набора MUI
 import TripOriginIcon from '@mui/icons-material/TripOrigin';
+// Иконка TripOrigin из набора MUI
 
 import { TenderDetailsSection } from './TenderDetailsSection';
+// TenderDetailsSection — дочерний компонент
 import { TenderInfoBadge } from './TenderInfoBadge';
+// TenderInfoBadge — дочерний компонент
 import { RoutePoint } from '../../../../customer-leads/ui/lead-details/components/RoutePoint';
+// RoutePoint — дочерний компонент
 
 import { tenderPropType } from '../../../model/tenders.prop-types';
+// tenderPropType — из tenders.prop-types
 import { normalizeLocationValue } from '../../../model/tender-edit-form.helpers';
+// normalizeLocationValue — из tender-edit-form.helpers
 import {
    getTenderCargoPriceLabel,
    getTenderCargos,
    hasValue,
 } from '../../../model/tender.helpers';
+// getTenderCargoPriceLabel, getTenderCargos, hasValue — из tender.helpers
 import {
    formatCargoVolumeM3,
    getCompositionTypeLabel,
@@ -24,12 +37,23 @@ import {
    getPackagingTypeLabel,
    getTransportTypeLabel,
 } from '../../../../customer-leads/model/lead-transportation.helpers';
+// formatCargoVolumeM3, getCompositionTypeLabel, getLoadingTypeLabel,
+//    getPackagingTypeLabel, getTransportTypeLabel — из lead-transportation.helpers
 import {
    getPointScheduleByIndex,
    getPointScheduleLabel,
 } from '../../../../customer-leads/model/lead-route.helpers';
+// getPointScheduleByIndex, getPointScheduleLabel — из lead-route.helpers
 import { formatAmount } from '../../../../../shared/helpers/currency-format.helpers';
+// formatAmount — из currency-format.helpers
 
+/**
+ * Секция тендера.
+ *
+ * @param {object} props
+ * @param {object} props.tender
+ * @returns {JSX.Element}
+ */
 export function TenderTransportSection({ tender }) {
    const { t } = useTranslation();
 

@@ -1,13 +1,23 @@
 import { useLayoutEffect } from "react";
+// React: useLayoutEffect — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { CacheProvider } from "@emotion/react";
+// Emotion: CacheProvider — настройка генерации стилей
 import createCache from "@emotion/cache";
+// Emotion: кэш стилей (нужен для RTL)
 import { createTheme, ThemeProvider } from "@mui/material/styles";
+// MUI: createTheme, ThemeProvider — доступ к теме оформления
 import rtlPlugin from "@mui/stylis-plugin-rtl";
+// @mui/stylis-plugin-rtl: rtlPlugin
 import { prefixer } from "stylis";
+// stylis: prefixer — препроцессор CSS для Emotion
 import i18n from "./index";
+// i18n — из index
 import { SlideUpTransition } from "../../shared/ui/SlideUpTransition";
+// SlideUpTransition — дочерний компонент
 import { MODAL_TRANSITION_DURATION } from "../../shared/config/transitions";
+// MODAL_TRANSITION_DURATION — из transitions
 
 const caches = {
   ltr: createCache({ key: "auth-ltr" }),
@@ -35,6 +45,13 @@ const themes = {
   rtl: createTheme({ direction: "rtl", components }),
 };
 
+/**
+ * Провайдер контекста авторизации.
+ *
+ * @param {object} props
+ * @param {object} [props.children]
+ * @returns {JSX.Element}
+ */
 export default function AuthDirectionProvider({ children }) {
   useTranslation("translation", { i18n });
   const language = i18n.resolvedLanguage || i18n.language;

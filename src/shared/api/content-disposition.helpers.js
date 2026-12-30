@@ -1,6 +1,12 @@
 const FILENAME_STAR_PATTERN = /filename\*\s*=\s*([^;]+)/i;
 const FILENAME_PATTERN = /filename\s*=\s*("([^"]*)"|[^;]*)/i;
 
+/**
+ * Декодирует значения extended.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 function decodeExtendedValue(value) {
    const raw = String(value || '').trim();
    const parts = raw.split("'");
@@ -13,6 +19,13 @@ function decodeExtendedValue(value) {
    }
 }
 
+/**
+ * Возвращает headers from названия file.
+ *
+ * @param {*} headers
+ * @param {string} [fallbackName]
+ * @returns {*}
+ */
 export function getFileNameFromHeaders(headers, fallbackName = '') {
    const header =
       headers?.['content-disposition'] ??

@@ -5,12 +5,24 @@ import {
   IconButton,
   Typography,
 } from "@mui/material";
+// MUI: Box, Button, CircularProgress, IconButton, Typography — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import DescriptionOutlinedIcon from "@mui/icons-material/DescriptionOutlined";
+// Иконка DescriptionOutlined из набора MUI
 import UploadFileOutlinedIcon from "@mui/icons-material/UploadFileOutlined";
+// Иконка UploadFileOutlined из набора MUI
 import DeleteOutlineRoundedIcon from "@mui/icons-material/DeleteOutlineRounded";
+// Иконка DeleteOutlineRounded из набора MUI
 import LegalDocumentViewer from "../../customer-factorings/ui/file-input/LegalDocumentViewer";
+// LegalDocumentViewer — дочерний компонент
 
+/**
+ * Поле ввода документа профиля.
+ *
+ * @param {number} size
+ * @returns {string}
+ */
 function formatFileSize(size) {
   if (!size && size !== 0) {
     return "";
@@ -19,6 +31,20 @@ function formatFileSize(size) {
   return `${(size / 1024 / 1024).toFixed(2)} MB`;
 }
 
+/**
+ * Поле ввода документа профиля.
+ *
+ * @param {object} props
+ * @param {object} [props.label]
+ * @param {object} [props.currentDocument]
+ * @param {object} [props.file]
+ * @param {object} [props.inputKey]
+ * @param {object} [props.error]
+ * @param {object} [props.disabled]
+ * @param {object} [props.onChange]
+ * @param {object} [props.onCancel]
+ * @returns {JSX.Element}
+ */
 export function ProfileDocumentUpdateField({
   label,
   currentDocument,

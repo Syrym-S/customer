@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState } from "react";
+// React: useEffect, useMemo, useState — локальное состояние, эффекты и мемоизация
+//    компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import {
   Alert,
   Box,
@@ -9,13 +12,22 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
+// MUI: Alert, Box, Divider, Pagination, Paper, Stack, Typography — готовые элементы
+//    вёрстки
 
 import { useFactoringsContext } from "../../customer-factorings/model/useFactoringsContext";
+// useFactoringsContext — хук с логикой этого экрана
 import { DashboardFactoringItem } from "./DashboardFactoringItem";
+// DashboardFactoringItem — дочерний компонент
 import { FactoringDetailsModal } from "../../customer-factorings/ui/FactoringDetailsModal";
+// FactoringDetailsModal — дочерний компонент
 
 const DASHBOARD_FACTORING_PER_PAGE = 5;
 
+/**
+ * Секция факторингов дашборда.
+ * @returns {JSX.Element}
+ */
 export function DashboardFactoringsSection() {
   const { t } = useTranslation();
 

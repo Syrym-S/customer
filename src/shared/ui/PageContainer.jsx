@@ -1,5 +1,16 @@
 import { Box, Container } from '@mui/material';
+// MUI: Box, Container — готовые элементы вёрстки
 
+/**
+ * Контейнер страницы.
+ *
+ * @param {object} props
+ * @param {object} [props.children]
+ * @param {object} [props.fullWidth=false]
+ * @param {object} [props.sx]
+ * @param {object} props.boxProps Остальные пропсы пробрасываются дальше.
+ * @returns {JSX.Element}
+ */
 export function PageContainer({ children, fullWidth = false, sx, ...boxProps }) {
     if (fullWidth) {
         return (

@@ -1,17 +1,33 @@
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { useLocation } from "react-router-dom";
+// react-router-dom: useLocation — навигация и параметры маршрута
 import DashboardOutlined from "@mui/icons-material/DashboardOutlined";
+// Иконка DashboardOutlined из набора MUI
 import PersonAddAltOutlined from "@mui/icons-material/PersonAddAltOutlined";
+// Иконка PersonAddAltOutlined из набора MUI
 import GavelOutlined from "@mui/icons-material/GavelOutlined";
+// Иконка GavelOutlined из набора MUI
 import AccountBalanceOutlined from "@mui/icons-material/AccountBalanceOutlined";
+// Иконка AccountBalanceOutlined из набора MUI
 import SwapHorizOutlined from "@mui/icons-material/SwapHorizOutlined";
+// Иконка SwapHorizOutlined из набора MUI
 import InventoryOutlined from "@mui/icons-material/InventoryOutlined";
+// Иконка InventoryOutlined из набора MUI
 import FactoryOutlined from "@mui/icons-material/FactoryOutlined";
+// Иконка FactoryOutlined из набора MUI
 import CampaignOutlined from "@mui/icons-material/CampaignOutlined";
+// Иконка CampaignOutlined из набора MUI
 import { useFeatureFlagsStore } from "../../../shared/model/feature-flags.store";
+// useFeatureFlagsStore — глобальное состояние
 
 export const BOTTOM_NAV_VISIBLE_COUNT = 4;
 
+/**
+ * Вспомогательная функция: элементов nav app use.
+ *
+ * @returns {Array}
+ */
 export function useAppNavItems() {
   const { t } = useTranslation();
   const location = useLocation();

@@ -1,10 +1,17 @@
 import { GlobalStyles } from "@mui/material";
+// MUI: GlobalStyles — готовые элементы вёрстки
 import LocalShippingOutlined from "@mui/icons-material/LocalShippingOutlined";
+// Иконка LocalShippingOutlined из набора MUI
 import FlightOutlined from "@mui/icons-material/FlightOutlined";
+// Иконка FlightOutlined из набора MUI
 import FlightTakeoffOutlined from "@mui/icons-material/FlightTakeoffOutlined";
+// Иконка FlightTakeoffOutlined из набора MUI
 import DirectionsBoatOutlined from "@mui/icons-material/DirectionsBoatOutlined";
+// Иконка DirectionsBoatOutlined из набора MUI
 import WarehouseOutlined from "@mui/icons-material/WarehouseOutlined";
+// Иконка WarehouseOutlined из набора MUI
 import backgroundStyles from "./AnimatedAuthBackground.css?inline";
+// backgroundStyles — из AnimatedAuthBackground.css?inline
 
 const land = [
   "M 140 190 L 200 130 285 140 325 110 400 150 475 140 550 205 535 260 475 280 440 330 380 350 350 420 295 400 265 345 210 330 185 270 140 250 Z",
@@ -108,6 +115,14 @@ const mobileGroundHubs = [
   { x: 360, y: 80, type: "port" },
 ];
 
+/**
+ * Компонент LogisticsNetwork.
+ *
+ * @param {object} props
+ * @param {object} [props.routes]
+ * @param {object} [props.hubs]
+ * @returns {JSX.Element}
+ */
 function LogisticsNetwork({ routes, hubs }) {
   return (
     <>
@@ -167,6 +182,10 @@ function LogisticsNetwork({ routes, hubs }) {
   );
 }
 
+/**
+ * Компонент авторизации.
+ * @returns {JSX.Element}
+ */
 export default function AnimatedAuthBackground() {
   return (
     <>

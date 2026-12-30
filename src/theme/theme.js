@@ -1,7 +1,10 @@
 import { alpha, createTheme } from '@mui/material';
+// MUI: alpha, createTheme — готовые элементы вёрстки
 
 import { SlideUpTransition } from '../shared/ui/SlideUpTransition';
+// SlideUpTransition — дочерний компонент
 import { MODAL_TRANSITION_DURATION } from '../shared/config/transitions';
+// MODAL_TRANSITION_DURATION — из transitions
 
 // Three-step radius scale, applied with intent rather than one blanket value:
 // sm = small inline tiles (InfoBadge-style elements), md = buttons/inputs/small
@@ -29,6 +32,12 @@ const SCROLLBAR = {
    thumbHoverAlpha: 0.7,
 };
 
+/**
+ * Создаёт theme app.
+ *
+ * @param {*} [direction]
+ * @returns {*}
+ */
 export function createAppTheme(direction = 'ltr') {
    return createTheme({
    // Custom, non-MUI-standard tokens exposed on the theme for future

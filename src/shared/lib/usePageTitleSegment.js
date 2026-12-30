@@ -1,5 +1,7 @@
 import { useEffect, useId } from 'react';
+// React: useEffect, useId — локальное состояние, эффекты и мемоизация компонента
 import { useTitleStore } from '../model/title.store';
+// useTitleStore — глобальное состояние
 
 /**
  * Регистрирует дополнительный сегмент "<title>" (вкладка, модалка с
@@ -10,6 +12,10 @@ import { useTitleStore } from '../model/title.store';
  *
  * Пример: пока открыта модалка с деталями заявки ->
  *   usePageTitleSegment(lead ? `Перевозки #${lead.num}` : null);
+ *
+ * @param {string|null|undefined} label
+ * @param {number} [order]
+ * @returns {void}
  */
 export function usePageTitleSegment(label, order = 1) {
    const key = useId();

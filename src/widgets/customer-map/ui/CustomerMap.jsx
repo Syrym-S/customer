@@ -1,11 +1,21 @@
 import { Alert, Box, CircularProgress, Typography } from '@mui/material';
+// MUI: Alert, Box, CircularProgress, Typography — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 
 import { CustomerMapView } from './CustomerMapView';
+// CustomerMapView — дочерний компонент
 import { useCustomerMap } from '../model/useCustomerMap';
+// useCustomerMap — хук с логикой этого экрана
 import { useLeadsContext } from '../../customer-leads/model/useLeadsContext';
+// useLeadsContext — хук с логикой этого экрана
 import { useCustomerPageMapRoutes } from '../model/useCustomerPageMapRoutes';
+// useCustomerPageMapRoutes — хук с логикой этого экрана
 
+/**
+ * Карта заказчика.
+ * @returns {JSX.Element}
+ */
 export function CustomerMap() {
    const { t } = useTranslation();
 

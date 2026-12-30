@@ -1,9 +1,24 @@
 import { Box, Button, Stack, Typography, useTheme } from "@mui/material";
+// MUI: Box, Button, Stack, Typography, useTheme — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from "prop-types";
+// PropTypes: проверка типов входящих пропсов
 import RefreshRoundedIcon from "@mui/icons-material/RefreshRounded";
+// Иконка RefreshRounded из набора MUI
 import ArrowBackRoundedIcon from "@mui/icons-material/ArrowBackRounded";
+// Иконка ArrowBackRounded из набора MUI
 
+/**
+ * Компонент экрана ошибки.
+ *
+ * @param {object} props
+ * @param {string|number} [props.code=null]
+ * @param {string} [props.title=null]
+ * @param {string} [props.message]
+ * @param {Function} [props.onBack=null]
+ * @returns {JSX.Element}
+ */
 export function ErrorScreen({
   code = null,
   title = null,

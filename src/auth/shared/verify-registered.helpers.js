@@ -1,6 +1,13 @@
 import { getSupportContactsSnapshot } from "../../shared/model/support-contacts.store";
+// getSupportContactsSnapshot — глобальное состояние
 
-// TODO: remove the mock once QA no longer needs to force the "not verified" state manually.
+// TODO: remove the mock once QA no longer needs to force the "not verified" state
+//    manually.
+/**
+ * Проверяет registration unverified mock.
+ *
+ * @returns {*}
+ */
 export function isMockUnverifiedRegistration() {
   if (typeof window === "undefined") {
     return false;
@@ -11,6 +18,12 @@ export function isMockUnverifiedRegistration() {
   );
 }
 
+/**
+ * Возвращает body ответа API.
+ *
+ * @param {*} response
+ * @returns {boolean}
+ */
 function getResponseBody(response) {
   // v1 endpoints (forwarder/factor/customer) put fields on the body root,
   // v2 endpoints (driver) nest them one level deeper under `data`.
@@ -19,6 +32,12 @@ function getResponseBody(response) {
 }
 
 // Fail-open: until the backend ships the field, treat the user as verified.
+/**
+ * Возвращает registered verify.
+ *
+ * @param {*} response
+ * @returns {*}
+ */
 export function getVerifyRegistered(response) {
   if (isMockUnverifiedRegistration()) {
     return false;
@@ -33,6 +52,12 @@ export function getVerifyRegistered(response) {
   return true;
 }
 
+/**
+ * Возвращает contacts support.
+ *
+ * @param {*} response
+ * @returns {object}
+ */
 export function getSupportContacts(response) {
   const body = getResponseBody(response);
   const support = body.support || {};
@@ -46,6 +71,12 @@ export function getSupportContacts(response) {
 
 // The backend rejects the request outright (403) with this shape once
 // registration needs manager approval, instead of a normal validation error.
+/**
+ * Возвращает ошибки verified not registration.
+ *
+ * @param {*} error
+ * @returns {object|null}
+ */
 export function getRegistrationNotVerifiedError(error) {
   const data = error?.response?.data;
 
@@ -62,6 +93,11 @@ export function getRegistrationNotVerifiedError(error) {
   };
 }
 
+/**
+ * Возвращает contacts support data app.
+ *
+ * @returns {*}
+ */
 export function getAppDataSupportContacts() {
   return getSupportContactsSnapshot();
 }

@@ -1,8 +1,17 @@
 import { useCallback, useEffect, useState } from 'react';
+// React: useCallback, useEffect, useState — локальное состояние, эффекты и мемоизация
+//    компонента
 
 import { getPlatform, isNative } from '../../../shared/config/platform';
+// getPlatform, isNative — из platform
 import { getAppVersionInfo } from '../api/app-version.api';
+// getAppVersionInfo — запросы к API
 
+/**
+ * Вспомогательная функция: check version app use.
+ *
+ * @returns {object}
+ */
 export function useAppVersionCheck() {
    const [updateInfo, setUpdateInfo] = useState(null);
 

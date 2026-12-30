@@ -1,4 +1,5 @@
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 
 export const ALL_STATUSES_VALUE = 'all';
 
@@ -22,6 +23,12 @@ export const leadsPeriodPresetOptions = [
    { value: leadsPeriodPresets.CUSTOM, labelKey: 'common.period.custom' },
 ];
 
+/**
+ * Преобразует значения input даты.
+ *
+ * @param {*} date
+ * @returns {string}
+ */
 function toDateInputValue(date) {
    const year = date.getFullYear();
    const month = String(date.getMonth() + 1).padStart(2, '0');
@@ -30,6 +37,10 @@ function toDateInputValue(date) {
    return `${year}-${month}-${day}`;
 }
 
+/**
+ * @param {string} preset
+ * @returns {{ dateFrom: string, dateTo: string }}
+ */
 export function getPeriodPresetRange(preset) {
    const daySpan = presetDaySpans[preset];
 
@@ -48,6 +59,11 @@ export function getPeriodPresetRange(preset) {
    };
 }
 
+/**
+ * @param {string|null|undefined} dateFrom
+ * @param {string|null|undefined} dateTo
+ * @returns {string}
+ */
 export function resolvePeriodPreset(dateFrom, dateTo) {
    if (!dateFrom && !dateTo) {
       return '';
@@ -62,10 +78,18 @@ export function resolvePeriodPreset(dateFrom, dateTo) {
    return matchedPreset || leadsPeriodPresets.CUSTOM;
 }
 
+/**
+ * @param {string|null|undefined} value
+ * @returns {boolean}
+ */
 export function isNumericSearchQuery(value) {
    return /^\d+$/.test(String(value ?? '').trim());
 }
 
+/**
+ * @param {{ status?: string, dateFrom?: string, dateTo?: string }} filters
+ * @returns {number}
+ */
 export function getLeadsFiltersCount({ status, dateFrom, dateTo }) {
    let filtersCount = 0;
 
@@ -80,6 +104,12 @@ export function getLeadsFiltersCount({ status, dateFrom, dateTo }) {
    return filtersCount;
 }
 
+/**
+ * Форматирует для показа даты периода.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 function formatPeriodDate(value) {
    const timestamp = Date.parse(value);
 
@@ -94,6 +124,12 @@ function formatPeriodDate(value) {
    });
 }
 
+/**
+ * @param {string|null|undefined} dateFrom
+ * @param {string|null|undefined} dateTo
+ * @param {boolean} [forceCustom]
+ * @returns {string}
+ */
 export function getPeriodFilterLabel(dateFrom, dateTo, forceCustom = false) {
    const preset = forceCustom
       ? leadsPeriodPresets.CUSTOM

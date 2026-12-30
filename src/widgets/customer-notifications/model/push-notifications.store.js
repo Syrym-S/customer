@@ -1,13 +1,18 @@
 import { create } from 'zustand';
+// zustand: create — глобальное хранилище состояния
 
 import i18n, { getCurrentLanguage } from '../../../shared/i18n';
+// i18n, getCurrentLanguage — из i18n
 
 import { deletePushTokenApi, savePushTokenApi } from '../api/push.api';
+// deletePushTokenApi, savePushTokenApi — запросы к API
 import {
    fetchCustomerProfile,
    updateCustomerProfile,
 } from '../../../features/profile-edit/profile.api';
+// fetchCustomerProfile, updateCustomerProfile — запросы к API
 import { isNative } from '../../../shared/config/platform';
+// isNative — из platform
 import {
    deleteWebPushToken,
    getPushPermission,
@@ -18,12 +23,20 @@ import {
    requestWebPushToken,
    subscribeNativeTokenRefresh,
 } from '../../../services/firebase';
+// deleteWebPushToken, getPushPermission, isPushPermissionRequestable, isWebPushSupported,
+//    refreshWebPushToken, requestPushPermission, requestWebPushToken,
+//    subscribeNativeTokenRefresh — из firebase
 
 let initPromise = null;
 let registeredLanguage = null;
 let removeLanguageListener = null;
 let removeTokenListener = null;
 
+/**
+ * Вспомогательная функция: listener языка detach.
+ *
+ * @returns {void}
+ */
 function detachLanguageListener() {
    if (!removeLanguageListener) {
       return;
@@ -33,6 +46,11 @@ function detachLanguageListener() {
    removeLanguageListener = null;
 }
 
+/**
+ * Вспомогательная функция: listener token detach.
+ *
+ * @returns {void}
+ */
 function detachTokenListener() {
    if (!removeTokenListener) {
       return;
@@ -42,6 +60,11 @@ function detachTokenListener() {
    removeTokenListener = null;
 }
 
+/**
+ * Вспомогательная функция: listener token attach.
+ *
+ * @returns {void}
+ */
 function attachTokenListener() {
    if (removeTokenListener) {
       return;
@@ -65,6 +88,11 @@ function attachTokenListener() {
    });
 }
 
+/**
+ * Вспомогательная функция: listener языка attach.
+ *
+ * @returns {void}
+ */
 function attachLanguageListener() {
    if (removeLanguageListener) {
       return;
@@ -94,6 +122,12 @@ function attachLanguageListener() {
 
 // Флаг может не прийти вовсе: в мобильном приложении это значит «по умолчанию
 // включено», иначе первый запуск после установки остался бы без пушей.
+/**
+ * Читает enabled push.
+ *
+ * @param {*} profile
+ * @returns {*}
+ */
 function readPushEnabled(profile) {
    const value = profile?.push_enabled ?? profile?.data?.push_enabled;
 
@@ -104,6 +138,11 @@ function readPushEnabled(profile) {
    return value === true || value === 1 || value === '1' || value === 'true';
 }
 
+/**
+ * Вспомогательная функция: token register.
+ *
+ * @returns {Promise<void>}
+ */
 async function registerToken() {
    attachTokenListener();
 
@@ -123,6 +162,11 @@ async function registerToken() {
    usePushNotificationsStore.setState({ token });
 }
 
+/**
+ * Определяет push init.
+ *
+ * @returns {Promise<void>}
+ */
 async function resolveInitPush() {
    const isSupported = await isWebPushSupported();
 
@@ -161,6 +205,9 @@ async function resolveInitPush() {
    await registerToken();
 }
 
+/**
+ * Хранилище подписки на push-уведомления: поддержка браузером, разрешение, токен устройства.
+ */
 export const usePushNotificationsStore = create((set, get) => ({
    isSupported: false,
    permission: 'default',

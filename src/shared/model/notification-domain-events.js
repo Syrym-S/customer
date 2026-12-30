@@ -8,12 +8,22 @@ const NOTIFICATION_DOMAIN_EVENTS = {
 
 const IGNORED_NOTIFICATION_TYPES = new Set(['total']);
 
+/**
+ * Приводит к единому виду типа уведомления.
+ *
+ * @param {*} type
+ * @returns {string}
+ */
 function normalizeNotificationType(type) {
     return String(type || '')
         .trim()
         .toLowerCase();
 }
 
+/**
+ * @param {object|null|undefined} notification
+ * @returns {string}
+ */
 export function getNotificationDomainEventName(notification) {
     const type = normalizeNotificationType(notification?.type);
 
@@ -26,6 +36,10 @@ export function getNotificationDomainEventName(notification) {
     return NOTIFICATION_DOMAIN_EVENTS[domain] || '';
 }
 
+/**
+ * @param {object|null|undefined} notification
+ * @returns {boolean}
+ */
 export function publishNotificationDomainEvent(notification) {
     const eventName = getNotificationDomainEventName(notification);
 
@@ -42,6 +56,11 @@ export function publishNotificationDomainEvent(notification) {
     return true;
 }
 
+/**
+ * @param {string} eventName
+ * @param {(event: object) => void} handler
+ * @returns {() => void}
+ */
 export function subscribeToNotificationDomainEvent(eventName, handler) {
     if (!eventName || typeof handler !== 'function') {
         return () => {};

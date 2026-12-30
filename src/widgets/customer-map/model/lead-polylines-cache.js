@@ -4,6 +4,11 @@ const pendingLeadPolylinesRequests = new Map();
 const LEAD_POLYLINES_CACHE_TTL = 60 * 1000;
 const MAX_LEAD_POLYLINES_CACHE_SIZE = 200;
 
+/**
+ * Вспомогательная функция: cache polylines заказа trim.
+ *
+ * @returns {void}
+ */
 function trimLeadPolylinesCache() {
    if (leadPolylinesCache.size <= MAX_LEAD_POLYLINES_CACHE_SIZE) {
       return;
@@ -16,10 +21,20 @@ function trimLeadPolylinesCache() {
    }
 }
 
+/**
+ * Возвращает ключа cache.
+ *
+ * @param {string|number} leadId
+ * @returns {string}
+ */
 function getCacheKey(leadId) {
    return String(leadId || '');
 }
 
+/**
+ * @param {string|number} leadId
+ * @returns {object|null}
+ */
 export function getCachedLeadPolylineEntry(leadId) {
    const cacheKey = getCacheKey(leadId);
 
@@ -48,6 +63,11 @@ export function getCachedLeadPolylineEntry(leadId) {
    return cachedEntry;
 }
 
+/**
+ * @param {string|number} leadId
+ * @param {object|null|undefined} entry
+ * @returns {void}
+ */
 export function setCachedLeadPolylineEntry(leadId, entry) {
    const cacheKey = getCacheKey(leadId);
 
@@ -63,6 +83,11 @@ export function setCachedLeadPolylineEntry(leadId, entry) {
    trimLeadPolylinesCache();
 }
 
+/**
+ * @param {string|number} leadId
+ * @param {object} geoRoute
+ * @returns {void}
+ */
 export function updateCachedLeadGeoRoute(leadId, geoRoute) {
    const cacheKey = getCacheKey(leadId);
 
@@ -82,6 +107,10 @@ export function updateCachedLeadGeoRoute(leadId, geoRoute) {
    });
 }
 
+/**
+ * @param {string|number} leadId
+ * @returns {void}
+ */
 export function deleteCachedLeadPolylineEntry(leadId) {
    const cacheKey = getCacheKey(leadId);
 
@@ -92,15 +121,31 @@ export function deleteCachedLeadPolylineEntry(leadId) {
    leadPolylinesCache.delete(cacheKey);
 }
 
+/**
+ * @returns {void}
+ */
 export function clearLeadPolylinesCache() {
    leadPolylinesCache.clear();
    pendingLeadPolylinesRequests.clear();
 }
 
+/**
+ * @param {Array<string|number>} leadIds
+ * @returns {string}
+ */
 export function buildLeadPolylinesRequestKey(leadIds) {
    return [...leadIds].sort().join('|');
 }
 
+/**
+ * Dedupes concurrent requests for the same set of leads: a second caller
+ * with the same key joins the in-flight promise instead of refetching.
+ *
+ * @template T
+ * @param {string} requestKey
+ * @param {() => Promise<T>} fetchPolylines
+ * @returns {Promise<T>}
+ */
 export function fetchLeadPolylinesWithRequestCache(requestKey, fetchPolylines) {
    if (!requestKey) {
       return fetchPolylines();

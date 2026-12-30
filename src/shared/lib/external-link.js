@@ -1,12 +1,26 @@
 import { Browser } from '@capacitor/browser';
+// @capacitor/browser: Browser
 
 import { isNative } from '../config/platform';
+// isNative — из platform
 import { addPluginListener } from './capacitor-plugin';
+// addPluginListener — из capacitor-plugin
 
+/**
+ * Открывает вкладки new in.
+ *
+ * @param {string} url
+ * @returns {void}
+ */
 function openInNewTab(url) {
    window.open(url, '_blank', 'noopener,noreferrer');
 }
 
+/**
+ * Вспомогательная функция: close браузера for wait.
+ *
+ * @returns {*}
+ */
 function waitForBrowserClose() {
    return new Promise((resolve) => {
       let remove = null;

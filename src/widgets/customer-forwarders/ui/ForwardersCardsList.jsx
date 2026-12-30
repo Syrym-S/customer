@@ -1,9 +1,22 @@
 import { Box, Paper, Stack, Typography } from '@mui/material';
+// MUI: Box, Paper, Stack, Typography — готовые элементы вёрстки
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { ForwarderCard } from './ForwarderCard';
+// ForwarderCard — дочерний компонент
 import { getForwarderId } from '../model/forwarders.helpers';
+// getForwarderId — из forwarders.helpers
 
+/**
+ * Список карточек экспедиторов.
+ *
+ * @param {object} props
+ * @param {Array} props.forwarders
+ * @param {Function} props.onOpenDetails
+ * @returns {JSX.Element}
+ */
 export function ForwardersCardsList({ forwarders, onOpenDetails }) {
     const { t } = useTranslation();
 

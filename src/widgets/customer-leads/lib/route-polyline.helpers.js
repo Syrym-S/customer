@@ -1,5 +1,10 @@
 import polyline from '@mapbox/polyline';
+// polyline: декодирование сжатой геометрии маршрута
 
+/**
+ * @param {string|null|undefined} encodedPolyline
+ * @returns {number[][]}
+ */
 export function decodeRoutePolyline(encodedPolyline) {
    if (!encodedPolyline) {
       return [];
@@ -14,6 +19,12 @@ export function decodeRoutePolyline(encodedPolyline) {
    }
 }
 
+/**
+ * Возвращает точки location.
+ *
+ * @param {*} location
+ * @returns {Array|null}
+ */
 function getLocationPoint(location) {
    if (!location || typeof location !== 'object') {
       return null;
@@ -36,6 +47,10 @@ function getLocationPoint(location) {
    return [Number(lat), Number(lng)];
 }
 
+/**
+ * @param {object|null|undefined} lead
+ * @returns {number[][]}
+ */
 export function buildFallbackLeadRoutePoints(lead) {
    const points = [];
 
@@ -63,6 +78,10 @@ export function buildFallbackLeadRoutePoints(lead) {
    return points.length >= 2 ? points : [];
 }
 
+/**
+ * @param {object|null|undefined} generatedRoute
+ * @returns {object[]}
+ */
 export function getRoutesFromGeneratedRoute(generatedRoute) {
    if (Array.isArray(generatedRoute?.routes)) {
       return generatedRoute.routes;
@@ -79,6 +98,10 @@ export function getRoutesFromGeneratedRoute(generatedRoute) {
    return [];
 }
 
+/**
+ * @param {object|null|undefined} route
+ * @returns {string}
+ */
 export function getEncodedPolylineFromRoute(route) {
    return (
       route?.polyline?.encodedPolyline ||
@@ -88,14 +111,33 @@ export function getEncodedPolylineFromRoute(route) {
    );
 }
 
+/**
+ * Проверяет значения.
+ *
+ * @param {*} value
+ * @returns {boolean}
+ */
 function hasValue(value) {
    return value !== null && value !== undefined && value !== '';
 }
 
+/**
+ * Приводит к единому виду текста.
+ *
+ * @param {*} value
+ * @returns {string}
+ */
 function normalizeText(value) {
    return String(value ?? '').trim();
 }
 
+/**
+ * Возвращает coordinate.
+ *
+ * @param {*} point
+ * @param {*} keys
+ * @returns {*}
+ */
 function getCoordinate(point, keys) {
    for (const key of keys) {
       if (!hasValue(point?.[key])) {
@@ -112,6 +154,12 @@ function getCoordinate(point, keys) {
    return null;
 }
 
+/**
+ * Собирает текста location.
+ *
+ * @param {*} location
+ * @returns {*}
+ */
 function buildLocationText(location) {
    if (!location) {
       return '';
@@ -137,6 +185,13 @@ function buildLocationText(location) {
       .join(', ');
 }
 
+/**
+ * Возвращает coordinate location.
+ *
+ * @param {*} location
+ * @param {*} keys
+ * @returns {*}
+ */
 function getLocationCoordinate(location, keys) {
    if (!location || typeof location !== 'object') {
       return null;
@@ -145,6 +200,12 @@ function getLocationCoordinate(location, keys) {
    return getCoordinate(location, keys);
 }
 
+/**
+ * Приводит к единому виду полезной нагрузки маршрута for точки маршрута.
+ *
+ * @param {*} [waypoint]
+ * @returns {object|null}
+ */
 function normalizeWaypointForRoutePayload(waypoint = {}) {
    const source = waypoint.raw || waypoint;
 
@@ -170,6 +231,12 @@ function normalizeWaypointForRoutePayload(waypoint = {}) {
    };
 }
 
+/**
+ * Возвращает полезной нагрузки маршрута for точек маршрута заказа.
+ *
+ * @param {*} lead
+ * @returns {Array}
+ */
 function getLeadWaypointsForRoutePayload(lead) {
    if (!Array.isArray(lead?.waypoints)) {
       return [];
@@ -178,6 +245,10 @@ function getLeadWaypointsForRoutePayload(lead) {
    return lead.waypoints.map(normalizeWaypointForRoutePayload).filter(Boolean);
 }
 
+/**
+ * @param {object|null|undefined} lead
+ * @returns {object|null}
+ */
 export function buildLeadRoutePayload(lead) {
    if (!lead?.id) {
       console.warn('Не хватает id заказа для генерации маршрута:', lead);

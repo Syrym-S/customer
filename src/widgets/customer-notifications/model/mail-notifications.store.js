@@ -1,9 +1,11 @@
 import { create } from 'zustand';
+// zustand: create — глобальное хранилище состояния
 
 import {
    fetchCustomerProfile,
    updateCustomerMailSettings,
 } from '../../../features/profile-edit/profile.api';
+// fetchCustomerProfile, updateCustomerMailSettings — запросы к API
 
 export const MAIL_NOTIFICATION_CATEGORIES = [
    'lead',
@@ -16,10 +18,22 @@ export const MAIL_NOTIFICATION_CATEGORIES = [
 
 const KNOWN_CATEGORIES = new Set(MAIL_NOTIFICATION_CATEGORIES);
 
+/**
+ * Читает data профиля.
+ *
+ * @param {*} profile
+ * @returns {boolean}
+ */
 function readProfileData(profile) {
    return profile?.data && typeof profile.data === 'object' ? profile.data : profile;
 }
 
+/**
+ * Приводит к единому виду categories.
+ *
+ * @param {*} value
+ * @returns {Array}
+ */
 function normalizeCategories(value) {
    if (!Array.isArray(value)) {
       return [];
@@ -34,6 +48,9 @@ function normalizeCategories(value) {
    return MAIL_NOTIFICATION_CATEGORIES.filter((category) => selected.has(category));
 }
 
+/**
+ * Хранилище настроек почтовых уведомлений.
+ */
 export const useMailNotificationsStore = create((set, get) => ({
    isLoaded: false,
    isLoading: false,

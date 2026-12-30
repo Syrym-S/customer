@@ -1,32 +1,60 @@
 import { useEffect } from 'react';
+// React: useEffect — локальное состояние, эффекты и мемоизация компонента
 
 import { LocalNotifications } from '@capacitor/local-notifications';
+// @capacitor/local-notifications: LocalNotifications
 import { FirebaseMessaging } from '@capacitor-firebase/messaging';
+// @capacitor-firebase/messaging: FirebaseMessaging
 
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import { getPlatform, isNative } from '../../../shared/config/platform';
+// getPlatform, isNative — из platform
 import { addPluginListener } from '../../../shared/lib/capacitor-plugin';
+// addPluginListener — из capacitor-plugin
 import { publishNotificationDomainEvent } from '../../../shared/model/notification-domain-events';
+// publishNotificationDomainEvent — из notification-domain-events
 import { PUSH_CHANNEL_ID } from '../../../services/firebase';
+// PUSH_CHANNEL_ID — из firebase
 import {
    getNotificationMessageText,
    getNotificationThemeText,
 } from '../lib/notification-texts';
+// getNotificationMessageText, getNotificationThemeText — из notification-texts
 import { requestNotificationLinkNavigation } from './notification-navigation';
+// requestNotificationLinkNavigation — из notification-navigation
 
 const PUSH_NAVIGATE_MESSAGE = 'push-navigate';
 const FOREGROUND_NOTIFICATION_SMALL_ICON = 'ic_stat_notification';
 
 let foregroundNotificationId = 0;
 
+/**
+ * Читает data push.
+ *
+ * @param {*} notification
+ * @returns {*}
+ */
 function readPushData(notification) {
    return notification?.data || notification?.notification?.data || {};
 }
 
+/**
+ * Читает link push.
+ *
+ * @param {*} data
+ * @returns {*}
+ */
 function readPushLink(data) {
    return data.link || data.url || '';
 }
 
+/**
+ * Вспомогательная функция: уведомления foreground show.
+ *
+ * @param {*} event
+ * @returns {Promise<void>}
+ */
 async function showForegroundNotification(event) {
    if (getPlatform() !== 'android') {
       return;
@@ -69,6 +97,11 @@ async function showForegroundNotification(event) {
    }
 }
 
+/**
+ * Вспомогательная функция: navigation push use.
+ *
+ * @returns {*}
+ */
 export function usePushNavigation() {
    useEffect(() => {
       if (!isNative) {

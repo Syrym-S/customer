@@ -1,11 +1,27 @@
 import { Box, Button, IconButton, Tooltip } from "@mui/material";
+// MUI: Box, Button, IconButton, Tooltip — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import EditOutlinedIcon from "@mui/icons-material/EditOutlined";
+// Иконка EditOutlined из набора MUI
 import PropTypes from "prop-types";
+// PropTypes: проверка типов входящих пропсов
 
 import { isCancelledTender, isClosedTender } from "../../model/tender.helpers";
+// isCancelledTender, isClosedTender — из tender.helpers
 import { tenderPropType } from "../../model/tenders.prop-types";
+// tenderPropType — из tenders.prop-types
 
+/**
+ * Блок действий подробностей тендера.
+ *
+ * @param {object} props
+ * @param {object} [props.tender]
+ * @param {boolean} props.isEditing
+ * @param {Function} props.onStartEdit
+ * @param {Function} props.onCancelEdit
+ * @returns {JSX.Element}
+ */
 export function TenderDetailsEditActions({
    tender,
    isEditing,

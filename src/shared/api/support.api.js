@@ -1,4 +1,5 @@
 import { apiClient } from './api-client';
+// apiClient — из api-client
 
 export async function fetchSupportContactsApi({ signal } = {}) {
    const response = await apiClient.get('/app/v1/support', {

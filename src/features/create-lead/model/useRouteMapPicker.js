@@ -1,13 +1,18 @@
 import { useRef, useState } from 'react';
+// React: useRef, useState — локальное состояние, эффекты и мемоизация компонента
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 
 import { reverseGeocode } from '../api/geocoding.api';
+// reverseGeocode — запросы к API
 import { formatCoordinatesLabel } from '../lib/geocoding.helpers';
+// formatCoordinatesLabel — из geocoding.helpers
 import {
     getRouteMarkers,
     getRoutePoints,
     hasPoint,
 } from '../lib/route-map.helpers';
+// getRouteMarkers, getRoutePoints, hasPoint — из route-map.helpers
 
 const setValueOptions = {
     shouldDirty: true,
@@ -23,6 +28,11 @@ const emptyLocation = {
     label: '',
 };
 
+/**
+ * Создаёт точки маршрута пустого.
+ *
+ * @returns {object}
+ */
 function createEmptyWaypoint() {
     return {
         id: `waypoint-${Date.now()}-${Math.random()}`,
@@ -36,26 +46,63 @@ function createEmptyWaypoint() {
     };
 }
 
+/**
+ * Возвращает точек маршрута.
+ *
+ * @param {*} form
+ * @returns {*}
+ */
 function getWaypoints(form) {
     return Array.isArray(form.waypoints) ? form.waypoints : [];
 }
 
+/**
+ * Возвращает ключа точки точки маршрута.
+ *
+ * @param {number} index
+ * @returns {string}
+ */
 function getWaypointPointKey(index) {
     return `waypoint-${index}`;
 }
 
+/**
+ * Проверяет точки точки маршрута.
+ *
+ * @param {*} point
+ * @returns {*}
+ */
 function isWaypointPoint(point) {
     return /^waypoint-\d+$/.test(String(point));
 }
 
+/**
+ * Возвращает индекса точки маршрута.
+ *
+ * @param {*} point
+ * @returns {string}
+ */
 function getWaypointIndex(point) {
     return Number(String(point).replace('waypoint-', ''));
 }
 
+/**
+ * Возвращает подписи location.
+ *
+ * @param {*} location
+ * @returns {*}
+ */
 function getLocationLabel(location) {
     return location?.address || location?.label || '';
 }
 
+/**
+ * Создаёт location fallback.
+ *
+ * @param {*} lat
+ * @param {*} lng
+ * @returns {object}
+ */
 function createFallbackLocation(lat, lng) {
     const label = formatCoordinatesLabel(lat, lng);
 
@@ -68,6 +115,10 @@ function createFallbackLocation(lat, lng) {
     };
 }
 
+/**
+ * @param {{ form: object, setValue: (name: string, value: unknown, options?: object) => void }} input
+ * @returns {{ activeMapPoint: string, loadingPoints: Record<string, boolean>, routeMarkers: import('../lib/route-map.helpers.js').object[], routePoints: number[][], isClearDisabled: boolean, setActiveMapPoint: (point: string) => void, handleRouteMapClick: (latlng: { lat: number, lng: number }) => void, handleRouteMarkerDragEnd: (marker: { id: string }, latlng: { lat: number, lng: number }) => void, handleClearRoute: () => void, clearFromPoint: () => void, clearToPoint: () => void, clearWaypointPoint: (index: number) => void, handleAddWaypoint: () => void, handleRemoveWaypoint: (index: number) => void, setSelectedLocationPoint: (point: string, location: object) => void }}
+ */
 export function useRouteMapPicker({ form, setValue }) {
     const [activeMapPoint, setActiveMapPoint] = useState('from');
     const [loadingPoints, setLoadingPoints] = useState({

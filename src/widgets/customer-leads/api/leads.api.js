@@ -1,5 +1,7 @@
 import { apiClient } from '../../../shared/api/api-client';
+// apiClient — из api-client
 import { leadsScopes } from '../model/leads-scope.constants';
+// leadsScopes — из leads-scope.constants
 
 // `/leads` serves the active orders only; `/leads/total` serves every order,
 // finished and cancelled ones included. Each has its own search variant.
@@ -14,6 +16,10 @@ const leadsEndpointsByScope = {
    },
 };
 
+/**
+ * @param {object} [query]
+ * @returns {Promise<object>}
+ */
 export async function fetchCustomerLeadsApi({
    page = 1,
    perPage = 4,
@@ -86,12 +92,21 @@ export async function fetchCustomerLeadsApi({
    return response.data;
 }
 
+/**
+ * @param {string|number} leadId
+ * @returns {Promise<object>}
+ */
 export async function fetchCustomerLeadByIdApi(leadId) {
    const response = await apiClient.get(`/customer/v1/leads/${leadId}`);
 
    return response.data;
 }
 
+/**
+ * @param {string|number} leadId
+ * @param {object} payload
+ * @returns {Promise<object>}
+ */
 export async function updateCustomerLeadApi(leadId, payload) {
    const response = await apiClient.post(
       `/customer/v1/leads/${leadId}/update`,
@@ -101,6 +116,11 @@ export async function updateCustomerLeadApi(leadId, payload) {
    return response.data;
 }
 
+/**
+ * @param {string|number} leadId
+ * @param {number} cargoIndex
+ * @returns {Promise<object>}
+ */
 export async function deleteLeadCargoApi(leadId, cargoIndex) {
    const response = await apiClient.delete(
       `/customer/v1/lead/${leadId}/cargos/${cargoIndex}`,
@@ -112,24 +132,40 @@ export async function deleteLeadCargoApi(leadId, cargoIndex) {
 // Response shape: { token, url, expires_at } — `url` is the full,
 // ready-to-share link (already includes the token), and `expires_at` is
 // a "YYYY-MM-DD HH:mm:ss" timestamp.
+/**
+ * @param {string|number} leadId
+ * @returns {Promise<object>}
+ */
 export async function getLeadShareLinkApi(leadId) {
    const response = await apiClient.post(`/customer/v1/lead/${leadId}/share`);
 
    return response.data;
 }
 
+/**
+ * @param {string|number} leadId
+ * @returns {Promise<object>}
+ */
 export async function publishLeadApi(leadId) {
    const response = await apiClient.post(`/customer/v1/lead/${leadId}/publish`);
 
    return response.data;
 }
 
+/**
+ * @param {string|number} leadId
+ * @returns {Promise<object>}
+ */
 export async function deleteLeadApi(leadId) {
    const response = await apiClient.delete(`/customer/v1/lead/${leadId}`);
 
    return response.data;
 }
 
+/**
+ * @param {{ dateFrom?: string, dateTo?: string }} range
+ * @returns {Promise<object>}
+ */
 export async function exportLeadsReportApi({ dateFrom, dateTo }) {
    const response = await apiClient.get('/customer/v1/reports/leads/export', {
       params: {

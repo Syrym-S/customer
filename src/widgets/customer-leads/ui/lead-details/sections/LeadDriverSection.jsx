@@ -1,16 +1,33 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import i18n from '../../../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Box } from '@mui/material';
+// MUI: Box — готовые элементы вёрстки
 
 import PersonOutlineOutlinedIcon from '@mui/icons-material/PersonOutlineOutlined';
+// Иконка PersonOutlineOutlined из набора MUI
 
 import { DetailSection } from '../components/DetailSection';
+// DetailSection — дочерний компонент
 import { InfoBadge } from '../components/InfoBadge';
+// InfoBadge — дочерний компонент
 import { normalizePersonValue } from '../../../model/lead-edit-form.helpers';
+// normalizePersonValue — из lead-edit-form.helpers
 import { getDriverVehicleNumber } from '../../../../../shared/helpers/vehicle-number.helpers';
-// import { TaxationRegimeInfo } from '../../../../../shared/kgd-taxation/ui/TaxationRegimeInfo';
+// import { TaxationRegimeInfo } from
+//    '../../../../../shared/kgd-taxation/ui/TaxationRegimeInfo';
 
+/**
+ * Секция водителя заказа.
+ *
+ * @param {*} driver
+ * @param {*} lead
+ * @param {object} [options]
+ * @returns {Array}
+ */
 function getDriverFields(driver, lead, { hideDirectorFio } = {}) {
    if (!driver || typeof driver !== 'object') {
       return [];
@@ -37,6 +54,14 @@ function getDriverFields(driver, lead, { hideDirectorFio } = {}) {
    ].filter(({ value }) => typeof value === 'string' && value.trim());
 }
 
+/**
+ * Секция водителя заказа.
+ *
+ * @param {object} props
+ * @param {object} props.lead
+ * @param {boolean} [props.hideDirectorFio=false]
+ * @returns {JSX.Element}
+ */
 export function LeadDriverSection({ lead, hideDirectorFio = false }) {
    const { t } = useTranslation();
 

@@ -1,11 +1,23 @@
 import { useEffect } from 'react';
+// React: useEffect — локальное состояние, эффекты и мемоизация компонента
 import L from 'leaflet';
+// Leaflet: ядро карты (иконки, границы, проекции)
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useMap } from 'react-leaflet';
+// react-leaflet: useMap — карта и слои на ней
 import { ROUTE_TOOLTIP_PANE_NAME } from '../model/customer-map.constants';
+// ROUTE_TOOLTIP_PANE_NAME — из customer-map.constants
 
 const SYNC_EVENTS = 'move viewreset zoomend';
 
+/**
+ * Компонент слоя вывода поверх карты подсказки.
+ *
+ * @param {object} props
+ * @param {Element} [props.container]
+ * @returns {JSX.Element}
+ */
 export function TooltipEscapePane({ container }) {
    const map = useMap();
 

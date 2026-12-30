@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
+// React: useEffect, useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 
 import {
    Alert,
@@ -8,18 +10,28 @@ import {
    Stack,
    Typography,
 } from '@mui/material';
+// MUI: Alert, Button, CircularProgress, Stack, Typography — готовые элементы вёрстки
 
 import CheckCircleOutlineRoundedIcon from '@mui/icons-material/CheckCircleOutlineRounded';
+// Иконка CheckCircleOutlineRounded из набора MUI
 import ErrorOutlineRoundedIcon from '@mui/icons-material/ErrorOutlineRounded';
+// Иконка ErrorOutlineRounded из набора MUI
 
 import { fetchEmailVerificationStatus } from '../api/email-verification.api';
+// fetchEmailVerificationStatus — запросы к API
 
 import {
    getIsEmailVerified,
    openEmailVerificationModal,
    subscribeToEmailVerificationStatusChanged,
 } from '../model/email-verification.helpers';
+// getIsEmailVerified, openEmailVerificationModal,
+//    subscribeToEmailVerificationStatusChanged — из email-verification.helpers
 
+/**
+ * Индикатор статуса верификации.
+ * @returns {JSX.Element}
+ */
 export function EmailVerificationStatus() {
    const { t } = useTranslation();
 

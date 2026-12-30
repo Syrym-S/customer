@@ -1,7 +1,12 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { useCallback, useEffect, useMemo, useState } from 'react';
+// React: useCallback, useEffect, useMemo, useState — локальное состояние, эффекты и
+//    мемоизация компонента
 import { openExternalLink } from '../../../shared/lib/external-link';
+// openExternalLink — из external-link
 
 import {
     acceptCustomerFactoring,
@@ -12,18 +17,34 @@ import {
     fetchFactoringLine,
     fetchFactoringLineDocument,
 } from '../api/factorings.api';
+// acceptCustomerFactoring, acceptFactoringLine, cancelCustomerFactoring,
+//    fetchCustomerFactoringById, fetchCustomerFactorings, fetchFactoringLine,
+//    fetchFactoringLineDocument — запросы к API
 
 import { FactoringsContext } from './FactoringsContext';
+// FactoringsContext — дочерний компонент
 import { fetchCustomerLeadById } from '../../customer-leads/api/leads.repository';
+// fetchCustomerLeadById — запросы к API
 import {
     notificationDomainEventNames,
     subscribeToNotificationDomainEvent,
 } from '../../../shared/model/notification-domain-events';
+// notificationDomainEventNames, subscribeToNotificationDomainEvent — из
+//    notification-domain-events
 import { mapLeadDetailsResponseFromApi } from '../../customer-leads/model/lead.adapter';
+// mapLeadDetailsResponseFromApi — приведение ответа API к модели
 import { getFactoringLeadId } from './factorings.helpers';
+// getFactoringLeadId — из factorings.helpers
 
 const DEFAULT_PER_PAGE = 10;
 
+/**
+ * Провайдер контекста факторингов.
+ *
+ * @param {object} props
+ * @param {React.ReactNode} props.children
+ * @returns {JSX.Element}
+ */
 export function FactoringsProvider({ children }) {
     const { t } = useTranslation();
 

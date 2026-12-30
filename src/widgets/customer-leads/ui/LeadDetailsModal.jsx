@@ -4,30 +4,54 @@ import {
    DialogTitle,
    Typography,
 } from '@mui/material';
+// MUI: Alert, DialogContent, DialogTitle, Typography — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 
 import { useNavigate, useParams } from 'react-router-dom';
+// react-router-dom: useNavigate, useParams — навигация и параметры маршрута
 
 import { useLeadsContext } from '../model/useLeadsContext';
+// useLeadsContext — хук с логикой этого экрана
 import { useCustomerMap } from '../../customer-map/model/useCustomerMap';
+// useCustomerMap — хук с логикой этого экрана
 import { useLeadPublish } from '../model/useLeadPublish';
+// useLeadPublish — хук с логикой этого экрана
 
 import { LeadDetailsMap } from './lead-details/LeadDetailsMap';
+// LeadDetailsMap — дочерний компонент
 import { DetailsSkeleton } from '../../../shared/ui/skeletons/DetailsSkeleton';
+// DetailsSkeleton — дочерний компонент
 import { LeadDetailsEditActions } from './lead-details/LeadDetailsEditActions';
+// LeadDetailsEditActions — дочерний компонент
 import { LeadDetailsContent } from './lead-details/LeadDetailsContent';
+// LeadDetailsContent — дочерний компонент
 import { LeadDetailsActions } from './lead-details/LeadDetailsActions';
+// LeadDetailsActions — дочерний компонент
 import { LeadDetailsHeader } from './lead-details/LeadDetailsHeader';
+// LeadDetailsHeader — дочерний компонент
 
 import { useLeadDetailsData } from './lead-details/hooks/useLeadDetailsData';
+// useLeadDetailsData — хук с логикой этого экрана
 import { useLeadDetailsRoute } from './lead-details/hooks/useLeadDetailsRoute';
+// useLeadDetailsRoute — хук с логикой этого экрана
 import { useLeadDetailsDocuments } from './lead-details/hooks/useLeadDetailsDocuments';
+// useLeadDetailsDocuments — хук с логикой этого экрана
 import { useLeadDetailsGeoTracking } from './lead-details/hooks/useLeadDetailsGeoTracking';
+// useLeadDetailsGeoTracking — хук с логикой этого экрана
 import { useLeadDetailsMutations } from './lead-details/hooks/useLeadDetailsMutations';
+// useLeadDetailsMutations — хук с логикой этого экрана
 import { DialogCloseButton } from '../../../shared/ui/DialogCloseButton';
+// DialogCloseButton — дочерний компонент
 import { AppDialog } from '../../../shared/ui/AppDialog';
+// AppDialog — дочерний компонент
 import { useRetainedWhileClosing } from '../../../shared/model/useRetainedWhileClosing';
+// useRetainedWhileClosing — хук с логикой этого экрана
 
+/**
+ * Модальное окно подробностей заказа.
+ * @returns {JSX.Element}
+ */
 export function LeadDetailsModal() {
    const { t } = useTranslation();
 

@@ -1,5 +1,7 @@
 import { useState } from 'react';
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import {
     Alert,
     Box,
@@ -14,6 +16,8 @@ import {
     TextField,
     Typography,
 } from '@mui/material';
+// MUI: Alert, Box, Button, CircularProgress, DialogActions, DialogContent, DialogTitle,
+//    Divider, MenuItem, Stack, TextField, Typography — готовые элементы вёрстки
 
 import {
     createForwarderInviteInitialForm,
@@ -21,11 +25,30 @@ import {
     mapForwarderInviteFormToApi,
     validateForwarderInviteForm,
 } from '../model/create-forwarder-invite.helpers';
+// createForwarderInviteInitialForm, getFirstForwarderInviteError,
+//    mapForwarderInviteFormToApi, validateForwarderInviteForm — из
+//    create-forwarder-invite.helpers
 import { DOCUMENT_ISSUED_BY_OPTIONS } from '../../../features/profile-edit/profile-form.helpers';
+// DOCUMENT_ISSUED_BY_OPTIONS — из profile-form.helpers
 import { getTodayDateInputValue } from '../../../features/create-lead/lib/point-schedule.helpers';
+// getTodayDateInputValue — из point-schedule.helpers
 import { formatPhoneInput } from '../../../shared/helpers/phone-format.helpers';
+// formatPhoneInput — из phone-format.helpers
 import { AppDialog } from '../../../shared/ui/AppDialog';
+// AppDialog — дочерний компонент
 
+/**
+ * Модальное окно приглашения экспедитора.
+ *
+ * @param {object} props
+ * @param {object} [props.open]
+ * @param {object} [props.loading]
+ * @param {object} [props.error]
+ * @param {object} [props.createdInvite]
+ * @param {object} [props.onClose]
+ * @param {object} [props.onSubmit]
+ * @returns {JSX.Element}
+ */
 export function CreateForwarderInviteModal({
     open,
     loading,

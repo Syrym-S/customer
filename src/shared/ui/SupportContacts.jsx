@@ -1,18 +1,36 @@
 import { useEffect, useState } from "react";
+// React: useEffect, useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Box, Button, Tooltip } from "@mui/material";
+// MUI: Box, Button, Tooltip — готовые элементы вёрстки
 import PropTypes from "prop-types";
+// PropTypes: проверка типов входящих пропсов
 import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
+// Иконка PhoneOutlined из набора MUI
 import MarkunreadOutlinedIcon from "@mui/icons-material/MarkunreadOutlined";
+// Иконка MarkunreadOutlined из набора MUI
 import ChatBubbleOutlineRoundedIcon from "@mui/icons-material/ChatBubbleOutlineRounded";
+// Иконка ChatBubbleOutlineRounded из набора MUI
 import { useSupportContactsStore } from "../model/support-contacts.store";
+// useSupportContactsStore — глобальное состояние
 import { isNative } from "../config/platform";
+// isNative — из platform
 import {
   getEmailHref,
   getPhoneHref,
   handleContactLinkClick,
 } from "../lib/contact-links";
+// getEmailHref, getPhoneHref, handleContactLinkClick — из contact-links
 
+/**
+ * Компонент поддержки.
+ *
+ * @param {object} props
+ * @param {'column'|'row'} [props.layout="column"]
+ * @param {Function} [props.onOpenChat]
+ * @returns {JSX.Element}
+ */
 export function SupportContacts({ layout = "column", onOpenChat }) {
   const { t } = useTranslation();
 

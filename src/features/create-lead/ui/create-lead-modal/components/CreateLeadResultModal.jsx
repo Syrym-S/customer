@@ -1,5 +1,7 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import {
    Box,
    Button,
@@ -7,7 +9,9 @@ import {
    DialogContent,
    Typography,
 } from '@mui/material';
+// MUI: Box, Button, DialogActions, DialogContent, Typography — готовые элементы вёрстки
 import { AppDialog } from '../../../../../shared/ui/AppDialog';
+// AppDialog — дочерний компонент
 
 const modalStyles = {
    success: {
@@ -22,6 +26,17 @@ const modalStyles = {
    },
 };
 
+/**
+ * Модальное окно заказа.
+ *
+ * @param {object} props
+ * @param {boolean} props.open
+ * @param {'success'|'error'} [props.type]
+ * @param {string} props.title
+ * @param {string} props.message
+ * @param {Function} props.onClose
+ * @returns {JSX.Element}
+ */
 export function CreateLeadResultModal({ open, type, title, message, onClose }) {
    const { t } = useTranslation();
 

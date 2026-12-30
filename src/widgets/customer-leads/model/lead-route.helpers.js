@@ -1,9 +1,16 @@
 import { normalizeLocationValue } from './lead-edit-form.helpers';
+// normalizeLocationValue — из lead-edit-form.helpers
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import { getPointScheduleByIndex } from '../../../features/create-lead/lib/point-schedule.helpers';
+// getPointScheduleByIndex — из point-schedule.helpers
 
 export { getPointScheduleByIndex };
 
+/**
+ * @param {object|null|undefined} waypoint
+ * @returns {string}
+ */
 export function getWaypointLabel(waypoint) {
    return (
       normalizeLocationValue(waypoint) ||
@@ -19,6 +26,10 @@ const WAYPOINT_TYPE_LABEL_KEYS = {
    check_passes: 'enums.waypointType.check_passes',
 };
 
+/**
+ * @param {string|null|undefined} type
+ * @returns {string|null}
+ */
 export function getWaypointTypeLabel(type) {
    const key = WAYPOINT_TYPE_LABEL_KEYS[type];
 
@@ -34,10 +45,18 @@ export const waypointTypeChipColors = {
    check_passes: 'info',
 };
 
+/**
+ * @param {string|null|undefined} type
+ * @returns {string}
+ */
 export function getWaypointTypeChipColor(type) {
    return waypointTypeChipColors[type] || 'primary';
 }
 
+/**
+ * @param {string|null|undefined} value
+ * @returns {string}
+ */
 export function formatScheduleDatePart(value) {
    if (!value || typeof value !== 'string') {
       return '';
@@ -53,6 +72,10 @@ export function formatScheduleDatePart(value) {
    return `${day}.${month}.${year}`;
 }
 
+/**
+ * @param {object|null|undefined} schedule
+ * @returns {string|null}
+ */
 export function getPointScheduleLabel(schedule) {
    if (!schedule) {
       return null;

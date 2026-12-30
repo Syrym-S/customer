@@ -1,8 +1,18 @@
 /* eslint-disable react/prop-types */
 import { useEffect, useState } from "react";
+// React: useEffect, useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Box, Typography } from "@mui/material";
+// MUI: Box, Typography — готовые элементы вёрстки
 
+/**
+ * Компонент документа.
+ *
+ * @param {object} props
+ * @param {object} [props.file]
+ * @returns {JSX.Element}
+ */
 const LegalDocumentViewer = ({ file }) => {
   const { t } = useTranslation();
 

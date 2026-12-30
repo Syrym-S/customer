@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
+// React: useCallback, useEffect, useState — локальное состояние, эффекты и мемоизация
+//    компонента
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 
 import {
    approveManufacturerRequest,
@@ -8,12 +11,23 @@ import {
    fetchManufacturerRequests,
    rejectManufacturerRequest,
 } from '../api/manufacturers.repository';
+// approveManufacturerRequest, attachManufacturer, detachManufacturer,
+//    fetchManufacturerRequests, rejectManufacturerRequest — запросы к API
 import {
    notifyError,
    notifySuccess,
 } from '../../../shared/model/notifications.store';
+// notifyError, notifySuccess — глобальное состояние
 import { normalizeManufacturerRequestsResponse } from './manufacturers.helpers';
+// normalizeManufacturerRequestsResponse — из manufacturers.helpers
 
+/**
+ * Возвращает сообщения ошибки request.
+ *
+ * @param {*} error
+ * @param {*} fallback
+ * @returns {*}
+ */
 function getRequestErrorMessage(error, fallback) {
    return (
       error.response?.data?.message ||
@@ -23,16 +37,33 @@ function getRequestErrorMessage(error, fallback) {
    );
 }
 
+/**
+ * Возвращает подписи requests.
+ *
+ * @param {number} count
+ * @returns {*}
+ */
 function getRequestsLabel(count) {
    return i18n.t('manufacturers.requestCount', { count });
 }
 
+/**
+ * Возвращает сообщения rejection first.
+ *
+ * @param {*} results
+ * @param {*} fallback
+ * @returns {*}
+ */
 function getFirstRejectionMessage(results, fallback) {
    const rejected = results.find((result) => result.status === 'rejected');
 
    return rejected ? getRequestErrorMessage(rejected.reason, fallback) : fallback;
 }
 
+/**
+ * @param {{ onSuccess?: () => void|Promise<void> }} [options]
+ * @returns {{ requests: object[], isLoading: boolean, error: string, isSubmitting: boolean, approveRequests: (...args: any[]) => Promise<boolean>, rejectRequests: (...args: any[]) => Promise<boolean>, withdrawRequests: (...args: any[]) => Promise<boolean>, sendRequest: (...args: any[]) => Promise<boolean>, reloadRequests: () => Promise<void> }}
+ */
 export function useManufacturerRequests({ onSuccess } = {}) {
    const [requests, setRequests] = useState([]);
    const [isLoading, setIsLoading] = useState(false);

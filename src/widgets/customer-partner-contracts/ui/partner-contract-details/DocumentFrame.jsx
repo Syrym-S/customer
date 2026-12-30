@@ -1,13 +1,28 @@
 import { useState } from 'react';
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { Alert, Box, Button, Stack, Typography } from '@mui/material';
+// MUI: Alert, Box, Button, Stack, Typography — готовые элементы вёрстки
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
+// Иконка DescriptionOutlined из набора MUI
 import OpenInNewRoundedIcon from '@mui/icons-material/OpenInNewRounded';
+// Иконка OpenInNewRounded из набора MUI
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 
 import { isNative } from '../../../../shared/config/platform';
+// isNative — из platform
 import { saveFileFromUrl } from '../../../../shared/lib/download-file';
+// saveFileFromUrl — из download-file
 
+/**
+ * Компонент документа.
+ *
+ * @param {object} props
+ * @param {string} props.text
+ * @returns {JSX.Element}
+ */
 export function DocumentPlaceholder({ text }) {
    return (
       <Box
@@ -36,6 +51,14 @@ DocumentPlaceholder.propTypes = {
    text: PropTypes.string.isRequired,
 };
 
+/**
+ * Карточка документа.
+ *
+ * @param {object} props
+ * @param {string} props.src
+ * @param {string} [props.title]
+ * @returns {JSX.Element}
+ */
 function NativeDocumentCard({ src, title }) {
    const { t } = useTranslation();
 
@@ -113,6 +136,14 @@ NativeDocumentCard.propTypes = {
    title: PropTypes.string,
 };
 
+/**
+ * Компонент документа.
+ *
+ * @param {object} props
+ * @param {string} props.src
+ * @param {string} [props.title]
+ * @returns {JSX.Element}
+ */
 export function DocumentFrame({ src, title }) {
    if (isNative) {
       return <NativeDocumentCard src={src} title={title} />;

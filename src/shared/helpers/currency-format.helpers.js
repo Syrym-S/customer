@@ -2,6 +2,10 @@
 // (e.g. 5000000 -> "5 000 000"). Currency code/symbol is intentionally not
 // part of this helper — callers already render it separately (e.g. "5 000
 // USD") and should keep doing so.
+/**
+ * @param {number|string|null|undefined} value
+ * @returns {string}
+ */
 export function formatAmount(value) {
    if (value === null || value === undefined || value === '') {
       return '';

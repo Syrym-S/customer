@@ -1,18 +1,36 @@
 import AuthHeader from "./AuthHeader";
+// AuthHeader — дочерний компонент
 import { useAuthTranslation } from "../i18n/useAuthTranslation";
+// useAuthTranslation — хук с логикой этого экрана
 import FormInput from './FormInput';
+// FormInput — дочерний компонент
 import FormButton from './FormButton';
+// FormButton — дочерний компонент
 import {
   Box,
   Typography,
   Divider,
   Alert,
 } from '@mui/material';
+// MUI: Box, Typography, Divider, Alert — готовые элементы вёрстки
 import { Link, useSearchParams } from 'react-router-dom';
+// react-router-dom: Link, useSearchParams — навигация и параметры маршрута
 import { useState } from 'react';
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import { useForm } from 'react-hook-form';
+// react-hook-form: useForm — форма и её валидация
 import { resetPasswordRequest } from '../api/auth';
+// resetPasswordRequest — из auth
 
+/**
+ * Форма.
+ *
+ * @param {object} props
+ * @param {object} [props.loginPath='/auth/login']
+ * @param {object} [props.ButtonComponent=FormButton]
+ * @param {object} [props.InputComponent=FormInput]
+ * @returns {JSX.Element}
+ */
 export function ResetPasswordForm({
   loginPath = '/auth/login',
   ButtonComponent: buttonComponent = FormButton,

@@ -1,5 +1,15 @@
 import { Button } from '@mui/material';
+// MUI: Button — готовые элементы вёрстки
 
+/**
+ * Кнопка формы.
+ *
+ * @param {object} props
+ * @param {object} [props.variant='contained']
+ * @param {object} [props.sx]
+ * @param {object} props.props Остальные пропсы пробрасываются дальше.
+ * @returns {JSX.Element}
+ */
 export default function FormButton({ variant = 'contained', sx, ...props }) {
   return (
     <Button

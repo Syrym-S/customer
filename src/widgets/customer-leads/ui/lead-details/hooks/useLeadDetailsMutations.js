@@ -1,24 +1,42 @@
 import { useEffect, useState } from 'react';
+// React: useEffect, useState — локальное состояние, эффекты и мемоизация компонента
 import i18n from '../../../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import { useForm } from 'react-hook-form';
+// react-hook-form: useForm — форма и её валидация
 
 import {
    createLeadEditForm,
    mapLeadEditFormToApi,
 } from '../../../model/lead-edit-form.helpers';
+// createLeadEditForm, mapLeadEditFormToApi — из lead-edit-form.helpers
 import {
    fetchCustomerLeadById,
    updateCustomerLead,
 } from '../../../api/leads.repository';
+// fetchCustomerLeadById, updateCustomerLead — запросы к API
 import { deleteLeadCargoApi } from '../../../api/leads.api';
+// deleteLeadCargoApi — запросы к API
 import { mapLeadDetailsResponseFromApi } from '../../../model/lead.adapter';
+// mapLeadDetailsResponseFromApi — приведение ответа API к модели
 import { notifyError } from '../../../../../shared/model/notifications.store';
+// notifyError — глобальное состояние
 import { pushRouteHistoryFromForm } from '../../../../../shared/lib/route-history.storage';
+// pushRouteHistoryFromForm — из route-history.storage
 import {
    pushSearchHistoryEntries,
    searchHistoryBuckets,
 } from '../../../../../shared/lib/search-history.storage';
+// pushSearchHistoryEntries, searchHistoryBuckets — из search-history.storage
 
+/**
+ * Вспомогательная функция: path by значения set.
+ *
+ * @param {*} source
+ * @param {string} path
+ * @param {*} value
+ * @returns {*}
+ */
 function setValueByPath(source, path, value) {
    const keys = String(path).split('.');
 
@@ -58,6 +76,10 @@ function setValueByPath(source, path, value) {
    return nextState;
 }
 
+/**
+ * @param {{ currentLead?: object|null, setOpenLead: (lead: object|null) => void, setLeadDetails: (lead: object|null) => void, reloadLeads: (options?: object) => Promise<void> }} input
+ * @returns {object}
+ */
 export function useLeadDetailsMutations({
    currentLead,
    setOpenLead,

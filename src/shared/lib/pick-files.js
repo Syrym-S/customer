@@ -1,13 +1,26 @@
 import { Camera, CameraResultType, CameraSource } from '@capacitor/camera';
+// @capacitor/camera: Camera, CameraResultType, CameraSource
 
 import { isNative } from '../config/platform';
+// isNative — из platform
 
 const CAMERA_QUALITY = 90;
 
+/**
+ * Проверяет available camera.
+ *
+ * @returns {*}
+ */
 export function isCameraAvailable() {
    return isNative;
 }
 
+/**
+ * Определяет названия file.
+ *
+ * @param {*} photo
+ * @returns {boolean}
+ */
 function resolveFileName(photo) {
    const format = String(photo?.format || 'jpeg').toLowerCase();
 

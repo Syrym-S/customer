@@ -1,5 +1,7 @@
 import { buildPointSchedulesPayload } from '../lib/point-schedule.helpers';
+// buildPointSchedulesPayload — из point-schedule.helpers
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import {
     cargoVolumeBackendToM3,
     cargoVolumeM3ToBackend,
@@ -7,11 +9,26 @@ import {
     leadTransportationFields,
     getTransportationPayloadValue,
 } from '../../../widgets/customer-leads/model/lead-transportation.helpers';
+// cargoVolumeBackendToM3, cargoVolumeM3ToBackend, cargoVolumeField,
+//    leadTransportationFields, getTransportationPayloadValue — из
+//    lead-transportation.helpers
 
+/**
+ * Проверяет значения.
+ *
+ * @param {*} value
+ * @returns {boolean}
+ */
 function hasValue(value) {
     return value !== null && value !== undefined && value !== '';
 }
 
+/**
+ * Преобразует number.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 function toNumber(value) {
     if (!hasValue(value)) {
         return null;
@@ -22,6 +39,10 @@ function toNumber(value) {
     return Number.isNaN(number) ? null : number;
 }
 
+/**
+ * @param {number|string|null|undefined} value
+ * @returns {number|null}
+ */
 export function normalizeOptionalPrice(value) {
     if (value === '' || value === null || value === undefined) {
         return null;
@@ -32,12 +53,28 @@ export function normalizeOptionalPrice(value) {
     return Number.isNaN(number) ? null : number;
 }
 
+/**
+ * Добавляет значения has if.
+ *
+ * @param {*} target
+ * @param {string} key
+ * @param {*} value
+ * @returns {void}
+ */
 function addIfHasValue(target, key, value) {
     if (hasValue(value)) {
         target[key] = value;
     }
 }
 
+/**
+ * Добавляет значения has if number.
+ *
+ * @param {*} target
+ * @param {string} key
+ * @param {*} value
+ * @returns {void}
+ */
 function addNumberIfHasValue(target, key, value) {
     const number = toNumber(value);
 
@@ -46,10 +83,24 @@ function addNumberIfHasValue(target, key, value) {
     }
 }
 
+/**
+ * Приводит к единому виду текста.
+ *
+ * @param {*} value
+ * @returns {string}
+ */
 function normalizeText(value) {
     return String(value ?? '').trim();
 }
 
+/**
+ * Возвращает значения полезной нагрузки location.
+ *
+ * @param {*} location
+ * @param {*} field
+ * @param {*} fallback
+ * @returns {*}
+ */
 function getLocationPayloadValue(location, field, fallback) {
     if (!location || typeof location !== 'object') {
         return fallback;
@@ -58,6 +109,12 @@ function getLocationPayloadValue(location, field, fallback) {
     return normalizeText(location[field]) || fallback;
 }
 
+/**
+ * Приводит к единому виду значения типа груза.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 function normalizeCargoTypeValue(value) {
     const normalizedValue = normalizeText(value);
 
@@ -68,6 +125,12 @@ function normalizeCargoTypeValue(value) {
     return normalizedValue;
 }
 
+/**
+ * Преобразует груза api to груза формы.
+ *
+ * @param {*} [cargo]
+ * @returns {*}
+ */
 function mapFormCargoToApiCargo(cargo = {}) {
     const type = normalizeCargoTypeValue(cargo.type);
     const name = normalizeText(cargo.name);
@@ -97,16 +160,35 @@ function mapFormCargoToApiCargo(cargo = {}) {
     return payload;
 }
 
+/**
+ * Возвращает грузов формы отфильтрованных.
+ *
+ * @param {*} form
+ * @returns {Array}
+ */
 function getFilteredFormCargos(form) {
     const sourceCargos = Array.isArray(form.cargos) ? form.cargos : [];
 
     return sourceCargos.filter((cargo) => hasValue(normalizeText(cargo.name)));
 }
 
+/**
+ * Возвращает грузов формы нормализованных.
+ *
+ * @param {*} form
+ * @returns {Array}
+ */
 function getNormalizedFormCargos(form) {
     return getFilteredFormCargos(form).map(mapFormCargoToApiCargo);
 }
 
+/**
+ * Преобразует груза ui to груза api.
+ *
+ * @param {*} cargo
+ * @param {*} formCargo
+ * @returns {object}
+ */
 function mapApiCargoToUiCargo(cargo, formCargo) {
     const type = normalizeCargoTypeValue(cargo.type) || i18n.t("common.empty.notSpecifiedM");
     const name = normalizeText(cargo.name) || type;
@@ -126,6 +208,10 @@ function mapApiCargoToUiCargo(cargo, formCargo) {
     };
 }
 
+/**
+ * @param {object} form
+ * @returns {object}
+ */
 export function mapCreateLeadFormToApi(form) {
     const fromLocation = normalizeText(form.fromLocation);
     const toLocation = normalizeText(form.toLocation);
@@ -221,6 +307,10 @@ export function mapCreateLeadFormToApi(form) {
     return payload;
 }
 
+/**
+ * @param {object} form
+ * @returns {Array<{ name: string, context: string, file: File }>}
+ */
 export function mapCreateLeadDocumentsToApiDocuments(form) {
     return (form.documents || [])
         .filter((document) => document.file)
@@ -231,6 +321,12 @@ export function mapCreateLeadDocumentsToApiDocuments(form) {
         }));
 }
 
+/**
+ * Преобразует api to точки маршрута.
+ *
+ * @param {*} [waypoint]
+ * @returns {object}
+ */
 function mapWaypointToApi(waypoint = {}) {
     const locationData = waypoint.location_data || {};
 
@@ -248,6 +344,12 @@ function mapWaypointToApi(waypoint = {}) {
     };
 }
 
+/**
+ * Возвращает точек маршрута нормализованных.
+ *
+ * @param {*} form
+ * @returns {*}
+ */
 function getNormalizedWaypoints(form) {
     if (!Array.isArray(form.waypoints)) {
         return [];
@@ -263,6 +365,11 @@ function getNormalizedWaypoints(form) {
         );
 }
 
+/**
+ * @param {object} form
+ * @param {object|null|undefined} response
+ * @returns {object}
+ */
 export function mapCreatedLeadToUi(form, response) {
     const responseData = response?.data ?? response ?? {};
     const id =

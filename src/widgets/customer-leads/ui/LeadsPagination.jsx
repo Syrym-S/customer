@@ -1,7 +1,18 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 
 import { Box, Pagination, useMediaQuery } from '@mui/material';
+// MUI: Box, Pagination, useMediaQuery — готовые элементы вёрстки
 
+/**
+ * Компонент заказов.
+ *
+ * @param {object} props
+ * @param {number} props.page
+ * @param {number} props.count
+ * @param {Function} props.onChange
+ * @returns {JSX.Element}
+ */
 export function LeadsPagination({ page, count, onChange }) {
    const isSmallMobile = useMediaQuery('(max-width:375px)');
 

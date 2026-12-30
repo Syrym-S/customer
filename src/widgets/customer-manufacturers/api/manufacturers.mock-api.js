@@ -1,11 +1,21 @@
 import { MANUFACTURER_REQUEST_DIRECTIONS } from '../model/manufacturers.helpers';
+// MANUFACTURER_REQUEST_DIRECTIONS — из manufacturers.helpers
 import { mockManufacturerRequests } from '../model/manufacturer-requests.mock';
+// mockManufacturerRequests — мок-данные для режима без бэкенда
 import {
    mockCustomerManufacturerLinks,
    mockLeadManufacturerLinks,
    mockManufacturersCatalog,
 } from '../model/manufacturers.mock';
+// mockCustomerManufacturerLinks, mockLeadManufacturerLinks, mockManufacturersCatalog —
+//    мок-данные для режима без бэкенда
 
+/**
+ * Ищет catalog in.
+ *
+ * @param {string|number} manufacturerId
+ * @returns {*}
+ */
 function findInCatalog(manufacturerId) {
    return (
       mockManufacturersCatalog.find(
@@ -14,6 +24,10 @@ function findInCatalog(manufacturerId) {
    );
 }
 
+/**
+ * @param {string|number} leadId
+ * @returns {object|null}
+ */
 export function getMockLeadManufacturer(leadId) {
    const manufacturerId = mockLeadManufacturerLinks.get(leadId);
 
@@ -24,6 +38,10 @@ export function getMockLeadManufacturer(leadId) {
    return findInCatalog(manufacturerId);
 }
 
+/**
+ * @param {string} query
+ * @returns {Promise<object>}
+ */
 export async function searchManufacturersMock(query) {
    const normalizedQuery = String(query ?? '').trim().toLowerCase();
 
@@ -40,6 +58,9 @@ export async function searchManufacturersMock(query) {
    };
 }
 
+/**
+ * @returns {Promise<object>}
+ */
 export async function fetchMyManufacturersMock() {
    const items = [];
 
@@ -54,6 +75,10 @@ export async function fetchMyManufacturersMock() {
    return { items };
 }
 
+/**
+ * @param {string|number} manufacturerId
+ * @returns {Promise<object>}
+ */
 export async function attachManufacturerMock(manufacturerId) {
    if (!findInCatalog(manufacturerId)) {
       throw new Error('Manufacturer not found');
@@ -67,6 +92,10 @@ export async function attachManufacturerMock(manufacturerId) {
    return { message: 'Manufacturer attached' };
 }
 
+/**
+ * @param {string|number} manufacturerId
+ * @returns {Promise<object>}
+ */
 export async function detachManufacturerMock(manufacturerId) {
    const hadRequest = mockManufacturerRequests.delete(manufacturerId);
 
@@ -83,6 +112,11 @@ export async function detachManufacturerMock(manufacturerId) {
    return { message: 'Manufacturer detached' };
 }
 
+/**
+ * @param {string|number} leadId
+ * @param {string|number} manufacturerId
+ * @returns {Promise<object>}
+ */
 export async function attachManufacturerToLeadMock(leadId, manufacturerId) {
    if (!mockCustomerManufacturerLinks.has(manufacturerId)) {
       throw new Error('Производитель не привязан к заказчику');
@@ -93,6 +127,10 @@ export async function attachManufacturerToLeadMock(leadId, manufacturerId) {
    return { message: 'Manufacturer attached to lead' };
 }
 
+/**
+ * @param {string|number} leadId
+ * @returns {Promise<object>}
+ */
 export async function detachManufacturerFromLeadMock(leadId) {
    if (!mockLeadManufacturerLinks.delete(leadId)) {
       throw new Error('Manufacturer not found');
@@ -101,6 +139,9 @@ export async function detachManufacturerFromLeadMock(leadId) {
    return { message: 'Manufacturer detached from lead' };
 }
 
+/**
+ * @returns {Promise<object>}
+ */
 export async function fetchManufacturerRequestsMock() {
    const items = [];
 
@@ -115,6 +156,10 @@ export async function fetchManufacturerRequestsMock() {
    return { items };
 }
 
+/**
+ * @param {string|number} manufacturerId
+ * @returns {Promise<object>}
+ */
 export async function approveManufacturerRequestMock(manufacturerId) {
    const request = mockManufacturerRequests.get(manufacturerId);
 
@@ -128,6 +173,10 @@ export async function approveManufacturerRequestMock(manufacturerId) {
    return { message: 'Request approved' };
 }
 
+/**
+ * @param {string|number} manufacturerId
+ * @returns {Promise<object>}
+ */
 export async function rejectManufacturerRequestMock(manufacturerId) {
    const request = mockManufacturerRequests.get(manufacturerId);
 

@@ -1,9 +1,22 @@
 import { Box, Chip, DialogTitle, Stack, Typography } from "@mui/material";
+// MUI: Box, Chip, DialogTitle, Stack, Typography — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from "prop-types";
+// PropTypes: проверка типов входящих пропсов
 import { LeadStatusChip } from "../../../dashboard/ui/DashboardLeadItem";
+// LeadStatusChip — из DashboardLeadItem
 import { usePageTitleSegment } from "../../../../shared/lib/usePageTitleSegment";
+// usePageTitleSegment — хук с логикой этого экрана
 
+/**
+ * Шапка подробностей заказа.
+ *
+ * @param {object} props
+ * @param {object} props.lead
+ * @param {boolean} [props.isWaitingForDriver=false]
+ * @returns {JSX.Element}
+ */
 export function LeadDetailsHeader({ lead, isWaitingForDriver = false }) {
   const { t } = useTranslation();
 

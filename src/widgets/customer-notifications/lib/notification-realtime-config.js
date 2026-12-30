@@ -1,6 +1,9 @@
 import { isStaging } from '../../../shared/api/api-client';
+// isStaging — из api-client
 import { getCurrentUserId } from '../../../shared/helpers/current-user.helpers';
+// getCurrentUserId — из current-user.helpers
 import { getSessionNotifWsConfig } from '../../../shared/model/session.store';
+// getSessionNotifWsConfig — глобальное состояние
 
 export const NOTIFICATION_TRANSPORT_DRIVERS = {
     RAW_WS: 'raw-ws',
@@ -24,6 +27,11 @@ export const NOTIFICATION_CHANNEL_ROLE = 'customer';
 
 const BROADCASTING_AUTH_PATH = '/api/broadcasting/auth';
 
+/**
+ * Читает source config realtime.
+ *
+ * @returns {*}
+ */
 function readRealtimeConfigSource() {
     return (
         getSessionNotifWsConfig() ||
@@ -33,6 +41,11 @@ function readRealtimeConfigSource() {
     );
 }
 
+/**
+ * Проверяет present config realtime уведомления.
+ *
+ * @returns {boolean}
+ */
 export function isNotificationRealtimeConfigPresent() {
     const config = readRealtimeConfigSource();
 
@@ -43,6 +56,11 @@ export function isNotificationRealtimeConfigPresent() {
     );
 }
 
+/**
+ * Возвращает config realtime уведомления.
+ *
+ * @returns {object}
+ */
 export function getNotificationRealtimeConfig() {
     const config = readRealtimeConfigSource() || {};
 
@@ -72,12 +90,24 @@ export function getNotificationRealtimeConfig() {
     };
 }
 
+/**
+ * Убирает prefix private.
+ *
+ * @param {*} channel
+ * @returns {string}
+ */
 function stripPrivatePrefix(channel) {
     return String(channel || '')
         .trim()
         .replace(/^private-/, '');
 }
 
+/**
+ * Определяет названия channel уведомления.
+ *
+ * @param {*} [channelFromToken]
+ * @returns {*}
+ */
 export function resolveNotificationChannelName(channelFromToken = '') {
     const config = getNotificationRealtimeConfig();
     const explicitChannel = stripPrivatePrefix(
@@ -95,6 +125,11 @@ export function resolveNotificationChannelName(channelFromToken = '') {
     return `notifications.${config.role}.${config.userId}`;
 }
 
+/**
+ * Определяет водителя transport уведомления.
+ *
+ * @returns {*}
+ */
 export function resolveNotificationTransportDriver() {
     const { driver, reverbHost, reverbKey } = getNotificationRealtimeConfig();
 
@@ -113,10 +148,21 @@ export function resolveNotificationTransportDriver() {
     return NOTIFICATION_TRANSPORT_DRIVERS.RAW_WS;
 }
 
+/**
+ * Проверяет enabled debug realtime уведомления.
+ *
+ * @returns {*}
+ */
 export function isNotificationRealtimeDebugEnabled() {
     return getNotificationRealtimeConfig().debug;
 }
 
+/**
+ * Вспомогательная функция: realtime уведомления debug.
+ *
+ * @param {...*} args
+ * @returns {void}
+ */
 export function debugNotificationRealtime(...args) {
     if (isNotificationRealtimeDebugEnabled()) {
         console.log(...args);

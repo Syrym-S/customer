@@ -4,6 +4,11 @@
 // must merge into the tree already built from earlier pages (matching
 // nodes by id at every level), never replace it — otherwise codes loaded
 // on previous pages disappear from the tree.
+/**
+ * @param {import('./tnved.normalize.js').object[]} existingNodes
+ * @param {import('./tnved.normalize.js').object[]} incomingNodes
+ * @returns {import('./tnved.normalize.js').object[]}
+ */
 export function mergeTnvedTrees(existingNodes, incomingNodes) {
    const nodesById = new Map();
 

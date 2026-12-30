@@ -1,4 +1,5 @@
 import { createHistoryStore } from './history-storage';
+// createHistoryStore — из history-storage
 
 const STORAGE_KEY_PREFIX = 'customer_route_history';
 const COORDINATE_PRECISION = 4;
@@ -8,6 +9,12 @@ export const routeHistoryPoints = {
    TO: 'to',
 };
 
+/**
+ * Приводит к единому виду записи.
+ *
+ * @param {*} entry
+ * @returns {object|null}
+ */
 function normalizeEntry(entry) {
    if (!entry || typeof entry !== 'object') {
       return null;
@@ -37,6 +44,10 @@ function normalizeEntry(entry) {
    };
 }
 
+/**
+ * @param {object|null|undefined} entry
+ * @returns {string}
+ */
 export function getRouteHistoryEntryKey(entry) {
    const normalizedEntry = normalizeEntry(entry);
 
@@ -57,22 +68,43 @@ const routeHistoryStore = createHistoryStore({
    getEntryKey: getRouteHistoryEntryKey,
 });
 
+/**
+ * @returns {void}
+ */
 export function clearRouteHistory() {
    routeHistoryStore.clear();
 }
 
+/**
+ * @param {string} point
+ * @returns {object[]}
+ */
 export function readRouteHistoryPoint(point) {
    return routeHistoryStore.read(point);
 }
 
+/**
+ * @param {string} point
+ * @param {object} entry
+ * @returns {void}
+ */
 export function pushRouteHistoryEntry(point, entry) {
    routeHistoryStore.push(point, entry);
 }
 
+/**
+ * @param {string} point
+ * @param {object} entry
+ * @returns {object[]}
+ */
 export function removeRouteHistoryEntry(point, entry) {
    return routeHistoryStore.remove(point, entry);
 }
 
+/**
+ * @param {object|null|undefined} form
+ * @returns {void}
+ */
 export function pushRouteHistoryFromForm(form) {
    if (!form || typeof form !== 'object') {
       return;

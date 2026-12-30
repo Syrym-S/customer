@@ -1,7 +1,12 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+// React: useCallback, useEffect, useMemo, useRef, useState — локальное состояние, эффекты
+//    и мемоизация компонента
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import Cropper from 'react-easy-crop';
+// react-easy-crop: обрезка загруженного изображения
 
 import {
     Alert,
@@ -18,14 +23,24 @@ import {
     useMediaQuery,
     useTheme,
 } from '@mui/material';
+// MUI: Alert, Box, Button, CircularProgress, DialogActions, DialogContent, DialogTitle,
+//    IconButton, Slider, Stack, Typography, useMediaQuery, useTheme — готовые элементы
+//    вёрстки
 import AddPhotoAlternateOutlinedIcon from '@mui/icons-material/AddPhotoAlternateOutlined';
+// Иконка AddPhotoAlternateOutlined из набора MUI
 import PhotoCameraOutlinedIcon from '@mui/icons-material/PhotoCameraOutlined';
+// Иконка PhotoCameraOutlined из набора MUI
 import { isCameraAvailable, takePhotoFile } from '../../../shared/lib/pick-files';
+// isCameraAvailable, takePhotoFile — из pick-files
 import RotateRightRoundedIcon from '@mui/icons-material/RotateRightRounded';
+// Иконка RotateRightRounded из набора MUI
 import ZoomInRoundedIcon from '@mui/icons-material/ZoomInRounded';
+// Иконка ZoomInRounded из набора MUI
 import ZoomOutRoundedIcon from '@mui/icons-material/ZoomOutRounded';
+// Иконка ZoomOutRounded из набора MUI
 
 import { DialogCloseButton } from '../../../shared/ui/DialogCloseButton';
+// DialogCloseButton — дочерний компонент
 import {
     AVATAR_ALLOWED_IMAGE_TYPES,
     createCroppedAvatarFile,
@@ -34,7 +49,10 @@ import {
     prepareAvatarSource,
     revokeAvatarSourceUrl,
 } from '../model/avatar-crop.helpers';
+// AVATAR_ALLOWED_IMAGE_TYPES, createCroppedAvatarFile, getAvatarCropAreaError,
+//    getAvatarMaxZoom, prepareAvatarSource, revokeAvatarSourceUrl — из avatar-crop.helpers
 import { AppDialog } from '../../../shared/ui/AppDialog';
+// AppDialog — дочерний компонент
 
 const MIN_ZOOM = 1;
 const ZOOM_STEP = 0.1;
@@ -45,6 +63,15 @@ const INITIAL_CROP = {
     y: 0,
 };
 
+/**
+ * Модальное окно обрезки аватара.
+ *
+ * @param {object} props
+ * @param {boolean} props.open
+ * @param {Function} props.onClose
+ * @param {Function} props.onApply
+ * @returns {JSX.Element}
+ */
 export function AvatarCropModal({ open, onClose, onApply }) {
     const { t } = useTranslation();
     const theme = useTheme();

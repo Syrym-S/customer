@@ -1,16 +1,25 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Box, Paper, Tooltip } from '@mui/material';
+// MUI: Box, Paper, Tooltip — готовые элементы вёрстки
 import { DataGrid } from '@mui/x-data-grid';
+// MUI DataGrid: DataGrid — таблица с данными
 
 import { StatusDot } from '../../../shared/ui/StatusDot';
+// StatusDot — дочерний компонент
 import { formatDate } from '../../customer-factorings/model/factorings.helpers';
+// formatDate — из factorings.helpers
 import {
    getZebraRowClassName,
    toSortString,
    toTimestamp,
 } from '../../../shared/helpers/data-grid.helpers';
+// CLICKABLE_GRID_SX, getZebraRowClassName, toSortString, toTimestamp — из
+//    data-grid.helpers
 import { useComplaintsContext } from '../model/useComplaintsContext';
+// useComplaintsContext — хук с логикой этого экрана
 import {
    getComplaintResponseLabel,
    getComplaintStatusColor,
@@ -18,7 +27,16 @@ import {
    getComplaintTargetLabel,
    getComplaintTargetTypeLabel,
 } from '../model/complaints.helpers';
+// getComplaintResponseLabel, getComplaintStatusColor, getComplaintStatusLabel,
+//    getComplaintTargetLabel, getComplaintTargetTypeLabel — из complaints.helpers
 
+/**
+ * Бейдж статуса претензии.
+ *
+ * @param {string} text
+ * @param {number} [maxLength]
+ * @returns {*}
+ */
 function truncate(text, maxLength = 80) {
    if (!text || text.length <= maxLength) {
       return text || '';
@@ -27,6 +45,13 @@ function truncate(text, maxLength = 80) {
    return `${text.slice(0, maxLength).trimEnd()}…`;
 }
 
+/**
+ * Бейдж статуса претензии.
+ *
+ * @param {object} props
+ * @param {object} props.complaint
+ * @returns {JSX.Element}
+ */
 function ComplaintStatusChip({ complaint }) {
    return (
       <StatusDot
@@ -43,6 +68,14 @@ ComplaintStatusChip.propTypes = {
    }).isRequired,
 };
 
+/**
+ * Таблица претензий.
+ *
+ * @param {object} props
+ * @param {object[]} props.complaints
+ * @param {object} [props.isLoading=false]
+ * @returns {JSX.Element}
+ */
 export function ComplaintsTable({ complaints, isLoading = false }) {
    const { t } = useTranslation();
 

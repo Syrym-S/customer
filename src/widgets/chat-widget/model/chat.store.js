@@ -1,8 +1,14 @@
 import { create } from "zustand";
+// zustand: create — глобальное хранилище состояния
 import i18n from "../../../shared/i18n";
+// i18n — вспомогательная функция модуля
 import { toApiTimestamp } from "../../../shared/helpers/date.helpers";
+// toApiTimestamp — из date.helpers
 import { CHAT_CATEGORIES, SUPPORT_CHAT_ID, createMockMessageId, createSupportChat } from "./chat.mock";
+// CHAT_CATEGORIES, SUPPORT_CHAT_ID, createMockMessageId, createSupportChat — мок-данные
+//    для режима без бэкенда
 import { CHAT_MESSAGES_PAGE_SIZE } from "./chat.helpers";
+// CHAT_MESSAGES_PAGE_SIZE — из chat.helpers
 import {
   buildLeadChatFromApiMessages,
   buildLeadCounterpartsFromParticipants,
@@ -14,6 +20,11 @@ import {
   normalizeLeadChatParticipantsResponse,
   normalizeLeadChatsListResponse,
 } from "./chat.mappers";
+// buildLeadChatFromApiMessages, buildLeadCounterpartsFromParticipants, CHAT_ROLE_ID,
+//    mapLeadChatListEntryFromApi, mapLeadChatMessageFromApi,
+//    normalizeLeadChatMessageResponse, normalizeLeadChatMessagesResponse,
+//    normalizeLeadChatParticipantsResponse, normalizeLeadChatsListResponse — приведение
+//    ответа API к модели
 import {
   deleteLeadChatMessageApi,
   deleteSupportChatMessageApi,
@@ -28,11 +39,22 @@ import {
   sendLeadChatMessageApi,
   sendSupportChatMessageApi,
 } from "../api/chat.api";
+// deleteLeadChatMessageApi, deleteSupportChatMessageApi, editLeadChatMessageApi,
+//    editSupportChatMessageApi, fetchLeadChatMessagesApi, fetchLeadChatParticipantsApi,
+//    fetchLeadChatsListApi, fetchSupportChatMessagesApi, markLeadChatAsReadApi,
+//    markSupportChatAsReadApi, sendLeadChatMessageApi, sendSupportChatMessageApi — запросы
+//    к API
 import { notifyError } from "../../../shared/model/notifications.store";
+// notifyError — глобальное состояние
 
 const LOAD_OLDER_MESSAGES_MIN_DELAY_MS = 400;
 const LOAD_OLDER_MESSAGES_MAX_DELAY_MS = 800;
 
+/**
+ * Вспомогательная функция: ms delay load random.
+ *
+ * @returns {*}
+ */
 function randomLoadDelayMs() {
   return (
     LOAD_OLDER_MESSAGES_MIN_DELAY_MS +
@@ -41,30 +63,73 @@ function randomLoadDelayMs() {
   );
 }
 
+/**
+ * Проверяет идентификатора сообщения optimistic pending.
+ *
+ * @param {string|number} id
+ * @returns {boolean}
+ */
 function isPendingOptimisticMessageId(id) {
   return typeof id === "string" && id.startsWith("mock-message-");
 }
 
+/**
+ * Проверяет чата заказа.
+ *
+ * @param {*} chat
+ * @returns {boolean}
+ */
 function isLeadChat(chat) {
   return chat?.entityType === "lead";
 }
 
+/**
+ * Проверяет чата факторинга.
+ *
+ * @param {*} chat
+ * @returns {boolean}
+ */
 function isFactoringChat(chat) {
   return chat?.entityType === "factoring";
 }
 
+/**
+ * Проверяет чата delivery.
+ *
+ * @param {*} chat
+ * @returns {boolean}
+ */
 function isDeliveryChat(chat) {
   return chat?.entityType === "delivery";
 }
 
+/**
+ * Проверяет чата support.
+ *
+ * @param {*} chat
+ * @returns {boolean}
+ */
 function isSupportChat(chat) {
   return chat?.entityType === "support";
 }
 
+/**
+ * Проверяет чата real.
+ *
+ * @param {*} chat
+ * @returns {*}
+ */
 function isRealChat(chat) {
   return isLeadChat(chat) || isFactoringChat(chat) || isDeliveryChat(chat) || isSupportChat(chat);
 }
 
+/**
+ * Применяет полей сообщения updated.
+ *
+ * @param {string} message
+ * @param {string} apiMessage
+ * @returns {object}
+ */
 function applyUpdatedMessageFields(message, apiMessage) {
   return {
     ...message,
@@ -74,6 +139,15 @@ function applyUpdatedMessageFields(message, apiMessage) {
   };
 }
 
+/**
+ * Дополняет flag deleted сообщения.
+ *
+ * @param {*} chats
+ * @param {string|number} chatId
+ * @param {string|number} messageId
+ * @param {boolean} isDeleted
+ * @returns {Array}
+ */
 function withMessageDeletedFlag(chats, chatId, messageId, isDeleted) {
   return chats.map((item) =>
     item.id === chatId
@@ -87,6 +161,14 @@ function withMessageDeletedFlag(chats, chatId, messageId, isDeleted) {
   );
 }
 
+/**
+ * Объединяет role участника.
+ *
+ * @param {*} map
+ * @param {string|number} participantId
+ * @param {string|number} roleId
+ * @returns {*}
+ */
 function mergeParticipantRole(map, participantId, roleId) {
   if (participantId == null || roleId == null) {
     return map;
@@ -104,6 +186,13 @@ function mergeParticipantRole(map, participantId, roleId) {
 // send) — union by id instead of wholesale-replacing, so neither source's
 // messages are lost. Fresh REST entries win on id collisions (canonical server
 // state); anything only present locally (e.g. a pending own-send) is kept as-is.
+/**
+ * Вспомогательная функция: current with messages fresh reconcile.
+ *
+ * @param {*} freshMessages
+ * @param {*} currentMessages
+ * @returns {Array}
+ */
 function reconcileFreshMessagesWithCurrent(freshMessages, currentMessages) {
   const freshById = new Map(freshMessages.map((message) => [message.id, message]));
 
@@ -116,6 +205,13 @@ function reconcileFreshMessagesWithCurrent(freshMessages, currentMessages) {
   );
 }
 
+/**
+ * Объединяет чатов заказа.
+ *
+ * @param {*} existingChats
+ * @param {*} newLeadChats
+ * @returns {*}
+ */
 function mergeLeadChats(existingChats, newLeadChats) {
   const newById = new Map(newLeadChats.map((chat) => [chat.id, chat]));
 
@@ -149,6 +245,9 @@ function mergeLeadChats(existingChats, newLeadChats) {
   return [...merged, ...appended];
 }
 
+/**
+ * Хранилище виджета чатов: список диалогов, активный чат, отправка и приём сообщений.
+ */
 export const useChatStore = create((set, get) => ({
   isOpen: false,
   activeCategory: CHAT_CATEGORIES[0].key,

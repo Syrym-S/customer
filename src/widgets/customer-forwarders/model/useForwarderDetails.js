@@ -1,15 +1,26 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+// React: useCallback, useEffect, useMemo, useRef, useState — локальное состояние, эффекты
+//    и мемоизация компонента
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 
 import { fetchForwarderById } from '../../../features/create-lead/api/forwarders.api';
+// fetchForwarderById — запросы к API
 import { getForwarderLeads } from './forwarders.helpers';
+// getForwarderLeads — из forwarders.helpers
 import {
     FORWARDER_LEADS_PER_PAGE,
     getForwarderLeadsPage,
     mapForwarderLeads,
     normalizeForwarderLeadsPagination,
 } from './forwarder-leads.helpers';
+// FORWARDER_LEADS_PER_PAGE, getForwarderLeadsPage, mapForwarderLeads,
+//    normalizeForwarderLeadsPagination — из forwarder-leads.helpers
 
+/**
+ * @param {{ forwarderId: string|number, enabled: boolean, initialForwarder?: object|null }} input
+ * @returns {{ forwarder: object|null, leads: object[], page: number, setPage: (page: number) => void, pageCount: number, total: number|null, isDetailsLoading: boolean, isLeadsLoading: boolean, error: string }}
+ */
 export function useForwarderDetails({ forwarderId, enabled, initialForwarder }) {
     const { t } = useTranslation();
 

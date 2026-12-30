@@ -1,17 +1,35 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { useState } from 'react';
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import { Box, Chip, Popover, Tooltip, Typography } from '@mui/material';
+// MUI: Box, Chip, Popover, Tooltip, Typography — готовые элементы вёрстки
 
 import { formatAmount } from '../../../shared/helpers/currency-format.helpers';
+// formatAmount — из currency-format.helpers
 
 const VISIBLE_CURRENCIES = 2;
 const LINE_HEIGHT = 20;
 
+/**
+ * Компонент показателя дашборда.
+ *
+ * @param {object} options
+ * @returns {string}
+ */
 function formatCurrencyLine({ sum, currency }) {
    return `${formatAmount(sum)} ${currency}`;
 }
 
+/**
+ * Компонент показателя дашборда.
+ *
+ * @param {object} props
+ * @param {object[]} props.currencies
+ * @returns {JSX.Element}
+ */
 export function DashboardStatCurrencies({ currencies }) {
    const { t } = useTranslation();
 

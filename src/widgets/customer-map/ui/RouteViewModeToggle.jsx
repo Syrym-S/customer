@@ -1,15 +1,23 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Box, Paper, ToggleButton, ToggleButtonGroup, Tooltip } from '@mui/material';
+// MUI: Box, Paper, ToggleButton, ToggleButtonGroup, Tooltip — готовые элементы вёрстки
 import AltRouteIcon from '@mui/icons-material/AltRoute';
+// Иконка AltRoute из набора MUI
 import TimelineIcon from '@mui/icons-material/Timeline';
+// Иконка Timeline из набора MUI
 import RouteIcon from '@mui/icons-material/Route';
+// Иконка Route из набора MUI
 import {
    ROUTE_VIEW_MODES,
    ROUTE_VIEW_MODE_ALL,
    ROUTE_VIEW_MODE_PASSED,
    ROUTE_VIEW_MODE_PLANNED,
 } from '../model/route-view-mode';
+// ROUTE_VIEW_MODES, ROUTE_VIEW_MODE_ALL, ROUTE_VIEW_MODE_PASSED, ROUTE_VIEW_MODE_PLANNED —
+//    из route-view-mode
 
 const MODE_ICONS = {
    [ROUTE_VIEW_MODE_ALL]: AltRouteIcon,
@@ -23,6 +31,15 @@ const MODE_LABEL_KEYS = {
    [ROUTE_VIEW_MODE_PLANNED]: 'map.routeView.planned',
 };
 
+/**
+ * Переключатель маршрута.
+ *
+ * @param {object} props
+ * @param {object} props.value
+ * @param {Function} props.onChange
+ * @param {object[]} [props.disabledModes=[]]
+ * @returns {JSX.Element}
+ */
 export function RouteViewModeToggle({ value, onChange, disabledModes = [] }) {
    const { t } = useTranslation();
 

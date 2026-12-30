@@ -1,6 +1,9 @@
 import { useMemo, useState } from 'react';
+// React: useMemo, useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import {
    Alert,
    Box,
@@ -12,17 +15,26 @@ import {
    Select,
    Stack,
 } from '@mui/material';
+// MUI: Alert, Box, Button, Chip, FormControl, InputLabel, MenuItem, Select, Stack —
+//    готовые элементы вёрстки
 import SendRoundedIcon from '@mui/icons-material/SendRounded';
+// Иконка SendRounded из набора MUI
 import CheckRoundedIcon from '@mui/icons-material/CheckRounded';
+// Иконка CheckRounded из набора MUI
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
+// Иконка CloseRounded из набора MUI
 import UndoRoundedIcon from '@mui/icons-material/UndoRounded';
+// Иконка UndoRounded из набора MUI
 
 import { SearchHistoryField } from '../../../shared/ui/SearchHistoryField';
+// SearchHistoryField — дочерний компонент
 import { searchHistoryBuckets } from '../../../shared/lib/search-history.storage';
+// searchHistoryBuckets — из search-history.storage
 import {
    EMPTY_ROW_SELECTION,
    getSelectedRowIds,
 } from '../../../shared/helpers/data-grid.helpers';
+// EMPTY_ROW_SELECTION, getSelectedRowIds — из data-grid.helpers
 import {
    ALL_ROW_STATUSES_VALUE,
    MANUFACTURER_ROW_STATUSES,
@@ -35,13 +47,36 @@ import {
    getManufacturerRowStatusOptions,
    getRowIdsByStatus,
 } from '../model/manufacturers.helpers';
+// ALL_ROW_STATUSES_VALUE, MANUFACTURER_ROW_STATUSES, buildManufacturerRows,
+//    countLeadsByManufacturer, filterManufacturerRowsByStatus, getManufacturerBin,
+//    getManufacturerId, getManufacturerName, getManufacturerRowStatusOptions,
+//    getRowIdsByStatus — из manufacturers.helpers
 import { useManufacturerLinkActions } from '../model/useManufacturerLinkActions';
+// useManufacturerLinkActions — хук с логикой этого экрана
 import { useManufacturerRequests } from '../model/useManufacturerRequests';
+// useManufacturerRequests — хук с логикой этого экрана
 import { ManufacturersTable } from './ManufacturersTable';
+// ManufacturersTable — дочерний компонент
 import { ManufacturerDetailsModal } from './ManufacturerDetailsModal';
+// ManufacturerDetailsModal — дочерний компонент
 import { useRetainedWhileClosing } from '../../../shared/model/useRetainedWhileClosing';
+// useRetainedWhileClosing — хук с логикой этого экрана
 import { AddManufacturerModal } from './AddManufacturerModal';
+// AddManufacturerModal — дочерний компонент
 
+/**
+ * Вкладка производителя.
+ *
+ * @param {object} props
+ * @param {Array} props.manufacturers
+ * @param {boolean} [props.isLoading]
+ * @param {string} [props.error]
+ * @param {Array} props.leads
+ * @param {Function} props.reloadManufacturers
+ * @param {Function} props.reloadLeads
+ * @param {Function} props.onOpenManufacturerLeads
+ * @returns {JSX.Element}
+ */
 export function ManufacturerLinksTab({
    manufacturers,
    isLoading,

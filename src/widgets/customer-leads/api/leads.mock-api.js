@@ -1,23 +1,52 @@
 import { mockLeads } from '../model/leads.mock';
+// mockLeads — мок-данные для режима без бэкенда
 import { findTnvedByCodeMock } from '../../customer-tnved/api/tnved.mock-api';
+// findTnvedByCodeMock — запросы к API
 import { getCurrentUserId } from '../../../shared/helpers/current-user.helpers';
+// getCurrentUserId — из current-user.helpers
 import { isActiveLeadStatus } from '../model/lead.helpers';
+// isActiveLeadStatus — из lead.helpers
 import { leadsScopes } from '../model/leads-scope.constants';
+// leadsScopes — из leads-scope.constants
 
+/**
+ * Проверяет draft own.
+ *
+ * @param {*} lead
+ * @param {string|number} currentUserId
+ * @returns {boolean}
+ */
 function isOwnDraft(lead, currentUserId) {
    return lead.is_draft === true && lead.createdBy === currentUserId;
 }
 
+/**
+ * Возвращает day at созданного заказа mock.
+ *
+ * @param {*} lead
+ * @returns {string}
+ */
 function getMockLeadCreatedAtDay(lead) {
    const rawCreatedAt = lead?.created_at?.date ?? lead?.created_at ?? '';
 
    return String(rawCreatedAt).slice(0, 10);
 }
 
+/**
+ * Проверяет списка default in visible.
+ *
+ * @param {*} lead
+ * @param {string|number} currentUserId
+ * @returns {boolean}
+ */
 function isVisibleInDefaultList(lead, currentUserId) {
    return lead.is_draft !== true || lead.createdBy === currentUserId;
 }
 
+/**
+ * @param {import('./leads.api.js').object} [query]
+ * @returns {Promise<object>}
+ */
 export async function fetchCustomerLeadsMock({
    page = 1,
    perPage = 4,
@@ -103,6 +132,10 @@ export async function fetchCustomerLeadsMock({
    };
 }
 
+/**
+ * @param {string|number} leadId
+ * @returns {Promise<object>}
+ */
 export async function fetchCustomerLeadByIdMock(leadId) {
    const currentUserId = getCurrentUserId();
    const lead = mockLeads.find((item) => item.id === leadId);
@@ -118,6 +151,14 @@ export async function fetchCustomerLeadByIdMock(leadId) {
 
 const ROUTE_LOCATION_FIELDS = ['country', 'region', 'city', 'address'];
 
+/**
+ * Применяет update location маршрута.
+ *
+ * @param {*} lead
+ * @param {*} prefix
+ * @param {*} payload
+ * @returns {void}
+ */
 function applyRouteLocationUpdate(lead, prefix, payload) {
    const hasFieldUpdate = ROUTE_LOCATION_FIELDS.some(
       (field) => payload[`${prefix}_${field}`] !== undefined,
@@ -156,6 +197,13 @@ function applyRouteLocationUpdate(lead, prefix, payload) {
    lead[locationField] = nextLocation;
 }
 
+/**
+ * Определяет ТН ВЭД груза mock.
+ *
+ * @param {*} code
+ * @param {Array} previousCargos
+ * @returns {*}
+ */
 function resolveMockCargoTnved(code, previousCargos) {
    const previousTnved = previousCargos.find(
       (cargo) => cargo?.tnved?.code === code,
@@ -164,6 +212,11 @@ function resolveMockCargoTnved(code, previousCargos) {
    return findTnvedByCodeMock(code) ?? previousTnved ?? { code, name: '' };
 }
 
+/**
+ * @param {object[]} cargos
+ * @param {object[]} [previousCargos]
+ * @returns {object[]}
+ */
 export function mapMockCargosTnved(cargos, previousCargos = []) {
    if (!Array.isArray(cargos)) {
       return cargos;
@@ -175,6 +228,11 @@ export function mapMockCargosTnved(cargos, previousCargos = []) {
    }));
 }
 
+/**
+ * @param {string|number} leadId
+ * @param {object} [payload]
+ * @returns {Promise<object>}
+ */
 export async function updateCustomerLeadMock(leadId, payload = {}) {
    const lead = mockLeads.find((item) => item.id === leadId);
 
@@ -202,6 +260,10 @@ export async function updateCustomerLeadMock(leadId, payload = {}) {
    return { message: 'Lead updated successfully' };
 }
 
+/**
+ * @param {string|number} leadId
+ * @returns {Promise<object>}
+ */
 export async function publishLeadMock(leadId) {
    const lead = mockLeads.find((item) => item.id === leadId);
 
@@ -215,6 +277,10 @@ export async function publishLeadMock(leadId) {
    return { message: 'Lead published' };
 }
 
+/**
+ * @param {string|number} leadId
+ * @returns {Promise<object>}
+ */
 export async function deleteLeadMock(leadId) {
    const index = mockLeads.findIndex((item) => item.id === leadId);
 
@@ -225,6 +291,9 @@ export async function deleteLeadMock(leadId) {
    return { message: 'Lead deleted' };
 }
 
+/**
+ * @returns {Promise<import('./leads.api.js').object>}
+ */
 export async function exportLeadsReportMock() {
    const csv = 'num,status,from_location,to_location,price\n';
 

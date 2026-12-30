@@ -1,4 +1,5 @@
 import i18n from '../i18n';
+// i18n — вспомогательная функция модуля
 
 export const APP_TIMEZONE = 'Asia/Almaty';
 
@@ -8,12 +9,23 @@ const DATE_LOCALE_BY_LANGUAGE = {
    en: 'en-US',
 };
 
+/**
+ * @returns {string}
+ */
 export function getDateLocale() {
    const language = i18n.resolvedLanguage || i18n.language || 'ru';
 
    return DATE_LOCALE_BY_LANGUAGE[language] || DATE_LOCALE_BY_LANGUAGE.ru;
 }
 
+/**
+ * Parses every date shape the API returns: a Date, an epoch number, an
+ * ISO or "YYYY-MM-DD HH:mm:ss" string, or a { date, timezone } object. A
+ * zone-less string is read as UTC unless the object carries another zone.
+ *
+ * @param {Date|number|string|{date?: string, datetime?: string, value?: string, timezone?: string}|null|undefined} value
+ * @returns {Date|null}
+ */
 export function parseApiDate(value) {
    if (value === null || value === undefined || value === '') {
       return null;
@@ -62,12 +74,21 @@ export function parseApiDate(value) {
    return Number.isNaN(date.getTime()) ? null : date;
 }
 
+/**
+ * @param {Date|number|string|object|null|undefined} value
+ * @returns {number|null}
+ */
 export function toApiTimestamp(value) {
    const date = parseApiDate(value);
 
    return date ? date.getTime() : null;
 }
 
+/**
+ * @param {Date|number|string|object|null|undefined} value
+ * @param {string} [fallback]
+ * @returns {string}
+ */
 export function formatApiDateTime(value, fallback = '') {
    const date = parseApiDate(value);
 
@@ -85,6 +106,11 @@ export function formatApiDateTime(value, fallback = '') {
    });
 }
 
+/**
+ * @param {Date|number|string|object|null|undefined} value
+ * @param {string} [fallback]
+ * @returns {string}
+ */
 export function formatApiDate(value, fallback = '') {
    const date = parseApiDate(value);
 
@@ -100,6 +126,11 @@ export function formatApiDate(value, fallback = '') {
    });
 }
 
+/**
+ * @param {Date|number|string|object|null|undefined} value
+ * @param {string} [fallback]
+ * @returns {string}
+ */
 export function formatApiTime(value, fallback = '') {
    const date = parseApiDate(value);
 

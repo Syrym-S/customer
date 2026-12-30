@@ -1,10 +1,22 @@
 import { Alert, Box, CircularProgress, Typography } from "@mui/material";
+// MUI: Alert, Box, CircularProgress, Typography — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { useCustomerMap } from "../../customer-map/model/useCustomerMap";
+// useCustomerMap — хук с логикой этого экрана
 import { useCustomerPageMapRoutes } from "../../customer-map/model/useCustomerPageMapRoutes";
+// useCustomerPageMapRoutes — хук с логикой этого экрана
 import { CustomerMapView } from "../../customer-map/ui/CustomerMapView";
+// CustomerMapView — дочерний компонент
 import { hasTrackedPath } from "../../customer-map/model/route-view-mode";
+// hasTrackedPath — из route-view-mode
 
+/**
+ * Карта дашборда.
+ *
+ * @param {*} routes
+ * @returns {*}
+ */
 function getRouteBoundsKey(routes) {
     return routes
         .map((route) => route.id)
@@ -13,6 +25,13 @@ function getRouteBoundsKey(routes) {
         .join("|");
 }
 
+/**
+ * Ищет идентификатора заказа by маршрута.
+ *
+ * @param {*} routes
+ * @param {string|number} leadId
+ * @returns {boolean|null}
+ */
 function findRouteByLeadId(routes, leadId) {
     if (!leadId) {
         return null;
@@ -21,6 +40,17 @@ function findRouteByLeadId(routes, leadId) {
     return routes.find((route) => String(route.id) === String(leadId)) || null;
 }
 
+/**
+ * Карта дашборда.
+ *
+ * @param {object} props
+ * @param {object} [props.leads]
+ * @param {object} [props.isLoading]
+ * @param {object} [props.selectedLeadId]
+ * @param {object} [props.highlightedLeadId]
+ * @param {object} [props.onSelectLead]
+ * @returns {JSX.Element}
+ */
 export function DashboardMap({
     leads,
     isLoading,

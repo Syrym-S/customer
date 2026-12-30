@@ -1,9 +1,18 @@
 import { Breadcrumbs, Link, Typography, useTheme } from "@mui/material";
+// MUI: Breadcrumbs, Link, Typography, useTheme — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import ArrowBackIosNewRoundedIcon from "@mui/icons-material/ArrowBackIosNewRounded";
+// Иконка ArrowBackIosNewRounded из набора MUI
 import { Link as RouterLink, useMatches, useNavigate } from "react-router-dom";
+// react-router-dom: Link, useMatches, useNavigate — навигация и параметры маршрута
 import { PageContainer } from "../shared/ui/PageContainer";
+// PageContainer — дочерний компонент
 
+/**
+ * Компонент приложения.
+ * @returns {JSX.Element}
+ */
 export function AppBreadcrumbs() {
   const { t } = useTranslation();
   const matches = useMatches();

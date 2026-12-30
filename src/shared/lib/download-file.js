@@ -1,9 +1,20 @@
 import { Directory, Filesystem } from '@capacitor/filesystem';
+// @capacitor/filesystem: Directory, Filesystem
 import { Share } from '@capacitor/share';
+// @capacitor/share: Share
 import { FileOpener } from '@capacitor-community/file-opener';
+// @capacitor-community/file-opener: FileOpener
 
 import { isNative } from '../config/platform';
+// isNative — из platform
 
+/**
+ * Сохраняет anchor with.
+ *
+ * @param {*} blob
+ * @param {string} fileName
+ * @returns {void}
+ */
 function saveWithAnchor(blob, fileName) {
    const objectUrl = URL.createObjectURL(blob);
    const link = document.createElement('a');
@@ -16,6 +27,12 @@ function saveWithAnchor(blob, fileName) {
    URL.revokeObjectURL(objectUrl);
 }
 
+/**
+ * Вспомогательная функция: base64 to blob.
+ *
+ * @param {*} blob
+ * @returns {*}
+ */
 function blobToBase64(blob) {
    return new Promise((resolve, reject) => {
       const reader = new FileReader();
@@ -32,6 +49,12 @@ function blobToBase64(blob) {
    });
 }
 
+/**
+ * Вспомогательная функция: названия file sanitize.
+ *
+ * @param {string} fileName
+ * @returns {*}
+ */
 function sanitizeFileName(fileName) {
    const name = String(fileName || '')
       .trim()
@@ -40,6 +63,13 @@ function sanitizeFileName(fileName) {
    return name || `file-${Date.now()}`;
 }
 
+/**
+ * Вспомогательная функция: uri file share.
+ *
+ * @param {*} uri
+ * @param {*} title
+ * @returns {Promise<boolean>}
+ */
 async function shareFileUri(uri, title) {
    try {
       await Share.share({ title, url: uri, files: [uri] });
@@ -50,6 +80,13 @@ async function shareFileUri(uri, title) {
    }
 }
 
+/**
+ * Сохраняет native.
+ *
+ * @param {*} blob
+ * @param {string} fileName
+ * @returns {Promise<*>}
+ */
 async function saveNative(blob, fileName) {
    const path = sanitizeFileName(fileName);
    const data = await blobToBase64(blob);
@@ -111,6 +148,13 @@ export async function saveFileFromUrl(url, fileName = '') {
    return saveBlobAsFile(await response.blob(), fileName);
 }
 
+/**
+ * Создаёт blob file.
+ *
+ * @param {*} bytes
+ * @param {*} mimeType
+ * @returns {*}
+ */
 export function createFileBlob(bytes, mimeType) {
    return new Blob([bytes], {
       type: mimeType || 'application/octet-stream',

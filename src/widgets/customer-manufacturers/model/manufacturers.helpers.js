@@ -1,4 +1,5 @@
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 
 export const MANUFACTURERS_PER_PAGE = 10;
 export const MANUFACTURER_LEADS_PER_PAGE = 10;
@@ -10,6 +11,10 @@ export const MANUFACTURER_LINK_FILTERS = {
    FREE: 'free',
 };
 
+/**
+ * @param {object|null|undefined} manufacturer
+ * @returns {object|null}
+ */
 export function normalizeManufacturer(manufacturer) {
    if (!manufacturer) {
       return null;
@@ -23,36 +28,68 @@ export function normalizeManufacturer(manufacturer) {
    };
 }
 
+/**
+ * @param {object|null|undefined} response
+ * @returns {object[]}
+ */
 export function normalizeManufacturersResponse(response) {
    const items = Array.isArray(response?.items) ? response.items : [];
 
    return items.map(normalizeManufacturer).filter(Boolean);
 }
 
+/**
+ * @param {object|null|undefined} manufacturer
+ * @returns {string|number}
+ */
 export function getManufacturerId(manufacturer) {
    return manufacturer?.id || '';
 }
 
+/**
+ * @param {object|null|undefined} manufacturer
+ * @returns {string}
+ */
 export function getManufacturerName(manufacturer) {
    return manufacturer?.companyName || i18n.t("common.empty.nameNotSpecified");
 }
 
+/**
+ * @param {object|null|undefined} manufacturer
+ * @returns {string}
+ */
 export function getManufacturerBin(manufacturer) {
    return manufacturer?.companyBin || i18n.t("common.empty.notSpecifiedM");
 }
 
+/**
+ * @param {object|null|undefined} manufacturer
+ * @returns {string}
+ */
 export function getManufacturerLinkedAt(manufacturer) {
    return manufacturer?.linkedAt ?? null;
 }
 
+/**
+ * @param {object|null|undefined} lead
+ * @returns {string}
+ */
 export function getLeadManufacturerName(lead) {
    return lead?.manufacturer ? getManufacturerName(lead.manufacturer) : '';
 }
 
+/**
+ * @param {object|null|undefined} lead
+ * @returns {boolean}
+ */
 export function hasAttachedManufacturer(lead) {
    return Boolean(lead?.manufacturer?.id);
 }
 
+/**
+ * @param {object[]} leads
+ * @returns {Map<string|number, number>}
+ */
 export function countLeadsByManufacturer(leads) {
    const counts = new Map();
 
@@ -69,6 +106,11 @@ export function countLeadsByManufacturer(leads) {
    return counts;
 }
 
+/**
+ * @param {object[]} leads
+ * @param {{ manufacturerId?: string|number, linkState?: string }} filters
+ * @returns {object[]}
+ */
 export function filterLeadsByManufacturer(leads, { manufacturerId, linkState }) {
    return leads.filter((lead) => {
       if (manufacturerId && lead.manufacturer?.id !== manufacturerId) {
@@ -93,6 +135,12 @@ export function filterLeadsByManufacturer(leads, { manufacturerId, linkState }) 
    });
 }
 
+/**
+ * Возвращает текста location заказа.
+ *
+ * @param {*} location
+ * @returns {*}
+ */
 function getLeadLocationText(location) {
    if (!location) {
       return '';
@@ -105,6 +153,11 @@ function getLeadLocationText(location) {
    return location.address || location.name || location.title || '';
 }
 
+/**
+ * @param {object[]} leads
+ * @param {string|null|undefined} search
+ * @returns {object[]}
+ */
 export function searchLeads(leads, search) {
    const normalizedSearch = String(search ?? '').trim().toLowerCase();
 
@@ -124,6 +177,13 @@ export function searchLeads(leads, search) {
    );
 }
 
+/**
+ * @template T
+ * @param {T[]} items
+ * @param {number} page
+ * @param {number} perPage
+ * @returns {T[]}
+ */
 export function paginate(items, page, perPage) {
    const startIndex = (page - 1) * perPage;
 
@@ -158,6 +218,9 @@ const MANUFACTURER_ROW_STATUS_META = {
    },
 };
 
+/**
+ * @returns {Array<{ value: string, label: string }>}
+ */
 export function getManufacturerRowStatusOptions() {
    return Object.values(MANUFACTURER_ROW_STATUSES).map((status) => ({
       value: status,
@@ -165,14 +228,26 @@ export function getManufacturerRowStatusOptions() {
    }));
 }
 
+/**
+ * @param {string} status
+ * @returns {string}
+ */
 export function getManufacturerRowStatusLabel(status) {
    return MANUFACTURER_ROW_STATUS_META[status]?.label || i18n.t("common.empty.unknown");
 }
 
+/**
+ * @param {string} status
+ * @returns {string}
+ */
 export function getManufacturerRowStatusColor(status) {
    return MANUFACTURER_ROW_STATUS_META[status]?.color || 'default';
 }
 
+/**
+ * @param {object|null|undefined} request
+ * @returns {object|null}
+ */
 export function normalizeManufacturerRequest(request) {
    const manufacturer = normalizeManufacturer(request);
 
@@ -189,12 +264,21 @@ export function normalizeManufacturerRequest(request) {
    };
 }
 
+/**
+ * @param {object|null|undefined} response
+ * @returns {object[]}
+ */
 export function normalizeManufacturerRequestsResponse(response) {
    const items = Array.isArray(response?.items) ? response.items : [];
 
    return items.map(normalizeManufacturerRequest).filter(Boolean);
 }
 
+/**
+ * @param {object[]} manufacturers
+ * @param {object[]} requests
+ * @returns {object[]}
+ */
 export function buildManufacturerRows(manufacturers, requests) {
    const rows = manufacturers.map((manufacturer) => ({
       ...manufacturer,
@@ -222,10 +306,19 @@ export function buildManufacturerRows(manufacturers, requests) {
    return rows;
 }
 
+/**
+ * @param {object|null|undefined} row
+ * @returns {string}
+ */
 export function getManufacturerRowStatus(row) {
    return row?.rowStatus || MANUFACTURER_ROW_STATUSES.LINKED;
 }
 
+/**
+ * @param {object[]} rows
+ * @param {string} status
+ * @returns {object[]}
+ */
 export function filterManufacturerRowsByStatus(rows, status) {
    if (!status || status === ALL_ROW_STATUSES_VALUE) {
       return rows;
@@ -234,6 +327,12 @@ export function filterManufacturerRowsByStatus(rows, status) {
    return rows.filter((row) => getManufacturerRowStatus(row) === status);
 }
 
+/**
+ * @param {object[]} rows
+ * @param {Array<string|number>} ids
+ * @param {string[]} statuses
+ * @returns {Array<string|number>}
+ */
 export function getRowIdsByStatus(rows, ids, statuses) {
    const allowed = new Set(statuses);
 

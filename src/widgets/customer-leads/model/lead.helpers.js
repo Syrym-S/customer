@@ -1,5 +1,7 @@
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import { formatApiDateTime } from '../../../shared/helpers/date.helpers';
+// formatApiDateTime — из date.helpers
 
 export const LEAD_STATUS_LABEL_KEYS = {
    new: 'enums.leadStatus.new',
@@ -26,6 +28,10 @@ const activeTrackingLeadStatuses = new Set([
    'emergency_situation',
 ]);
 
+/**
+ * @param {string|null|undefined} status
+ * @returns {boolean}
+ */
 export function isLeadTrackingActive(status) {
    return activeTrackingLeadStatuses.has(status);
 }
@@ -38,16 +44,30 @@ const waitingForDriverLeadStatuses = new Set([
    'verification_unloading',
 ]);
 
+/**
+ * @param {string|null|undefined} status
+ * @returns {boolean}
+ */
 export function isWaitingForDriverApplicable(status) {
    return waitingForDriverLeadStatuses.has(status);
 }
 
 const notStartedLeadStatuses = new Set(['new', 'add_driver']);
 
+/**
+ * @param {string|null|undefined} status
+ * @returns {boolean}
+ */
 export function isLeadTripStarted(status) {
    return Boolean(status) && !notStartedLeadStatuses.has(status);
 }
 
+/**
+ * Falls back through the raw API id spellings as well as the adapted one.
+ *
+ * @param {object|null|undefined} lead
+ * @returns {string|number}
+ */
 export function getLeadId(lead) {
    return lead?.id || lead?._id || lead?.lead_id || lead?.leadId || '';
 }
@@ -126,12 +146,19 @@ export const leadStatusStyles = {
    },
 };
 
+/**
+ * @param {string|null|undefined} status
+ * @returns {string}
+ */
 export function getLeadStatusLabel(status) {
    const key = LEAD_STATUS_LABEL_KEYS[status];
 
    return (key && i18n.t(key)) || status || i18n.t("common.empty.notSpecifiedM");
 }
 
+/**
+ * @returns {Array<{ value: string, label: string }>}
+ */
 export function getLeadStatusFilterOptions() {
    return Object.entries(LEAD_STATUS_LABEL_KEYS).map(([value, key]) => ({
       label: i18n.t(key),
@@ -147,22 +174,37 @@ export const archivedLeadStatuses = [
    'finished_emergency_situation',
 ];
 
+/**
+ * @param {string|null|undefined} status
+ * @returns {boolean}
+ */
 export function isArchivedLeadStatus(status) {
    return archivedLeadStatuses.includes(String(status || '').toLowerCase());
 }
 
+/**
+ * @param {string|null|undefined} status
+ * @returns {boolean}
+ */
 export function isActiveLeadStatus(status) {
    return !isArchivedLeadStatus(status);
 }
 
 // The status dropdown must not offer a status the current list can never
 // contain: picking "finished" while the active list is shown yields nothing.
+/**
+ * @returns {Array<{ value: string, label: string }>}
+ */
 export function getActiveLeadStatusFilterOptions() {
    return getLeadStatusFilterOptions().filter((option) =>
       isActiveLeadStatus(option.value),
    );
 }
 
+/**
+ * @param {string|null|undefined} status
+ * @returns {object}
+ */
 export function getLeadStatusStyles(status) {
    return leadStatusStyles[status] || leadStatusStyles.new;
 }
@@ -183,10 +225,22 @@ const waitingDriverStatusStyle = {
    backgroundColor: 'rgba(237, 108, 2, 0.06)',
 };
 
+/**
+ * Проверяет статуса водителя for waiting.
+ *
+ * @param {*} lead
+ * @param {boolean} isWaitingForDriver
+ * @returns {boolean}
+ */
 function isWaitingForDriverStatus(lead, isWaitingForDriver) {
    return Boolean(isWaitingForDriver) && isWaitingForDriverApplicable(lead?.status);
 }
 
+/**
+ * @param {object|null|undefined} lead
+ * @param {{ isWaitingForDriver?: boolean }} [options]
+ * @returns {string}
+ */
 export function getDisplayLeadStatusLabel(lead, { isWaitingForDriver = false } = {}) {
    if (isDraftLead(lead)) {
       return i18n.t(DRAFT_STATUS_LABEL_KEY);
@@ -199,6 +253,11 @@ export function getDisplayLeadStatusLabel(lead, { isWaitingForDriver = false } =
    return getLeadStatusLabel(lead?.status);
 }
 
+/**
+ * @param {object|null|undefined} lead
+ * @param {{ isWaitingForDriver?: boolean }} [options]
+ * @returns {object}
+ */
 export function getDisplayLeadStatusStyles(lead, { isWaitingForDriver = false } = {}) {
    if (isDraftLead(lead)) {
       return draftStatusStyle;
@@ -213,6 +272,11 @@ export function getDisplayLeadStatusStyles(lead, { isWaitingForDriver = false } 
 
 // Resolves the theme-path `color` of a status (e.g. 'success.dark') to a
 // literal color string, for consumers that can't take theme paths (Leaflet).
+/**
+ * @param {string|null|undefined} status
+ * @param {object} theme
+ * @returns {string}
+ */
 export function getLeadStatusColorValue(status, theme) {
    const path = getLeadStatusStyles(status).color;
 
@@ -225,22 +289,42 @@ export function getLeadStatusColorValue(status, theme) {
 
 // Moved here from factorings.helpers.js — this is a lead-status helper, not
 // a factoring one; it lived there unused until the AVR flow needed it.
+/**
+ * @param {object|null|undefined} lead
+ * @returns {boolean}
+ */
 export function isFinishedLead(lead) {
    return String(lead?.status || '').toLowerCase() === 'finished';
 }
 
+/**
+ * @param {object|null|undefined} lead
+ * @returns {boolean}
+ */
 export function isSignAvrLead(lead) {
    return String(lead?.status || '').toLowerCase() === 'sign_avr';
 }
 
+/**
+ * @param {object|null|undefined} lead
+ * @returns {boolean}
+ */
 export function isCancelledLead(lead) {
    return String(lead?.status || '').toLowerCase() === 'cancelled';
 }
 
+/**
+ * @param {object|null|undefined} lead
+ * @returns {boolean}
+ */
 export function isEmergencyLead(lead) {
    return String(lead?.status || '').toLowerCase() === 'emergency_situation';
 }
 
+/**
+ * @param {object|null|undefined} lead
+ * @returns {boolean}
+ */
 export function isFinishedEmergencyLead(lead) {
    return (
       String(lead?.status || '').toLowerCase() ===
@@ -248,10 +332,18 @@ export function isFinishedEmergencyLead(lead) {
    );
 }
 
+/**
+ * @param {object|null|undefined} lead
+ * @returns {boolean}
+ */
 export function isDraftLead(lead) {
    return lead?.is_draft === true;
 }
 
+/**
+ * @param {object|null|undefined} lead
+ * @returns {boolean}
+ */
 export function canEditGracePeriod(lead) {
    return (
       !isCancelledLead(lead) &&
@@ -263,6 +355,12 @@ export function canEditGracePeriod(lead) {
 
 const EMPTY_LOCATION_PLACEHOLDER_KEY = 'common.empty.notSpecifiedN';
 
+/**
+ * Проверяет значения location.
+ *
+ * @param {*} location
+ * @returns {boolean}
+ */
 function hasLocationValue(location) {
    if (!location) {
       return false;
@@ -283,6 +381,10 @@ function hasLocationValue(location) {
    return false;
 }
 
+/**
+ * @param {object|null|undefined} lead
+ * @returns {boolean}
+ */
 export function isDraftPublishable(lead) {
    const hasFromLocation = hasLocationValue(lead?.from_location);
    const hasToLocation = hasLocationValue(lead?.to_location);
@@ -291,6 +393,14 @@ export function isDraftPublishable(lead) {
    return hasFromLocation && hasToLocation && hasCargo;
 }
 
+/**
+ * Accepts both the adapted lead and a raw one: the search endpoint returns
+ * `forwarder` as a plain company-name string.
+ *
+ * @param {object|null|undefined} lead
+ * @param {string} [fallback]
+ * @returns {string}
+ */
 export function getLeadForwarderLabel(
    lead,
    fallback = i18n.t('common.empty.notSpecifiedM'),
@@ -316,6 +426,10 @@ export function getLeadForwarderLabel(
    return String(personName).trim() || fallback;
 }
 
+/**
+ * @param {string|null|undefined} value
+ * @returns {string}
+ */
 export function formatLeadDate(value) {
    return formatApiDateTime(value, i18n.t("common.empty.notSpecifiedN"));
 }

@@ -1,5 +1,7 @@
 import { useMemo } from 'react';
+// React: useMemo — локальное состояние, эффекты и мемоизация компонента
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import {
     alpha,
     Alert,
@@ -11,8 +13,12 @@ import {
     Skeleton,
     Typography,
 } from '@mui/material';
+// MUI: alpha, Alert, Box, Button, DialogActions, DialogContent, DialogTitle, Skeleton,
+//    Typography — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
+// Иконка ArrowForwardRounded из набора MUI
 import {
     formatNotificationDate,
     getNotificationCreatedAt,
@@ -20,18 +26,38 @@ import {
     getNotificationLink,
     getNotificationTitle,
 } from '../model/notifications.helpers';
+// formatNotificationDate, getNotificationCreatedAt, getNotificationDescription,
+//    getNotificationLink, getNotificationTitle — из notifications.helpers
 import { useNavigate } from 'react-router-dom';
+// react-router-dom: useNavigate — навигация и параметры маршрута
 import { DialogCloseButton } from '../../../shared/ui/DialogCloseButton';
+// DialogCloseButton — дочерний компонент
 import { NotificationIcon } from './NotificationIcon';
+// NotificationIcon — дочерний компонент
 import { AppDialog } from '../../../shared/ui/AppDialog';
+// AppDialog — дочерний компонент
 import { openExternalLink } from '../../../shared/lib/external-link';
+// openExternalLink — из external-link
 import {
     NOTIFICATION_LINK_EXTERNAL,
     NOTIFICATION_LINK_IN_APP,
     NOTIFICATION_LINK_NONE,
     resolveNotificationLinkTarget,
 } from '../lib/notification-link';
+// NOTIFICATION_LINK_EXTERNAL, NOTIFICATION_LINK_IN_APP, NOTIFICATION_LINK_NONE,
+//    resolveNotificationLinkTarget — из notification-link
 
+/**
+ * Модальное окно подробностей уведомления.
+ *
+ * @param {object} props
+ * @param {boolean} [props.open]
+ * @param {object} [props.notification]
+ * @param {boolean} [props.loading]
+ * @param {string} [props.error]
+ * @param {Function} props.onClose
+ * @returns {JSX.Element}
+ */
 export function NotificationDetailsModal({
     open,
     notification,

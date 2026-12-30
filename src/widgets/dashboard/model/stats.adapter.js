@@ -1,13 +1,31 @@
+/**
+ * Преобразует number.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 function toNumber(value) {
    const number = Number(value);
 
    return Number.isFinite(number) ? number : 0;
 }
 
+/**
+ * Преобразует string даты.
+ *
+ * @param {*} value
+ * @returns {boolean}
+ */
 function toDateString(value) {
    return typeof value === 'string' && value.trim() ? value.trim() : null;
 }
 
+/**
+ * Преобразует валют.
+ *
+ * @param {Array} list
+ * @returns {*}
+ */
 function mapCurrencies(list) {
    if (!Array.isArray(list)) {
       return [];
@@ -24,6 +42,12 @@ function mapCurrencies(list) {
       .filter((item) => item.currency);
 }
 
+/**
+ * Преобразует section.
+ *
+ * @param {*} section
+ * @returns {object}
+ */
 function mapSection(section) {
    if (!section || typeof section !== 'object') {
       return { count: 0, currencies: [] };
@@ -35,10 +59,23 @@ function mapSection(section) {
    };
 }
 
+/**
+ * Преобразует периода.
+ *
+ * @param {*} value
+ * @returns {boolean}
+ */
 function mapPeriod(value) {
    return typeof value === 'string' && value.trim() ? value.trim() : null;
 }
 
+/**
+ * Преобразует section периода.
+ *
+ * @param {*} section
+ * @param {*} fallback
+ * @returns {object}
+ */
 function mapPeriodSection(section, fallback) {
    return {
       ...mapSection(section),
@@ -48,6 +85,10 @@ function mapPeriodSection(section, fallback) {
    };
 }
 
+/**
+ * @param {object|null|undefined} response
+ * @returns {object}
+ */
 export function mapStatsResponseFromApi(response) {
    const payload =
       response?.data && typeof response.data === 'object'

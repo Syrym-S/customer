@@ -1,16 +1,22 @@
 import { initializeApp } from 'firebase/app';
+// Firebase: initializeApp — инициализация приложения
 import {
    deleteToken,
    getMessaging,
    getToken,
    isSupported,
 } from 'firebase/messaging';
+// Firebase Messaging: deleteToken, getMessaging, getToken, isSupported — push-уведомления
 
 import { appBasename } from '../shared/api/api-client';
+// appBasename — из api-client
 import { getPlatform, isNative } from '../shared/config/platform';
+// getPlatform, isNative — из platform
 import { FirebaseMessaging } from '@capacitor-firebase/messaging';
+// @capacitor-firebase/messaging: FirebaseMessaging
 
 import { addPluginListener } from '../shared/lib/capacitor-plugin';
+// addPluginListener — из capacitor-plugin
 
 // Те же значения, что в public/firebase-messaging-sw.js: воркер не может
 // читать их отсюда, поэтому конфиг продублирован. Менять вместе.
@@ -47,6 +53,11 @@ const NOTIFICATION_CHANNEL = {
    vibration: true,
 };
 
+/**
+ * Создаёт channel уведомления.
+ *
+ * @returns {Promise<void>}
+ */
 async function createNotificationChannel() {
    if (getPlatform() !== 'android') {
       return;
@@ -59,6 +70,12 @@ async function createNotificationChannel() {
    }
 }
 
+/**
+ * Приводит к единому виду разрешения native.
+ *
+ * @param {*} status
+ * @returns {*}
+ */
 function normalizeNativePermission(status) {
    if (status === 'granted' || status === 'denied') {
       return status;
@@ -69,10 +86,20 @@ function normalizeNativePermission(status) {
 
 let pendingPermissionRequest = null;
 
+/**
+ * Проверяет requestable разрешения push.
+ *
+ * @returns {*}
+ */
 export function isPushPermissionRequestable() {
    return isNative;
 }
 
+/**
+ * Вспомогательная функция: разрешения push request.
+ *
+ * @returns {*}
+ */
 export function requestPushPermission() {
    if (!pendingPermissionRequest) {
       pendingPermissionRequest = resolvePushPermissionRequest().finally(() => {
@@ -83,6 +110,11 @@ export function requestPushPermission() {
    return pendingPermissionRequest;
 }
 
+/**
+ * Определяет request разрешения push.
+ *
+ * @returns {Promise<*>}
+ */
 async function resolvePushPermissionRequest() {
    if (!isNative) {
       if (!('Notification' in window)) {
@@ -113,6 +145,11 @@ async function resolvePushPermissionRequest() {
    }
 }
 
+/**
+ * Возвращает разрешения raw native.
+ *
+ * @returns {Promise<*>}
+ */
 async function getNativeRawPermission() {
    try {
       const result = await FirebaseMessaging.checkPermissions();
@@ -125,6 +162,11 @@ async function getNativeRawPermission() {
    }
 }
 
+/**
+ * Возвращает разрешения native.
+ *
+ * @returns {Promise<*>}
+ */
 async function getNativePermission() {
    try {
       const result = await FirebaseMessaging.checkPermissions();
@@ -137,6 +179,12 @@ async function getNativePermission() {
    }
 }
 
+/**
+ * Вспомогательная функция: refresh token native subscribe.
+ *
+ * @param {Function} handler
+ * @returns {*}
+ */
 export function subscribeNativeTokenRefresh(handler) {
    if (!isNative) {
       return () => {};
@@ -147,6 +195,11 @@ export function subscribeNativeTokenRefresh(handler) {
    });
 }
 
+/**
+ * Вспомогательная функция: token native register.
+ *
+ * @returns {Promise<*>}
+ */
 async function registerNativeToken() {
    await createNotificationChannel();
 
@@ -180,6 +233,11 @@ export async function isWebPushSupported() {
    );
 }
 
+/**
+ * Возвращает разрешения push веб.
+ *
+ * @returns {string}
+ */
 export function getWebPushPermission() {
    if (isNative) {
       return 'default';
@@ -251,6 +309,11 @@ export async function deleteWebPushToken() {
    await deleteToken(getMessaging(app));
 }
 
+/**
+ * Вспомогательная функция: token retrieve.
+ *
+ * @returns {Promise<*>}
+ */
 async function retrieveToken() {
    const registration = await navigator.serviceWorker.register(
       SERVICE_WORKER_URL,

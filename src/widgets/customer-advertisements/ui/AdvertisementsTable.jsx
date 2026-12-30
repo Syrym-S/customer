@@ -1,14 +1,20 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Box, Paper, Tooltip } from '@mui/material';
+// MUI: Box, Paper, Tooltip — готовые элементы вёрстки
 import { DataGrid } from '@mui/x-data-grid';
+// MUI DataGrid: DataGrid — таблица с данными
 
 import { StatusDot } from '../../../shared/ui/StatusDot';
+// StatusDot — дочерний компонент
 import {
    getZebraRowClassName,
    toSortString,
    toTimestamp,
 } from '../../../shared/helpers/data-grid.helpers';
+// getZebraRowClassName, toSortString, toTimestamp — из data-grid.helpers
 import {
    formatAdvertisementScheduleDateTime,
    getAdvertisementLeadNumberLabel,
@@ -17,7 +23,19 @@ import {
    getAdvertisementStatusColor,
    getAdvertisementStatusLabel,
 } from '../model/advertisement.helpers';
+// formatAdvertisementScheduleDateTime, getAdvertisementLeadNumberLabel,
+//    getAdvertisementPriceLabel, getAdvertisementRouteLabel, getAdvertisementStatusColor,
+//    getAdvertisementStatusLabel — из advertisement.helpers
 
+/**
+ * Таблица объявлений.
+ *
+ * @param {object} props
+ * @param {Array} props.advertisements
+ * @param {boolean} [props.isLoading=false]
+ * @param {Function} [props.onOpen]
+ * @returns {JSX.Element}
+ */
 export function AdvertisementsTable({
    advertisements,
    isLoading = false,

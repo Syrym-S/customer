@@ -1,14 +1,20 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { Box, Paper, Stack, Tooltip } from '@mui/material';
+// MUI: Box, Paper, Stack, Tooltip — готовые элементы вёрстки
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { DataGrid } from '@mui/x-data-grid';
+// MUI DataGrid: DataGrid — таблица с данными
 
 import {
     getZebraRowClassName,
     toSortString,
     truncateId,
 } from '../../../shared/helpers/data-grid.helpers';
+// CLICKABLE_GRID_SX, getZebraRowClassName, toSortString, truncateId — из data-grid.helpers
 import {
     getForwarderAccount,
     getForwarderAddress,
@@ -20,8 +26,18 @@ import {
     getForwarderIin,
     getForwarderPhone,
 } from '../model/forwarders.helpers';
+// getForwarderAccount, getForwarderAddress, getForwarderBik, getForwarderBin,
+//    getForwarderCompanyName, getForwarderFio, getForwarderId, getForwarderIin,
+//    getForwarderPhone — из forwarders.helpers
 import { ForwarderInviteLink } from './ForwarderInviteLink';
+// ForwarderInviteLink — дочерний компонент
 
+/**
+ * Таблица экспедиторов.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 function getForwarderSortValue(value) {
     return toSortString(
         value,
@@ -30,6 +46,15 @@ function getForwarderSortValue(value) {
     );
 }
 
+/**
+ * Таблица экспедиторов.
+ *
+ * @param {object} props
+ * @param {Array} props.forwarders
+ * @param {Function} [props.onOpenDetails]
+ * @param {boolean} [props.isLoading=false]
+ * @returns {JSX.Element}
+ */
 export function ForwardersTable({ forwarders, onOpenDetails, isLoading = false }) {
     const { t } = useTranslation();
 

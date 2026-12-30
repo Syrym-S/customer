@@ -1,6 +1,9 @@
 import { apiClient } from "../../../shared/api/api-client";
+// apiClient — из api-client
 import { mapTenderLeadsSearchFromApi } from "../model/tender.adapter";
+// mapTenderLeadsSearchFromApi — приведение ответа API к модели
 import { parseSearchQuery } from "../../../shared/helpers/search-query.helpers";
+// parseSearchQuery — из search-query.helpers
 
 export async function fetchCustomerTenders({
     page = 1,

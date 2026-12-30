@@ -1,11 +1,21 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Alert, Box, Pagination, Skeleton, Stack, Typography } from '@mui/material';
+// MUI: Alert, Box, Pagination, Skeleton, Stack, Typography — готовые элементы вёрстки
 import InboxOutlinedIcon from '@mui/icons-material/InboxOutlined';
+// Иконка InboxOutlined из набора MUI
 
 import { ForwarderLeadCard } from './ForwarderLeadCard';
+// ForwarderLeadCard — дочерний компонент
 import { FORWARDER_LEADS_PER_PAGE } from '../../model/forwarder-leads.helpers';
+// FORWARDER_LEADS_PER_PAGE — из forwarder-leads.helpers
 
+/**
+ * Скелетон-заглушка на время загрузки заказов экспедитора.
+ * @returns {JSX.Element}
+ */
 function ForwarderLeadsSkeleton() {
     const { t } = useTranslation();
 
@@ -23,6 +33,10 @@ function ForwarderLeadsSkeleton() {
     );
 }
 
+/**
+ * Компонент заказов экспедитора.
+ * @returns {JSX.Element}
+ */
 function ForwarderLeadsEmptyState() {
     const { t } = useTranslation();
 
@@ -71,6 +85,19 @@ function ForwarderLeadsEmptyState() {
     );
 }
 
+/**
+ * Колонка заказов экспедитора.
+ *
+ * @param {object} props
+ * @param {Array} props.leads
+ * @param {number} props.page
+ * @param {number} props.pageCount
+ * @param {boolean} [props.loading]
+ * @param {string} [props.error]
+ * @param {Function} props.onPageChange
+ * @param {Function} props.onOpenLead
+ * @returns {JSX.Element}
+ */
 export function ForwarderLeadsColumn({
     leads,
     page,

@@ -1,17 +1,37 @@
 import { mockLeads } from '../../customer-leads/model/leads.mock';
+// mockLeads — мок-данные для режима без бэкенда
 
 const MOCK_DELAY_MS = 400;
 const DAY_MS = 24 * 60 * 60 * 1000;
 const CURRENCY_CODES = ['KZT', 'USD'];
 
+/**
+ * Вспомогательная функция: pad.
+ *
+ * @param {*} value
+ * @returns {string}
+ */
 function pad(value) {
    return String(value).padStart(2, '0');
 }
 
+/**
+ * Преобразует даты iso.
+ *
+ * @param {*} date
+ * @returns {string}
+ */
 function toIsoDate(date) {
    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
+/**
+ * Добавляет days.
+ *
+ * @param {*} date
+ * @param {*} amount
+ * @returns {*}
+ */
 function addDays(date, amount) {
    const result = new Date(date);
 
@@ -20,6 +40,13 @@ function addDays(date, amount) {
    return result;
 }
 
+/**
+ * Добавляет months.
+ *
+ * @param {*} date
+ * @param {*} amount
+ * @returns {*}
+ */
 function addMonths(date, amount) {
    const result = new Date(date);
 
@@ -28,6 +55,12 @@ function addMonths(date, amount) {
    return result;
 }
 
+/**
+ * Вспомогательная функция: week of start.
+ *
+ * @param {*} date
+ * @returns {*}
+ */
 function startOfWeek(date) {
    const result = new Date(date);
    const day = result.getDay();
@@ -38,6 +71,12 @@ function startOfWeek(date) {
    return result;
 }
 
+/**
+ * Вспомогательная функция: month of start.
+ *
+ * @param {*} date
+ * @returns {*}
+ */
 function startOfMonth(date) {
    const result = new Date(date);
 
@@ -46,6 +85,12 @@ function startOfMonth(date) {
    return result;
 }
 
+/**
+ * Вспомогательная функция: quarter of start.
+ *
+ * @param {*} date
+ * @returns {*}
+ */
 function startOfQuarter(date) {
    const result = new Date(date);
 
@@ -54,6 +99,12 @@ function startOfQuarter(date) {
    return result;
 }
 
+/**
+ * Вспомогательная функция: year half of start.
+ *
+ * @param {*} date
+ * @returns {*}
+ */
 function startOfHalfYear(date) {
    const result = new Date(date);
 
@@ -62,6 +113,12 @@ function startOfHalfYear(date) {
    return result;
 }
 
+/**
+ * Вспомогательная функция: year of start.
+ *
+ * @param {*} date
+ * @returns {*}
+ */
 function startOfYear(date) {
    const result = new Date(date);
 
@@ -70,6 +127,12 @@ function startOfYear(date) {
    return result;
 }
 
+/**
+ * Определяет периода for range.
+ *
+ * @param {*} period
+ * @returns {object}
+ */
 function resolveRangeForPeriod(period) {
    const today = new Date();
    let from;
@@ -89,6 +152,12 @@ function resolveRangeForPeriod(period) {
    return { from: toIsoDate(from), to: toIsoDate(today) };
 }
 
+/**
+ * Возвращает ключа week iso.
+ *
+ * @param {*} date
+ * @returns {string}
+ */
 function getIsoWeekKey(date) {
    const target = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
    const dayNumber = target.getUTCDay() || 7;
@@ -101,6 +170,14 @@ function getIsoWeekKey(date) {
    return `${target.getUTCFullYear()}-W${pad(weekNumber)}`;
 }
 
+/**
+ * Собирает buckets.
+ *
+ * @param {*} from
+ * @param {*} to
+ * @param {*} groupBy
+ * @returns {*}
+ */
 function buildBuckets(from, to, groupBy) {
    const fromDate = new Date(from);
    const toDate = new Date(to);
@@ -170,12 +247,25 @@ function buildBuckets(from, to, groupBy) {
    return buckets;
 }
 
+/**
+ * Вспомогательная функция: fraction seeded.
+ *
+ * @param {*} seed
+ * @returns {*}
+ */
 function seededFraction(seed) {
    const value = Math.sin(seed) * 10000;
 
    return Math.abs(value - Math.floor(value));
 }
 
+/**
+ * Собирает buckets валюты.
+ *
+ * @param {*} buckets
+ * @param {number} currencyIndex
+ * @returns {Array|object}
+ */
 function buildCurrencyBuckets(buckets, currencyIndex) {
    return buckets.map((bucket, index) => {
       const fraction = seededFraction((currencyIndex + 1) * 97 + index * 13);
@@ -192,6 +282,12 @@ function buildCurrencyBuckets(buckets, currencyIndex) {
    });
 }
 
+/**
+ * Вспомогательная функция: buckets sum.
+ *
+ * @param {*} buckets
+ * @returns {*}
+ */
 function sumBuckets(buckets) {
    return buckets.reduce(
       (total, bucket) => ({
@@ -203,6 +299,13 @@ function sumBuckets(buckets) {
    );
 }
 
+/**
+ * Вспомогательная функция: back start периода shift.
+ *
+ * @param {*} period
+ * @param {*} periodStart
+ * @returns {*}
+ */
 function shiftPeriodStartBack(period, periodStart) {
    const result = new Date(periodStart);
 
@@ -221,6 +324,14 @@ function shiftPeriodStartBack(period, periodStart) {
    return result;
 }
 
+/**
+ * Возвращает range previous.
+ *
+ * @param {*} period
+ * @param {*} from
+ * @param {*} to
+ * @returns {object}
+ */
 function getPreviousRange(period, from, to) {
    const fromDate = new Date(from);
    const toDate = new Date(to);
@@ -239,6 +350,14 @@ function getPreviousRange(period, from, to) {
    return { from: toIsoDate(previousFrom), to: toIsoDate(previousTo) };
 }
 
+/**
+ * Возвращает by group default.
+ *
+ * @param {*} period
+ * @param {*} from
+ * @param {*} to
+ * @returns {string}
+ */
 function getDefaultGroupBy(period, from, to) {
    if (period === 'week') {
       return 'day';
@@ -269,12 +388,22 @@ function getDefaultGroupBy(period, from, to) {
    return 'quarter';
 }
 
+/**
+ * Преобразует даты at созданного заказа.
+ *
+ * @param {*} lead
+ * @returns {string}
+ */
 function toLeadCreatedAtDate(lead) {
    const value = lead.created_at?.date;
 
    return value ? new Date(value.replace(' ', 'T')) : null;
 }
 
+/**
+ * @param {{ period?: string, from?: string, to?: string, groupBy?: string, page?: number, perPage?: number }} [params]
+ * @returns {Promise<object>}
+ */
 export async function fetchLeadsAnalyticsMock({
    period,
    from,

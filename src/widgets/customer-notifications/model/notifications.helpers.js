@@ -1,11 +1,20 @@
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import { formatApiDateTime } from '../../../shared/helpers/date.helpers';
+// formatApiDateTime — из date.helpers
 
 import {
     getNotificationMessageText,
     getNotificationThemeText,
 } from '../lib/notification-texts';
+// getNotificationMessageText, getNotificationThemeText — из notification-texts
 
+/**
+ * Приводит к единому виду ответа API уведомлений.
+ *
+ * @param {*} response
+ * @returns {*}
+ */
 export function normalizeNotificationsResponse(response) {
     if (Array.isArray(response)) {
         return response;
@@ -34,6 +43,12 @@ export function normalizeNotificationsResponse(response) {
     return [];
 }
 
+/**
+ * Приводит к единому виду ответа API details уведомления.
+ *
+ * @param {*} response
+ * @returns {*}
+ */
 export function normalizeNotificationDetailsResponse(response) {
     if (!response) {
         return null;
@@ -54,10 +69,22 @@ export function normalizeNotificationDetailsResponse(response) {
     return response;
 }
 
+/**
+ * Возвращает идентификатора уведомления.
+ *
+ * @param {*} notification
+ * @returns {*}
+ */
 export function getNotificationId(notification) {
     return notification?.id || '';
 }
 
+/**
+ * Возвращает заголовка уведомления.
+ *
+ * @param {*} notification
+ * @returns {*}
+ */
 export function getNotificationTitle(notification) {
     return (
         getNotificationThemeText(notification) ||
@@ -65,6 +92,12 @@ export function getNotificationTitle(notification) {
     );
 }
 
+/**
+ * Возвращает description уведомления.
+ *
+ * @param {*} notification
+ * @returns {*}
+ */
 export function getNotificationDescription(notification) {
     return (
         getNotificationMessageText(notification) ||
@@ -72,18 +105,42 @@ export function getNotificationDescription(notification) {
     );
 }
 
+/**
+ * Возвращает at созданного уведомления.
+ *
+ * @param {*} notification
+ * @returns {*}
+ */
 export function getNotificationCreatedAt(notification) {
     return notification?.created_at || '';
 }
 
+/**
+ * Возвращает link уведомления.
+ *
+ * @param {*} notification
+ * @returns {*}
+ */
 export function getNotificationLink(notification) {
     return notification?.link || '';
 }
 
+/**
+ * Проверяет уведомления only realtime.
+ *
+ * @param {*} notification
+ * @returns {boolean}
+ */
 export function isRealtimeOnlyNotification(notification) {
     return notification?.is_realtime_only === true;
 }
 
+/**
+ * Проверяет unread уведомления.
+ *
+ * @param {*} notification
+ * @returns {boolean}
+ */
 export function isNotificationUnread(notification) {
     if (!notification) {
         return false;
@@ -98,6 +155,12 @@ export function isNotificationUnread(notification) {
     return isViewed === false || Number(isViewed) === 0;
 }
 
+/**
+ * Форматирует для показа даты уведомления.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 export function formatNotificationDate(value) {
     return formatApiDateTime(value, i18n.t("common.empty.dateNotSpecified"));
 }

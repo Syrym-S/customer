@@ -1,5 +1,16 @@
 import { Box, Typography } from '@mui/material';
+// MUI: Box, Typography — готовые элементы вёрстки
 
+/**
+ * Секция подробностей.
+ *
+ * @param {object} props
+ * @param {object} [props.icon]
+ * @param {object} [props.title]
+ * @param {object} [props.subtitle]
+ * @param {object} [props.children]
+ * @returns {JSX.Element}
+ */
 export function DetailSection({ icon, title, subtitle, children }) {
     return (
         <Box

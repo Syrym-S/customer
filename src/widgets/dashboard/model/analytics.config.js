@@ -1,4 +1,5 @@
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 
 export const ANALYTICS_PERIODS = [
    { value: 'week', labelKey: 'dashboard.period.week' },
@@ -27,6 +28,13 @@ const GROUP_BY_VALUES_BY_PERIOD = {
    year: ['month', 'quarter'],
 };
 
+/**
+ * Возвращает range for значений by group.
+ *
+ * @param {*} from
+ * @param {*} to
+ * @returns {Array}
+ */
 function getGroupByValuesForRange(from, to) {
    const days = Math.round((new Date(to) - new Date(from)) / 86400000) + 1;
 
@@ -45,6 +53,11 @@ function getGroupByValuesForRange(from, to) {
    return ['month', 'quarter'];
 }
 
+/**
+ * @param {string} period
+ * @param {{ from?: string, to?: string }|null|undefined} range
+ * @returns {Array<{ value: string, label: string }>}
+ */
 export function getGroupByOptions(period, range) {
    const values =
       period === CUSTOM_ANALYTICS_PERIOD

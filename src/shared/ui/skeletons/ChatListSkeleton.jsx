@@ -1,11 +1,21 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 
 import { Box, Skeleton, Stack } from '@mui/material';
+// MUI: Box, Skeleton, Stack — готовые элементы вёрстки
 
 // Заглушка загрузки для списка чатов. Повторяет строку списка: аватар 36px с
 // двумя строками текста рядом и та же разделительная линия, поэтому список не
 // прыгает, когда приходят реальные чаты.
+/**
+ * Скелетон-заглушка на время загрузки чата.
+ *
+ * @param {object} props
+ * @param {number} [props.count=6]
+ * @returns {JSX.Element}
+ */
 export function ChatListSkeleton({ count = 6 }) {
    const { t } = useTranslation();
 

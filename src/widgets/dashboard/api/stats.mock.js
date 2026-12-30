@@ -1,13 +1,31 @@
 const MOCK_DELAY_MS = 500;
 
+/**
+ * Вспомогательная функция: pad.
+ *
+ * @param {*} value
+ * @returns {string}
+ */
 function pad(value) {
    return String(value).padStart(2, '0');
 }
 
+/**
+ * Преобразует даты iso.
+ *
+ * @param {*} date
+ * @returns {string}
+ */
 function toIsoDate(date) {
    return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}`;
 }
 
+/**
+ * Возвращает range.
+ *
+ * @param {*} period
+ * @returns {object}
+ */
 function getRange(period) {
    const today = new Date();
    const from = new Date(today);
@@ -70,6 +88,13 @@ const DEFAULT_PERIOD = 'month';
 const DAY_MS = 24 * 60 * 60 * 1000;
 const EMPTY_SECTION = { count: 0, currencies: [] };
 
+/**
+ * Возвращает range for периода.
+ *
+ * @param {*} from
+ * @param {*} to
+ * @returns {string}
+ */
 function getPeriodForRange(from, to) {
    const days = Math.round((new Date(to) - new Date(from)) / DAY_MS) + 1;
 
@@ -88,6 +113,13 @@ function getPeriodForRange(from, to) {
    return 'year';
 }
 
+/**
+ * Определяет section периода.
+ *
+ * @param {number} params
+ * @param {string} key
+ * @returns {object}
+ */
 function resolvePeriodSection(params, key) {
    const from = params[`${key}_from`];
    const to = params[`${key}_to`];
@@ -110,6 +142,10 @@ function resolvePeriodSection(params, key) {
    };
 }
 
+/**
+ * @param {Record<string, string>} [params]
+ * @returns {Promise<object>}
+ */
 export async function fetchCustomerStatsMock(params = {}) {
    await new Promise((resolve) => {
       window.setTimeout(resolve, MOCK_DELAY_MS);

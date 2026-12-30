@@ -1,5 +1,7 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 
 import {
    Box,
@@ -9,13 +11,25 @@ import {
    TextField,
    Typography,
 } from '@mui/material';
+// MUI: Box, Button, IconButton, Stack, TextField, Typography — готовые элементы вёрстки
 import DeleteOutlineOutlinedIcon from '@mui/icons-material/DeleteOutlineOutlined';
+// Иконка DeleteOutlineOutlined из набора MUI
 import InsertDriveFileOutlinedIcon from '@mui/icons-material/InsertDriveFileOutlined';
+// Иконка InsertDriveFileOutlined из набора MUI
 import UploadFileOutlinedIcon from '@mui/icons-material/UploadFileOutlined';
+// Иконка UploadFileOutlined из набора MUI
 
 import { StepSection } from '../components/StepSection';
+// StepSection — дочерний компонент
 import { useState } from 'react';
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 
+/**
+ * Компонент шага документов.
+ *
+ * @param {object} options
+ * @returns {object}
+ */
 function createLocalDocument({ name, context, file }) {
    return {
       id: `create-doc-${Date.now()}-${Math.random().toString(16).slice(2)}`,
@@ -28,6 +42,14 @@ function createLocalDocument({ name, context, file }) {
    };
 }
 
+/**
+ * Компонент шага документов.
+ *
+ * @param {object} props
+ * @param {object} props.form
+ * @param {Function} props.setValue
+ * @returns {JSX.Element}
+ */
 export function DocumentsStep({ form, setValue }) {
    const { t } = useTranslation();
 

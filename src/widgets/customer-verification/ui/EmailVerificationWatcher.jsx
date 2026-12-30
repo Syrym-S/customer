@@ -1,19 +1,31 @@
 import { useCallback, useEffect, useState } from 'react';
+// React: useCallback, useEffect, useState — локальное состояние, эффекты и мемоизация
+//    компонента
 
 import { fetchEmailVerificationStatus } from '../api/email-verification.api';
+// fetchEmailVerificationStatus — запросы к API
 
 import {
    EMAIL_VERIFICATION_MODAL_OPEN_EVENT,
    getIsEmailVerified,
    publishEmailVerificationStatusChanged,
 } from '../model/email-verification.helpers';
+// EMAIL_VERIFICATION_MODAL_OPEN_EVENT, getIsEmailVerified,
+//    publishEmailVerificationStatusChanged — из email-verification.helpers
 
 import { EmailVerificationModal } from './EmailVerificationModal';
+// EmailVerificationModal — дочерний компонент
 import {
    notifyEmailVerificationRequired,
    removeEmailVerificationNotification,
 } from '../../../shared/model/notifications.store';
+// notifyEmailVerificationRequired, removeEmailVerificationNotification — глобальное
+//    состояние
 
+/**
+ * Компонент верификации.
+ * @returns {JSX.Element}
+ */
 export function EmailVerificationWatcher() {
    const [isModalOpen, setIsModalOpen] = useState(false);
 

@@ -1,4 +1,5 @@
 import { useAuthTranslation } from "../i18n/useAuthTranslation";
+// useAuthTranslation — хук с логикой этого экрана
 import {
   Dialog,
   DialogTitle,
@@ -8,12 +9,23 @@ import {
   Typography,
   Link as MuiLink,
 } from "@mui/material";
+// MUI: Dialog, DialogTitle, DialogContent, DialogContentText, Box, Typography, Link —
+//    готовые элементы вёрстки
 import {
   getEmailHref,
   getPhoneHref,
   handleContactLinkClick,
 } from "../../shared/lib/contact-links";
+// getEmailHref, getPhoneHref, handleContactLinkClick — из contact-links
 
+/**
+ * Модальное окно.
+ *
+ * @param {object} props
+ * @param {object} [props.open]
+ * @param {object} [props.support]
+ * @returns {JSX.Element}
+ */
 export function NotRegisteredModal({ open, support }) {
   const { t } = useAuthTranslation();
   const { phone = "", email = "" } = support || {};

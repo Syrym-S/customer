@@ -1,5 +1,7 @@
 import { normalizeLanguage } from "../../shared/i18n/language";
+// normalizeLanguage — из language
 import { api } from "./client";
+// api — из client
 
 export async function getLanguages(role, signal) {
   const languages = [];

@@ -1,5 +1,7 @@
 import L from 'leaflet';
+// Leaflet: ядро карты (иконки, границы, проекции)
 import { getMarkerVisual } from './customer-map.helpers';
+// getMarkerVisual — из customer-map.helpers
 
 const MARKER_FONT_FAMILY = 'Roboto,Arial,sans-serif';
 
@@ -8,6 +10,10 @@ const driverTruckSvg =
 
 const driverIconCache = new Map();
 
+/**
+ * @param {string} facing
+ * @returns {import("leaflet").object}
+ */
 export function getDriverIcon(facing) {
    const key = facing === 'left' ? 'left' : 'right';
 
@@ -31,6 +37,11 @@ const pinIconCache = new Map();
 const transitIconCache = new Map();
 const arrowIconCache = new Map();
 
+/**
+ * @param {string} color
+ * @param {string} [label]
+ * @returns {import("leaflet").object}
+ */
 export function getPinIcon(color, label = '') {
    const key = `${color}|${label}`;
 
@@ -54,6 +65,11 @@ export function getPinIcon(color, label = '') {
    return pinIconCache.get(key);
 }
 
+/**
+ * @param {string} color
+ * @param {string} label
+ * @returns {import("leaflet").object}
+ */
 export function getTransitIcon(color, label) {
    const key = `${color}|${label}`;
 
@@ -75,6 +91,11 @@ export function getTransitIcon(color, label) {
    return transitIconCache.get(key);
 }
 
+/**
+ * @param {object} marker
+ * @param {string} color
+ * @returns {import("leaflet").object}
+ */
 export function getMarkerIcon(marker, color) {
    const { kind, label } = getMarkerVisual(marker);
 
@@ -91,6 +112,11 @@ export function getMarkerIcon(marker, color) {
 
 const ARROW_ANGLE_STEP = 5;
 
+/**
+ * @param {string} color
+ * @param {number} angle
+ * @returns {import("leaflet").object}
+ */
 export function getArrowIcon(color, angle) {
    const snappedAngle =
       (Math.round(angle / ARROW_ANGLE_STEP) * ARROW_ANGLE_STEP + 360) % 360;

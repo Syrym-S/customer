@@ -1,17 +1,39 @@
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 
+/**
+ * @param {number|string} lat
+ * @param {number|string} lng
+ * @returns {string}
+ */
 export function formatCoordinatesLabel(lat, lng) {
     return i18n.t("route.coordinates", { lat: lat, lng: lng });
 }
 
+/**
+ * Приводит к единому виду текста.
+ *
+ * @param {*} value
+ * @returns {string}
+ */
 function normalizeText(value) {
     return String(value ?? '').trim();
 }
 
+/**
+ * Возвращает частей уникальных.
+ *
+ * @param {Array} parts
+ * @returns {Array}
+ */
 function getUniqueParts(parts) {
     return [...new Set(parts.map(normalizeText).filter(Boolean))];
 }
 
+/**
+ * @param {object|null|undefined} data
+ * @returns {object}
+ */
 export function formatNominatimAddress(data) {
     const address = data?.address || {};
 

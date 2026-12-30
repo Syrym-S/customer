@@ -1,8 +1,23 @@
 import { TextField } from '@mui/material';
+// MUI: TextField — готовые элементы вёрстки
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 
 import { sanitizeDecimalInput } from '../helpers/numeric-input.helpers';
+// sanitizeDecimalInput — из numeric-input.helpers
 
+/**
+ * Поле ввода текста числового ввода.
+ *
+ * @param {object} props
+ * @param {string|number} [props.value]
+ * @param {Function} [props.onChange]
+ * @param {Function} [props.onBlur]
+ * @param {number} [props.decimals=2]
+ * @param {object} [props.inputProps]
+ * @param {object} props.restProps Остальные пропсы пробрасываются дальше.
+ * @returns {JSX.Element}
+ */
 export function NumericTextField({
    value,
    onChange,

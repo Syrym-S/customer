@@ -1,7 +1,12 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+// React: useCallback, useEffect, useMemo, useState — локальное состояние, эффекты и
+//    мемоизация компонента
 import i18n from '../../../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 
 import {
    Autocomplete,
@@ -11,14 +16,27 @@ import {
    TextField,
    Typography,
 } from '@mui/material';
+// MUI: Autocomplete, Box, Chip, CircularProgress, TextField, Typography — готовые элементы
+//    вёрстки
 import BusinessOutlinedIcon from '@mui/icons-material/BusinessOutlined';
+// Иконка BusinessOutlined из набора MUI
 
 import { DetailSection } from '../components/DetailSection';
+// DetailSection — дочерний компонент
 import { InfoBadge } from '../components/InfoBadge';
+// InfoBadge — дочерний компонент
 import { fetchForwardersApi } from '../../../../../features/create-lead/api/forwarders.api';
+// fetchForwardersApi — запросы к API
 import { FORWARDERS_PER_PAGE } from '../../../../customer-forwarders/model/forwarders.helpers';
-// import { TaxationRegimeInfo } from '../../../../../shared/kgd-taxation/ui/TaxationRegimeInfo';
+// import { TaxationRegimeInfo } from
+//    '../../../../../shared/kgd-taxation/ui/TaxationRegimeInfo';
 
+/**
+ * Секция экспедитора заказа.
+ *
+ * @param {*} forwarder
+ * @returns {object|null}
+ */
 function normalizeForwarderOption(forwarder) {
    if (!forwarder) {
       return null;
@@ -41,6 +59,12 @@ function normalizeForwarderOption(forwarder) {
    };
 }
 
+/**
+ * Возвращает ответа API from экспедиторов.
+ *
+ * @param {*} response
+ * @returns {*}
+ */
 function getForwardersFromResponse(response) {
    if (Array.isArray(response)) {
       return response;
@@ -49,16 +73,34 @@ function getForwardersFromResponse(response) {
    return Array.isArray(response?.results) ? response.results : [];
 }
 
+/**
+ * Приводит к единому виду вариантов экспедиторов.
+ *
+ * @param {*} response
+ * @returns {*}
+ */
 function normalizeForwardersOptions(response) {
    return getForwardersFromResponse(response)
       .map(normalizeForwarderOption)
       .filter((forwarder) => forwarder?.id);
 }
 
+/**
+ * Возвращает подписи экспедитора.
+ *
+ * @param {*} forwarder
+ * @returns {*}
+ */
 function getForwarderLabel(forwarder) {
    return forwarder?.companyName || forwarder?.fullName || '';
 }
 
+/**
+ * Возвращает текста поиска экспедитора.
+ *
+ * @param {*} forwarder
+ * @returns {Array}
+ */
 function getForwarderSearchText(forwarder) {
    return [
       forwarder.fullName,
@@ -72,6 +114,13 @@ function getForwarderSearchText(forwarder) {
       .toLowerCase();
 }
 
+/**
+ * Отбирает locally экспедиторов.
+ *
+ * @param {*} forwarders
+ * @param {string} query
+ * @returns {*}
+ */
 function filterForwardersLocally(forwarders, query) {
    const normalizedQuery = query.trim().toLowerCase();
 
@@ -84,6 +133,16 @@ function filterForwardersLocally(forwarders, query) {
    );
 }
 
+/**
+ * Секция экспедитора заказа.
+ *
+ * @param {object} props
+ * @param {object} props.lead
+ * @param {boolean} props.isEditing
+ * @param {object} props.editForm
+ * @param {Function} props.onEditChange
+ * @returns {JSX.Element}
+ */
 export function LeadForwarderSection({
    lead,
    isEditing,

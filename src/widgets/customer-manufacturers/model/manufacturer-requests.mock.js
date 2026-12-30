@@ -1,5 +1,7 @@
 import { MANUFACTURER_REQUEST_DIRECTIONS } from './manufacturers.helpers';
+// MANUFACTURER_REQUEST_DIRECTIONS — из manufacturers.helpers
 import { mockManufacturersCatalog } from './manufacturers.mock';
+// mockManufacturersCatalog — мок-данные для режима без бэкенда
 
 const DAY_MS = 24 * 60 * 60 * 1000;
 
@@ -21,6 +23,11 @@ const REQUEST_SEEDS = [
    },
 ];
 
+/**
+ * Собирает requests начального.
+ *
+ * @returns {*}
+ */
 function buildInitialRequests() {
    const requests = new Map();
 

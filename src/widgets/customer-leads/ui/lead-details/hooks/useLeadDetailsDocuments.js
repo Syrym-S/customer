@@ -1,14 +1,24 @@
 import { useCallback, useEffect, useState } from 'react';
+// React: useCallback, useEffect, useState — локальное состояние, эффекты и мемоизация
+//    компонента
 import i18n from '../../../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 
 import {
    deleteLeadDocument,
    fetchLeadDocuments,
    uploadLeadDocument,
 } from '../../../api/lead-documents.api';
+// deleteLeadDocument, fetchLeadDocuments, uploadLeadDocument — запросы к API
 import { mapLeadDocumentsResponseFromApi } from '../../../model/lead.adapter';
+// mapLeadDocumentsResponseFromApi — приведение ответа API к модели
 import { notifyError } from '../../../../../shared/model/notifications.store';
+// notifyError — глобальное состояние
 
+/**
+ * @param {string|number} leadId
+ * @returns {{ documents: object[], isDocumentUploading: boolean, documentUploadError: string, deletingDocumentIds: Array<string|number>, handleAddDocument: (...args: any[]) => Promise<void>, handleDeleteDocument: (...args: any[]) => Promise<void>, resetDocuments: () => void }}
+ */
 export function useLeadDetailsDocuments(leadId) {
    const [documents, setDocuments] = useState([]);
    const [isDocumentUploading, setIsDocumentUploading] = useState(false);

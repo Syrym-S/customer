@@ -1,13 +1,25 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import {
    formatDriverName,
    formatDriverPhone,
    normalizePhoneHref,
 } from '../model/customer-map.helpers';
+// formatDriverName, formatDriverPhone, normalizePhoneHref — из customer-map.helpers
 import { handleContactLinkClick } from '../../../shared/lib/contact-links';
+// handleContactLinkClick — из contact-links
 import { getDriverVehicleNumber } from '../../../shared/helpers/vehicle-number.helpers';
+// getDriverVehicleNumber — из vehicle-number.helpers
 
+/**
+ * Информационный блок карты водителя.
+ *
+ * @param {object} props
+ * @param {object} [props.driver]
+ * @returns {JSX.Element}
+ */
 export function DriverMapInfo({ driver }) {
    const { t } = useTranslation();
 

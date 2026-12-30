@@ -1,6 +1,9 @@
 import { useState } from 'react';
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 
 import {
    Alert,
@@ -13,9 +16,13 @@ import {
    TextField,
    Typography,
 } from '@mui/material';
+// MUI: Alert, Box, Button, DialogActions, DialogContent, DialogTitle, Stack, TextField,
+//    Typography — готовые элементы вёрстки
 import SummarizeOutlinedIcon from '@mui/icons-material/SummarizeOutlined';
+// Иконка SummarizeOutlined из набора MUI
 
 import { exportLeadsReport } from '../../../widgets/customer-leads/api/leads.repository';
+// exportLeadsReport — запросы к API
 import {
    downloadBlob,
    getExportReportFilename,
@@ -23,8 +30,19 @@ import {
    isDateRangeValid,
    parseBlobErrorMessage,
 } from '../model/export-leads-report.helpers';
+// downloadBlob, getExportReportFilename, getTodayDateInputValue, isDateRangeValid,
+//    parseBlobErrorMessage — из export-leads-report.helpers
 import { AppDialog } from '../../../shared/ui/AppDialog';
+// AppDialog — дочерний компонент
 
+/**
+ * Модальное окно отчёта заказов выгрузки.
+ *
+ * @param {object} props
+ * @param {boolean} props.open
+ * @param {Function} props.onClose
+ * @returns {JSX.Element}
+ */
 export function ExportLeadsReportModal({ open, onClose }) {
    const { t } = useTranslation();
 

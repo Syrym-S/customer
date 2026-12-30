@@ -1,5 +1,8 @@
 import { useEffect, useMemo, useState } from 'react';
+// React: useEffect, useMemo, useState — локальное состояние, эффекты и мемоизация
+//    компонента
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import {
    alpha,
    Alert,
@@ -24,19 +27,32 @@ import {
    useMediaQuery,
    useTheme,
 } from '@mui/material';
+// MUI: alpha, Alert, Badge, Box, Button, Chip, Collapse, Divider, Drawer, FormControl,
+//    IconButton, InputLabel, MenuItem, Select, Stack, TextField, ToggleButton,
+//    ToggleButtonGroup, Tooltip, Typography, useMediaQuery, useTheme — готовые элементы
+//    вёрстки
 import TuneRoundedIcon from '@mui/icons-material/TuneRounded';
+// Иконка TuneRounded из набора MUI
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
+// Иконка CloseRounded из набора MUI
 
 import { SearchHistoryField } from '../../../shared/ui/SearchHistoryField';
+// SearchHistoryField — дочерний компонент
 import { searchHistoryBuckets } from '../../../shared/lib/search-history.storage';
+// searchHistoryBuckets — из search-history.storage
 import { useStoredState } from '../../../shared/lib/useStoredState';
+// useStoredState — хук с логикой этого экрана
 import { useLeadsContext } from '../model/useLeadsContext';
+// useLeadsContext — хук с логикой этого экрана
 import {
    getActiveLeadStatusFilterOptions,
    getLeadStatusFilterOptions,
    isArchivedLeadStatus,
 } from '../model/lead.helpers';
+// getActiveLeadStatusFilterOptions, getLeadStatusFilterOptions, isArchivedLeadStatus — из
+//    lead.helpers
 import { leadsScopes } from '../model/leads-scope.constants';
+// leadsScopes — из leads-scope.constants
 import {
    ALL_STATUSES_VALUE,
    getLeadsFiltersCount,
@@ -47,15 +63,28 @@ import {
    leadsPeriodPresets,
    resolvePeriodPreset,
 } from '../model/leads-filter.helpers';
+// ALL_STATUSES_VALUE, getLeadsFiltersCount, getPeriodFilterLabel, getPeriodPresetRange,
+//    isNumericSearchQuery, leadsPeriodPresetOptions, leadsPeriodPresets,
+//    resolvePeriodPreset — из leads-filter.helpers
 
 const PANEL_STORAGE_KEY = 'customer_leads_filters_open';
 
 const STACKED_CONTROLS_QUERY = '(max-width: 850px)';
 
+/**
+ * Фильтры заказов.
+ *
+ * @param {*} value
+ * @returns {boolean}
+ */
 function isBoolean(value) {
    return typeof value === 'boolean';
 }
 
+/**
+ * Фильтры заказов.
+ * @returns {JSX.Element}
+ */
 export function LeadsFilters() {
    const { t } = useTranslation();
 

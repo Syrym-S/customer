@@ -1,7 +1,11 @@
 import { Box, Chip, Divider, Paper, Stack, Typography } from '@mui/material';
+// MUI: Box, Chip, Divider, Paper, Stack, Typography — готовые элементы вёрстки
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { normalizeLocationValue } from '../../customer-tenders/model/tender-edit-form.helpers';
+// normalizeLocationValue — из tender-edit-form.helpers
 import {
     getTenderCargoTypeLabel,
     getTenderTotalCargoWeight,
@@ -9,10 +13,22 @@ import {
     getTenderStatusLabel,
     tenderStatusStyles,
 } from '../../customer-tenders/model/tender.helpers';
+// getTenderCargoTypeLabel, getTenderTotalCargoWeight, getTimeLeft, getTenderStatusLabel,
+//    tenderStatusStyles — из tender.helpers
 import { useTendersContext } from '../../customer-tenders/model/useTendersContext';
+// useTendersContext — хук с логикой этого экрана
 import { formatAmount } from '../../../shared/helpers/currency-format.helpers';
+// formatAmount — из currency-format.helpers
 import { StatusDot } from '../../../shared/ui/StatusDot';
+// StatusDot — дочерний компонент
 
+/**
+ * Бейдж статуса тендера.
+ *
+ * @param {*} tender
+ * @param {*} field
+ * @returns {*}
+ */
 function getLocationLabel(tender, field) {
     return (
         normalizeLocationValue(tender?.lead?.[field]) ||
@@ -21,6 +37,12 @@ function getLocationLabel(tender, field) {
     );
 }
 
+/**
+ * Возвращает подписи money.
+ *
+ * @param {*} tender
+ * @returns {*}
+ */
 function getMoneyLabel(tender) {
     const amount = tender?.summ || tender?.price || tender?.lead?.summ;
     const currency = tender?.currency || tender?.lead?.currency || '';
@@ -34,10 +56,22 @@ function getMoneyLabel(tender) {
     return `${formattedAmount} ${currency}`.trim();
 }
 
+/**
+ * Возвращает count bets.
+ *
+ * @param {*} tender
+ * @returns {*}
+ */
 function getBetsCount(tender) {
     return Array.isArray(tender?.bets) ? tender.bets.length : 0;
 }
 
+/**
+ * Возвращает подписи типа publication.
+ *
+ * @param {*} publicationType
+ * @returns {*}
+ */
 function getPublicationTypeLabel(publicationType) {
     if (publicationType === 'public') {
         return i18n.t("enums.publicationType.public");
@@ -50,6 +84,12 @@ function getPublicationTypeLabel(publicationType) {
     return i18n.t("common.empty.typeNotSpecified");
 }
 
+/**
+ * Возвращает идентификатора тендера short.
+ *
+ * @param {string|number} id
+ * @returns {*}
+ */
 function getShortTenderId(id) {
     if (!id) {
         return '—';
@@ -64,6 +104,13 @@ function getShortTenderId(id) {
     return `${value.slice(0, 4)}...${value.slice(-5)}`;
 }
 
+/**
+ * Бейдж статуса тендера.
+ *
+ * @param {object} props
+ * @param {object} [props.status]
+ * @returns {JSX.Element}
+ */
 function TenderStatusChip({ status }) {
     const label =
         getTenderStatusLabel(status) || status || i18n.t("common.empty.notSpecifiedM");
@@ -72,6 +119,13 @@ function TenderStatusChip({ status }) {
     return <StatusDot label={label} color={styles.color} />;
 }
 
+/**
+ * Бейдж остатка времени.
+ *
+ * @param {object} props
+ * @param {object} [props.value]
+ * @returns {JSX.Element}
+ */
 function TimeLeftBadge({ value }) {
     const { t } = useTranslation();
 
@@ -113,6 +167,14 @@ function TimeLeftBadge({ value }) {
     );
 }
 
+/**
+ * Компонент текста сведений.
+ *
+ * @param {object} props
+ * @param {object} [props.label]
+ * @param {object} [props.value]
+ * @returns {JSX.Element}
+ */
 function InfoText({ label, value }) {
     const { t } = useTranslation();
 
@@ -136,6 +198,13 @@ function InfoText({ label, value }) {
     );
 }
 
+/**
+ * Элемент тендера дашборда.
+ *
+ * @param {object} props
+ * @param {object} [props.tender]
+ * @returns {JSX.Element}
+ */
 export function DashboardTenderItem({ tender }) {
     const { t } = useTranslation();
 

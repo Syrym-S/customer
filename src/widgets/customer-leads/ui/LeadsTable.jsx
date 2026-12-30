@@ -1,23 +1,40 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { Box, Paper, Tooltip } from '@mui/material';
+// MUI: Box, Paper, Tooltip — готовые элементы вёрстки
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { DataGrid } from '@mui/x-data-grid';
+// MUI DataGrid: DataGrid — таблица с данными
 
 import { useLeadsContext } from '../model/useLeadsContext';
+// useLeadsContext — хук с логикой этого экрана
 import {
    getDisplayLeadStatusLabel,
    getDisplayLeadStatusStyles,
    getLeadForwarderLabel,
    isDraftLead,
 } from '../model/lead.helpers';
+// getDisplayLeadStatusLabel, getDisplayLeadStatusStyles, getLeadForwarderLabel,
+//    isDraftLead — из lead.helpers
 import {
    getShortLocationLabel,
    getZebraRowClassName,
    toSortString,
 } from '../../../shared/helpers/data-grid.helpers';
+// CLICKABLE_GRID_SX, getShortLocationLabel, getZebraRowClassName, toSortString — из
+//    data-grid.helpers
 import { StatusDot } from '../../../shared/ui/StatusDot';
+// StatusDot — дочерний компонент
 
+/**
+ * Бейдж статуса заказа.
+ *
+ * @param {*} location
+ * @returns {*}
+ */
 function getLocationLabel(location) {
    if (!location) {
       return i18n.t("common.empty.invalidData");
@@ -30,10 +47,22 @@ function getLocationLabel(location) {
    return location.address || location.name || location.title || i18n.t("common.empty.invalidData");
 }
 
+/**
+ * Возвращает подписи экспедитора.
+ *
+ * @param {*} lead
+ * @returns {*}
+ */
 function getForwarderLabel(lead) {
    return getLeadForwarderLabel(lead, '-');
 }
 
+/**
+ * Возвращает значения sort location.
+ *
+ * @param {*} location
+ * @returns {*}
+ */
 function getLocationSortValue(location) {
    return toSortString(
       getShortLocationLabel(location, getLocationLabel(location)),
@@ -42,6 +71,12 @@ function getLocationSortValue(location) {
    );
 }
 
+/**
+ * Возвращает названия class row заказа.
+ *
+ * @param {number} params
+ * @returns {*}
+ */
 function getLeadRowClassName(params) {
    if (isDraftLead(params.row)) {
       return 'row-draft';
@@ -50,6 +85,13 @@ function getLeadRowClassName(params) {
    return getZebraRowClassName(params);
 }
 
+/**
+ * Бейдж статуса заказа.
+ *
+ * @param {object} props
+ * @param {object} [props.lead]
+ * @returns {JSX.Element}
+ */
 function LeadStatusChip({ lead }) {
    return (
       <StatusDot
@@ -59,6 +101,14 @@ function LeadStatusChip({ lead }) {
    );
 }
 
+/**
+ * Таблица заказов.
+ *
+ * @param {object} props
+ * @param {Array} props.leads
+ * @param {boolean} [props.isLoading=false]
+ * @returns {JSX.Element}
+ */
 export function LeadsTable({ leads, isLoading = false }) {
    const { t } = useTranslation();
 

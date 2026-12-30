@@ -18,6 +18,12 @@ const NONCE_EXPIRED_CODES = new Set([
    'invalid_nonce',
 ]);
 
+/**
+ * Проверяет ответа API истёкшей nonce.
+ *
+ * @param {*} error
+ * @returns {boolean}
+ */
 export function isNonceExpiredResponse(error) {
    const status = error?.response?.status;
 
@@ -34,6 +40,12 @@ export function isNonceExpiredResponse(error) {
    return typeof code === 'string' && NONCE_EXPIRED_CODES.has(code);
 }
 
+/**
+ * Проверяет ответа API истёкшей сессии.
+ *
+ * @param {*} error
+ * @returns {*}
+ */
 export function isSessionExpiredResponse(error) {
    const status = error?.response?.status;
 

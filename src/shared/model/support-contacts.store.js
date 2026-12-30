@@ -1,7 +1,14 @@
 import { create } from 'zustand';
+// zustand: create — глобальное хранилище состояния
 
 import { fetchSupportContactsApi } from '../api/support.api';
+// fetchSupportContactsApi — запросы к API
 
+/**
+ * Читает contacts data app.
+ *
+ * @returns {object}
+ */
 function readAppDataContacts() {
    const support = window?.APP_DATA?.support || {};
 
@@ -11,6 +18,9 @@ function readAppDataContacts() {
    };
 }
 
+/**
+ * Хранилище контактов техподдержки: почта и телефон, подгружаются с сервера один раз.
+ */
 export const useSupportContactsStore = create((set, get) => ({
    ...readAppDataContacts(),
    isLoading: false,
@@ -41,12 +51,22 @@ export const useSupportContactsStore = create((set, get) => ({
    },
 }));
 
+/**
+ * Возвращает snapshot contacts support.
+ *
+ * @returns {object}
+ */
 export function getSupportContactsSnapshot() {
    const { email, phone } = useSupportContactsStore.getState();
 
    return { email, phone };
 }
 
+/**
+ * Загружает contacts support.
+ *
+ * @returns {*}
+ */
 export function loadSupportContacts() {
    return useSupportContactsStore.getState().load();
 }

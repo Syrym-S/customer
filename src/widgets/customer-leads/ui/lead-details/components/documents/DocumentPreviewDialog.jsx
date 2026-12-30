@@ -1,5 +1,7 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 
 import {
    Box,
@@ -11,14 +13,30 @@ import {
    Tooltip,
    Typography,
 } from '@mui/material';
+// MUI: Box, Button, DialogActions, DialogContent, DialogTitle, IconButton, Tooltip,
+//    Typography — готовые элементы вёрстки
 import DownloadOutlinedIcon from '@mui/icons-material/DownloadOutlined';
+// Иконка DownloadOutlined из набора MUI
 import OpenInNewOutlinedIcon from '@mui/icons-material/OpenInNewOutlined';
+// Иконка OpenInNewOutlined из набора MUI
 
 import { DocumentPreview } from './DocumentPreview';
+// DocumentPreview — дочерний компонент
 import { AppDialog } from '../../../../../../shared/ui/AppDialog';
+// AppDialog — дочерний компонент
 import { openExternalLink } from '../../../../../../shared/lib/external-link';
+// openExternalLink — из external-link
 import { saveFileFromUrl } from '../../../../../../shared/lib/download-file';
+// saveFileFromUrl — из download-file
 
+/**
+ * Диалоговое окно предпросмотра документа.
+ *
+ * @param {object} props
+ * @param {object} [props.document]
+ * @param {Function} props.onClose
+ * @returns {JSX.Element}
+ */
 export function DocumentPreviewDialog({ document, onClose }) {
    const { t } = useTranslation();
 

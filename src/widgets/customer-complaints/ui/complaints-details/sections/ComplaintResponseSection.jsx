@@ -1,7 +1,17 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Alert, Box, Typography } from '@mui/material';
+// MUI: Alert, Box, Typography — готовые элементы вёрстки
 
+/**
+ * Секция претензии.
+ *
+ * @param {object} props
+ * @param {object} props.complaint
+ * @returns {JSX.Element}
+ */
 export function ComplaintResponseSection({ complaint }) {
    const { t } = useTranslation();
 

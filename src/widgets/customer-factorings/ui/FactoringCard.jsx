@@ -1,5 +1,7 @@
 import { Box, Button, Chip, Stack, Typography } from '@mui/material';
+// MUI: Box, Button, Chip, Stack, Typography — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import {
     formatDate,
     formatMoney,
@@ -12,10 +14,24 @@ import {
     getVerificationColor,
     getVerificationLabel,
 } from '../model/factorings.helpers';
+// formatDate, formatMoney, getFactoringLineTypeColor, getFactoringLineTypeLabel,
+//    getFactoringStatusColor, getFactoringStatusLabel, getPartyBin, getPartyFio,
+//    getVerificationColor, getVerificationLabel — из factorings.helpers
 import { paletteKeyToColorPath } from '../../../shared/helpers/status-color.helpers';
+// paletteKeyToColorPath — из status-color.helpers
 import { StatusDot } from '../../../shared/ui/StatusDot';
+// StatusDot — дочерний компонент
 import { InfoBadge } from './InfoBadge';
+// InfoBadge — дочерний компонент
 
+/**
+ * Карточка факторинга.
+ *
+ * @param {object} props
+ * @param {object} [props.factoring]
+ * @param {object} [props.onOpenDetails]
+ * @returns {JSX.Element}
+ */
 export function FactoringCard({ factoring, onOpenDetails }) {
     const { t } = useTranslation();
 

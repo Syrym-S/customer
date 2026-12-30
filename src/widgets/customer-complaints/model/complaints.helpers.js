@@ -1,5 +1,7 @@
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import { parseApiDate } from '../../../shared/helpers/date.helpers';
+// parseApiDate — из date.helpers
 
 const STATE_STATUS_MAP = {
    new: 'pending',
@@ -13,6 +15,11 @@ export const COMPLAINT_REQUEST_MAX_LENGTH = 1000;
 
 export const COMPLAINT_WINDOW_DAYS = 30;
 
+/**
+ * @param {Date|number|string|object|null|undefined} value
+ * @param {number} [days]
+ * @returns {boolean}
+ */
 export function isWithinLastDays(value, days = COMPLAINT_WINDOW_DAYS) {
    const date = parseApiDate(value);
 
@@ -38,6 +45,10 @@ const STATUS_META = {
 // used to override it — a response could in theory exist before
 // final_status is set (e.g. a clarifying reply), so it can't be trusted
 // alone to mean "resolved".
+/**
+ * @param {object|null|undefined} complaint
+ * @returns {string}
+ */
 export function getComplaintStatusKey(complaint) {
    if (complaint?.final_status === 'completed') {
       return 'completed';
@@ -58,14 +69,26 @@ export function getComplaintStatusKey(complaint) {
    return 'pending';
 }
 
+/**
+ * @param {object|null|undefined} complaint
+ * @returns {string}
+ */
 export function getComplaintStatusLabel(complaint) {
    return i18n.t(STATUS_META[getComplaintStatusKey(complaint)].labelKey);
 }
 
+/**
+ * @param {object|null|undefined} complaint
+ * @returns {string}
+ */
 export function getComplaintStatusColor(complaint) {
    return STATUS_META[getComplaintStatusKey(complaint)].color;
 }
 
+/**
+ * @param {object|null|undefined} complaint
+ * @returns {string}
+ */
 export function getComplaintResponseLabel(complaint) {
    if (complaint?.final_status === 'rejected') {
       return i18n.t("enums.complaintStatus.rejectedN");
@@ -83,6 +106,10 @@ export function getComplaintResponseLabel(complaint) {
 // customer-tenders/model/tender-lead-option.helpers.js's
 // getLeadOptionNumberLabel, reused here for the complaint target picker and
 // for displaying "which shipment" on a complaint card/modal.
+/**
+ * @param {object|null|undefined} lead
+ * @returns {string}
+ */
 export function getLeadTargetLabel(lead) {
    if (!lead) {
       return i18n.t("errors.leadNotFound");
@@ -97,6 +124,10 @@ export function getLeadTargetLabel(lead) {
 // No short-label formatter exists for factoring deals anywhere in the
 // codebase today (unlike leads) — this is built from scratch here, scoped
 // to the complaints widget only, per the audit's finding #4.
+/**
+ * @param {object|null|undefined} factoring
+ * @returns {string}
+ */
 export function getFactoringTargetLabel(factoring) {
    if (!factoring) {
       return i18n.t("errors.factoringNotFound");
@@ -110,6 +141,10 @@ export function getFactoringTargetLabel(factoring) {
    return [factoring.factor, amountLabel].filter(Boolean).join(' · ');
 }
 
+/**
+ * @param {object|null|undefined} target
+ * @returns {string|null}
+ */
 export function getComplaintTargetLabel(target) {
    if (!target) {
       return null;
@@ -126,6 +161,10 @@ export function getComplaintTargetLabel(target) {
    return null;
 }
 
+/**
+ * @param {object|null|undefined} target
+ * @returns {string|null}
+ */
 export function getComplaintTargetTypeLabel(target) {
    if (target?.type === 'lead') {
       return i18n.t("enums.complaintTarget.shipment");
@@ -150,6 +189,12 @@ export const COMPLAINT_ATTACHMENT_MAX_SIZE_BYTES =
 
 export const COMPLAINT_ATTACHMENT_ALLOWED_EXTENSIONS = ['docx', 'pdf'];
 
+/**
+ * Проверяет типа вложения претензии allowed.
+ *
+ * @param {*} file
+ * @returns {*}
+ */
 function isAllowedComplaintAttachmentType(file) {
    if (file.type?.startsWith('image/') || file.type?.startsWith('video/')) {
       return true;
@@ -174,6 +219,10 @@ function isAllowedComplaintAttachmentType(file) {
    );
 }
 
+/**
+ * @param {number|null|undefined} size
+ * @returns {string}
+ */
 export function formatFileSize(size) {
    if (!size && size !== 0) {
       return '';
@@ -193,6 +242,10 @@ export function formatFileSize(size) {
 // Shared by both the attachments field (on selection) and the form's
 // submit-time validation, per the spec's "same validator, not duplicated
 // rules" requirement.
+/**
+ * @param {File} file
+ * @returns {string}
+ */
 export function validateComplaintAttachmentFile(file) {
    if (!isAllowedComplaintAttachmentType(file)) {
       return i18n.t("complaints.attachments.allowedTypes");
@@ -215,6 +268,11 @@ export function validateComplaintAttachmentFile(file) {
 // streams rather than decoding the whole file up front).
 export const COMPLAINT_PREVIEW_IMAGE_MAX_BYTES = 20 * 1024 * 1024;
 
+/**
+ * @param {string|null|undefined} mimeType
+ * @param {number|null|undefined} size
+ * @returns {boolean}
+ */
 export function isPreviewableImage(mimeType, size) {
    return (
       Boolean(mimeType?.startsWith('image/')) &&
@@ -222,6 +280,10 @@ export function isPreviewableImage(mimeType, size) {
    );
 }
 
+/**
+ * @param {string|null|undefined} mimeType
+ * @returns {boolean}
+ */
 export function isPreviewableVideo(mimeType) {
    return Boolean(mimeType?.startsWith('video/'));
 }
@@ -233,26 +295,51 @@ export function isPreviewableVideo(mimeType) {
 const IMAGE_EXTENSIONS = ['jpg', 'jpeg', 'png', 'webp', 'gif'];
 const VIDEO_EXTENSIONS = ['mp4', 'mov', 'avi', 'webm', 'mkv'];
 
+/**
+ * @param {string|null|undefined} name
+ * @returns {string}
+ */
 export function getFileExtension(name) {
    return String(name || '').split('.').pop()?.toLowerCase() || '';
 }
 
+/**
+ * @param {string|null|undefined} name
+ * @returns {boolean}
+ */
 export function isImageFileName(name) {
    return IMAGE_EXTENSIONS.includes(getFileExtension(name));
 }
 
+/**
+ * @param {string|null|undefined} name
+ * @returns {boolean}
+ */
 export function isVideoFileName(name) {
    return VIDEO_EXTENSIONS.includes(getFileExtension(name));
 }
 
+/**
+ * @param {string|null|undefined} name
+ * @param {number|null|undefined} size
+ * @returns {boolean}
+ */
 export function isPreviewableImageByName(name, size) {
    return isImageFileName(name) && (size ?? 0) <= COMPLAINT_PREVIEW_IMAGE_MAX_BYTES;
 }
 
+/**
+ * @param {string|null|undefined} name
+ * @returns {boolean}
+ */
 export function isPreviewableVideoByName(name) {
    return isVideoFileName(name);
 }
 
+/**
+ * @param {File[]} files
+ * @returns {string}
+ */
 export function validateComplaintAttachments(files) {
    if (files.length > COMPLAINT_ATTACHMENT_MAX_COUNT) {
       return i18n.t("complaints.attachments.maxCount", { count: COMPLAINT_ATTACHMENT_MAX_COUNT });

@@ -1,6 +1,9 @@
 import { useState } from "react";
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import i18n from "../../../../../shared/i18n";
+// i18n — вспомогательная функция модуля
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import {
   Box,
   Button,
@@ -11,16 +14,31 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
+// MUI: Box, Button, Chip, DialogActions, DialogContent, DialogTitle, Stack, Typography —
+//    готовые элементы вёрстки
 import PaidOutlinedIcon from "@mui/icons-material/PaidOutlined";
+// Иконка PaidOutlined из набора MUI
 import PropTypes from "prop-types";
+// PropTypes: проверка типов входящих пропсов
 
 import { TenderDetailsSection } from "./TenderDetailsSection";
+// TenderDetailsSection — дочерний компонент
 import { betPropType } from "../../../model/tenders.prop-types";
+// betPropType — из tenders.prop-types
 import { formatAmount } from "../../../../../shared/helpers/currency-format.helpers";
+// formatAmount — из currency-format.helpers
 import { AppDialog } from "../../../../../shared/ui/AppDialog";
+// AppDialog — дочерний компонент
 
 const INITIAL_VISIBLE_COUNT = 3;
 
+/**
+ * Секция тендера.
+ *
+ * @param {*} amount
+ * @param {*} [currency]
+ * @returns {*}
+ */
 function formatMoney(amount, currency = "KZT") {
   const formattedAmount = formatAmount(amount);
 
@@ -31,6 +49,16 @@ function formatMoney(amount, currency = "KZT") {
   return `${formattedAmount} ${currency}`;
 }
 
+/**
+ * Секция тендера.
+ *
+ * @param {object} props
+ * @param {object[]} props.bets
+ * @param {string} [props.tenderStatus]
+ * @param {boolean} [props.isActionLoading=false]
+ * @param {Function} [props.onAcceptWinner]
+ * @returns {JSX.Element}
+ */
 export function TenderBetsSection({
   bets,
   tenderStatus,

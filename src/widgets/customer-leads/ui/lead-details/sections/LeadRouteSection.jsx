@@ -1,15 +1,24 @@
 import { Stack } from '@mui/material';
+// MUI: Stack — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 
 import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
+// Иконка LocationOnOutlined из набора MUI
 import RouteOutlinedIcon from '@mui/icons-material/RouteOutlined';
+// Иконка RouteOutlined из набора MUI
 import TripOriginIcon from '@mui/icons-material/TripOrigin';
+// Иконка TripOrigin из набора MUI
 
 import { DetailSection } from '../components/DetailSection';
+// DetailSection — дочерний компонент
 import { RoutePoint } from '../components/RoutePoint';
+// RoutePoint — дочерний компонент
 
 import { normalizeLocationValue } from '../../../model/lead-edit-form.helpers';
+// normalizeLocationValue — из lead-edit-form.helpers
 import {
    getPointScheduleByIndex,
    getPointScheduleLabel,
@@ -17,8 +26,24 @@ import {
    getWaypointTypeChipColor,
    getWaypointTypeLabel,
 } from '../../../model/lead-route.helpers';
+// getPointScheduleByIndex, getPointScheduleLabel, getWaypointLabel,
+//    getWaypointTypeChipColor, getWaypointTypeLabel — из lead-route.helpers
 import { LeadRouteEditor } from '../LeadRouteEditor';
+// LeadRouteEditor — дочерний компонент
 
+/**
+ * Секция маршрута заказа.
+ *
+ * @param {object} props
+ * @param {object} props.lead
+ * @param {boolean} props.isEditing
+ * @param {object} props.editForm
+ * @param {object} [props.routeControl]
+ * @param {object} [props.routeErrors]
+ * @param {Function} [props.onTriggerRouteValidation]
+ * @param {Function} [props.onRouteFieldChange]
+ * @returns {JSX.Element}
+ */
 export function LeadRouteSection({
    lead,
    isEditing,

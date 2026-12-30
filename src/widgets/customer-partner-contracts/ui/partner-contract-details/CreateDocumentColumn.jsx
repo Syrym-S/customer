@@ -1,6 +1,9 @@
 import { useEffect, useState } from 'react';
+// React: useEffect, useState — локальное состояние, эффекты и мемоизация компонента
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import {
    Alert,
    Box,
@@ -10,9 +13,12 @@ import {
    TextField,
    Typography,
 } from '@mui/material';
+// MUI: Alert, Box, Button, Stack, Switch, TextField, Typography — готовые элементы вёрстки
 import FileUploadOutlinedIcon from '@mui/icons-material/FileUploadOutlined';
+// Иконка FileUploadOutlined из набора MUI
 
 import { DocumentFrame, DocumentPlaceholder } from './DocumentFrame';
+// DocumentFrame, DocumentPlaceholder — из DocumentFrame
 import {
    PARTNER_CONTRACT_FILE_ACCEPT,
    PARTNER_CONTRACT_FILE_MAX_SIZE_MB,
@@ -20,7 +26,25 @@ import {
    formatFileSize,
    validatePartnerContractFile,
 } from '../../model/partner-contracts.helpers';
+// PARTNER_CONTRACT_FILE_ACCEPT, PARTNER_CONTRACT_FILE_MAX_SIZE_MB,
+//    PARTNER_CONTRACT_TITLE_MAX_LENGTH, formatFileSize, validatePartnerContractFile — из
+//    partner-contracts.helpers
 
+/**
+ * Колонка документа.
+ *
+ * @param {object} props
+ * @param {string} props.title
+ * @param {string} [props.titleError]
+ * @param {File} [props.file]
+ * @param {boolean} [props.disabled]
+ * @param {string} [props.fileError]
+ * @param {boolean} [props.signWithEds]
+ * @param {Function} props.onTitleChange
+ * @param {Function} props.onFileChange
+ * @param {Function} props.onSignWithEdsChange
+ * @returns {JSX.Element}
+ */
 export function CreateDocumentColumn({
    title,
    titleError,

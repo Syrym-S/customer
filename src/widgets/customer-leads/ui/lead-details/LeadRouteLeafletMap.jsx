@@ -1,13 +1,22 @@
 import { useEffect, useRef } from 'react';
+// React: useEffect, useRef — локальное состояние, эффекты и мемоизация компонента
 import i18n from '../../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { Box } from '@mui/material';
+// MUI: Box — готовые элементы вёрстки
 import L from 'leaflet';
+// Leaflet: ядро карты (иконки, границы, проекции)
 import 'leaflet/dist/leaflet.css';
+// leaflet/dist/leaflet.css: подключение библиотеки
 
 import markerIcon2x from 'leaflet/dist/images/marker-icon-2x.png';
+// leaflet/dist/images/marker-icon-2x.png: markerIcon2x
 import markerIcon from 'leaflet/dist/images/marker-icon.png';
+// leaflet/dist/images/marker-icon.png: markerIcon
 import markerShadow from 'leaflet/dist/images/marker-shadow.png';
+// leaflet/dist/images/marker-shadow.png: markerShadow
 
 delete L.Icon.Default.prototype._getIconUrl;
 
@@ -17,6 +26,17 @@ L.Icon.Default.mergeOptions({
    shadowUrl: markerShadow,
 });
 
+/**
+ * Карта маршрута заказа.
+ *
+ * @param {object} props
+ * @param {Array} props.center
+ * @param {number} props.zoom
+ * @param {Array} [props.routePoints=[]]
+ * @param {string} [props.fromLabel]
+ * @param {string} [props.toLabel]
+ * @returns {JSX.Element}
+ */
 export function LeadRouteLeafletMap({
    center,
    zoom,

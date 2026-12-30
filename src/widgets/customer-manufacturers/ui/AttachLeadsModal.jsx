@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
+// React: useEffect, useMemo, useState — локальное состояние, эффекты и мемоизация
+//    компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import {
    Button,
    DialogActions,
@@ -9,17 +13,37 @@ import {
    Stack,
    Typography,
 } from '@mui/material';
+// MUI: Button, DialogActions, DialogContent, DialogTitle, Stack, Typography — готовые
+//    элементы вёрстки
 
 import {
    EMPTY_ROW_SELECTION,
    getSelectedRowIds,
 } from '../../../shared/helpers/data-grid.helpers';
+// EMPTY_ROW_SELECTION, getSelectedRowIds — из data-grid.helpers
 import { searchLeads } from '../model/manufacturers.helpers';
+// searchLeads — из manufacturers.helpers
 import { CompactLeadsGrid } from './CompactLeadsGrid';
+// CompactLeadsGrid — дочерний компонент
 import { AppDialog } from '../../../shared/ui/AppDialog';
+// AppDialog — дочерний компонент
 import { SearchHistoryField } from '../../../shared/ui/SearchHistoryField';
+// SearchHistoryField — дочерний компонент
 import { searchHistoryBuckets } from '../../../shared/lib/search-history.storage';
+// searchHistoryBuckets — из search-history.storage
 
+/**
+ * Модальное окно заказов.
+ *
+ * @param {object} props
+ * @param {boolean} props.open
+ * @param {string} props.manufacturerName
+ * @param {Array} props.leads
+ * @param {boolean} [props.isSubmitting=false]
+ * @param {Function} props.onClose
+ * @param {Function} props.onSubmit
+ * @returns {JSX.Element}
+ */
 export function AttachLeadsModal({
    open,
    manufacturerName,

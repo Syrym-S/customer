@@ -4,15 +4,47 @@ import {
    InputAdornment,
    TextField,
 } from '@mui/material';
+// MUI: Autocomplete, CircularProgress, InputAdornment, TextField — готовые элементы
+//    вёрстки
 import SearchRoundedIcon from '@mui/icons-material/SearchRounded';
+// Иконка SearchRounded из набора MUI
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useEffect, useMemo, useRef, useState } from 'react';
+// React: useEffect, useMemo, useRef, useState — локальное состояние, эффекты и мемоизация
+//    компонента
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 
 import { filterSearchHistory } from '../lib/search-history.storage';
+// filterSearchHistory — из search-history.storage
 import { useSearchHistory } from '../lib/useSearchHistory';
+// useSearchHistory — хук с логикой этого экрана
 import { HistoryOption } from './HistoryOption';
+// HistoryOption — дочерний компонент
 
+/**
+ * Поле ввода истории поиска.
+ *
+ * @param {object} props
+ * @param {string} props.bucket
+ * @param {string} props.value
+ * @param {Function} props.onChange
+ * @param {Function} [props.onBlur]
+ * @param {string} [props.label]
+ * @param {string} [props.placeholder]
+ * @param {string} [props.size='small']
+ * @param {boolean} [props.fullWidth=false]
+ * @param {boolean} [props.autoFocus=false]
+ * @param {boolean} [props.isLoading=false]
+ * @param {boolean} [props.showSearchIcon=true]
+ * @param {boolean} [props.shrinkLabel=false]
+ * @param {boolean} [props.commitOnBlur=true]
+ * @param {boolean} [props.error=false]
+ * @param {string} [props.helperText]
+ * @param {object} [props.sx]
+ * @returns {JSX.Element}
+ */
 export function SearchHistoryField({
    bucket,
    value,

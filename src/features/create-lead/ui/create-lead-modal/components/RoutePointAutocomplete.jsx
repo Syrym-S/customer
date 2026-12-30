@@ -4,23 +4,40 @@ import {
     CircularProgress,
     TextField,
 } from '@mui/material';
+// MUI: Autocomplete, Box, CircularProgress, TextField — готовые элементы вёрстки
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useEffect, useRef, useState } from 'react';
+// React: useEffect, useRef, useState — локальное состояние, эффекты и мемоизация
+//    компонента
 import { Controller } from 'react-hook-form';
+// react-hook-form: Controller — форма и её валидация
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 
 import { searchGeocode } from '../../../api/geocoding.api';
+// searchGeocode — запросы к API
 import {
     getRouteHistoryEntryKey,
     readRouteHistoryPoint,
     removeRouteHistoryEntry,
 } from '../../../../../shared/lib/route-history.storage';
+// getRouteHistoryEntryKey, readRouteHistoryPoint, removeRouteHistoryEntry — из
+//    route-history.storage
 import { HistoryOption } from '../../../../../shared/ui/HistoryOption';
+// HistoryOption — дочерний компонент
 import { renderHistoryGroup } from '../../../../../shared/ui/renderHistoryGroup';
+// renderHistoryGroup — вспомогательная функция модуля
 
 const MIN_SEARCH_LENGTH = 2;
 const SEARCH_DEBOUNCE_MS = 300;
 
+/**
+ * Компонент точки маршрута.
+ *
+ * @param {*} option
+ * @returns {*}
+ */
 function getOptionLabel(option) {
     if (typeof option === 'string') {
         return option;
@@ -29,6 +46,22 @@ function getOptionLabel(option) {
     return option?.label || option?.address || '';
 }
 
+/**
+ * Компонент точки маршрута.
+ *
+ * @param {object} props
+ * @param {'from'|'to'} props.point
+ * @param {string} props.name
+ * @param {object} props.control
+ * @param {object} [props.rules]
+ * @param {string} props.label
+ * @param {boolean} [props.error]
+ * @param {string} [props.helperText]
+ * @param {boolean} [props.isPointLoading]
+ * @param {Function} props.onSelectLocation
+ * @param {Function} props.onClearPoint
+ * @returns {JSX.Element}
+ */
 export function RoutePointAutocomplete({
     point,
     name,

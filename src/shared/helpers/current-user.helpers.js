@@ -1,5 +1,11 @@
 import { getSessionUserId } from '../model/session.store';
+// getSessionUserId — глобальное состояние
 
+/**
+ * Возвращает идентификатора пользователя current.
+ *
+ * @returns {*}
+ */
 export function getCurrentUserId() {
    const sessionUserId = getSessionUserId();
 

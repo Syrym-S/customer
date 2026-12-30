@@ -3,6 +3,9 @@ const DEFAULT_ZOOM = 12;
 const NO_MARKERS = [];
 const NO_ROUTE_POINTS = [];
 
+/**
+ * @returns {{ center: number[], zoom: number, markers: object[], routePoints: number[][], handleMarkerClick: () => void }}
+ */
 export function useCustomerMap() {
    function handleMarkerClick() {}
 

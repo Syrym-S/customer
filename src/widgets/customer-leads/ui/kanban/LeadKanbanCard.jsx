@@ -1,4 +1,5 @@
 import { Box, Paper, Stack, Typography } from '@mui/material';
+// MUI: Box, Paper, Stack, Typography — готовые элементы вёрстки
 
 import {
    getLeadCargoLabel,
@@ -7,7 +8,17 @@ import {
    getLeadResponsibleLabel,
    getLeadRouteLabel,
 } from './lead-kanban.helpers';
+// getLeadCargoLabel, getLeadForwarderName, getLeadPriceLabel, getLeadResponsibleLabel,
+//    getLeadRouteLabel — из lead-kanban.helpers
 
+/**
+ * Карточка канбана заказа.
+ *
+ * @param {object} props
+ * @param {object} [props.lead]
+ * @param {object} [props.onOpen]
+ * @returns {JSX.Element}
+ */
 export function LeadKanbanCard({ lead, onOpen }) {
    const forwarderName = getLeadForwarderName(lead);
    const routeLabel = getLeadRouteLabel(lead);

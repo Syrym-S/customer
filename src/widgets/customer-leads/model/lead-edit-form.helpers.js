@@ -4,7 +4,10 @@ import {
    getScheduleDateOnly,
    havePointSchedulesChanged,
 } from '../../../features/create-lead/lib/point-schedule.helpers';
+// buildPointSchedulesPayload, getPointScheduleByIndex, getScheduleDateOnly,
+//    havePointSchedulesChanged — из point-schedule.helpers
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import {
    cargoVolumeField,
    cargoVolumeM3ToBackend,
@@ -12,7 +15,15 @@ import {
    getTransportationEditValue,
    getTransportationPayloadValue,
 } from './lead-transportation.helpers';
+// cargoVolumeField, cargoVolumeM3ToBackend, leadTransportationFields,
+//    getTransportationEditValue, getTransportationPayloadValue — из
+//    lead-transportation.helpers
 
+/**
+ * Создаёт формы edit груза заказа пустого.
+ *
+ * @returns {object}
+ */
 function createEmptyLeadCargoEditForm() {
    return {
       name: '',
@@ -29,6 +40,12 @@ function createEmptyLeadCargoEditForm() {
    };
 }
 
+/**
+ * Приводит к единому виду edit for грузов заказа.
+ *
+ * @param {*} lead
+ * @returns {Array}
+ */
 function normalizeLeadCargosForEdit(lead) {
    const sourceCargos = Array.isArray(lead?.cargos) ? lead.cargos : [];
 
@@ -51,6 +68,11 @@ function normalizeLeadCargosForEdit(lead) {
    }));
 }
 
+/**
+ * Создаёт location пустого.
+ *
+ * @returns {object}
+ */
 function createEmptyLocation() {
    return {
       country: '',
@@ -61,6 +83,13 @@ function createEmptyLocation() {
    };
 }
 
+/**
+ * Возвращает coordinate location.
+ *
+ * @param {*} location
+ * @param {*} keys
+ * @returns {*}
+ */
 function getLocationCoordinate(location, keys) {
    if (!location || typeof location !== 'object') {
       return '';
@@ -83,6 +112,12 @@ function getLocationCoordinate(location, keys) {
    return '';
 }
 
+/**
+ * Приводит к единому виду edit for data location.
+ *
+ * @param {*} location
+ * @returns {*}
+ */
 function normalizeLocationDataForEdit(location) {
    if (!location || typeof location !== 'object') {
       return createEmptyLocation();
@@ -99,6 +134,12 @@ function normalizeLocationDataForEdit(location) {
    };
 }
 
+/**
+ * Приводит к единому виду edit for точек маршрута заказа.
+ *
+ * @param {*} lead
+ * @returns {Array|object}
+ */
 function normalizeLeadWaypointsForEdit(lead) {
    const sourceWaypoints = Array.isArray(lead?.waypoints) ? lead.waypoints : [];
    const pointSchedules = Array.isArray(lead?.point_schedules)
@@ -128,6 +169,14 @@ function normalizeLeadWaypointsForEdit(lead) {
    });
 }
 
+/**
+ * Добавляет значения has if текста.
+ *
+ * @param {*} payload
+ * @param {string} key
+ * @param {*} value
+ * @returns {void}
+ */
 function addTextIfHasValue(payload, key, value) {
    const normalizedValue = normalizeText(value);
 
@@ -136,6 +185,14 @@ function addTextIfHasValue(payload, key, value) {
    }
 }
 
+/**
+ * Добавляет значения has if number.
+ *
+ * @param {*} payload
+ * @param {string} key
+ * @param {*} value
+ * @returns {void}
+ */
 function addNumberIfHasValue(payload, key, value) {
    const normalizedValue = normalizeNumber(value);
 
@@ -144,6 +201,13 @@ function addNumberIfHasValue(payload, key, value) {
    }
 }
 
+/**
+ * Приводит к единому виду полезной нагрузки for груза.
+ *
+ * @param {*} [cargo]
+ * @param {boolean} isInternational
+ * @returns {*}
+ */
 function normalizeCargoForPayload(cargo = {}, isInternational) {
    const payload = {};
 
@@ -174,6 +238,13 @@ function normalizeCargoForPayload(cargo = {}, isInternational) {
    return payload;
 }
 
+/**
+ * Приводит к единому виду полезной нагрузки for грузов.
+ *
+ * @param {Array} cargos
+ * @param {boolean} isInternational
+ * @returns {*}
+ */
 function normalizeCargosForPayload(cargos, isInternational) {
    if (!Array.isArray(cargos)) {
       return [];
@@ -186,10 +257,21 @@ function normalizeCargosForPayload(cargos, isInternational) {
       });
 }
 
+/**
+ * Вспомогательная функция: equal грузов are.
+ *
+ * @param {Array} nextCargos
+ * @param {Array} currentCargos
+ * @returns {boolean}
+ */
 function areCargosEqual(nextCargos, currentCargos) {
    return JSON.stringify(nextCargos) === JSON.stringify(currentCargos);
 }
 
+/**
+ * @param {object|null|undefined} lead
+ * @returns {object}
+ */
 export function createLeadEditForm(lead) {
    const cargos = normalizeLeadCargosForEdit(lead);
 
@@ -306,6 +388,12 @@ export function createLeadEditForm(lead) {
    };
 }
 
+/**
+ * Приводит к единому виду текста.
+ *
+ * @param {*} value
+ * @returns {string}
+ */
 function normalizeText(value) {
    if (value === null || value === undefined) {
       return '';
@@ -318,12 +406,24 @@ function normalizeText(value) {
    return String(value).trim().replace(/\s+/g, ' ');
 }
 
+/**
+ * Приводит к единому виду ui for типа груза.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 function normalizeCargoTypeForUi(value) {
    const normalizedValue = normalizeText(value);
 
    return normalizedValue || i18n.t("common.empty.notSpecifiedM");
 }
 
+/**
+ * Приводит к единому виду полезной нагрузки for типа груза.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 function normalizeCargoTypeForPayload(value) {
    const normalizedValue = normalizeText(value);
 
@@ -334,6 +434,10 @@ function normalizeCargoTypeForPayload(value) {
    return normalizedValue;
 }
 
+/**
+ * @param {object|string|null|undefined} value
+ * @returns {string}
+ */
 export function normalizeLocationValue(value) {
    if (value === null || value === undefined) {
       return '';
@@ -381,6 +485,10 @@ export function normalizeLocationValue(value) {
    return '';
 }
 
+/**
+ * @param {object|string|number|null|undefined} value
+ * @returns {string}
+ */
 export function normalizePersonValue(value) {
    if (value === null || value === undefined) {
       return i18n.t("common.empty.notSpecifiedM");
@@ -421,12 +529,22 @@ export function normalizePersonValue(value) {
    return i18n.t("common.empty.notSpecifiedM");
 }
 
+/**
+ * Приводит к единому виду валюты.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 function normalizeCurrency(value) {
    const currency = normalizeText(value).toUpperCase();
 
    return currency || 'KZT';
 }
 
+/**
+ * @param {number|string|null|undefined} value
+ * @returns {number|null}
+ */
 export function normalizeNumber(value) {
    if (value === '' || value === null || value === undefined) {
       return null;
@@ -437,18 +555,47 @@ export function normalizeNumber(value) {
    return Number.isNaN(numberValue) ? null : numberValue;
 }
 
+/**
+ * Проверяет changed текста.
+ *
+ * @param {*} nextValue
+ * @param {*} prevValue
+ * @returns {boolean}
+ */
 function hasTextChanged(nextValue, prevValue) {
    return normalizeText(nextValue) !== normalizeText(prevValue);
 }
 
+/**
+ * Проверяет changed number.
+ *
+ * @param {*} nextValue
+ * @param {*} prevValue
+ * @returns {boolean}
+ */
 function hasNumberChanged(nextValue, prevValue) {
    return normalizeNumber(nextValue) !== normalizeNumber(prevValue);
 }
 
+/**
+ * Проверяет идентификатора mongo valid.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 function isValidMongoId(value) {
    return /^[a-f0-9]{24}$/.test(String(value ?? ''));
 }
 
+/**
+ * Добавляет changed if поля transportation.
+ *
+ * @param {*} payload
+ * @param {string} key
+ * @param {*} nextValue
+ * @param {*} prevRawValue
+ * @returns {void}
+ */
 function addTransportationFieldIfChanged(
    payload,
    key,
@@ -465,6 +612,15 @@ function addTransportationFieldIfChanged(
    payload[key] = nextPayloadValue;
 }
 
+/**
+ * Добавляет changed if текста.
+ *
+ * @param {*} payload
+ * @param {string} key
+ * @param {*} nextValue
+ * @param {*} prevValue
+ * @returns {void}
+ */
 function addTextIfChanged(payload, key, nextValue, prevValue) {
    const normalizedNextValue = normalizeText(nextValue);
 
@@ -477,6 +633,15 @@ function addTextIfChanged(payload, key, nextValue, prevValue) {
    }
 }
 
+/**
+ * Добавляет changed if number.
+ *
+ * @param {*} payload
+ * @param {string} key
+ * @param {*} nextValue
+ * @param {*} prevValue
+ * @returns {void}
+ */
 function addNumberIfChanged(payload, key, nextValue, prevValue) {
    const normalizedNextValue = normalizeNumber(nextValue);
 
@@ -489,6 +654,12 @@ function addNumberIfChanged(payload, key, nextValue, prevValue) {
    }
 }
 
+/**
+ * Приводит к единому виду полезной нагрузки for точки маршрута.
+ *
+ * @param {*} [waypoint]
+ * @returns {object|null}
+ */
 function normalizeWaypointForPayload(waypoint = {}) {
    const locationData =
       waypoint.location_data && typeof waypoint.location_data === 'object'
@@ -517,6 +688,12 @@ function normalizeWaypointForPayload(waypoint = {}) {
    };
 }
 
+/**
+ * Приводит к единому виду полезной нагрузки for точек маршрута.
+ *
+ * @param {Array} waypoints
+ * @returns {Array}
+ */
 function normalizeWaypointsForPayload(waypoints) {
    if (!Array.isArray(waypoints)) {
       return [];
@@ -525,10 +702,24 @@ function normalizeWaypointsForPayload(waypoints) {
    return waypoints.map(normalizeWaypointForPayload).filter(Boolean);
 }
 
+/**
+ * Вспомогательная функция: equal точек маршрута are.
+ *
+ * @param {Array} nextWaypoints
+ * @param {Array} currentWaypoints
+ * @returns {boolean}
+ */
 function areWaypointsEqual(nextWaypoints, currentWaypoints) {
    return JSON.stringify(nextWaypoints) === JSON.stringify(currentWaypoints);
 }
 
+/**
+ * Возвращает значения поля location.
+ *
+ * @param {*} location
+ * @param {string} key
+ * @returns {*}
+ */
 function getLocationFieldValue(location, key) {
    if (!location || typeof location !== 'object') {
       return '';
@@ -537,6 +728,13 @@ function getLocationFieldValue(location, key) {
    return normalizeText(location[key]);
 }
 
+/**
+ * Возвращает data location полезной нагрузки.
+ *
+ * @param {*} locationData
+ * @param {string} fallbackText
+ * @returns {object}
+ */
 function getPayloadLocationData(locationData, fallbackText) {
    const data =
       locationData && typeof locationData === 'object' ? locationData : {};
@@ -552,6 +750,12 @@ function getPayloadLocationData(locationData, fallbackText) {
    };
 }
 
+/**
+ * Проверяет changed location маршрута.
+ *
+ * @param {object} options
+ * @returns {*}
+ */
 function hasRouteLocationChanged({
    nextLocationData,
    nextLat,
@@ -585,6 +789,12 @@ function hasRouteLocationChanged({
    );
 }
 
+/**
+ * Добавляет changed if location маршрута.
+ *
+ * @param {object} options
+ * @returns {void}
+ */
 function addRouteLocationIfChanged({
    payload,
    prefix,
@@ -635,6 +845,15 @@ function addRouteLocationIfChanged({
    }
 }
 
+/**
+ * Sends only the fields that actually changed: the backend treats every
+ * present key as an update, so echoing unchanged values would overwrite
+ * concurrent edits.
+ *
+ * @param {object} editForm
+ * @param {object} currentLead
+ * @returns {object}
+ */
 export function mapLeadEditFormToApi(editForm, currentLead) {
    const payload = {};
 

@@ -1,32 +1,55 @@
 import AuthHeader from "../shared/AuthHeader";
+// AuthHeader — дочерний компонент
 import { useAuthTranslation } from "../i18n/useAuthTranslation";
+// useAuthTranslation — хук с логикой этого экрана
 import FormButton from "../shared/FormButton";
+// FormButton — дочерний компонент
 import FormInput from "../shared/FormInput";
+// FormInput — дочерний компонент
 import { Box, Divider, Alert } from "@mui/material";
+// MUI: Box, Divider, Alert — готовые элементы вёрстки
 import { Link, useNavigate } from "react-router-dom";
+// react-router-dom: Link, useNavigate — навигация и параметры маршрута
 import AuthLayout from "../components/AuthLayout";
+// AuthLayout — дочерний компонент
 import { useEffect, useState } from "react";
+// React: useEffect, useState — локальное состояние, эффекты и мемоизация компонента
 import { loginRequest } from "../api/auth";
+// loginRequest — из auth
 import { useForm } from "react-hook-form";
+// react-hook-form: useForm — форма и её валидация
 import { isStaging } from "../api/client";
+// isStaging — из client
 import { getLoginErrorMessage } from "../shared/login-error.helpers";
+// getLoginErrorMessage — из login-error.helpers
 import { NotRegisteredModal } from "../shared/NotRegisteredModal";
+// NotRegisteredModal — дочерний компонент
 import { EcpLoginButton } from "../shared/EcpLoginButton";
+// EcpLoginButton — дочерний компонент
 import {
   getEcpRedirectErrorMessage,
   isEcpPendingRegistration,
 } from "../shared/ecp-login.helpers";
+// getEcpRedirectErrorMessage, isEcpPendingRegistration — из ecp-login.helpers
 import {
   getVerifyRegistered,
   getSupportContacts,
   getRegistrationNotVerifiedError,
   getAppDataSupportContacts,
 } from "../shared/verify-registered.helpers";
+// getVerifyRegistered, getSupportContacts, getRegistrationNotVerifiedError,
+//    getAppDataSupportContacts — из verify-registered.helpers
 import { isNative } from "../../shared/config/platform";
+// isNative — из platform
 import { useSessionStore } from "../../shared/model/session.store";
+// useSessionStore — глобальное состояние
 
 const NATIVE_HOME_ROUTE = "/customer";
 
+/**
+ * Компонент входа.
+ * @returns {JSX.Element}
+ */
 export default function Login() {
   const { t } = useAuthTranslation();
   const navigate = useNavigate();

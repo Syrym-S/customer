@@ -1,8 +1,23 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Box, Button, IconButton, Tooltip } from '@mui/material';
+// MUI: Box, Button, IconButton, Tooltip — готовые элементы вёрстки
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
+// Иконка EditOutlined из набора MUI
 
+/**
+ * Блок действий подробностей объявления.
+ *
+ * @param {object} props
+ * @param {boolean} [props.isClosed=false]
+ * @param {boolean} props.isEditing
+ * @param {boolean} [props.isSaving=false]
+ * @param {Function} props.onStartEdit
+ * @param {Function} props.onCancelEdit
+ * @returns {JSX.Element}
+ */
 export function AdvertisementDetailsEditActions({
    isClosed = false,
    isEditing,

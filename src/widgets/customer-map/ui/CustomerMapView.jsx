@@ -1,6 +1,9 @@
 import { Fragment, useState } from "react";
+// React: Fragment, useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Box, useTheme } from "@mui/material";
+// MUI: Box, useTheme — готовые элементы вёрстки
 import {
    MapContainer,
    AttributionControl,
@@ -9,7 +12,10 @@ import {
    Popup,
    Tooltip,
 } from "react-leaflet";
+// react-leaflet: MapContainer, AttributionControl, TileLayer, Marker, Popup, Tooltip —
+//    карта и слои на ней
 import PropTypes from "prop-types";
+// PropTypes: проверка типов входящих пропсов
 import {
    CUSTOMER_MAP_TILE_LAYER,
    LEAFLET_ATTRIBUTION_PREFIX,
@@ -17,25 +23,40 @@ import {
    getDriverIcon,
    getMarkerIcon,
 } from "../model/customer-map.constants";
+// CUSTOMER_MAP_TILE_LAYER, LEAFLET_ATTRIBUTION_PREFIX, ROUTE_TOOLTIP_PANE_NAME,
+//    getDriverIcon, getMarkerIcon — из customer-map.constants
 import {
    buildLeadRouteMarkers,
    formatMapLocation,
 } from "../model/customer-map.helpers";
+// buildLeadRouteMarkers, formatMapLocation — из customer-map.helpers
 import {
    getRoutePathStyle,
    getRouteStatusStyle,
 } from "../model/route-status-style";
+// getRoutePathStyle, getRouteStatusStyle — из route-status-style
 import { isLeadTrackingActive } from "../../customer-leads/model/lead.helpers";
+// isLeadTrackingActive — из lead.helpers
 import { DriverMapInfo } from "./DriverMapInfo";
+// DriverMapInfo — дочерний компонент
 import { MapResizeHandler } from "./MapResizeHandler";
+// MapResizeHandler — дочерний компонент
 import { FitRouteBounds } from "./FitRouteBounds";
+// FitRouteBounds — дочерний компонент
 import { MapClickHandler } from "./MapClickHandler";
+// MapClickHandler — дочерний компонент
 import { TooltipEscapePane } from "./TooltipEscapePane";
+// TooltipEscapePane — дочерний компонент
 import { RouteCasingPane } from "./RouteCasingPane";
+// RouteCasingPane — дочерний компонент
 import { RoutePolyline } from "./RoutePolyline";
+// RoutePolyline — дочерний компонент
 import { RouteArrows } from "./RouteArrows";
+// RouteArrows — дочерний компонент
 import { RouteViewModeToggle } from "./RouteViewModeToggle";
+// RouteViewModeToggle — дочерний компонент
 import { GeoTrackingNotice } from "./GeoTrackingNotice";
+// GeoTrackingNotice — дочерний компонент
 import {
    DEFAULT_ROUTE_VIEW_MODE,
    ROUTE_VIEW_MODE_PASSED,
@@ -46,11 +67,40 @@ import {
    isPlannedRouteVisible,
    resolveRouteViewFitBoundsPoints,
 } from "../model/route-view-mode";
+// DEFAULT_ROUTE_VIEW_MODE, ROUTE_VIEW_MODE_PASSED, hasPassedRoutePath,
+//    hasPlannedRoutePath, hasTrackedPath, isPassedRouteVisible, isPlannedRouteVisible,
+//    resolveRouteViewFitBoundsPoints — из route-view-mode
 import {
    GEO_TRACKING_NOTICES,
    isGeoTrackingAbsenceNotice,
 } from "../../customer-leads/model/geo-tracking.helpers";
+// GEO_TRACKING_NOTICES, isGeoTrackingAbsenceNotice — из geo-tracking.helpers
 
+/**
+ * Представление карты заказчика.
+ *
+ * @param {object} props
+ * @param {Array} props.center
+ * @param {number} props.zoom
+ * @param {Array} props.markers
+ * @param {Array} [props.routePoints=[]]
+ * @param {Array} [props.geoRoutePoints=[]]
+ * @param {Array} [props.geoRoutes=[]]
+ * @param {Array} [props.routes=[]]
+ * @param {object} [props.route=null]
+ * @param {string} [props.status]
+ * @param {object} [props.geoTrackingNotice=null]
+ * @param {string} [props.fitBoundsKey=""]
+ * @param {Array} [props.fitBoundsPoints=[]]
+ * @param {string|number} [props.selectedLeadId]
+ * @param {string|number} [props.highlightedLeadId]
+ * @param {number|string} [props.borderRadius=0]
+ * @param {Function} props.handleMarkerClick
+ * @param {Function} [props.onLeadClick]
+ * @param {Function} [props.onMapClick]
+ * @param {Function} [props.onMarkerDragEnd]
+ * @returns {JSX.Element}
+ */
 export function CustomerMapView({
    center,
    zoom,

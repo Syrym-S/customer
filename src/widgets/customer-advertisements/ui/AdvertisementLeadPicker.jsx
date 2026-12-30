@@ -1,6 +1,10 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { useEffect, useMemo, useState } from 'react';
+// React: useEffect, useMemo, useState — локальное состояние, эффекты и мемоизация
+//    компонента
 import {
    Autocomplete,
    Box,
@@ -9,17 +13,29 @@ import {
    TextField,
    Typography,
 } from '@mui/material';
+// MUI: Autocomplete, Box, CircularProgress, Stack, TextField, Typography — готовые
+//    элементы вёрстки
 
 import { searchAdvertisementLeads } from '../api/advertisements.repository';
+// searchAdvertisementLeads — запросы к API
 import {
    formatAdvertisementDateTime,
    formatAdvertisementScheduleDateTime,
    getAdvertisementLeadNumberLabel,
    getAdvertisementPriceLabel,
 } from '../model/advertisement.helpers';
+// formatAdvertisementDateTime, formatAdvertisementScheduleDateTime,
+//    getAdvertisementLeadNumberLabel, getAdvertisementPriceLabel — из
+//    advertisement.helpers
 
 const SEARCH_DEBOUNCE_MS = 400;
 
+/**
+ * Строка предпросмотра заказа.
+ *
+ * @param {*} lead
+ * @returns {*}
+ */
 function getRouteLabel(lead) {
    const from = String(lead?.fromLocation ?? '').trim();
    const to = String(lead?.toLocation ?? '').trim();
@@ -31,6 +47,12 @@ function getRouteLabel(lead) {
    return from || to;
 }
 
+/**
+ * Возвращает подписи варианта.
+ *
+ * @param {*} option
+ * @returns {*}
+ */
 function getOptionLabel(option) {
    if (!option) {
       return '';
@@ -39,6 +61,14 @@ function getOptionLabel(option) {
    return getAdvertisementLeadNumberLabel(option) || getRouteLabel(option);
 }
 
+/**
+ * Строка предпросмотра заказа.
+ *
+ * @param {object} props
+ * @param {string} props.label
+ * @param {React.ReactNode} props.value
+ * @returns {JSX.Element}
+ */
 function LeadPreviewRow({ label, value }) {
    return (
       <Stack
@@ -62,6 +92,14 @@ LeadPreviewRow.propTypes = {
    value: PropTypes.node.isRequired,
 };
 
+/**
+ * Выбор значения заказа объявления.
+ *
+ * @param {object} props
+ * @param {object} [props.selectedLead]
+ * @param {Function} props.onSelectLead
+ * @returns {JSX.Element}
+ */
 export function AdvertisementLeadPicker({ selectedLead, onSelectLead }) {
    const { t } = useTranslation();
 

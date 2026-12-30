@@ -6,20 +6,35 @@ import {
    ToggleButtonGroup,
    Typography,
 } from '@mui/material';
+// MUI: Alert, Box, Stack, ToggleButton, ToggleButtonGroup, Typography — готовые элементы
+//    вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import ViewListRoundedIcon from '@mui/icons-material/ViewListRounded';
+// Иконка ViewListRounded из набора MUI
 import GridViewRoundedIcon from '@mui/icons-material/GridViewRounded';
+// Иконка GridViewRounded из набора MUI
 import ViewKanbanRoundedIcon from '@mui/icons-material/ViewKanbanRounded';
+// Иконка ViewKanbanRounded из набора MUI
 
 import { useLeadsContext } from '../model/useLeadsContext';
+// useLeadsContext — хук с логикой этого экрана
 import { LeadCard } from './LeadCard';
+// LeadCard — дочерний компонент
 import { LeadsFilters } from './LeadsFilters';
+// LeadsFilters — дочерний компонент
 import { CardsListSkeleton } from '../../../shared/ui/skeletons/CardsListSkeleton';
+// CardsListSkeleton — дочерний компонент
 import { useStoredState } from '../../../shared/lib/useStoredState';
+// useStoredState — хук с логикой этого экрана
 import { LeadDetailsModal } from './LeadDetailsModal';
+// LeadDetailsModal — дочерний компонент
 import { LeadsPagination } from './LeadsPagination';
+// LeadsPagination — дочерний компонент
 import { LeadsTable } from './LeadsTable';
+// LeadsTable — дочерний компонент
 import { LeadsKanbanBoard } from './kanban/LeadsKanbanBoard';
+// LeadsKanbanBoard — дочерний компонент
 
 const VIEW_MODE_STORAGE_KEY = 'customer_leads_view_mode';
 
@@ -29,10 +44,20 @@ const LEADS_VIEW_MODES = {
    // KANBAN: 'kanban',
 };
 
+/**
+ * Проверяет mode view заказов.
+ *
+ * @param {*} value
+ * @returns {Array}
+ */
 function isLeadsViewMode(value) {
    return Object.values(LEADS_VIEW_MODES).includes(value);
 }
 
+/**
+ * Список заказов.
+ * @returns {JSX.Element}
+ */
 export function LeadsList() {
    const { t } = useTranslation();
 

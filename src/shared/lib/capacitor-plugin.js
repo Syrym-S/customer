@@ -1,3 +1,11 @@
+/**
+ * Добавляет listener plugin.
+ *
+ * @param {*} plugin
+ * @param {string} eventName
+ * @param {Function} handler
+ * @returns {*}
+ */
 export function addPluginListener(plugin, eventName, handler) {
    if (typeof plugin?.addListener !== 'function') {
       return () => {};

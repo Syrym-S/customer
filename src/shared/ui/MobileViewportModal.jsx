@@ -1,5 +1,7 @@
 import { useState } from 'react';
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 
 import {
    Box,
@@ -11,10 +13,19 @@ import {
    useMediaQuery,
    useTheme,
 } from '@mui/material';
+// MUI: Box, Button, DialogActions, DialogContent, IconButton, Typography, useMediaQuery,
+//    useTheme — готовые элементы вёрстки
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
+// Иконка CloseRounded из набора MUI
 import { AppDialog } from './AppDialog';
+// AppDialog — дочерний компонент
 import { isNative } from '../config/platform';
+// isNative — из platform
 
+/**
+ * Модальное окно области просмотра мобильной вёрстки.
+ * @returns {JSX.Element}
+ */
 export function MobileViewportModal() {
    const { t } = useTranslation();
 

@@ -1,9 +1,15 @@
 import AuthHeader from "../shared/AuthHeader";
+// AuthHeader — дочерний компонент
 import { useAuthTranslation } from "../i18n/useAuthTranslation";
+// useAuthTranslation — хук с логикой этого экрана
 import FormButton from "../shared/FormButton";
+// FormButton — дочерний компонент
 import RegistrationLanguageSelect from "../shared/RegistrationLanguageSelect";
+// RegistrationLanguageSelect — дочерний компонент
 import i18n from "../i18n";
+// i18n — вспомогательная функция модуля
 import FormInput from "../shared/FormInput";
+// FormInput — дочерний компонент
 import {
   Box,
   Divider,
@@ -12,32 +18,54 @@ import {
   IconButton,
   MenuItem,
 } from "@mui/material";
+// MUI: Box, Divider, Alert, CircularProgress, IconButton, MenuItem — готовые элементы
+//    вёрстки
 import { Link, useNavigate } from "react-router-dom";
+// react-router-dom: Link, useNavigate — навигация и параметры маршрута
 import AuthLayout from "../components/AuthLayout";
+// AuthLayout — дочерний компонент
 import { DocumentUploadField } from "../shared/DocumentUploadField";
+// DocumentUploadField — дочерний компонент
 import { getSelectedFile } from "../shared/document-upload-file.helpers";
+// getSelectedFile — из document-upload-file.helpers
 import { normalizeBackendParams } from "../shared/backend-validation-error.helpers";
+// normalizeBackendParams — из backend-validation-error.helpers
 import { useState, useEffect } from "react";
+// React: useState, useEffect — локальное состояние, эффекты и мемоизация компонента
 import { getClaimInfoApi, registerRequest } from "../api/auth";
+// getClaimInfoApi, registerRequest — из auth
 import { useRegister } from "../context/InviteContext";
+// useRegister — из InviteContext
 import { useForm, Controller } from "react-hook-form";
+// react-hook-form: useForm, Controller — форма и её валидация
 import { useLocation } from "react-router-dom";
+// react-router-dom: useLocation — навигация и параметры маршрута
 import { isStaging } from "../api/client";
+// isStaging — из client
 import { formatPhoneInput } from "../shared/phone-format.helpers";
+// formatPhoneInput — из phone-format.helpers
 import { passwordPatternRule } from "../shared/password-validation.helpers";
+// passwordPatternRule — из password-validation.helpers
 import { NotRegisteredModal } from "../shared/NotRegisteredModal";
+// NotRegisteredModal — дочерний компонент
 import {
   getVerifyRegistered,
   getSupportContacts,
   getRegistrationNotVerifiedError,
 } from "../shared/verify-registered.helpers";
+// getVerifyRegistered, getSupportContacts, getRegistrationNotVerifiedError — из
+//    verify-registered.helpers
 import {
   DOCUMENT_ISSUED_BY_OPTIONS,
   getTodayDateInputValue,
   validateNotAfterToday,
 } from "../shared/identity-document.helpers";
+// DOCUMENT_ISSUED_BY_OPTIONS, getTodayDateInputValue, validateNotAfterToday — из
+//    identity-document.helpers
 import { isNative } from "../../shared/config/platform";
+// isNative — из platform
 import { useSessionStore } from "../../shared/model/session.store";
+// useSessionStore — глобальное состояние
 
 const NATIVE_HOME_ROUTE = "/customer";
 const NATIVE_LOGIN_ROUTE = "/auth/login";
@@ -51,6 +79,10 @@ const EMPLOYER_DOCUMENT_NAME =
 const isRegistrationDocumentsEnabled =
   window?.APP_DATA?.features?.registration_documents !== false;
 
+/**
+ * Компонент Register.
+ * @returns {JSX.Element}
+ */
 export default function Register() {
   const { t } = useAuthTranslation();
   const navigate = useNavigate();

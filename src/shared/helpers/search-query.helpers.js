@@ -1,3 +1,9 @@
+/**
+ * Разбирает запроса поиска.
+ *
+ * @param {*} value
+ * @returns {string}
+ */
 export function parseSearchQuery(value) {
    const tokens = String(value ?? '')
       .trim()

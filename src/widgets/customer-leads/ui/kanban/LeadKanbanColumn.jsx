@@ -1,12 +1,32 @@
 import { Box, Stack, Typography, useTheme } from '@mui/material';
+// MUI: Box, Stack, Typography, useTheme — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 
 import { LeadKanbanCard } from './LeadKanbanCard';
+// LeadKanbanCard — дочерний компонент
 
+/**
+ * Колонка канбана заказа.
+ *
+ * @param {*} theme
+ * @param {*} accentColor
+ * @returns {*}
+ */
 function getColumnAccentColor(theme, accentColor) {
    return theme.palette[accentColor]?.main || theme.palette.primary.main;
 }
 
+/**
+ * Колонка канбана заказа.
+ *
+ * @param {object} props
+ * @param {object} [props.title]
+ * @param {object} [props.leads]
+ * @param {object} [props.accentColor='primary']
+ * @param {object} [props.onOpenLead]
+ * @returns {JSX.Element}
+ */
 export function LeadKanbanColumn({
    title,
    leads,

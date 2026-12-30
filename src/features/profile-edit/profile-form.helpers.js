@@ -1,9 +1,15 @@
 import { getTodayDateInputValue } from "../create-lead/lib/point-schedule.helpers";
+// getTodayDateInputValue — из point-schedule.helpers
 import i18n from "../../shared/i18n";
+// i18n — вспомогательная функция модуля
 
 // Sent to the backend exactly as written (same convention as driver-mobile).
 export const DOCUMENT_ISSUED_BY_OPTIONS = ['МЮ РК', 'МВД РК'];
 
+/**
+ * @param {string} value
+ * @returns {true|string}
+ */
 export function validateNotAfterToday(value) {
   if (!value) {
     return true;
@@ -39,16 +45,36 @@ export const initialProfileForm = {
   newPasswordConfirm: "",
 };
 
+/**
+ * Приводит к единому виду текста.
+ *
+ * @param {*} value
+ * @returns {string}
+ */
 function normalizeText(value) {
   return String(value ?? "")
     .trim()
     .replace(/\s+/g, " ");
 }
 
+/**
+ * Оставляет только цифр.
+ *
+ * @param {*} value
+ * @returns {string}
+ */
 function onlyDigits(value) {
   return String(value ?? "").replace(/\D/g, "");
 }
 
+/**
+ * Добавляет пустого not if.
+ *
+ * @param {*} payload
+ * @param {string} key
+ * @param {*} value
+ * @returns {void}
+ */
 function addIfNotEmpty(payload, key, value) {
   const normalizedValue = normalizeText(value);
 
@@ -57,6 +83,11 @@ function addIfNotEmpty(payload, key, value) {
   }
 }
 
+/**
+ * @param {object|null|undefined} profile
+ * @param {object[]|null|undefined} legalDocuments
+ * @returns {object}
+ */
 export function mapProfileFromApi(profile, legalDocuments) {
   return {
     fullName: profile?.company_name || "",
@@ -86,6 +117,10 @@ export function mapProfileFromApi(profile, legalDocuments) {
   };
 }
 
+/**
+ * @param {object} form
+ * @returns {object}
+ */
 export function mapProfileFormToApi(form) {
   const payload = {};
 
@@ -121,14 +156,31 @@ export function mapProfileFormToApi(form) {
   return payload;
 }
 
+/**
+ * Приводит к единому виду значения профиля.
+ *
+ * @param {*} value
+ * @returns {string}
+ */
 function normalizeProfileValue(value) {
   return String(value ?? "").trim();
 }
 
+/**
+ * Приводит к единому виду значения цифр.
+ *
+ * @param {*} value
+ * @returns {string}
+ */
 function normalizeDigitsValue(value) {
   return String(value ?? "").replace(/\D/g, "");
 }
 
+/**
+ * @param {object} form
+ * @param {object} initialForm
+ * @returns {object}
+ */
 export function mapProfileFormToChangedApi(form, initialForm) {
   const payload = {};
 
@@ -220,6 +272,13 @@ const DOCUMENT_SECTION_FIELDS = [
 // Like the password block, the issue date / issuer become required only once
 // the user edits the document section, so unrelated profile saves (and
 // profiles registered before these fields existed) are not blocked.
+/**
+ * Проверяет changed section документа.
+ *
+ * @param {*} form
+ * @param {*} initialForm
+ * @returns {*}
+ */
 function isDocumentSectionChanged(form, initialForm) {
   return DOCUMENT_SECTION_FIELDS.some(
     (field) =>
@@ -228,6 +287,11 @@ function isDocumentSectionChanged(form, initialForm) {
   );
 }
 
+/**
+ * @param {object} form
+ * @param {object} initialForm
+ * @returns {Record<string, string>}
+ */
 export function validateProfileForm(form, initialForm) {
   const errors = {};
 

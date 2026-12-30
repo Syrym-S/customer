@@ -1,9 +1,24 @@
 import { CircularProgress, MenuItem } from "@mui/material";
+// MUI: CircularProgress, MenuItem — готовые элементы вёрстки
 import { useContext, useEffect } from "react";
+// React: useContext, useEffect — локальное состояние, эффекты и мемоизация компонента
 import { useAuthTranslation } from "../i18n/useAuthTranslation";
+// useAuthTranslation — хук с логикой этого экрана
 import { AuthLanguagesContext } from "./auth-languages.context";
+// AuthLanguagesContext — из auth-languages.context
 import FormInput from "./FormInput";
+// FormInput — дочерний компонент
 
+/**
+ * Выпадающий список языка.
+ *
+ * @param {object} props
+ * @param {object} [props.value]
+ * @param {object} [props.onChange]
+ * @param {object} [props.name]
+ * @param {object} props.props Остальные пропсы пробрасываются дальше.
+ * @returns {JSX.Element}
+ */
 export default function LanguageSelect({ value, onChange, name, ...props }) {
   const { t, i18n } = useAuthTranslation();
   const { languages, loading, error } = useContext(AuthLanguagesContext);

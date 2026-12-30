@@ -1,6 +1,9 @@
 import { useState } from 'react';
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import {
    alpha,
    Badge,
@@ -16,23 +19,51 @@ import {
    useMediaQuery,
    useTheme,
 } from '@mui/material';
+// MUI: alpha, Badge, Box, Button, Collapse, Divider, Drawer, IconButton, Stack, Tooltip,
+//    Typography, useMediaQuery, useTheme — готовые элементы вёрстки
 import TuneRoundedIcon from '@mui/icons-material/TuneRounded';
+// Иконка TuneRounded из набора MUI
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
+// Иконка CloseRounded из набора MUI
 
 import { useStoredState } from '../../../shared/lib/useStoredState';
+// useStoredState — хук с логикой этого экрана
 import { DashboardAnalyticsGroupBySelector } from './DashboardAnalyticsGroupBySelector';
+// DashboardAnalyticsGroupBySelector — дочерний компонент
 import { DashboardAnalyticsPreviousToggle } from './DashboardAnalyticsPreviousToggle';
+// DashboardAnalyticsPreviousToggle — дочерний компонент
 import {
    DashboardStatsViewToggle,
    STATS_VIEW_MODE_COUNT,
 } from './DashboardStatsViewToggle';
+// DashboardStatsViewToggle, STATS_VIEW_MODE_COUNT — из DashboardStatsViewToggle
 
 const PANEL_STORAGE_KEY = 'customer_dashboard_analytics_filters_open';
 
+/**
+ * Элементы управления аналитики дашборда.
+ *
+ * @param {*} value
+ * @returns {boolean}
+ */
 function isBoolean(value) {
    return typeof value === 'boolean';
 }
 
+/**
+ * Элементы управления аналитики дашборда.
+ *
+ * @param {object} props
+ * @param {React.ReactNode} [props.children]
+ * @param {boolean} props.previousEnabled
+ * @param {Function} props.onPreviousEnabledChange
+ * @param {string} [props.groupBy]
+ * @param {Array} props.groupByOptions
+ * @param {Function} props.onGroupByChange
+ * @param {string} props.viewMode
+ * @param {Function} props.onViewModeChange
+ * @returns {JSX.Element}
+ */
 export function DashboardAnalyticsControls({
    children,
    previousEnabled,

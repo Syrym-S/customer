@@ -1,6 +1,9 @@
 import { Box, Button, DialogActions } from '@mui/material';
+// MUI: Box, Button, DialogActions — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 
 const NARROW_ACTIONS_QUERY = '@media (max-width: 499.95px)';
 
@@ -22,6 +25,22 @@ const actionButtonSx = {
    },
 };
 
+/**
+ * Блок действий заказа.
+ *
+ * @param {object} props
+ * @param {boolean} props.isFirstStep
+ * @param {boolean} props.isLastStep
+ * @param {boolean} props.hasCurrentStepErrors
+ * @param {boolean} props.isSubmitting
+ * @param {boolean} [props.isSavingDraft=false]
+ * @param {Function} props.onClose
+ * @param {Function} props.onBack
+ * @param {Function} props.onNext
+ * @param {Function} props.onSubmit
+ * @param {Function} [props.onSaveDraft]
+ * @returns {JSX.Element}
+ */
 export function CreateLeadActions({
    isFirstStep,
    isLastStep,

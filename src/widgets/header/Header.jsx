@@ -17,26 +17,52 @@ import {
   MenuItem,
   Typography,
 } from "@mui/material";
+// MUI: alpha, Avatar, Box, Button, DialogActions, DialogContent, DialogContentText,
+//    DialogTitle, Drawer, List, ListItemButton, ListItemText, Tooltip, Menu, MenuItem,
+//    Typography — готовые элементы вёрстки
 import logoSrc from "../../assets/logo.png";
+// ../../assets/logo.png — статический ресурс
 import { useEffect, useState } from "react";
+// React: useEffect, useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { useLocation, useNavigate } from "react-router-dom";
+// react-router-dom: useLocation, useNavigate — навигация и параметры маршрута
 import { logoutApi } from "../../shared/api/auth.api";
+// logoutApi — запросы к API
 import { clearUserHistory } from "../../shared/lib/user-history";
+// clearUserHistory — из user-history
 import { usePushNotificationsStore } from "../customer-notifications/model/push-notifications.store";
+// usePushNotificationsStore — глобальное состояние
 import { Notifications } from "../customer-notifications/ui/Notifications";
+// Notifications — дочерний компонент
 import { getCompactEmail } from "../../shared/helpers/helpers";
+// getCompactEmail — из helpers
 import { PROFILE_PHOTO_UPDATED_EVENT } from "../customer-profile/model/profile-photo.helpers";
+// PROFILE_PHOTO_UPDATED_EVENT — из profile-photo.helpers
 import { fetchCustomerProfile } from "../../features/profile-edit/profile.api";
+// fetchCustomerProfile — запросы к API
 import { getAuthLoginUrl } from "../../shared/api/api-client";
+// getAuthLoginUrl — из api-client
 import { isNative } from "../../shared/config/platform";
+// isNative — из platform
 import { useAppNavItems } from "../app-nav/model/useAppNavItems";
+// useAppNavItems — хук с логикой этого экрана
 import { SupportContacts } from "../../shared/ui/SupportContacts";
+// SupportContacts — дочерний компонент
 import { LanguageSwitcher } from "../../shared/ui/LanguageSwitcher";
+// LanguageSwitcher — дочерний компонент
 import { useChatStore } from "../chat-widget/model/chat.store";
+// useChatStore — глобальное состояние
 import { useFeatureFlagsStore } from "../../shared/model/feature-flags.store";
+// useFeatureFlagsStore — глобальное состояние
 import { AppDialog } from "../../shared/ui/AppDialog";
+// AppDialog — дочерний компонент
 
+/**
+ * Шапка шапки.
+ * @returns {JSX.Element}
+ */
 export function Header() {
   const { t } = useTranslation();
   const openSupportChat = useChatStore((state) => state.openSupportChat);

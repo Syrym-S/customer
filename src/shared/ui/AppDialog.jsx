@@ -1,7 +1,11 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { Dialog } from '@mui/material';
+// MUI: Dialog — готовые элементы вёрстки
 import { useBackHandler } from '../model/useBackHandler';
+// useBackHandler — хук с логикой этого экрана
 import { DialogExitFreeze } from './DialogExitFreeze';
+// DialogExitFreeze — дочерний компонент
 
 // Единая обёртка над MUI Dialog с правилом закрытия модальных окон:
 //
@@ -20,6 +24,16 @@ import { DialogExitFreeze } from './DialogExitFreeze';
 // и занимает весь вьюпорт, поэтому щелчок мимо Paper попадает именно в него.
 // Проверка target === currentTarget отсекает двойные щелчки внутри самой модалки
 // (они всплывают до container, но с target на вложенном элементе).
+/**
+ * Диалоговое окно приложения.
+ *
+ * @param {object} props
+ * @param {Function} [props.onClose]
+ * @param {object} [props.slotProps]
+ * @param {React.ReactNode} [props.children]
+ * @param {object} props.rest Остальные пропсы пробрасываются дальше.
+ * @returns {JSX.Element}
+ */
 export function AppDialog({ onClose, slotProps, children, ...rest }) {
    useBackHandler(
       rest.open && onClose ? () => onClose(undefined, 'backButton') : null,

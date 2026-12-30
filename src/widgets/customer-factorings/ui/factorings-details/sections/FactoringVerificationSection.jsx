@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from "react";
+// React: useEffect, useRef, useState — локальное состояние, эффекты и мемоизация
+//    компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import {
   Box,
   Button,
@@ -8,24 +11,35 @@ import {
   Stack,
   Typography,
 } from "@mui/material";
+// MUI: Box, Button, CircularProgress, Link, Stack, Typography — готовые элементы вёрстки
 import { DetailSection } from "../components/DetailSection";
+// DetailSection — дочерний компонент
 import { InfoBadge } from "../components/InfoBadge";
+// InfoBadge — дочерний компонент
 
 import FactCheckOutlinedIcon from "@mui/icons-material/FactCheckOutlined";
+// Иконка FactCheckOutlined из набора MUI
 import {
   formatDate,
   getVerificationColor,
   getVerificationLabel,
 } from "../../../model/factorings.helpers";
+// formatDate, getVerificationColor, getVerificationLabel — из factorings.helpers
 import {
   acceptFactoringLine,
   fetchFactoringLine,
 } from "../../../api/factorings.api";
+// acceptFactoringLine, fetchFactoringLine — запросы к API
 import { paletteKeyToColorPath } from "../../../../../shared/helpers/status-color.helpers";
+// paletteKeyToColorPath — из status-color.helpers
 import { StatusDot } from "../../../../../shared/ui/StatusDot";
+// StatusDot — дочерний компонент
 import { notifyError } from "../../../../../shared/model/notifications.store";
+// notifyError — глобальное состояние
 import { openExternalLink } from "../../../../../shared/lib/external-link";
+// openExternalLink — из external-link
 import LegalDocumentViewer from "../../file-input/LegalDocumentViewer";
+// LegalDocumentViewer — дочерний компонент
 
 const POLL_INTERVAL_MS = 4000;
 
@@ -39,6 +53,13 @@ const ENABLE_PARTIES_SIGNED_GATE = false;
 // signed by both, purely view-only for the customer. No `signed` state, no
 // sign action, no polling — distinct from FactoringLineCard below, which is
 // the customer's OWN document that still needs their signature.
+/**
+ * Карточка документа факторинга.
+ *
+ * @param {object} props
+ * @param {object} [props.document]
+ * @returns {JSX.Element}
+ */
 function FactoringLineDocumentCard({ document: lineDocument }) {
   const { t } = useTranslation();
 
@@ -68,6 +89,15 @@ function FactoringLineDocumentCard({ document: lineDocument }) {
   );
 }
 
+/**
+ * Карточка факторинга.
+ *
+ * @param {object} props
+ * @param {object} [props.factoringId]
+ * @param {object} [props.line]
+ * @param {object} [props.bothPartiesSigned]
+ * @returns {JSX.Element}
+ */
 function FactoringLineCard({ factoringId, line, bothPartiesSigned }) {
   const { t } = useTranslation();
 
@@ -248,6 +278,13 @@ function FactoringLineCard({ factoringId, line, bothPartiesSigned }) {
   );
 }
 
+/**
+ * Секция верификации факторинга.
+ *
+ * @param {object} props
+ * @param {object} [props.factoring]
+ * @returns {JSX.Element}
+ */
 export function FactoringVerificationSection({ factoring }) {
   const { t } = useTranslation();
 

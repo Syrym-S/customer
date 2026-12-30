@@ -1,6 +1,19 @@
 import { Box, Stack, Typography } from '@mui/material';
+// MUI: Box, Stack, Typography — готовые элементы вёрстки
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 
+/**
+ * Секция подробностей тендера.
+ *
+ * @param {object} props
+ * @param {React.ReactNode} props.icon
+ * @param {string} props.title
+ * @param {React.ReactNode} [props.subtitle]
+ * @param {React.ReactNode} [props.action]
+ * @param {React.ReactNode} [props.children]
+ * @returns {JSX.Element}
+ */
 export function TenderDetailsSection({
    icon,
    title,

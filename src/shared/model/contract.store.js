@@ -1,8 +1,12 @@
 import { create } from 'zustand';
+// zustand: create — глобальное хранилище состояния
 
 import { checkContractStatus, initiateContractSigning, fetchFeatureFlags } from '../api/contract.api';
+// checkContractStatus, initiateContractSigning, fetchFeatureFlags — запросы к API
 import { isNative } from '../config/platform';
+// isNative — из platform
 import { openExternalLink } from '../lib/external-link';
+// openExternalLink — из external-link
 
 // Set in sessionStorage right before redirecting the tab to Aitu's sign_url,
 // and checked on next app mount (see useContractGate.js) so a real redirect
@@ -15,6 +19,9 @@ export const CONTRACT_SIGN_REDIRECT_MARKER_KEY = 'contract_sign_redirect_pending
 // check must stay active when its source is missing, not silently disable.
 const DEFAULT_IS_CONTRACT_GATE_ENABLED = true;
 
+/**
+ * Хранилище состояния договора-оферты: признак подписанного договора и включённость блокировки интерфейса.
+ */
 export const useContractStore = create((set, get) => ({
    hasValidContract: null,
 

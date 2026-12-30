@@ -1,7 +1,11 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { IconButton } from '@mui/material';
+// MUI: IconButton — готовые элементы вёрстки
 import CloseIcon from '@mui/icons-material/Close';
+// Иконка Close из набора MUI
 
 // Standard top-right close (×) for detail modals — positioned absolutely on
 // the Dialog's Paper, independent of whatever title/loading state is
@@ -22,6 +26,14 @@ import CloseIcon from '@mui/icons-material/Close';
 // Centering the 30px button inside that 56px gutter gives (56 - 30) / 2 =
 // 13px of clearance on both sides, so right = 13 sits the button in the
 // middle of the gutter instead of flush against the Paper edge.
+/**
+ * Кнопка закрытия диалога.
+ *
+ * @param {object} props
+ * @param {Function} props.onClick
+ * @param {boolean} [props.disabled=false]
+ * @returns {JSX.Element}
+ */
 export function DialogCloseButton({ onClick, disabled = false }) {
    const { t } = useTranslation();
 

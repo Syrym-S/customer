@@ -1,7 +1,18 @@
 import { Box, Chip, DialogTitle, Typography } from '@mui/material';
+// MUI: Box, Chip, DialogTitle, Typography — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 
+/**
+ * Шапка заказа.
+ *
+ * @param {object} props
+ * @param {number} props.activeStep
+ * @param {number} props.stepsCount
+ * @returns {JSX.Element}
+ */
 export function CreateLeadHeader({ activeStep, stepsCount }) {
    const { t } = useTranslation();
 

@@ -1,12 +1,23 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { Box, Link, Typography } from '@mui/material';
+// MUI: Box, Link, Typography — готовые элементы вёрстки
 import { useNavigate } from 'react-router-dom';
+// react-router-dom: useNavigate — навигация и параметры маршрута
 
 import {
    getComplaintTargetLabel,
    getComplaintTargetTypeLabel,
 } from '../../../model/complaints.helpers';
+// getComplaintTargetLabel, getComplaintTargetTypeLabel — из complaints.helpers
 
+/**
+ * Секция претензии.
+ *
+ * @param {object} props
+ * @param {object} [props.target]
+ * @returns {JSX.Element}
+ */
 export function ComplaintTargetSection({ target }) {
    const navigate = useNavigate();
 

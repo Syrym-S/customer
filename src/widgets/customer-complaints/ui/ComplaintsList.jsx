@@ -1,5 +1,7 @@
 import { useState } from 'react';
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import {
    Alert,
    Box,
@@ -8,21 +10,35 @@ import {
    ToggleButtonGroup,
    Typography,
 } from '@mui/material';
+// MUI: Alert, Box, Stack, ToggleButton, ToggleButtonGroup, Typography — готовые элементы
+//    вёрстки
 import ViewListRoundedIcon from '@mui/icons-material/ViewListRounded';
+// Иконка ViewListRounded из набора MUI
 import GridViewRoundedIcon from '@mui/icons-material/GridViewRounded';
+// Иконка GridViewRounded из набора MUI
 
 import { useComplaintsContext } from '../model/useComplaintsContext';
+// useComplaintsContext — хук с логикой этого экрана
 import { ComplaintCard } from './ComplaintCard';
+// ComplaintCard — дочерний компонент
 import { CardsListSkeleton } from '../../../shared/ui/skeletons/CardsListSkeleton';
+// CardsListSkeleton — дочерний компонент
 import { ComplaintsTable } from './ComplaintsTable';
+// ComplaintsTable — дочерний компонент
 import { ComplaintDetailsModal } from './ComplaintDetailsModal';
+// ComplaintDetailsModal — дочерний компонент
 import { ComplaintFormButton } from './ComplaintFormButton';
+// ComplaintFormButton — дочерний компонент
 
 const COMPLAINTS_VIEW_MODES = {
    TABLE: 'table',
    CARDS: 'cards',
 };
 
+/**
+ * Список претензий.
+ * @returns {JSX.Element}
+ */
 export function ComplaintsList() {
    const { t } = useTranslation();
 

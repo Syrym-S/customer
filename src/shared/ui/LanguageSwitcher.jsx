@@ -1,6 +1,9 @@
 import { useState } from "react";
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from "prop-types";
+// PropTypes: проверка типов входящих пропсов
 import {
   Button,
   List,
@@ -11,12 +14,27 @@ import {
   MenuItem,
   Tooltip,
 } from "@mui/material";
+// MUI: Button, List, ListItemButton, ListItemIcon, ListItemText, Menu, MenuItem, Tooltip —
+//    готовые элементы вёрстки
 import CheckRounded from "@mui/icons-material/CheckRounded";
+// Иконка CheckRounded из набора MUI
 import ExpandMoreRounded from "@mui/icons-material/ExpandMoreRounded";
+// Иконка ExpandMoreRounded из набора MUI
 
 import { DEFAULT_LANGUAGE } from "../i18n/language";
+// DEFAULT_LANGUAGE — из language
 import { useLanguagesStore } from "../model/languages.store";
+// useLanguagesStore — глобальное состояние
 
+/**
+ * Компонент языка.
+ *
+ * @param {object} props
+ * @param {'compact'|'list'} [props.variant="compact"]
+ * @param {Function} [props.onSelected]
+ * @param {object} [props.sx]
+ * @returns {JSX.Element}
+ */
 export function LanguageSwitcher({ variant = "compact", onSelected, sx }) {
   const { t, i18n } = useTranslation();
   const [anchorEl, setAnchorEl] = useState(null);

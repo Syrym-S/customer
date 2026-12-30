@@ -1,13 +1,32 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { Fab, IconButton } from '@mui/material';
+// MUI: Fab, IconButton — готовые элементы вёрстки
 import ArrowForwardRoundedIcon from '@mui/icons-material/ArrowForwardRounded';
+// Иконка ArrowForwardRounded из набора MUI
 import { Link as RouterLink } from 'react-router-dom';
+// react-router-dom: Link — навигация и параметры маршрута
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 
+/**
+ * Компонент дашборда.
+ *
+ * @returns {void}
+ */
 const arrowSx = (theme) => ({
    transform: theme.direction === 'rtl' ? 'scaleX(-1)' : 'none',
 });
 
+/**
+ * Компонент дашборда.
+ *
+ * @param {object} props
+ * @param {string} props.to
+ * @param {string} [props.label]
+ * @param {'icon'|'fab'} [props.variant='icon']
+ * @returns {JSX.Element}
+ */
 export function DashboardSectionLink({ to, label, variant = 'icon' }) {
    const { t } = useTranslation();
 

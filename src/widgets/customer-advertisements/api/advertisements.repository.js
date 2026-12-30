@@ -1,10 +1,14 @@
 import { isMockApi } from '../../../shared/config/api.config';
+// isMockApi — из api.config
 import { parseSearchQuery } from '../../../shared/helpers/search-query.helpers';
+// parseSearchQuery — из search-query.helpers
 import {
    mapAdvertisementFromApi,
    mapAdvertisementLeadFromApi,
    mapAdvertisementsResponseFromApi,
 } from '../model/advertisement.adapter';
+// mapAdvertisementFromApi, mapAdvertisementLeadFromApi, mapAdvertisementsResponseFromApi —
+//    приведение ответа API к модели
 import {
    closeAdvertisementApi,
    createAdvertisementApi,
@@ -14,6 +18,9 @@ import {
    searchAdvertisementLeadsApi,
    updateAdvertisementApi,
 } from './advertisements.api';
+// closeAdvertisementApi, createAdvertisementApi, deleteAdvertisementApi,
+//    fetchAdvertisementApi, fetchAdvertisementsApi, searchAdvertisementLeadsApi,
+//    updateAdvertisementApi — запросы к API
 import {
    closeAdvertisementMock,
    createAdvertisementMock,
@@ -23,6 +30,9 @@ import {
    searchAdvertisementLeadsMock,
    updateAdvertisementMock,
 } from './advertisements.mock-api';
+// closeAdvertisementMock, createAdvertisementMock, deleteAdvertisementMock,
+//    fetchAdvertisementMock, fetchAdvertisementsMock, searchAdvertisementLeadsMock,
+//    updateAdvertisementMock — запросы к API
 
 export async function fetchAdvertisements({ page = 1, perPage = 10 } = {}) {
    const data = isMockApi

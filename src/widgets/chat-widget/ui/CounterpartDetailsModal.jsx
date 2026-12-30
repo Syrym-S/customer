@@ -1,6 +1,9 @@
 import { useState } from "react";
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import i18n from "../../../shared/i18n";
+// i18n — вспомогательная функция модуля
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import {
   Box,
   Button,
@@ -15,15 +18,21 @@ import {
   Tooltip,
   Typography,
 } from "@mui/material";
+// MUI: Box, Button, DialogActions, DialogContent, DialogTitle, Table, TableBody,
+//    TableCell, TableContainer, TableRow, Tooltip, Typography — готовые элементы вёрстки
 import PhoneOutlinedIcon from "@mui/icons-material/PhoneOutlined";
+// Иконка PhoneOutlined из набора MUI
 import MarkunreadOutlinedIcon from "@mui/icons-material/MarkunreadOutlined";
+// Иконка MarkunreadOutlined из набора MUI
 import { CounterpartAvatar } from "./CounterpartAvatar";
 // import { TaxationRegimeInfo } from "../../../shared/kgd-taxation/ui/TaxationRegimeInfo";
 import { AppDialog } from "../../../shared/ui/AppDialog";
+// AppDialog — дочерний компонент
 import {
   getEmailHref,
   handleContactLinkClick,
 } from "../../../shared/lib/contact-links";
+// getEmailHref, handleContactLinkClick — из contact-links
 
 // const TAXATION_ROLE_BY_LABEL = {
 //   "Экспедитор": "forwarder",
@@ -47,6 +56,12 @@ import {
 //   );
 // }
 
+/**
+ * Собирает rows requisite.
+ *
+ * @param {*} counterpart
+ * @returns {Array}
+ */
 function buildRequisiteRows(counterpart) {
   const candidates = [
     { label: i18n.t("common.fields.company"), value: counterpart?.companyName },
@@ -59,6 +74,13 @@ function buildRequisiteRows(counterpart) {
   return candidates.filter((row) => row.value);
 }
 
+/**
+ * Таблица реквизитов.
+ *
+ * @param {object} props
+ * @param {object} [props.rows]
+ * @returns {JSX.Element}
+ */
 function RequisitesTable({ rows }) {
   return (
     <TableContainer component={Box}>
@@ -79,6 +101,15 @@ function RequisitesTable({ rows }) {
   );
 }
 
+/**
+ * Модальное окно подробностей контрагента.
+ *
+ * @param {object} props
+ * @param {object} [props.open]
+ * @param {object} [props.counterpart]
+ * @param {object} [props.onClose]
+ * @returns {JSX.Element}
+ */
 export function CounterpartDetailsModal({ open, counterpart, onClose }) {
   const { t } = useTranslation();
 

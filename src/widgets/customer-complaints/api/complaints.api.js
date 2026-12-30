@@ -1,5 +1,7 @@
 import { apiClient } from '../../../shared/api/api-client';
+// apiClient — из api-client
 import { getFileNameFromHeaders } from '../../../shared/api/content-disposition.helpers';
+// getFileNameFromHeaders — из content-disposition.helpers
 
 export async function fetchComplaintFileApi(complaintId, fileIndex, fallbackName = '') {
    const response = await apiClient.get(

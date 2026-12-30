@@ -1,6 +1,18 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { Polyline } from 'react-leaflet';
+// react-leaflet: Polyline — карта и слои на ней
 
+/**
+ * Компонент маршрута.
+ *
+ * @param {object} props
+ * @param {Array} props.positions
+ * @param {object} props.style
+ * @param {Function} [props.onClick]
+ * @param {React.ReactNode} [props.children]
+ * @returns {JSX.Element}
+ */
 export function RoutePolyline({ positions, style, onClick, children }) {
    return (
       <>

@@ -1,7 +1,20 @@
 import { useEffect } from 'react';
+// React: useEffect — локальное состояние, эффекты и мемоизация компонента
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useMap } from 'react-leaflet';
+// react-leaflet: useMap — карта и слои на ней
 
+/**
+ * Компонент карты.
+ *
+ * @param {object} props
+ * @param {Array} props.center
+ * @param {number} props.zoom
+ * @param {number} props.markersCount
+ * @param {number} props.routePointsCount
+ * @returns {JSX.Element}
+ */
 export function MapResizeHandler({
    center,
    zoom,

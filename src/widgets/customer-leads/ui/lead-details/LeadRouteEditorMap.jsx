@@ -1,8 +1,22 @@
 import { Box } from '@mui/material';
+// MUI: Box — готовые элементы вёрстки
 import { buildRouteEditorMapState } from '../../model/lead-route-editor.helpers';
+// buildRouteEditorMapState — из lead-route-editor.helpers
 import { CustomerMapView } from '../../../customer-map/ui/CustomerMapView';
+// CustomerMapView — дочерний компонент
 import { useCustomerMap } from '../../../customer-map/model/useCustomerMap';
+// useCustomerMap — хук с логикой этого экрана
 
+/**
+ * Карта маршрута заказа.
+ *
+ * @param {object} props
+ * @param {object} [props.routeMarkers]
+ * @param {object} [props.routePoints]
+ * @param {object} [props.onMapClick]
+ * @param {object} [props.onMarkerDragEnd]
+ * @returns {JSX.Element}
+ */
 export function LeadRouteEditorMap({
    routeMarkers,
    routePoints,

@@ -1,7 +1,11 @@
 import { apiClient } from './api-client';
+// apiClient — из api-client
 import { isNative } from '../config/platform';
+// isNative — из platform
 import { useSessionStore } from '../model/session.store';
+// useSessionStore — глобальное состояние
 import { useFeatureFlagsStore } from '../model/feature-flags.store';
+// useFeatureFlagsStore — глобальное состояние
 
 export async function logoutApi(pushToken = '') {
    try {

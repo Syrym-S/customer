@@ -1,10 +1,19 @@
 import { fetchLeadGeoWsToken, normalizeGeoPoints } from './geologic';
+// fetchLeadGeoWsToken, normalizeGeoPoints — из geologic
 import { createReverbEcho } from '../shared/lib/realtime/create-reverb-echo';
+// createReverbEcho — из create-reverb-echo
 import { getSessionGeoWsConfig } from '../shared/model/session.store';
+// getSessionGeoWsConfig — глобальное состояние
 import { decodeRoutePolyline } from '../widgets/customer-leads/lib/route-polyline.helpers';
+// decodeRoutePolyline — из route-polyline.helpers
 
 // Injected per environment by the backend, like window.APP_DATA, but only
 // after this bundle loads — so read it on use, not at module level.
+/**
+ * Возвращает config ws геотрекинга.
+ *
+ * @returns {object}
+ */
 function getGeoWsConfig() {
    const config = getSessionGeoWsConfig() ?? window?.GeoWS_Config ?? {};
 
@@ -14,6 +23,12 @@ function getGeoWsConfig() {
    };
 }
 
+/**
+ * Приводит к единому виду points polyline.
+ *
+ * @param {*} encodedPolyline
+ * @returns {*}
+ */
 export function normalizePolylinePoints(encodedPolyline) {
    const decodedPoints = decodeRoutePolyline(encodedPolyline).map(
       ([lat, lon], index) => ({ id: `route-${index}`, lat, lon }),
@@ -22,6 +37,14 @@ export function normalizePolylinePoints(encodedPolyline) {
    return normalizeGeoPoints(decodedPoints);
 }
 
+/**
+ * Запрашивает маршрута геотрекинга.
+ *
+ * @param {string} url
+ * @param {*} token
+ * @param {object} [options]
+ * @returns {Promise<*>}
+ */
 async function fetchGeoRoute(url, token, { signal } = {}) {
    const response = await fetch(url, {
       headers: {
@@ -44,6 +67,12 @@ async function fetchGeoRoute(url, token, { signal } = {}) {
    return body?.data ?? null;
 }
 
+/**
+ * Вспомогательная функция: channel tracking геотрекинга subscribe.
+ *
+ * @param {object} options
+ * @returns {*}
+ */
 function subscribeGeoTrackingChannel({ token, routeData, onCoordinate, onError }) {
    const { channel, event, auth_endpoint } = routeData?.websocket ?? {};
 
@@ -95,6 +124,12 @@ function subscribeGeoTrackingChannel({ token, routeData, onCoordinate, onError }
    return echo;
 }
 
+/**
+ * Вспомогательная функция: echo teardown.
+ *
+ * @param {*} echo
+ * @returns {void}
+ */
 function teardownEcho(echo) {
    if (!echo) {
       return;

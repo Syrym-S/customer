@@ -1,10 +1,16 @@
 import { normalizeLocationValue } from '../../customer-leads/model/lead-edit-form.helpers';
+// normalizeLocationValue — из lead-edit-form.helpers
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 
 const DRIVER_FACING_DEFAULT = 'right';
 const DRIVER_FACING_MIN_SHIFT_METERS = 25;
 const METERS_PER_LONGITUDE_DEGREE = 111320;
 
+/**
+ * @param {number[][]|null|undefined} points
+ * @returns {'left'|'right'}
+ */
 export function resolveDriverFacing(points) {
    if (!Array.isArray(points) || points.length < 2) {
       return DRIVER_FACING_DEFAULT;
@@ -40,6 +46,10 @@ export function resolveDriverFacing(points) {
    return DRIVER_FACING_DEFAULT;
 }
 
+/**
+ * @param {{ id?: string|number }|null|undefined} marker
+ * @returns {{ kind: string, label: string }}
+ */
 export function getMarkerVisual(marker) {
    const id = String(marker?.id ?? '');
 
@@ -64,10 +74,18 @@ export function getMarkerVisual(marker) {
    return { kind: 'default', label: '' };
 }
 
+/**
+ * @param {unknown} value
+ * @returns {boolean}
+ */
 export function hasCoordinate(value) {
    return value !== null && value !== undefined && value !== '';
 }
 
+/**
+ * @param {object|null|undefined} location
+ * @returns {number[]|null}
+ */
 export function getLocationPoint(location) {
    if (!location || typeof location !== 'object') {
       return null;
@@ -83,6 +101,10 @@ export function getLocationPoint(location) {
    return [Number(lat), Number(lon)];
 }
 
+/**
+ * @param {object|null|undefined} lead
+ * @returns {object[]}
+ */
 export function getLeadWaypoints(lead) {
    const waypoints =
       lead?.waypoints ||
@@ -93,18 +115,35 @@ export function getLeadWaypoints(lead) {
    return Array.isArray(waypoints) ? waypoints : [];
 }
 
+/**
+ * @param {object|string|null|undefined} value
+ * @param {string} fallback
+ * @returns {string}
+ */
 export function formatMapLocation(value, fallback) {
    return normalizeLocationValue(value) || fallback;
 }
 
+/**
+ * @param {object|null|undefined} driver
+ * @returns {string}
+ */
 export function formatDriverName(driver) {
    return driver?.person_fio || i18n.t("map.driverNotSpecified");
 }
 
+/**
+ * @param {object|null|undefined} driver
+ * @returns {string}
+ */
 export function formatDriverPhone(driver) {
    return driver?.person_phone || '';
 }
 
+/**
+ * @param {string|null|undefined} phone
+ * @returns {string}
+ */
 export function normalizePhoneHref(phone) {
    if (!phone) {
       return '';
@@ -121,6 +160,11 @@ export function normalizePhoneHref(phone) {
       : `+${normalizedPhone}`;
 }
 
+/**
+ * @param {object|null|undefined} lead
+ * @param {number[][]} [routePoints]
+ * @returns {object[]}
+ */
 export function buildLeadRouteMarkers(lead, routePoints = []) {
    const markers = [];
    const leadId = lead?.id || 'lead';
@@ -187,6 +231,10 @@ export function buildLeadRouteMarkers(lead, routePoints = []) {
    return markers;
 }
 
+/**
+ * @param {unknown} point
+ * @returns {boolean}
+ */
 export function isValidMapPoint(point) {
    if (!Array.isArray(point) || point.length < 2) {
       return false;
@@ -198,10 +246,18 @@ export function isValidMapPoint(point) {
    return Number.isFinite(lat) && Number.isFinite(lng);
 }
 
+/**
+ * @param {Array<number|string>} point
+ * @returns {number[]}
+ */
 export function normalizeMapPoint(point) {
    return [Number(point[0]), Number(point[1])];
 }
 
+/**
+ * @param {{ fitBoundsPoints?: number[][], routes?: object[], geoRoutes?: object[], routePoints?: number[][], geoRoutePoints?: number[][], markers?: object[] }} input
+ * @returns {number[][]}
+ */
 export function buildFitBoundsPoints({
    fitBoundsPoints = [],
    routes = [],
@@ -231,6 +287,10 @@ export function buildFitBoundsPoints({
       .map(normalizeMapPoint);
 }
 
+/**
+ * @param {number[][]} [points]
+ * @returns {string}
+ */
 export function buildFitBoundsKey(points = []) {
    return points.map((point) => point.join(',')).join('|');
 }

@@ -1,6 +1,10 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+// React: useCallback, useEffect, useMemo, useState — локальное состояние, эффекты и
+//    мемоизация компонента
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 
 import {
     Alert,
@@ -13,27 +17,50 @@ import {
     Stack,
     Typography,
 } from '@mui/material';
+// MUI: Alert, Box, Button, CircularProgress, Drawer, IconButton, Pagination, Stack,
+//    Typography — готовые элементы вёрстки
 
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
+// Иконка CloseRounded из набора MUI
 import DoneAllRoundedIcon from '@mui/icons-material/DoneAllRounded';
+// Иконка DoneAllRounded из набора MUI
 import RefreshRoundedIcon from '@mui/icons-material/RefreshRounded';
+// Иконка RefreshRounded из набора MUI
 
 import {
     fetchCustomerNotificationsApi,
     markAllCustomerNotificationsReadApi,
 } from '../api/notifications.api';
+// fetchCustomerNotificationsApi, markAllCustomerNotificationsReadApi — запросы к API
 import {
     getNotificationId,
     isNotificationUnread,
     normalizeNotificationsResponse,
 } from '../model/notifications.helpers';
+// getNotificationId, isNotificationUnread, normalizeNotificationsResponse — из
+//    notifications.helpers
 import { NotificationItem } from './NotificationItem';
+// NotificationItem — дочерний компонент
 import { NotificationState } from './NotificationState';
+// NotificationState — дочерний компонент
 import { notifyError } from '../../../shared/model/notifications.store';
+// notifyError — глобальное состояние
 import { useBackHandler } from '../../../shared/model/useBackHandler';
+// useBackHandler — хук с логикой этого экрана
 
 const PER_PAGE = 10;
 
+/**
+ * Колонка уведомлений.
+ *
+ * @param {object} props
+ * @param {boolean} [props.open]
+ * @param {Function} props.onClose
+ * @param {Function} props.onOpenNotificationDetails
+ * @param {Function} [props.onAllNotificationsRead]
+ * @param {string|number} [props.refreshKey=0]
+ * @returns {JSX.Element}
+ */
 export function NotificationsColumn({
     open,
     onClose,

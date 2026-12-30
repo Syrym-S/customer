@@ -1,5 +1,7 @@
 import { useState } from "react";
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import {
   Box,
   Button,
@@ -10,12 +12,31 @@ import {
   DialogTitle,
   Stack,
 } from "@mui/material";
+// MUI: Box, Button, Chip, DialogActions, DialogContent, DialogContentText, DialogTitle,
+//    Stack — готовые элементы вёрстки
 import BlockOutlinedIcon from "@mui/icons-material/BlockOutlined";
+// Иконка BlockOutlined из набора MUI
 import { FactoringChatButton } from "./FactoringChatButton";
+// FactoringChatButton — дочерний компонент
 import { AppDialog } from "../../../../shared/ui/AppDialog";
+// AppDialog — дочерний компонент
 
 const NON_CANCELLABLE_STATUSES = ["await_paid", "finished", "cancelled"];
 
+/**
+ * Блок действий подробностей факторинга.
+ *
+ * @param {object} props
+ * @param {object} [props.factoring]
+ * @param {object} [props.factoringId]
+ * @param {object} [props.initiatingSigning]
+ * @param {object} [props.canAccept]
+ * @param {object} [props.isCancelling]
+ * @param {object} [props.onClose]
+ * @param {object} [props.onInitiateSigning]
+ * @param {object} [props.onCancelFactoring]
+ * @returns {JSX.Element}
+ */
 export function FactoringDetailsActions({
   factoring,
   factoringId,

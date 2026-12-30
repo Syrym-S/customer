@@ -1,7 +1,12 @@
 import { useContext } from 'react';
+// React: useContext — локальное состояние, эффекты и мемоизация компонента
 
 import { AdvertisementsContext } from './AdvertisementsContext';
+// AdvertisementsContext — дочерний компонент
 
+/**
+ * @returns {object}
+ */
 export function useAdvertisementsContext() {
    const context = useContext(AdvertisementsContext);
 

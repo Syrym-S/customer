@@ -1,3 +1,9 @@
+/**
+ * Приводит к единому виду params backend.
+ *
+ * @param {number} params
+ * @returns {Array}
+ */
 export function normalizeBackendParams(params) {
   if (!params) {
     return [];

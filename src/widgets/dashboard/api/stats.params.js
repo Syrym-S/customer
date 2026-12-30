@@ -1,3 +1,11 @@
+/**
+ * Вспомогательная функция: params периода append.
+ *
+ * @param {number} params
+ * @param {string} key
+ * @param {*} value
+ * @returns {void}
+ */
 function appendPeriodParams(params, key, value) {
    if (!value) {
       return;
@@ -14,6 +22,13 @@ function appendPeriodParams(params, key, value) {
    }
 }
 
+/**
+ * A period is either a preset key ('month', ...) or a custom { from, to }
+ * range, which is flattened into `<key>_from`/`<key>_to` query params.
+ *
+ * @param {{ leadsPeriod?: string|{ from: string, to: string }, factoringsPeriod?: string|{ from: string, to: string } }} [periods]
+ * @returns {Record<string, string>}
+ */
 export function buildStatsQueryParams({ leadsPeriod, factoringsPeriod } = {}) {
    const params = {};
 

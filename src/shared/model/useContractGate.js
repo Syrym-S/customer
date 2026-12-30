@@ -1,6 +1,8 @@
 import { useEffect } from 'react';
+// React: useEffect — локальное состояние, эффекты и мемоизация компонента
 
 import { useContractStore, CONTRACT_SIGN_REDIRECT_MARKER_KEY } from './contract.store';
+// useContractStore, CONTRACT_SIGN_REDIRECT_MARKER_KEY — глобальное состояние
 
 const CONTRACT_POLL_INTERVAL_MS = 15 * 60 * 1000;
 
@@ -14,6 +16,12 @@ export { CONTRACT_SIGN_REDIRECT_MARKER_KEY };
 // the caller can hold off rendering data-fetching children until the first
 // verdict is known — only the very first check needs to gate anything;
 // subsequent polls just update the store non-blockingly.
+/**
+ * Вспомогательная функция: gate договора use.
+ *
+ * @param {object} [options]
+ * @returns {*}
+ */
 export function useContractGate({ enabled = true } = {}) {
    const hasValidContract = useContractStore((state) => state.hasValidContract);
    const checkContract = useContractStore((state) => state.checkContract);

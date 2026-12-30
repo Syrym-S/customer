@@ -1,4 +1,5 @@
 import { create } from 'zustand';
+// zustand: create — глобальное хранилище состояния
 
 import {
    loadStoredSession,
@@ -6,6 +7,8 @@ import {
    removeStoredSession,
    writeStoredSession,
 } from './session.storage';
+// loadStoredSession, readStoredSessionSync, removeStoredSession, writeStoredSession — из
+//    session.storage
 
 const EMPTY_SESSION = {
    token: '',
@@ -17,6 +20,12 @@ const EMPTY_SESSION = {
    geows: null,
 };
 
+/**
+ * Приводит к единому виду url rest.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 function normalizeRestUrl(value) {
    const restUrl = String(value || '').trim();
 
@@ -27,6 +36,12 @@ function normalizeRestUrl(value) {
    return restUrl.endsWith('/') ? restUrl : `${restUrl}/`;
 }
 
+/**
+ * Приводит к единому виду полезной нагрузки сессии.
+ *
+ * @param {*} payload
+ * @returns {object|null}
+ */
 export function normalizeSessionPayload(payload) {
    const data = payload?.data && typeof payload.data === 'object' ? payload.data : payload;
 
@@ -51,6 +66,9 @@ export function normalizeSessionPayload(payload) {
    };
 }
 
+/**
+ * Хранилище сессии пользователя: токен, его сохранение в storage и признак истёкшей сессии.
+ */
 export const useSessionStore = create((set, get) => ({
    ...EMPTY_SESSION,
    ...(readStoredSessionSync() || {}),
@@ -100,26 +118,56 @@ export async function hydrateSession() {
    return true;
 }
 
+/**
+ * Возвращает token сессии.
+ *
+ * @returns {*}
+ */
 export function getSessionToken() {
    return useSessionStore.getState().token;
 }
 
+/**
+ * Возвращает url rest сессии.
+ *
+ * @returns {*}
+ */
 export function getSessionRestUrl() {
    return useSessionStore.getState().restUrl;
 }
 
+/**
+ * Возвращает url home сессии.
+ *
+ * @returns {*}
+ */
 export function getSessionHomeUrl() {
    return useSessionStore.getState().homeUrl;
 }
 
+/**
+ * Возвращает идентификатора пользователя сессии.
+ *
+ * @returns {*}
+ */
 export function getSessionUserId() {
    return useSessionStore.getState().userId;
 }
 
+/**
+ * Возвращает config ws notif сессии.
+ *
+ * @returns {*}
+ */
 export function getSessionNotifWsConfig() {
    return useSessionStore.getState().notifws;
 }
 
+/**
+ * Возвращает config ws геотрекинга сессии.
+ *
+ * @returns {*}
+ */
 export function getSessionGeoWsConfig() {
    return useSessionStore.getState().geows;
 }

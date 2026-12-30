@@ -1,9 +1,18 @@
 import Echo from "laravel-echo";
+// laravel-echo: подписка на серверные события
 import Pusher from "pusher-js";
+// pusher-js: WebSocket-транспорт, требуется Laravel Echo
 import { fetchLeadChatWsTokenApi } from "../api/chat.api";
+// fetchLeadChatWsTokenApi — запросы к API
 
 window.Pusher = Pusher;
 
+/**
+ * Определяет config ws чата.
+ *
+ * @param {*} tokenResponse
+ * @returns {object}
+ */
 function resolveChatWsConfig(tokenResponse) {
   const fallback = window.ChatWS_Config || {};
 
@@ -14,6 +23,12 @@ function resolveChatWsConfig(tokenResponse) {
   };
 }
 
+/**
+ * Приводит к единому виду host ws.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 function normalizeWsHost(value) {
   const rawHost = String(value || "").trim();
 
@@ -32,6 +47,12 @@ function normalizeWsHost(value) {
 
 const MAX_AUTH_RETRIES = 2;
 
+/**
+ * Проверяет ошибки авторизации channel.
+ *
+ * @param {*} subscriptionError
+ * @returns {*}
+ */
 function isChannelAuthError(subscriptionError) {
   const status = subscriptionError?.status;
   return (
@@ -39,6 +60,12 @@ function isChannelAuthError(subscriptionError) {
   );
 }
 
+/**
+ * Открывает connection чата заказа.
+ *
+ * @param {object} [options]
+ * @returns {*}
+ */
 export function openLeadChatConnection({
   leadId,
   chatType = "lead",

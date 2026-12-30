@@ -1,17 +1,36 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Alert, Box, Button, Stack, Typography } from '@mui/material';
+// MUI: Alert, Box, Button, Stack, Typography — готовые элементы вёрстки
 import DeleteOutlinedIcon from '@mui/icons-material/DeleteOutlined';
+// Иконка DeleteOutlined из набора MUI
 
 import { ParticipantCard } from './ParticipantCard';
+// ParticipantCard — дочерний компонент
 import { CounterpartyPicker } from './CounterpartyPicker';
+// CounterpartyPicker — дочерний компонент
 import {
    getCounterpartyBin,
    getCounterpartyId,
    getCounterpartyName,
 } from '../../model/partner-contract-draft.helpers';
+// getCounterpartyBin, getCounterpartyId, getCounterpartyName — из
+//    partner-contract-draft.helpers
 import { PARTNER_CONTRACT_MAX_COUNTERPARTIES } from '../../model/partner-contracts.helpers';
+// PARTNER_CONTRACT_MAX_COUNTERPARTIES — из partner-contracts.helpers
 
+/**
+ * Колонка участников.
+ *
+ * @param {object} props
+ * @param {Array} props.counterparties
+ * @param {boolean} [props.disabled]
+ * @param {Function} props.onSelect
+ * @param {Function} props.onRemove
+ * @returns {JSX.Element}
+ */
 export function CreateParticipantsColumn({
    counterparties,
    disabled,

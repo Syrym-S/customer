@@ -1,6 +1,10 @@
 import { useEffect, useMemo, useState } from 'react';
+// React: useEffect, useMemo, useState — локальное состояние, эффекты и мемоизация
+//    компонента
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import {
    alpha,
    Badge,
@@ -21,18 +25,29 @@ import {
    useMediaQuery,
    useTheme,
 } from '@mui/material';
+// MUI: alpha, Badge, Box, Button, Chip, Collapse, Divider, Drawer, FormControl,
+//    IconButton, InputLabel, MenuItem, Select, Stack, Tooltip, Typography, useMediaQuery,
+//    useTheme — готовые элементы вёрстки
 import TuneRoundedIcon from '@mui/icons-material/TuneRounded';
+// Иконка TuneRounded из набора MUI
 import CloseRoundedIcon from '@mui/icons-material/CloseRounded';
+// Иконка CloseRounded из набора MUI
 
 import { SearchHistoryField } from '../../../shared/ui/SearchHistoryField';
+// SearchHistoryField — дочерний компонент
 import { searchHistoryBuckets } from '../../../shared/lib/search-history.storage';
+// searchHistoryBuckets — из search-history.storage
 import { useStoredState } from '../../../shared/lib/useStoredState';
+// useStoredState — хук с логикой этого экрана
 import { getLeadStatusFilterOptions } from '../../customer-leads/model/lead.helpers';
+// getLeadStatusFilterOptions — из lead.helpers
 import {
    MANUFACTURER_LINK_FILTERS,
    getManufacturerId,
    getManufacturerName,
 } from '../model/manufacturers.helpers';
+// MANUFACTURER_LINK_FILTERS, getManufacturerId, getManufacturerName — из
+//    manufacturers.helpers
 
 const PANEL_STORAGE_KEY = 'customer_manufacturer_leads_filters_open';
 
@@ -43,10 +58,35 @@ const LINK_STATE_LABEL_KEYS = {
    [MANUFACTURER_LINK_FILTERS.FREE]: 'manufacturers.filters.withoutManufacturer',
 };
 
+/**
+ * Фильтры заказов производителя.
+ *
+ * @param {*} value
+ * @returns {boolean}
+ */
 function isBoolean(value) {
    return typeof value === 'boolean';
 }
 
+/**
+ * Фильтры заказов производителя.
+ *
+ * @param {object} props
+ * @param {string} props.search
+ * @param {Function} props.onSearchChange
+ * @param {string} props.statusValue
+ * @param {string} props.allStatusesValue
+ * @param {Function} props.onStatusChange
+ * @param {string} props.manufacturerFilter
+ * @param {string} props.allManufacturersValue
+ * @param {Array} props.manufacturerOptions
+ * @param {Function} props.onManufacturerFilterChange
+ * @param {string} props.linkState
+ * @param {Function} props.onLinkStateChange
+ * @param {Function} props.onResetFilters
+ * @param {number} props.resultsCount
+ * @returns {JSX.Element}
+ */
 export function ManufacturerLeadsFilters({
    search,
    onSearchChange,

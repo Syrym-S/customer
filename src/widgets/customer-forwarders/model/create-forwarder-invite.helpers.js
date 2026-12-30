@@ -1,5 +1,7 @@
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import { getTodayDateInputValue } from '../../../features/create-lead/lib/point-schedule.helpers';
+// getTodayDateInputValue — из point-schedule.helpers
 
 export const FORWARDER_INVITE_FIELDS = [
     'fio',
@@ -24,6 +26,9 @@ const REQUIRED_FIELD_MESSAGE_KEYS = {
     email: 'validation.emailRequired',
 };
 
+/**
+ * @returns {Record<string, string>}
+ */
 export function createForwarderInviteInitialForm() {
     return {
         fio: '',
@@ -42,14 +47,30 @@ export function createForwarderInviteInitialForm() {
     };
 }
 
+/**
+ * Приводит к единому виду текста.
+ *
+ * @param {*} value
+ * @returns {string}
+ */
 function normalizeText(value) {
     return String(value || '').trim();
 }
 
+/**
+ * Оставляет только цифр.
+ *
+ * @param {*} value
+ * @returns {string}
+ */
 function onlyDigits(value) {
     return normalizeText(value).replace(/\D/g, '');
 }
 
+/**
+ * @param {Record<string, string>} form
+ * @returns {Record<string, string>}
+ */
 export function validateForwarderInviteForm(form) {
     const errors = {};
 
@@ -101,6 +122,10 @@ export function validateForwarderInviteForm(form) {
     return errors;
 }
 
+/**
+ * @param {Record<string, string>|null|undefined} errors
+ * @returns {string}
+ */
 export function getFirstForwarderInviteError(errors) {
     const field = FORWARDER_INVITE_FIELDS.find((item) => errors?.[item]);
 
@@ -117,6 +142,10 @@ const FORWARDER_INVITE_API_FIELDS = {
     document_issued_by: 'person_document_issued_by',
 };
 
+/**
+ * @param {Record<string, string>} form
+ * @returns {Record<string, string>}
+ */
 export function mapForwarderInviteFormToApi(form) {
     const payload = {};
 

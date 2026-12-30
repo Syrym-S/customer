@@ -1,18 +1,33 @@
 import { Badge, Button } from "@mui/material";
+// MUI: Badge, Button — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import ChatBubbleOutlineRoundedIcon from "@mui/icons-material/ChatBubbleOutlineRounded";
+// Иконка ChatBubbleOutlineRounded из набора MUI
 import PropTypes from "prop-types";
+// PropTypes: проверка типов входящих пропсов
 
 import { useChatStore } from "../../../chat-widget/model/chat.store";
+// useChatStore — глобальное состояние
 import {
   getEntityChats,
   getTotalUnreadCount,
 } from "../../../chat-widget/model/chat.helpers";
+// getEntityChats, getTotalUnreadCount — из chat.helpers
 import {
   buildDriverCounterpartFromLead,
   buildLeadRouteSummary,
 } from "../../../chat-widget/model/chat.mappers";
+// buildDriverCounterpartFromLead, buildLeadRouteSummary — приведение ответа API к модели
 
+/**
+ * Кнопка чата заказа.
+ *
+ * @param {object} props
+ * @param {object} props.lead
+ * @param {Function} [props.onClose]
+ * @returns {JSX.Element}
+ */
 export function LeadDeliveryChatButton({ lead, onClose }) {
   const { t } = useTranslation();
 

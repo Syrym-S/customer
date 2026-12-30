@@ -1,9 +1,13 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 
 import { Box, Skeleton, Stack } from '@mui/material';
+// MUI: Box, Skeleton, Stack — готовые элементы вёрстки
 
 import { isNative } from '../../config/platform';
+// isNative — из platform
 
 const BUBBLES = [
    { mine: false, width: '62%', height: 44 },
@@ -14,6 +18,13 @@ const BUBBLES = [
    { mine: true, width: '66%', height: 52 },
 ];
 
+/**
+ * Скелетон-заглушка на время загрузки подробностей чата.
+ *
+ * @param {object} props
+ * @param {number} [props.count=BUBBLES.length]
+ * @returns {JSX.Element}
+ */
 export function ChatDetailSkeleton({ count = BUBBLES.length }) {
    const { t } = useTranslation();
 

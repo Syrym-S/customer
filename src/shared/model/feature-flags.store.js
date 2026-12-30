@@ -1,10 +1,19 @@
 import { create } from 'zustand';
+// zustand: create — глобальное хранилище состояния
 
 import { fetchFeatureFlags } from '../api/contract.api';
+// fetchFeatureFlags — запросы к API
 import { isNative } from '../config/platform';
+// isNative — из platform
 
 const SIGN_PROVIDER_FLAG_KEYS = ['sign_provider_aitu', 'sign_provider_ncanode'];
 
+/**
+ * Определяет provider sign.
+ *
+ * @param {*} source
+ * @returns {boolean}
+ */
 function resolveSignProvider(source) {
    const hasSignProviderFlags = SIGN_PROVIDER_FLAG_KEYS.some(
       (key) => key in source,
@@ -17,6 +26,12 @@ function resolveSignProvider(source) {
    return SIGN_PROVIDER_FLAG_KEYS.some((key) => source[key] === true);
 }
 
+/**
+ * Приводит к единому виду flags.
+ *
+ * @param {*} features
+ * @returns {object}
+ */
 function normalizeFlags(features) {
    const source = features && typeof features === 'object' ? features : {};
    const signProvider = resolveSignProvider(source);
@@ -38,6 +53,9 @@ function normalizeFlags(features) {
 
 const appDataFeatures = window?.APP_DATA?.features;
 
+/**
+ * Хранилище фича-флагов: в native-сборке подгружаются с сервера, в вебе берутся из APP_DATA.
+ */
 export const useFeatureFlagsStore = create((set, get) => ({
    ...normalizeFlags(appDataFeatures),
    isLoading: false,
@@ -67,6 +85,11 @@ export const useFeatureFlagsStore = create((set, get) => ({
    },
 }));
 
+/**
+ * Возвращает flags feature.
+ *
+ * @returns {object}
+ */
 export function getFeatureFlags() {
    const {
       factoring,
@@ -91,6 +114,11 @@ export function getFeatureFlags() {
    };
 }
 
+/**
+ * Загружает flags feature.
+ *
+ * @returns {*}
+ */
 export function loadFeatureFlags() {
    return useFeatureFlagsStore.getState().load();
 }

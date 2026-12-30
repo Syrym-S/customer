@@ -1,8 +1,18 @@
 import { isValidElement } from 'react';
+// React: isValidElement — локальное состояние, эффекты и мемоизация компонента
 import { Box, Typography } from '@mui/material';
+// MUI: Box, Typography — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 
+/**
+ * Бейдж сведений.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 function toRenderableValue(value) {
    if (typeof value === 'string' || typeof value === 'number') {
       return value;
@@ -15,6 +25,17 @@ function toRenderableValue(value) {
    return '';
 }
 
+/**
+ * Бейдж сведений.
+ *
+ * @param {object} props
+ * @param {string} props.label
+ * @param {string|number} [props.value]
+ * @param {boolean} [props.accent=false]
+ * @param {boolean} [props.fullWidth=false]
+ * @param {object} [props.sx={}]
+ * @returns {JSX.Element}
+ */
 export function InfoBadge({
    label,
    value,

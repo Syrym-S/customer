@@ -1,8 +1,16 @@
 import { AppLauncher } from '@capacitor/app-launcher';
+// @capacitor/app-launcher: AppLauncher
 import { isNative } from '../config/platform';
+// isNative — из platform
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
+/**
+ * Приводит к единому виду телефона.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 export function normalizePhone(value) {
    if (typeof value !== 'string' && typeof value !== 'number') {
       return '';
@@ -24,6 +32,12 @@ export function normalizePhone(value) {
    return withoutScheme.startsWith('+') ? `+${digits}` : digits;
 }
 
+/**
+ * Приводит к единому виду email.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 export function normalizeEmail(value) {
    if (typeof value !== 'string') {
       return '';
@@ -42,12 +56,25 @@ export function normalizeEmail(value) {
    return email;
 }
 
+/**
+ * Возвращает href телефона.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 export function getPhoneHref(value) {
    const phone = normalizePhone(value);
 
    return phone ? `tel:${phone}` : '';
 }
 
+/**
+ * Возвращает href email.
+ *
+ * @param {*} value
+ * @param {object} [options]
+ * @returns {string}
+ */
 export function getEmailHref(value, { subject = '', body = '' } = {}) {
    const email = normalizeEmail(value);
 
@@ -68,6 +95,12 @@ export function getEmailHref(value, { subject = '', body = '' } = {}) {
    return params.length ? `mailto:${email}?${params.join('&')}` : `mailto:${email}`;
 }
 
+/**
+ * Открывает браузера in.
+ *
+ * @param {string} url
+ * @returns {boolean}
+ */
 function openInBrowser(url) {
    try {
       window.location.href = url;
@@ -100,6 +133,13 @@ export async function openContactUrl(url) {
    }
 }
 
+/**
+ * Вспомогательная функция: click link contact handle.
+ *
+ * @param {*} event
+ * @param {*} href
+ * @returns {void}
+ */
 export function handleContactLinkClick(event, href) {
    event.stopPropagation();
 
@@ -112,10 +152,23 @@ export function handleContactLinkClick(event, href) {
    openContactUrl(href);
 }
 
+/**
+ * Открывает телефона.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 export function openPhone(value) {
    return openContactUrl(getPhoneHref(value));
 }
 
+/**
+ * Открывает email.
+ *
+ * @param {*} value
+ * @param {Array} options
+ * @returns {*}
+ */
 export function openEmail(value, options) {
    return openContactUrl(getEmailHref(value, options));
 }

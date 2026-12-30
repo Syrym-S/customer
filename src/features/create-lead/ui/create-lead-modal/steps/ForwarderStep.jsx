@@ -1,8 +1,14 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+// React: useCallback, useEffect, useMemo, useState — локальное состояние, эффекты и
+//    мемоизация компонента
 import i18n from '../../../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Controller, useWatch } from 'react-hook-form';
+// react-hook-form: Controller, useWatch — форма и её валидация
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import {
     Autocomplete,
     Box,
@@ -12,15 +18,27 @@ import {
     TextField,
     Typography,
 } from '@mui/material';
+// MUI: Autocomplete, Box, Chip, CircularProgress, Stack, TextField, Typography — готовые
+//    элементы вёрстки
 
 import { InfoBadge } from '../components/InfoBadge';
+// InfoBadge — дочерний компонент
 import { StepSection } from '../components/StepSection';
+// StepSection — дочерний компонент
 import {
     fetchForwarderById,
     fetchForwardersApi,
 } from '../../../api/forwarders.api';
+// fetchForwarderById, fetchForwardersApi — запросы к API
 import { FORWARDERS_PER_PAGE } from '../../../../../widgets/customer-forwarders/model/forwarders.helpers';
+// FORWARDERS_PER_PAGE — из forwarders.helpers
 
+/**
+ * Компонент шага экспедитора.
+ *
+ * @param {*} forwarder
+ * @returns {object|null}
+ */
 function normalizeForwarderOption(forwarder) {
     if (!forwarder) {
         return null;
@@ -44,6 +62,12 @@ function normalizeForwarderOption(forwarder) {
     };
 }
 
+/**
+ * Возвращает ответа API from экспедиторов.
+ *
+ * @param {*} response
+ * @returns {*}
+ */
 function getForwardersFromResponse(response) {
     if (Array.isArray(response)) {
         return response;
@@ -52,12 +76,24 @@ function getForwardersFromResponse(response) {
     return Array.isArray(response?.results) ? response.results : [];
 }
 
+/**
+ * Приводит к единому виду вариантов экспедиторов.
+ *
+ * @param {*} response
+ * @returns {*}
+ */
 function normalizeForwardersOptions(response) {
     return getForwardersFromResponse(response)
         .map(normalizeForwarderOption)
         .filter((forwarder) => forwarder?.id);
 }
 
+/**
+ * Возвращает текста поиска экспедитора.
+ *
+ * @param {*} forwarder
+ * @returns {Array}
+ */
 function getForwarderSearchText(forwarder) {
     return [
         forwarder.fullName,
@@ -71,6 +107,13 @@ function getForwarderSearchText(forwarder) {
         .toLowerCase();
 }
 
+/**
+ * Отбирает locally экспедиторов.
+ *
+ * @param {*} forwarders
+ * @param {string} query
+ * @returns {*}
+ */
 function filterForwardersLocally(forwarders, query) {
     const normalizedQuery = query.trim().toLowerCase();
 
@@ -83,6 +126,15 @@ function filterForwardersLocally(forwarders, query) {
     );
 }
 
+/**
+ * Компонент шага экспедитора.
+ *
+ * @param {object} props
+ * @param {object} props.control
+ * @param {object} props.errors
+ * @param {Function} props.setValue
+ * @returns {JSX.Element}
+ */
 export function ForwarderStep({ control, errors, setValue }) {
     const { t } = useTranslation();
 

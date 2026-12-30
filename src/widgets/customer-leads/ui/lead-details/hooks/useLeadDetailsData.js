@@ -1,14 +1,26 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+// React: useCallback, useEffect, useRef, useState — локальное состояние, эффекты и
+//    мемоизация компонента
 import i18n from '../../../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 
 import { fetchCustomerLeadById } from '../../../api/leads.repository';
+// fetchCustomerLeadById — запросы к API
 import { mapLeadDetailsResponseFromApi } from '../../../model/lead.adapter';
+// mapLeadDetailsResponseFromApi — приведение ответа API к модели
 import {
    notificationDomainEventNames,
    subscribeToNotificationDomainEvent,
 } from '../../../../../shared/model/notification-domain-events';
+// notificationDomainEventNames, subscribeToNotificationDomainEvent — из
+//    notification-domain-events
 import { notifyError } from '../../../../../shared/model/notifications.store';
+// notifyError — глобальное состояние
 
+/**
+ * @param {object|null|undefined} openLead
+ * @returns {{ leadDetails: object|null, setLeadDetails: (lead: object|null) => void, isLeadDetailsLoading: boolean, leadDetailsError: string|null, resetLeadDetails: () => void }}
+ */
 export function useLeadDetailsData(openLead) {
    const [leadDetails, setLeadDetails] = useState(null);
    const [isLeadDetailsLoading, setIsLeadDetailsLoading] = useState(false);

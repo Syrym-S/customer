@@ -1,5 +1,8 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+// React: useCallback, useEffect, useMemo, useState — локальное состояние, эффекты и
+//    мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 
 import {
     Alert,
@@ -11,33 +14,52 @@ import {
     ToggleButtonGroup,
     Typography,
 } from '@mui/material';
+// MUI: Alert, Box, Button, Pagination, Stack, ToggleButton, ToggleButtonGroup, Typography
+//    — готовые элементы вёрстки
 
 import {
     createForwarderApi,
     fetchForwardersApi,
     searchForwardersApi,
 } from '../../features/create-lead/api/forwarders.api';
+// createForwarderApi, fetchForwardersApi, searchForwardersApi — запросы к API
 import {
     FORWARDERS_PER_PAGE,
     getForwarderId,
     normalizeForwardersListResponse,
 } from '../../widgets/customer-forwarders/model/forwarders.helpers';
+// FORWARDERS_PER_PAGE, getForwarderId, normalizeForwardersListResponse — из
+//    forwarders.helpers
 import ViewListRoundedIcon from '@mui/icons-material/ViewListRounded';
+// Иконка ViewListRounded из набора MUI
 import GridViewRoundedIcon from '@mui/icons-material/GridViewRounded';
+// Иконка GridViewRounded из набора MUI
 import { ForwardersTable } from '../../widgets/customer-forwarders/ui/ForwardersTable';
+// ForwardersTable — дочерний компонент
 import { ForwarderDetailsModal } from '../../widgets/customer-forwarders/ui/ForwardersDetailsModal';
+// ForwarderDetailsModal — из ForwardersDetailsModal
 import { ForwardersCardsList } from '../../widgets/customer-forwarders/ui/ForwardersCardsList';
+// ForwardersCardsList — дочерний компонент
 import { CardsListSkeleton } from '../../shared/ui/skeletons/CardsListSkeleton';
+// CardsListSkeleton — дочерний компонент
 import { CreateForwarderInviteModal } from '../../widgets/customer-forwarders/ui/CreateForwarderInviteModal';
+// CreateForwarderInviteModal — дочерний компонент
 import { PageContainer } from '../../shared/ui/PageContainer';
+// PageContainer — дочерний компонент
 import { SearchHistoryField } from '../../shared/ui/SearchHistoryField';
+// SearchHistoryField — дочерний компонент
 import { searchHistoryBuckets } from '../../shared/lib/search-history.storage';
+// searchHistoryBuckets — из search-history.storage
 
 const FORWARDERS_VIEW_MODES = {
     TABLE: 'table',
     CARDS: 'cards',
 };
 
+/**
+ * Страница экспедиторов.
+ * @returns {JSX.Element}
+ */
 export function ForwardersPage() {
     const { t } = useTranslation();
 

@@ -1,12 +1,26 @@
 import { mockLeads } from '../../customer-leads/model/leads.mock';
+// mockLeads — мок-данные для режима без бэкенда
 
 const ADVERTISEMENT_LEADS_COUNT = 26;
 const ADVERTISEMENTS_COUNT = 14;
 
+/**
+ * Вспомогательная функция: pad.
+ *
+ * @param {*} value
+ * @returns {string}
+ */
 function pad(value) {
    return String(value).padStart(2, '0');
 }
 
+/**
+ * Собирает time даты.
+ *
+ * @param {*} dayOffset
+ * @param {*} hour
+ * @returns {string}
+ */
 function buildDateTime(dayOffset, hour) {
    const date = new Date();
 
@@ -17,6 +31,12 @@ function buildDateTime(dayOffset, hour) {
    )} ${pad(hour)}:00:00`;
 }
 
+/**
+ * Собирает contacts.
+ *
+ * @param {number} index
+ * @returns {object}
+ */
 function buildContacts(index) {
    return {
       phone: `+7 70${(index % 8) + 1} ${100 + index} ${20 + index} ${
@@ -26,6 +46,12 @@ function buildContacts(index) {
    };
 }
 
+/**
+ * Собирает schedules точки.
+ *
+ * @param {number} index
+ * @returns {Array}
+ */
 function buildPointSchedules(index) {
    const startDay = (index % 12) + 1;
    const startHour = 8 + (index % 10);
@@ -44,6 +70,13 @@ function buildPointSchedules(index) {
    ];
 }
 
+/**
+ * Собирает заказа объявления mock.
+ *
+ * @param {*} lead
+ * @param {number} index
+ * @returns {object}
+ */
 function buildMockAdvertisementLead(lead, index) {
    return {
       ...lead,
@@ -71,6 +104,10 @@ export const mockAdvertisements = mockAdvertisementLeads
       lead,
    }));
 
+/**
+ * @param {object|null|undefined} lead
+ * @returns {object}
+ */
 export function buildMockAdvertisementFromLead(lead) {
    const firstSchedule = Array.isArray(lead?.point_schedules)
       ? lead.point_schedules[0]
@@ -86,12 +123,20 @@ export function buildMockAdvertisementFromLead(lead) {
    };
 }
 
+/**
+ * @param {object} advertisement
+ * @returns {object}
+ */
 export function addMockAdvertisement(advertisement) {
    mockAdvertisements.unshift(advertisement);
 
    return advertisement;
 }
 
+/**
+ * @param {string|number} advertisementId
+ * @returns {object|null}
+ */
 export function closeMockAdvertisement(advertisementId) {
    const advertisement = mockAdvertisements.find(
       (item) => item.id === advertisementId,
@@ -106,6 +151,11 @@ export function closeMockAdvertisement(advertisementId) {
    return advertisement;
 }
 
+/**
+ * @param {string|number} advertisementId
+ * @param {string|number} leadId
+ * @returns {object|null}
+ */
 export function updateMockAdvertisementLead(advertisementId, leadId) {
    const advertisement = mockAdvertisements.find(
       (item) => item.id === advertisementId,
@@ -128,6 +178,10 @@ export function updateMockAdvertisementLead(advertisementId, leadId) {
    return advertisement;
 }
 
+/**
+ * @param {string|number} advertisementId
+ * @returns {{ success: boolean }}
+ */
 export function removeMockAdvertisement(advertisementId) {
    const index = mockAdvertisements.findIndex(
       (item) => item.id === advertisementId,
@@ -140,6 +194,10 @@ export function removeMockAdvertisement(advertisementId) {
    return { success: true };
 }
 
+/**
+ * @param {object} lead
+ * @returns {object}
+ */
 export function addMockAdvertisementLead(lead) {
    mockAdvertisementLeads.unshift(lead);
 

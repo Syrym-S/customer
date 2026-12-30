@@ -1,8 +1,19 @@
 import AnimatedAuthBackground from "../shared/AnimatedAuthBackground";
+// AnimatedAuthBackground — дочерний компонент
 import { Box, Paper } from "@mui/material";
+// MUI: Box, Paper — готовые элементы вёрстки
 import { useRegister } from "../context/InviteContext";
+// useRegister — из InviteContext
 import { useEffect } from "react";
+// React: useEffect — локальное состояние, эффекты и мемоизация компонента
 
+/**
+ * Макет авторизации.
+ *
+ * @param {object} props
+ * @param {object} [props.children]
+ * @returns {JSX.Element}
+ */
 export default function AuthLayout({ children }) {
   const { invite, setInvite } = useRegister();
 

@@ -1,9 +1,14 @@
 import { alpha, Box, Tooltip, Typography, useTheme } from '@mui/material';
+// MUI: alpha, Box, Tooltip, Typography, useTheme — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 
 import { LeadStatusChip } from '../../dashboard/ui/DashboardLeadItem';
+// LeadStatusChip — из DashboardLeadItem
 import { getRouteStatusStyle } from '../../customer-map/model/route-status-style';
+// getRouteStatusStyle — из route-status-style
 import {
    getLeadOptionCargoLabel,
    getLeadOptionDateLabel,
@@ -12,9 +17,20 @@ import {
    getLeadOptionRoute,
    getStopsHint,
 } from '../model/tender-lead-option.helpers';
+// getLeadOptionCargoLabel, getLeadOptionDateLabel, getLeadOptionNumberLabel,
+//    getLeadOptionPriceLabel, getLeadOptionRoute, getStopsHint — из
+//    tender-lead-option.helpers
 
 const BADGE_SIZE = 22;
 
+/**
+ * Бейдж маршрута.
+ *
+ * @param {object} props
+ * @param {string} props.letter
+ * @param {string} props.color
+ * @returns {JSX.Element}
+ */
 function RouteBadge({ letter, color }) {
    return (
       <Box
@@ -43,6 +59,13 @@ RouteBadge.propTypes = {
    color: PropTypes.string.isRequired,
 };
 
+/**
+ * Компонент маршрута.
+ *
+ * @param {object} props
+ * @param {object} props.line
+ * @returns {JSX.Element}
+ */
 function RouteAddress({ line }) {
    const { t } = useTranslation();
 
@@ -74,6 +97,13 @@ RouteAddress.propTypes = {
    }).isRequired,
 };
 
+/**
+ * Компонент заказа тендера.
+ *
+ * @param {object} props
+ * @param {object} props.option
+ * @returns {JSX.Element}
+ */
 export function TenderLeadOption({ option }) {
    const { t } = useTranslation();
 

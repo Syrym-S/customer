@@ -1,6 +1,10 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { useEffect, useMemo, useRef, useState } from 'react';
+// React: useEffect, useMemo, useRef, useState — локальное состояние, эффекты и мемоизация
+//    компонента
 import {
    Alert,
    Box,
@@ -10,35 +14,61 @@ import {
    Stack,
    Typography,
 } from '@mui/material';
+// MUI: Alert, Box, Chip, DialogContent, DialogTitle, Stack, Typography — готовые элементы
+//    вёрстки
 import CampaignOutlinedIcon from '@mui/icons-material/CampaignOutlined';
+// Иконка CampaignOutlined из набора MUI
 import ReceiptLongOutlinedIcon from '@mui/icons-material/ReceiptLongOutlined';
+// Иконка ReceiptLongOutlined из набора MUI
 import RouteOutlinedIcon from '@mui/icons-material/RouteOutlined';
+// Иконка RouteOutlined из набора MUI
 import TripOriginIcon from '@mui/icons-material/TripOrigin';
+// Иконка TripOrigin из набора MUI
 import LocationOnOutlinedIcon from '@mui/icons-material/LocationOnOutlined';
+// Иконка LocationOnOutlined из набора MUI
 import Inventory2OutlinedIcon from '@mui/icons-material/Inventory2Outlined';
+// Иконка Inventory2Outlined из набора MUI
 import LocalShippingOutlinedIcon from '@mui/icons-material/LocalShippingOutlined';
+// Иконка LocalShippingOutlined из набора MUI
 import PersonOutlineRoundedIcon from '@mui/icons-material/PersonOutlineRounded';
+// Иконка PersonOutlineRounded из набора MUI
 
 import { AppDialog } from '../../../shared/ui/AppDialog';
+// AppDialog — дочерний компонент
 import { DialogCloseButton } from '../../../shared/ui/DialogCloseButton';
+// DialogCloseButton — дочерний компонент
 import { DetailsSkeleton } from '../../../shared/ui/skeletons/DetailsSkeleton';
+// DetailsSkeleton — дочерний компонент
 import { useCustomerMap } from '../../customer-map/model/useCustomerMap';
+// useCustomerMap — хук с логикой этого экрана
 import { LeadDetailsMap } from '../../customer-leads/ui/lead-details/LeadDetailsMap';
+// LeadDetailsMap — дочерний компонент
 import { useLeadDetailsRoute } from '../../customer-leads/ui/lead-details/hooks/useLeadDetailsRoute';
+// useLeadDetailsRoute — хук с логикой этого экрана
 import { DetailSection } from '../../customer-leads/ui/lead-details/components/DetailSection';
+// DetailSection — дочерний компонент
 import { InfoBadge } from '../../customer-leads/ui/lead-details/components/InfoBadge';
+// InfoBadge — дочерний компонент
 import { RoutePoint } from '../../customer-leads/ui/lead-details/components/RoutePoint';
+// RoutePoint — дочерний компонент
 import {
    getWaypointTypeChipColor,
    getWaypointTypeLabel,
 } from '../../customer-leads/model/lead-route.helpers';
+// getWaypointTypeChipColor, getWaypointTypeLabel — из lead-route.helpers
 import { fetchCustomerProfile } from '../../../features/profile-edit/profile.api';
+// fetchCustomerProfile — запросы к API
 
 import { fetchAdvertisement } from '../api/advertisements.repository';
+// fetchAdvertisement — запросы к API
 import { useAdvertisementsContext } from '../model/useAdvertisementsContext';
+// useAdvertisementsContext — хук с логикой этого экрана
 import { AdvertisementDetailsActions } from './AdvertisementDetailsActions';
+// AdvertisementDetailsActions — дочерний компонент
 import { AdvertisementDetailsEditActions } from './AdvertisementDetailsEditActions';
+// AdvertisementDetailsEditActions — дочерний компонент
 import { AdvertisementLeadPicker } from './AdvertisementLeadPicker';
+// AdvertisementLeadPicker — дочерний компонент
 import {
    formatAdvertisementAmount,
    formatAdvertisementDateTime,
@@ -55,6 +85,12 @@ import {
    getCurrentAdvertisementDateTime,
    isAdvertisementClosed,
 } from '../model/advertisement.helpers';
+// formatAdvertisementAmount, formatAdvertisementDateTime, formatAdvertisementScheduleDate,
+//    formatAdvertisementScheduleDateTime, getAdvertisementCargoDimensionsLabel,
+//    getAdvertisementGracePeriodLabel, getAdvertisementPriceLabel,
+//    getAdvertisementStatusLabel, getAdvertisementTnvedLabel, getAdvertisementVatLabel,
+//    getAdvertisementVolumeLabel, getAdvertisementWeightLabel,
+//    getCurrentAdvertisementDateTime, isAdvertisementClosed — из advertisement.helpers
 
 const chipSx = {
    borderRadius: 999,
@@ -71,6 +107,13 @@ const detailsGridSx = {
    gap: 1,
 };
 
+/**
+ * Модальное окно подробностей объявления.
+ *
+ * @param {*} pointSchedules
+ * @param {number} pointIndex
+ * @returns {*}
+ */
 function getPointScheduleLabel(pointSchedules, pointIndex) {
    const schedule = pointSchedules.find(
       (item) => item.pointIndex === pointIndex,
@@ -90,6 +133,15 @@ function getPointScheduleLabel(pointSchedules, pointIndex) {
    return startLabel || endLabel || '';
 }
 
+/**
+ * Модальное окно подробностей объявления.
+ *
+ * @param {object} props
+ * @param {object} [props.advertisement]
+ * @param {boolean} props.open
+ * @param {Function} props.onClose
+ * @returns {JSX.Element}
+ */
 export function AdvertisementDetailsModal({ advertisement, open, onClose }) {
    const { t } = useTranslation();
 

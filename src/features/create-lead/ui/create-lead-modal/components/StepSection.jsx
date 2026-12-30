@@ -1,6 +1,16 @@
 import { Box, Typography } from '@mui/material';
+// MUI: Box, Typography — готовые элементы вёрстки
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 
+/**
+ * Секция шага.
+ *
+ * @param {object} props
+ * @param {string} props.title
+ * @param {React.ReactNode} props.children
+ * @returns {JSX.Element}
+ */
 export function StepSection({ title, children }) {
    return (
       <Box

@@ -14,22 +14,42 @@ import {
   TextField,
   Typography,
 } from "@mui/material";
+// MUI: Alert, Autocomplete, Box, Button, Checkbox, Chip, DialogActions, DialogContent,
+//    DialogContentText, DialogTitle, FormControlLabel, Stack, TextField, Typography —
+//    готовые элементы вёрстки
 import i18n from "../../../shared/i18n";
+// i18n — вспомогательная функция модуля
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from "prop-types";
+// PropTypes: проверка типов входящих пропсов
 import { useTendersContext } from "../model/useTendersContext";
+// useTendersContext — хук с логикой этого экрана
 import { useCallback, useEffect, useMemo, useState } from "react";
+// React: useCallback, useEffect, useMemo, useState — локальное состояние, эффекты и
+//    мемоизация компонента
 import { searchTenderLeadsApi } from "../api/tender.api";
+// searchTenderLeadsApi — запросы к API
 import { HistoryOption } from "../../../shared/ui/HistoryOption";
+// HistoryOption — дочерний компонент
 import { renderHistoryGroup } from "../../../shared/ui/renderHistoryGroup";
+// renderHistoryGroup — вспомогательная функция модуля
 import { searchHistoryBuckets } from "../../../shared/lib/search-history.storage";
+// searchHistoryBuckets — из search-history.storage
 import { useSearchHistory } from "../../../shared/lib/useSearchHistory";
+// useSearchHistory — хук с логикой этого экрана
 import { formatDateToTenderApiDateTime } from "../model/tender.helpers";
+// formatDateToTenderApiDateTime — из tender.helpers
 import { fetchForwardersApi } from "../../../features/create-lead/api/forwarders.api";
+// fetchForwardersApi — запросы к API
 import { FORWARDERS_PER_PAGE } from "../../customer-forwarders/model/forwarders.helpers";
+// FORWARDERS_PER_PAGE — из forwarders.helpers
 import { TenderLeadOption } from "./TenderLeadOption";
+// TenderLeadOption — дочерний компонент
 import { formatAmount } from "../../../shared/helpers/currency-format.helpers";
+// formatAmount — из currency-format.helpers
 import { AppDialog } from "../../../shared/ui/AppDialog";
+// AppDialog — дочерний компонент
 
 // A tender must be published at least this far in the future — gives a
 // safety buffer against the few seconds between picking "now" and actually
@@ -52,10 +72,22 @@ const MIN_GAP_AFTER_PUBLICATION_MS = 30 * 60 * 1000;
 // formatDateTimeForTenderApi below (via formatDateToTenderApiDateTime) and
 // is untouched here.
 
+/**
+ * Модальное окно тендера.
+ *
+ * @param {*} value
+ * @returns {string}
+ */
 function padDatePart(value) {
   return String(value).padStart(2, "0");
 }
 
+/**
+ * Форматирует для показа значения локального time даты.
+ *
+ * @param {*} date
+ * @returns {string}
+ */
 function formatDateTimeLocalValue(date) {
   const year = date.getFullYear();
   const month = padDatePart(date.getMonth() + 1);
@@ -66,6 +98,12 @@ function formatDateTimeLocalValue(date) {
   return `${year}-${month}-${day}T${hours}:${minutes}`;
 }
 
+/**
+ * Возвращает time даты end тендера default.
+ *
+ * @param {*} notBeforeDate
+ * @returns {*}
+ */
 function getDefaultTenderEndDateTime(notBeforeDate) {
   const date = new Date();
 
@@ -88,6 +126,11 @@ function getDefaultTenderEndDateTime(notBeforeDate) {
   return formatDateTimeLocalValue(date < minEndDate ? minEndDate : date);
 }
 
+/**
+ * Создаёт формы начального.
+ *
+ * @returns {object}
+ */
 function createInitialForm() {
   const publicationDate = new Date(Date.now() + PUBLICATION_LEAD_TIME_MS);
 
@@ -107,6 +150,12 @@ function createInitialForm() {
 // formatDateToTenderApiDateTime (tender.helpers.js) re-expresses that same
 // instant as Asia/Almaty wall-clock time — NOT UTC — since that's what the
 // backend actually validates against (see the comment there for why).
+/**
+ * Форматирует для показа api тендера for time даты.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 function formatDateTimeForTenderApi(value) {
   if (!value) {
     return "";
@@ -115,6 +164,12 @@ function formatDateTimeForTenderApi(value) {
   return formatDateToTenderApiDateTime(new Date(value));
 }
 
+/**
+ * Форматирует для показа money.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 function formatMoney(value) {
   const formattedAmount = formatAmount(value);
 
@@ -125,10 +180,22 @@ function formatMoney(value) {
   return `${formattedAmount} KZT`;
 }
 
+/**
+ * Возвращает подписи варианта заказа.
+ *
+ * @param {*} option
+ * @returns {*}
+ */
 function getLeadOptionLabel(option) {
   return option?.label || option?.title || option?.id || "";
 }
 
+/**
+ * Приводит к единому виду варианта экспедитора.
+ *
+ * @param {*} forwarder
+ * @returns {object|null}
+ */
 function normalizeForwarderOption(forwarder) {
   if (!forwarder) {
     return null;
@@ -151,6 +218,12 @@ function normalizeForwarderOption(forwarder) {
   };
 }
 
+/**
+ * Возвращает ответа API from экспедиторов.
+ *
+ * @param {*} response
+ * @returns {*}
+ */
 function getForwardersFromResponse(response) {
   if (Array.isArray(response)) {
     return response;
@@ -159,12 +232,24 @@ function getForwardersFromResponse(response) {
   return Array.isArray(response?.results) ? response.results : [];
 }
 
+/**
+ * Приводит к единому виду вариантов экспедиторов.
+ *
+ * @param {*} response
+ * @returns {*}
+ */
 function normalizeForwardersOptions(response) {
   return getForwardersFromResponse(response)
     .map(normalizeForwarderOption)
     .filter((forwarder) => forwarder?.id);
 }
 
+/**
+ * Возвращает текста поиска экспедитора.
+ *
+ * @param {*} forwarder
+ * @returns {Array}
+ */
 function getForwarderSearchText(forwarder) {
   return [
     forwarder.fullName,
@@ -178,6 +263,13 @@ function getForwarderSearchText(forwarder) {
     .toLowerCase();
 }
 
+/**
+ * Отбирает locally экспедиторов.
+ *
+ * @param {*} forwarders
+ * @param {string} query
+ * @returns {*}
+ */
 function filterForwardersLocally(forwarders, query) {
   const normalizedQuery = query.trim().toLowerCase();
 
@@ -190,6 +282,14 @@ function filterForwardersLocally(forwarders, query) {
   );
 }
 
+/**
+ * Модальное окно тендера.
+ *
+ * @param {object} props
+ * @param {boolean} props.open
+ * @param {Function} props.onClose
+ * @returns {JSX.Element}
+ */
 export function CreateTenderModal({ open, onClose }) {
   const { t } = useTranslation();
 

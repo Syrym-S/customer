@@ -1,14 +1,28 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Box, Button, Typography } from '@mui/material';
+// MUI: Box, Button, Typography — готовые элементы вёрстки
 import CheckCircleOutlinedIcon from '@mui/icons-material/CheckCircleOutlined';
+// Иконка CheckCircleOutlined из набора MUI
 import DrawOutlinedIcon from '@mui/icons-material/DrawOutlined';
+// Иконка DrawOutlined из набора MUI
 
 import {
    formatDateTime,
    isParticipantSigned,
 } from '../../model/partner-contracts.helpers';
+// formatDateTime, isParticipantSigned — из partner-contracts.helpers
 
+/**
+ * Компонент действия подписания участника.
+ *
+ * @param {object} props
+ * @param {object} [props.participant]
+ * @param {string} [props.signUrl]
+ * @returns {JSX.Element}
+ */
 export function ParticipantSignAction({ participant, signUrl }) {
    const { t } = useTranslation();
 

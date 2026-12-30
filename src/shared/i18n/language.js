@@ -6,12 +6,24 @@ export const RTL_LANGUAGES = ["ar", "ur"];
 
 export const LANGUAGE_ALIASES = { by: "be", kz: "kk", ua: "uk" };
 
+/**
+ * Возвращает направления языка.
+ *
+ * @param {string} language
+ * @returns {*}
+ */
 export function getLanguageDirection(language) {
   return RTL_LANGUAGES.includes(language) ? "rtl" : "ltr";
 }
 
 const STORAGE_KEY = "language";
 
+/**
+ * Приводит к единому виду языка.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 export function normalizeLanguage(value) {
   if (!value) return null;
 
@@ -21,6 +33,11 @@ export function normalizeLanguage(value) {
   return SUPPORTED_LANGUAGES.includes(code) ? code : null;
 }
 
+/**
+ * Читает языка сохранённого.
+ *
+ * @returns {*}
+ */
 export function readStoredLanguage() {
   try {
     return normalizeLanguage(window.localStorage.getItem(STORAGE_KEY));
@@ -29,6 +46,12 @@ export function readStoredLanguage() {
   }
 }
 
+/**
+ * Сохраняет языка.
+ *
+ * @param {*} value
+ * @returns {*}
+ */
 export function storeLanguage(value) {
   const code = normalizeLanguage(value);
 
@@ -43,6 +66,11 @@ export function storeLanguage(value) {
   return code;
 }
 
+/**
+ * Определяет языка браузера.
+ *
+ * @returns {*}
+ */
 function detectBrowserLanguage() {
   const candidates = [
     ...(window?.navigator?.languages || []),
@@ -58,6 +86,11 @@ function detectBrowserLanguage() {
   return null;
 }
 
+/**
+ * Определяет языка начального.
+ *
+ * @returns {*}
+ */
 export function detectInitialLanguage() {
   return (
     normalizeLanguage(window?.APP_DATA?.language) ||

@@ -1,14 +1,27 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Paper, Stack, Typography } from '@mui/material';
+// MUI: Paper, Stack, Typography — готовые элементы вёрстки
 import ErrorOutlineRoundedIcon from '@mui/icons-material/ErrorOutlineRounded';
+// Иконка ErrorOutlineRounded из набора MUI
 
 import {
    GEO_TRACKING_NOTICES,
    getGeoTrackingNoticeColor,
    getGeoTrackingNoticeLabelKey,
 } from '../../customer-leads/model/geo-tracking.helpers';
+// GEO_TRACKING_NOTICES, getGeoTrackingNoticeColor, getGeoTrackingNoticeLabelKey — из
+//    geo-tracking.helpers
 
+/**
+ * Компонент трекинга геотрекинга.
+ *
+ * @param {object} props
+ * @param {object} [props.notice]
+ * @returns {JSX.Element}
+ */
 export function GeoTrackingNotice({ notice }) {
    const { t } = useTranslation();
 

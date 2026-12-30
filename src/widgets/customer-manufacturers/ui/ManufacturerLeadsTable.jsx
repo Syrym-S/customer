@@ -1,25 +1,42 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Box, Button, Paper, Stack, Tooltip } from '@mui/material';
+// MUI: Box, Button, Paper, Stack, Tooltip — готовые элементы вёрстки
 import { DataGrid, GRID_CHECKBOX_SELECTION_COL_DEF } from '@mui/x-data-grid';
+// MUI DataGrid: DataGrid, GRID_CHECKBOX_SELECTION_COL_DEF — таблица с данными
 import LinkRoundedIcon from '@mui/icons-material/LinkRounded';
+// Иконка LinkRounded из набора MUI
 import LinkOffRoundedIcon from '@mui/icons-material/LinkOffRounded';
+// Иконка LinkOffRounded из набора MUI
 
 import {
    getZebraRowClassName,
    toSortString,
 } from '../../../shared/helpers/data-grid.helpers';
+// getZebraRowClassName, toSortString — из data-grid.helpers
 import { StatusDot } from '../../../shared/ui/StatusDot';
+// StatusDot — дочерний компонент
 import {
    getDisplayLeadStatusLabel,
    getDisplayLeadStatusStyles,
 } from '../../customer-leads/model/lead.helpers';
+// getDisplayLeadStatusLabel, getDisplayLeadStatusStyles — из lead.helpers
 import {
    getLeadManufacturerName,
    hasAttachedManufacturer,
 } from '../model/manufacturers.helpers';
+// getLeadManufacturerName, hasAttachedManufacturer — из manufacturers.helpers
 
+/**
+ * Возвращает подписи location.
+ *
+ * @param {*} location
+ * @returns {*}
+ */
 function getLocationLabel(location) {
    if (!location) {
       return i18n.t("common.empty.invalidData");
@@ -32,6 +49,20 @@ function getLocationLabel(location) {
    return location.address || location.name || location.title || i18n.t("common.empty.invalidData");
 }
 
+/**
+ * Таблица заказов производителя.
+ *
+ * @param {object} props
+ * @param {Array} props.leads
+ * @param {object} props.selectionModel
+ * @param {Function} props.onSelectionModelChange
+ * @param {Function} props.onOpenLead
+ * @param {Function} props.onAttachLead
+ * @param {Function} props.onDetachLead
+ * @param {boolean} [props.isSubmitting=false]
+ * @param {boolean} [props.isLoading=false]
+ * @returns {JSX.Element}
+ */
 export function ManufacturerLeadsTable({
    leads,
    selectionModel,

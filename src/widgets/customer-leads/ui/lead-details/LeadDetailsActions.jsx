@@ -1,7 +1,19 @@
 import { Button, DialogActions } from '@mui/material';
+// MUI: Button, DialogActions — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 
+/**
+ * Блок действий подробностей заказа.
+ *
+ * @param {object} props
+ * @param {boolean} props.isEditing
+ * @param {boolean} [props.isSaving=false]
+ * @param {Function} props.onSave
+ * @returns {JSX.Element}
+ */
 export function LeadDetailsActions({ isEditing, isSaving = false, onSave }) {
    const { t } = useTranslation();
 

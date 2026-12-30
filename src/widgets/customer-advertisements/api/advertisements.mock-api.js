@@ -8,15 +8,30 @@ import {
    removeMockAdvertisement,
    updateMockAdvertisementLead,
 } from '../model/advertisements.mock';
+// addMockAdvertisement, addMockAdvertisementLead, buildMockAdvertisementFromLead,
+//    closeMockAdvertisement, mockAdvertisementLeads, mockAdvertisements,
+//    removeMockAdvertisement, updateMockAdvertisementLead — мок-данные для режима без
+//    бэкенда
 
 const MOCK_DELAY_MS = 350;
 
+/**
+ * Вспомогательная функция: delay.
+ *
+ * @param {number} [ms]
+ * @returns {*}
+ */
 function delay(ms = MOCK_DELAY_MS) {
    return new Promise((resolve) => {
       setTimeout(resolve, ms);
    });
 }
 
+/**
+ * Возвращает ids заказа advertised.
+ *
+ * @returns {*}
+ */
 function getAdvertisedLeadIds() {
    return new Set(
       mockAdvertisements
@@ -25,6 +40,13 @@ function getAdvertisedLeadIds() {
    );
 }
 
+/**
+ * Вспомогательная функция: num matches.
+ *
+ * @param {*} lead
+ * @param {*} num
+ * @returns {boolean|string}
+ */
 function matchesNum(lead, num) {
    if (!num) {
       return true;
@@ -33,6 +55,13 @@ function matchesNum(lead, num) {
    return String(lead?.num ?? '').includes(num);
 }
 
+/**
+ * Вспомогательная функция: запроса matches.
+ *
+ * @param {*} lead
+ * @param {string} query
+ * @returns {boolean|Array}
+ */
 function matchesQuery(lead, query) {
    if (!query) {
       return true;

@@ -3,31 +3,57 @@ import {
   createHashRouter,
   Navigate,
 } from "react-router-dom";
+// react-router-dom: createBrowserRouter, createHashRouter, Navigate — навигация и
+//    параметры маршрута
 import { isNative } from "../shared/config/platform";
+// isNative — из platform
 
 import { AppLayout } from "../widgets/app-layout/AppLayout";
+// AppLayout — дочерний компонент
 import { DashboardPage } from "../pages/dashboard/DashboardPage";
+// DashboardPage — дочерний компонент
 import { LeadsPage } from "../pages/leads/LeadsPage";
+// LeadsPage — дочерний компонент
 import { ProfilePage } from "../pages/profile/ProfilePage";
+// ProfilePage — дочерний компонент
 import { TenderPage } from "../pages/tender/TenderPage";
+// TenderPage — дочерний компонент
 import { FactoringsPage } from "../pages/factorings/FactoringsPage";
+// FactoringsPage — дочерний компонент
 import { ForwardersPage } from "../pages/forwarders/ForwardersPage";
+// ForwardersPage — дочерний компонент
 import { ManufacturersPage } from "../pages/manufacturers/ManufacturersPage";
+// ManufacturersPage — дочерний компонент
 import { TnvedPage } from "../pages/tnved/TnvedPage";
+// TnvedPage — дочерний компонент
 import { ComplaintsPage } from "../pages/complaints/ComplaintsPage";
+// ComplaintsPage — дочерний компонент
 import { AdvertisementsPage } from "../pages/advertisements/AdvertisementsPage";
+// AdvertisementsPage — дочерний компонент
 import { SettingsPage } from "../pages/settings/SettingsPage";
+// SettingsPage — дочерний компонент
 import { PartnerContractsPage } from "../pages/partner-contracts/PartnerContractsPage";
+// PartnerContractsPage — дочерний компонент
 import { ErrorPage } from "../pages/error/ErrorPage";
+// ErrorPage — дочерний компонент
 import AuthApp from "../auth/AuthApp";
+// AuthApp — дочерний компонент
 import Login from "../auth/pages/Login";
+// Login — дочерний компонент
 import Register from "../auth/pages/Register";
+// Register — дочерний компонент
 import ForgotPassword from "../auth/pages/password/ForgotPassword";
+// ForgotPassword — дочерний компонент
 import ResetPassword from "../auth/pages/password/ResetPassword";
+// ResetPassword — дочерний компонент
 import { LoginRedirect } from "../auth/shared/LoginRedirect";
+// LoginRedirect — дочерний компонент
 import { appBasename } from "../shared/api/api-client";
+// appBasename — из api-client
 import { FeatureRoute } from "./FeatureRoute";
+// FeatureRoute — дочерний компонент
 import { registerAppRoutes } from "./route-registry";
+// registerAppRoutes — из route-registry
 
 const createAppRouter = isNative ? createHashRouter : createBrowserRouter;
 

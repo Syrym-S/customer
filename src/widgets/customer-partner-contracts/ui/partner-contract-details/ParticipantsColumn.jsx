@@ -1,13 +1,22 @@
 import { useState } from 'react';
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from 'react-i18next';
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Alert, Button, Skeleton, Stack, Typography } from '@mui/material';
+// MUI: Alert, Button, Skeleton, Stack, Typography — готовые элементы вёрстки
 import LogoutOutlinedIcon from '@mui/icons-material/LogoutOutlined';
+// Иконка LogoutOutlined из набора MUI
 
 import { ParticipantCard } from './ParticipantCard';
+// ParticipantCard — дочерний компонент
 import { ParticipantResponseActions } from './ParticipantResponseActions';
+// ParticipantResponseActions — дочерний компонент
 import { ParticipantSignAction } from './ParticipantSignAction';
+// ParticipantSignAction — дочерний компонент
 import { ConfirmActionDialog } from './ConfirmActionDialog';
+// ConfirmActionDialog — дочерний компонент
 import {
    PARTNER_CONTRACT_ACTION,
    PARTNER_CONTRACT_STATUS,
@@ -22,7 +31,20 @@ import {
    isPartnerContractSignable,
    isParticipantOwner,
 } from '../../model/partner-contracts.helpers';
+// PARTNER_CONTRACT_ACTION, PARTNER_CONTRACT_STATUS, canLeavePartnerContract,
+//    canRespondToPartnerContract, canSignPartnerContract, getCurrentParticipant,
+//    getOtherParticipants, getParticipantId, getPartnerContractSignUrl,
+//    getPartnerContractStatusKey, isPartnerContractSignable, isParticipantOwner — из
+//    partner-contracts.helpers
 
+/**
+ * Компонент подписи группы.
+ *
+ * @param {object} props
+ * @param {string} props.title
+ * @param {string} [props.caption]
+ * @returns {JSX.Element}
+ */
 function GroupLabel({ title, caption }) {
    return (
       <Stack spacing={0.25}>
@@ -42,6 +64,18 @@ GroupLabel.propTypes = {
    caption: PropTypes.string,
 };
 
+/**
+ * Колонка участников.
+ *
+ * @param {object} props
+ * @param {object} [props.contract]
+ * @param {boolean} [props.loading]
+ * @param {string} [props.pendingAction]
+ * @param {string} [props.actionError]
+ * @param {Function} props.onRespond
+ * @param {Function} props.onLeave
+ * @returns {JSX.Element}
+ */
 export function ParticipantsColumn({
    contract,
    loading,

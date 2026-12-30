@@ -1,5 +1,11 @@
 const MAX_DIGITS = 11; // "7" + 10-digit subscriber number
 
+/**
+ * Приводит к единому виду цифр телефона.
+ *
+ * @param {*} rawValue
+ * @returns {string}
+ */
 function normalizePhoneDigits(rawValue) {
     let digits = (rawValue || '').replace(/\D/g, '');
 
@@ -16,6 +22,12 @@ function normalizePhoneDigits(rawValue) {
     return digits.slice(0, MAX_DIGITS);
 }
 
+/**
+ * Форматирует для показа маски телефона.
+ *
+ * @param {*} digits
+ * @returns {*}
+ */
 function formatPhoneMask(digits) {
     if (!digits) {
         return '';
@@ -60,6 +72,11 @@ function formatPhoneMask(digits) {
 // which by itself wouldn't change the extracted digit string. When that
 // happens we drop the last digit ourselves so backspace always removes one
 // digit no matter which character the cursor lands on.
+/**
+ * @param {string} rawValue
+ * @param {string} [previousDigits]
+ * @returns {{ value: string, display: string }}
+ */
 export function formatPhoneInput(rawValue, previousDigits = '') {
     let digits = normalizePhoneDigits(rawValue);
 

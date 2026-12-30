@@ -1,8 +1,18 @@
 import { useAuthTranslation } from "../i18n/useAuthTranslation";
+// useAuthTranslation — хук с логикой этого экрана
 import { Box, Button, IconButton, Typography } from '@mui/material';
+// MUI: Box, Button, IconButton, Typography — готовые элементы вёрстки
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
+// Иконка DescriptionOutlined из набора MUI
 import DeleteOutlineRoundedIcon from '@mui/icons-material/DeleteOutlineRounded';
+// Иконка DeleteOutlineRounded из набора MUI
 
+/**
+ * Форматирует для показа size file.
+ *
+ * @param {number} size
+ * @returns {string}
+ */
 function formatFileSize(size) {
   if (!size && size !== 0) {
     return '';
@@ -13,6 +23,14 @@ function formatFileSize(size) {
   return `${sizeInMb.toFixed(2)} MB`;
 }
 
+/**
+ * Предпросмотр файла.
+ *
+ * @param {object} props
+ * @param {object} [props.file]
+ * @param {object} [props.onRemove]
+ * @returns {JSX.Element}
+ */
 function SelectedFilePreview({ file, onRemove }) {
   const { t } = useAuthTranslation();
   if (!file) {
@@ -80,6 +98,18 @@ function SelectedFilePreview({ file, onRemove }) {
   );
 }
 
+/**
+ * Поле ввода загрузки документа.
+ *
+ * @param {object} props
+ * @param {object} [props.label]
+ * @param {object} [props.file]
+ * @param {object} [props.inputKey]
+ * @param {object} [props.error]
+ * @param {object} [props.inputProps]
+ * @param {object} [props.onRemove]
+ * @returns {JSX.Element}
+ */
 export function DocumentUploadField({
   label,
   file,

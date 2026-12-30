@@ -1,9 +1,17 @@
 import { Preferences } from '@capacitor/preferences';
+// @capacitor/preferences: Preferences
 
 import { isNative } from '../config/platform';
+// isNative — из platform
 
 const nativeCache = new Map();
 
+/**
+ * Читает локального.
+ *
+ * @param {string} key
+ * @returns {*}
+ */
 function readLocal(key) {
    try {
       return window.localStorage.getItem(key);
@@ -12,6 +20,13 @@ function readLocal(key) {
    }
 }
 
+/**
+ * Записывает локального.
+ *
+ * @param {string} key
+ * @param {*} value
+ * @returns {void}
+ */
 function writeLocal(key, value) {
    try {
       window.localStorage.setItem(key, value);
@@ -20,6 +35,12 @@ function writeLocal(key, value) {
    }
 }
 
+/**
+ * Удаляет локального.
+ *
+ * @param {string} key
+ * @returns {void}
+ */
 function removeLocal(key) {
    try {
       window.localStorage.removeItem(key);
@@ -28,6 +49,12 @@ function removeLocal(key) {
    }
 }
 
+/**
+ * Читает native.
+ *
+ * @param {string} key
+ * @returns {Promise<*>}
+ */
 async function readNative(key) {
    try {
       const { value } = await Preferences.get({ key });
@@ -38,6 +65,13 @@ async function readNative(key) {
    }
 }
 
+/**
+ * Записывает native.
+ *
+ * @param {string} key
+ * @param {*} value
+ * @returns {Promise<boolean>}
+ */
 async function writeNative(key, value) {
    try {
       await Preferences.set({ key, value });
@@ -48,6 +82,12 @@ async function writeNative(key, value) {
    }
 }
 
+/**
+ * Удаляет native.
+ *
+ * @param {string} key
+ * @returns {Promise<void>}
+ */
 async function removeNative(key) {
    try {
       await Preferences.remove({ key });
@@ -56,6 +96,12 @@ async function removeNative(key) {
    }
 }
 
+/**
+ * Читает raw истории.
+ *
+ * @param {string} key
+ * @returns {*}
+ */
 export function readHistoryRaw(key) {
    if (!isNative) {
       return readLocal(key);
@@ -64,6 +110,13 @@ export function readHistoryRaw(key) {
    return nativeCache.has(key) ? nativeCache.get(key) : null;
 }
 
+/**
+ * Записывает raw истории.
+ *
+ * @param {string} key
+ * @param {*} value
+ * @returns {void}
+ */
 export function writeHistoryRaw(key, value) {
    if (!isNative) {
       writeLocal(key, value);
@@ -75,6 +128,12 @@ export function writeHistoryRaw(key, value) {
    void writeNative(key, value);
 }
 
+/**
+ * Удаляет raw истории.
+ *
+ * @param {string} key
+ * @returns {void}
+ */
 export function removeHistoryRaw(key) {
    if (!isNative) {
       removeLocal(key);

@@ -1,27 +1,43 @@
 import { useEffect, useState } from "react";
+// React: useEffect, useState — локальное состояние, эффекты и мемоизация компонента
 import { alpha, Box, ButtonBase, Slide, Typography } from "@mui/material";
+// MUI: alpha, Box, ButtonBase, Slide, Typography — готовые элементы вёрстки
 import MoreHorizOutlined from "@mui/icons-material/MoreHorizOutlined";
+// Иконка MoreHorizOutlined из набора MUI
 import PersonOutlined from "@mui/icons-material/PersonOutlined";
+// Иконка PersonOutlined из набора MUI
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { useLocation, useNavigate } from "react-router-dom";
+// react-router-dom: useLocation, useNavigate — навигация и параметры маршрута
 import { SupportContacts } from "../../../shared/ui/SupportContacts";
+// SupportContacts — дочерний компонент
 import { useChatStore } from "../../chat-widget/model/chat.store";
+// useChatStore — глобальное состояние
 import { useBackHandler } from "../../../shared/model/useBackHandler";
+// useBackHandler — хук с логикой этого экрана
 import {
   BOTTOM_NAV_HEIGHT,
   HEADER_HEIGHT,
 } from "../../../shared/config/constants";
+// BOTTOM_NAV_HEIGHT, HEADER_HEIGHT — из constants
 import {
   PANEL_TRANSITION_DURATION,
   PANEL_TRANSITION_EASING,
 } from "../../../shared/config/transitions";
+// PANEL_TRANSITION_DURATION, PANEL_TRANSITION_EASING — из transitions
 import {
   BOTTOM_NAV_VISIBLE_COUNT,
   useAppNavItems,
 } from "../model/useAppNavItems";
+// useAppNavItems — хук с логикой этого экрана
 
 const MORE_GRID_COLUMNS = 3;
 
+/**
+ * Компонент BottomNav.
+ * @returns {JSX.Element}
+ */
 export function BottomNav() {
   const { t } = useTranslation();
   const navigate = useNavigate();

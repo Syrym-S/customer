@@ -1,7 +1,22 @@
 import { Box, Button } from '@mui/material';
+// MUI: Box, Button — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { getWaypointPointKey } from '../../model/lead-route-editor.helpers';
+// getWaypointPointKey — из lead-route-editor.helpers
 
+/**
+ * Компонент точки маршрута.
+ *
+ * @param {object} props
+ * @param {object} [props.activeMapPoint]
+ * @param {object} [props.waypoints]
+ * @param {object} [props.isClearDisabled]
+ * @param {object} [props.setActiveMapPoint]
+ * @param {object} [props.handleAddWaypoint]
+ * @param {object} [props.handleClearRoute]
+ * @returns {JSX.Element}
+ */
 export function RoutePointButtons({
    activeMapPoint,
    waypoints,

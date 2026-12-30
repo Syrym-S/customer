@@ -1,4 +1,5 @@
 import i18n from '../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 
 export const AVATAR_ALLOWED_IMAGE_TYPES = ['image/png', 'image/jpeg'];
 
@@ -22,16 +23,33 @@ const JPEG_QUALITY = 0.92;
  */
 const CROP_SIZE_TOLERANCE = 1;
 
+/**
+ * @param {string|null|undefined} url
+ * @returns {void}
+ */
 export function revokeAvatarSourceUrl(url) {
     if (url && url.startsWith('blob:')) {
         URL.revokeObjectURL(url);
     }
 }
 
+/**
+ * Возвращает типа mime output аватара.
+ *
+ * @param {*} sourceType
+ * @returns {boolean}
+ */
 function getAvatarOutputMimeType(sourceType) {
     return sourceType === 'image/png' ? 'image/png' : 'image/jpeg';
 }
 
+/**
+ * Возвращает названия file аватара.
+ *
+ * @param {string} sourceName
+ * @param {*} mimeType
+ * @returns {string}
+ */
 function getAvatarFileName(sourceName, mimeType) {
     const extension = mimeType === 'image/png' ? 'png' : 'jpg';
 
@@ -42,6 +60,12 @@ function getAvatarFileName(sourceName, mimeType) {
     return `${baseName || 'avatar'}.${extension}`;
 }
 
+/**
+ * Проверяет корректность file аватара.
+ *
+ * @param {*} file
+ * @returns {*}
+ */
 function validateAvatarFile(file) {
     if (!file) {
         return i18n.t('profile.avatar.uploadFailed');
@@ -64,6 +88,9 @@ function validateAvatarFile(file) {
  * Зум ограничиваем так, чтобы область кадрирования не могла стать меньше
  * MIN_CROP_SIZE пикселей исходника: иначе на сервер уходил бы растянутый
  * из мелкого фрагмента квадрат.
+ *
+ * @param {{ width?: number, height?: number }|null|undefined} source
+ * @returns {number}
  */
 export function getAvatarMaxZoom(source) {
     const minSide = Math.min(source?.width || 0, source?.height || 0);
@@ -75,7 +102,12 @@ export function getAvatarMaxZoom(source) {
     return Math.max(1, Math.min(MAX_ZOOM_LIMIT, minSide / MIN_CROP_SIZE));
 }
 
-/** Страховка на случай, если область кадрирования всё же оказалась мелкой. */
+/**
+ * Страховка на случай, если область кадрирования всё же оказалась мелкой.
+ *
+ * @param {{ width: number, height: number }|null|undefined} croppedAreaPixels
+ * @returns {string}
+ */
 export function getAvatarCropAreaError(croppedAreaPixels) {
     if (!croppedAreaPixels) {
         return '';
@@ -90,6 +122,12 @@ export function getAvatarCropAreaError(croppedAreaPixels) {
     return '';
 }
 
+/**
+ * Загружает element image.
+ *
+ * @param {*} src
+ * @returns {*}
+ */
 function loadImageElement(src) {
     return new Promise((resolve, reject) => {
         const image = new Image();
@@ -101,6 +139,12 @@ function loadImageElement(src) {
     });
 }
 
+/**
+ * Читает source image.
+ *
+ * @param {*} file
+ * @returns {Promise<object>}
+ */
 async function readImageSource(file) {
     if (typeof createImageBitmap === 'function') {
         try {
@@ -137,6 +181,14 @@ async function readImageSource(file) {
     }
 }
 
+/**
+ * Создаёт context canvas.
+ *
+ * @param {*} width
+ * @param {*} height
+ * @param {*} mimeType
+ * @returns {object}
+ */
 function createCanvasContext(width, height, mimeType) {
     const canvas = document.createElement('canvas');
 
@@ -160,6 +212,13 @@ function createCanvasContext(width, height, mimeType) {
     return { canvas, context };
 }
 
+/**
+ * Проверяет blob to canvas.
+ *
+ * @param {*} canvas
+ * @param {*} mimeType
+ * @returns {*}
+ */
 function canvasToBlob(canvas, mimeType) {
     return new Promise((resolve, reject) => {
         canvas.toBlob(
@@ -177,6 +236,14 @@ function canvasToBlob(canvas, mimeType) {
     });
 }
 
+/**
+ * Возвращает box bounding rotated.
+ *
+ * @param {*} width
+ * @param {*} height
+ * @param {*} rotation
+ * @returns {object}
+ */
 function getRotatedBoundingBox(width, height, rotation) {
     const radians = (rotation * Math.PI) / 180;
 
@@ -212,6 +279,10 @@ function clampCropArea(area, maxWidth, maxHeight) {
     };
 }
 
+/**
+ * @param {File} file
+ * @returns {Promise<{ url: string, width: number, height: number, mimeType: string, fileName: string }>}
+ */
 export async function prepareAvatarSource(file) {
     const validationError = validateAvatarFile(file);
 
@@ -258,6 +329,12 @@ export async function prepareAvatarSource(file) {
     }
 }
 
+/**
+ * Вспомогательная функция: square cropped draw.
+ *
+ * @param {object} options
+ * @returns {*}
+ */
 function drawCroppedSquare({ stageCanvas, cropArea, size, mimeType }) {
     const output = createCanvasContext(size, size, mimeType);
 
@@ -280,6 +357,14 @@ function drawCroppedSquare({ stageCanvas, cropArea, size, mimeType }) {
  * Возвращает два результата одного кадрирования:
  * - dataUrl — квадрат до AVATAR_MAX_CROP_SIZE px для состояния страницы;
  * - file — квадрат AVATAR_UPLOAD_SIZE px для отправки на сервер.
+ *
+ * @param {object} options
+ * @param {string} options.sourceUrl
+ * @param {{ x: number, y: number, width: number, height: number }} options.croppedAreaPixels
+ * @param {number} [options.rotation]
+ * @param {string} [options.mimeType]
+ * @param {string} [options.fileName]
+ * @returns {Promise<{ dataUrl: string, file: File }>}
  */
 export async function createCroppedAvatarFile({
     sourceUrl,

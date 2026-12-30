@@ -1,11 +1,19 @@
 import { SecureStorage } from '@aparajita/capacitor-secure-storage';
+// @aparajita/capacitor-secure-storage: SecureStorage
 
 import { isNative } from '../config/platform';
+// isNative — из platform
 
 const STORAGE_KEY = 'customer_session';
 
 let cachedSession = null;
 
+/**
+ * Разбирает сессии.
+ *
+ * @param {*} value
+ * @returns {boolean|null}
+ */
 function parseSession(value) {
    if (!value) {
       return null;
@@ -20,6 +28,11 @@ function parseSession(value) {
    }
 }
 
+/**
+ * Читает сессии локального.
+ *
+ * @returns {*}
+ */
 function readLocalSession() {
    try {
       return parseSession(window.localStorage.getItem(STORAGE_KEY));
@@ -28,6 +41,12 @@ function readLocalSession() {
    }
 }
 
+/**
+ * Записывает сессии локального.
+ *
+ * @param {*} session
+ * @returns {void}
+ */
 function writeLocalSession(session) {
    try {
       window.localStorage.setItem(STORAGE_KEY, JSON.stringify(session));
@@ -36,6 +55,11 @@ function writeLocalSession(session) {
    }
 }
 
+/**
+ * Удаляет сессии локального.
+ *
+ * @returns {void}
+ */
 function removeLocalSession() {
    try {
       window.localStorage.removeItem(STORAGE_KEY);
@@ -44,6 +68,11 @@ function removeLocalSession() {
    }
 }
 
+/**
+ * Читает сессии secure.
+ *
+ * @returns {Promise<*>}
+ */
 async function readSecureSession() {
    try {
       return parseSession(await SecureStorage.get(STORAGE_KEY, false));
@@ -52,6 +81,12 @@ async function readSecureSession() {
    }
 }
 
+/**
+ * Записывает сессии secure.
+ *
+ * @param {*} session
+ * @returns {Promise<boolean>}
+ */
 async function writeSecureSession(session) {
    try {
       await SecureStorage.set(STORAGE_KEY, JSON.stringify(session));
@@ -62,6 +97,11 @@ async function writeSecureSession(session) {
    }
 }
 
+/**
+ * Удаляет сессии secure.
+ *
+ * @returns {Promise<void>}
+ */
 async function removeSecureSession() {
    try {
       await SecureStorage.remove(STORAGE_KEY);
@@ -70,6 +110,11 @@ async function removeSecureSession() {
    }
 }
 
+/**
+ * Читает sync сессии сохранённого.
+ *
+ * @returns {*}
+ */
 export function readStoredSessionSync() {
    if (isNative) {
       return null;
@@ -101,6 +146,12 @@ export async function loadStoredSession() {
    return session;
 }
 
+/**
+ * Записывает сессии сохранённого.
+ *
+ * @param {*} session
+ * @returns {void}
+ */
 export function writeStoredSession(session) {
    cachedSession = session;
 
@@ -113,6 +164,11 @@ export function writeStoredSession(session) {
    void writeSecureSession(session);
 }
 
+/**
+ * Удаляет сессии сохранённого.
+ *
+ * @returns {void}
+ */
 export function removeStoredSession() {
    cachedSession = null;
 
@@ -126,6 +182,11 @@ export function removeStoredSession() {
    removeLocalSession();
 }
 
+/**
+ * Возвращает сессии cached.
+ *
+ * @returns {*}
+ */
 export function getCachedSession() {
    return cachedSession;
 }

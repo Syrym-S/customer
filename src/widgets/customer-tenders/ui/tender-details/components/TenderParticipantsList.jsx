@@ -1,9 +1,28 @@
 import { Button, Stack, Typography } from '@mui/material';
+// MUI: Button, Stack, Typography — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 
 import { getParticipantForwarderId } from './tender-participants.helpers';
+// getParticipantForwarderId — из tender-participants.helpers
 import { TenderParticipantItem } from './TenderParticipantItem';
+// TenderParticipantItem — дочерний компонент
 
+/**
+ * Список участников тендера.
+ *
+ * @param {object} props
+ * @param {object} [props.participants]
+ * @param {object} [props.visibleParticipants]
+ * @param {object} [props.isExpanded]
+ * @param {object} [props.hasHiddenItems]
+ * @param {object} [props.hiddenItemsCount]
+ * @param {object} [props.tenderStatus]
+ * @param {object} [props.isActionLoading]
+ * @param {object} [props.onToggleExpanded]
+ * @param {object} [props.onDeleteParticipant]
+ * @returns {JSX.Element}
+ */
 export function TenderParticipantsList({
     participants,
     visibleParticipants,

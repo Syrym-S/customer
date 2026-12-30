@@ -1,20 +1,34 @@
 import { useLayoutEffect, useRef } from "react";
+// React: useLayoutEffect, useRef — локальное состояние, эффекты и мемоизация компонента
 import PropTypes from "prop-types";
+// PropTypes: проверка типов входящих пропсов
 import { Box, useTheme } from "@mui/material";
+// MUI: Box, useTheme — готовые элементы вёрстки
 import { useLocation, useNavigationType } from "react-router-dom";
+// react-router-dom: useLocation, useNavigationType — навигация и параметры маршрута
 import {
   PAGE_TRANSITION_DURATION,
   PAGE_TRANSITION_EASING,
   PAGE_TRANSITION_RISE,
   PAGE_TRANSITION_SHIFT,
 } from "../shared/config/transitions";
+// PAGE_TRANSITION_DURATION, PAGE_TRANSITION_EASING, PAGE_TRANSITION_RISE,
+//    PAGE_TRANSITION_SHIFT — из transitions
 import {
   getHistoryIndex,
   getPageSection,
   isSheetSection,
   prefersReducedMotion,
 } from "./page-transition";
+// getHistoryIndex, getPageSection, isSheetSection, prefersReducedMotion — из
+//    page-transition
 
+/**
+ * Возвращает offset start.
+ *
+ * @param {object} options
+ * @returns {string}
+ */
 function getStartOffset({ isSheet, isBack, isRtl }) {
   if (isSheet) {
     return `0, ${PAGE_TRANSITION_RISE}px`;
@@ -26,6 +40,13 @@ function getStartOffset({ isSheet, isBack, isRtl }) {
   return `${shift}px, 0`;
 }
 
+/**
+ * Компонент страницы.
+ *
+ * @param {object} props
+ * @param {React.ReactNode} [props.children]
+ * @returns {JSX.Element}
+ */
 export function PageTransition({ children }) {
   const nodeRef = useRef(null);
   const location = useLocation();

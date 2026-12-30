@@ -1,21 +1,39 @@
 import { Box, MenuItem, TextField } from '@mui/material';
+// MUI: Box, MenuItem, TextField — готовые элементы вёрстки
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined';
+// Иконка InfoOutlined из набора MUI
 
 import { TenderDetailsSection } from './TenderDetailsSection';
+// TenderDetailsSection — дочерний компонент
 import { TenderInfoBadge } from './TenderInfoBadge';
+// TenderInfoBadge — дочерний компонент
 import {
    tenderEditFormPropType,
    tenderPropType,
 } from '../../../model/tenders.prop-types';
+// tenderEditFormPropType, tenderPropType — из tenders.prop-types
 import { getPublicationTypeLabel } from '../../../model/tender.helpers';
+// getPublicationTypeLabel — из tender.helpers
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 
 const TENDER_TYPE_LABEL_KEYS = {
    forwarder: 'tenders.details.audienceForwarders',
    shipper: 'tenders.details.audienceShippers',
 };
 
+/**
+ * Секция сведений тендера.
+ *
+ * @param {object} props
+ * @param {object} props.tender
+ * @param {boolean} [props.isEditing=false]
+ * @param {object} [props.editForm]
+ * @param {Function} [props.onEditChange]
+ * @returns {JSX.Element}
+ */
 export function TenderInfoSection({
    tender,
    isEditing = false,

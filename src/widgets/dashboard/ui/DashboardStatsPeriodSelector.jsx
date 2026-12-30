@@ -1,6 +1,9 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { useState } from 'react';
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import {
    Box,
    Button,
@@ -12,16 +15,33 @@ import {
    Tooltip,
    Typography,
 } from '@mui/material';
+// MUI: Box, Button, IconButton, MenuItem, MenuList, Popover, TextField, Tooltip,
+//    Typography — готовые элементы вёрстки
 import CalendarMonthOutlinedIcon from '@mui/icons-material/CalendarMonthOutlined';
+// Иконка CalendarMonthOutlined из набора MUI
 
 import { CUSTOM_STATS_PERIOD, STATS_PERIODS } from '../model/stats.config';
+// CUSTOM_STATS_PERIOD, STATS_PERIODS — из stats.config
 import { isCustomStatsPeriod } from '../model/stats.helpers';
+// isCustomStatsPeriod — из stats.helpers
 
 const PERIOD_OPTIONS = [
    ...STATS_PERIODS,
    { value: CUSTOM_STATS_PERIOD, labelKey: 'dashboard.period.action' },
 ];
 
+/**
+ * Компонент периода статистики дашборда.
+ *
+ * @param {object} props
+ * @param {string} props.value
+ * @param {object} [props.fallbackRange]
+ * @param {string} props.label
+ * @param {string} [props.tooltip]
+ * @param {string} props.ariaLabel
+ * @param {Function} props.onChange
+ * @returns {JSX.Element}
+ */
 export function DashboardStatsPeriodSelector({
    value,
    fallbackRange,

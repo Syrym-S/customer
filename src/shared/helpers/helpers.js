@@ -1,4 +1,9 @@
 import i18n from '../i18n';
+// i18n — вспомогательная функция модуля
+/**
+ * @param {string|null|undefined} email
+ * @returns {string}
+ */
 export function getCompactEmail(email) {
     const normalizedEmail = String(email || i18n.t('header.user')).trim();
 

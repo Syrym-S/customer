@@ -3,18 +3,30 @@ import {
     isNotificationRealtimeConfigPresent,
     resolveNotificationTransportDriver,
 } from './notification-realtime-config';
+// NOTIFICATION_TRANSPORT_DRIVERS, isNotificationRealtimeConfigPresent,
+//    resolveNotificationTransportDriver — из notification-realtime-config
 import {
     isRawWsNotificationTransportConfigured,
     openRawWsNotificationTransport,
 } from './transports/raw-ws.transport';
+// isRawWsNotificationTransportConfigured, openRawWsNotificationTransport — из
+//    raw-ws.transport
 import {
     isReverbNotificationTransportConfigured,
     openReverbNotificationTransport,
 } from './transports/reverb.transport';
+// isReverbNotificationTransportConfigured, openReverbNotificationTransport — из
+//    reverb.transport
 
 const CONFIG_WAIT_TIMEOUT_MS = 10000;
 const CONFIG_POLL_INTERVAL_MS = 200;
 
+/**
+ * Открывает transport resolved.
+ *
+ * @param {Function} handlers
+ * @returns {*}
+ */
 function openResolvedTransport(handlers) {
     if (
         resolveNotificationTransportDriver() ===
@@ -26,6 +38,10 @@ function openResolvedTransport(handlers) {
     return openRawWsNotificationTransport(handlers);
 }
 
+/**
+ * @param {object} handlers
+ * @returns {{ close: () => void }}
+ */
 export function openNotificationsRealtimeConnection(handlers) {
     if (isNotificationRealtimeConfigPresent()) {
         return openResolvedTransport(handlers);
@@ -84,6 +100,9 @@ export function openNotificationsRealtimeConnection(handlers) {
     };
 }
 
+/**
+ * @returns {boolean}
+ */
 export function isNotificationsRealtimeConfigured() {
     if (
         resolveNotificationTransportDriver() ===

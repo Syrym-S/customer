@@ -1,7 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
+// React: useEffect, useRef, useState — локальное состояние, эффекты и мемоизация
+//    компонента
 import i18n from '../../../../../shared/i18n';
+// i18n — вспомогательная функция модуля
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 
 import {
    Alert,
@@ -13,26 +18,44 @@ import {
    Stack,
    Typography,
 } from '@mui/material';
+// MUI: Alert, Box, Button, Chip, CircularProgress, Link, Stack, Typography — готовые
+//    элементы вёрстки
 import FactCheckOutlinedIcon from '@mui/icons-material/FactCheckOutlined';
+// Иконка FactCheckOutlined из набора MUI
 import InsertDriveFileOutlinedIcon from '@mui/icons-material/InsertDriveFileOutlined';
+// Иконка InsertDriveFileOutlined из набора MUI
 
 import { DetailSection } from '../components/DetailSection';
+// DetailSection — дочерний компонент
 import { fetchAvrStatusApi, signAvrDocumentApi } from '../../../api/avr.api';
+// fetchAvrStatusApi, signAvrDocumentApi — запросы к API
 import {
    getAvrPartyStatusColor,
    getAvrPartyStatusLabel,
    getForwarderAvrSignedState,
 } from '../../../model/avr.helpers';
+// getAvrPartyStatusColor, getAvrPartyStatusLabel, getForwarderAvrSignedState — из
+//    avr.helpers
 import { notifyError } from '../../../../../shared/model/notifications.store';
+// notifyError — глобальное состояние
 import { openExternalLink } from '../../../../../shared/lib/external-link';
+// openExternalLink — из external-link
 import {
    createFileBlob,
    saveBlobAsFile,
 } from '../../../../../shared/lib/download-file';
+// createFileBlob, saveBlobAsFile — из download-file
 import { useFeatureFlagsStore } from '../../../../../shared/model/feature-flags.store';
+// useFeatureFlagsStore — глобальное состояние
 
 const POLL_INTERVAL_MS = 4000;
 
+/**
+ * Скачивает документа АВР.
+ *
+ * @param {*} avrDocument
+ * @returns {void}
+ */
 function downloadAvrDocument(avrDocument) {
    if (!avrDocument?.content) {
       notifyError(i18n.t("leads.avr.unavailable"));
@@ -52,6 +75,13 @@ function downloadAvrDocument(avrDocument) {
    saveBlobAsFile(blob, avrDocument.name || 'avr.pdf');
 }
 
+/**
+ * Карточка АВР экспедитора.
+ *
+ * @param {object} props
+ * @param {boolean} [props.signed]
+ * @returns {JSX.Element}
+ */
 function ForwarderAvrCard({ signed }) {
    const { t } = useTranslation();
 
@@ -102,6 +132,13 @@ ForwarderAvrCard.propTypes = {
    signed: PropTypes.bool,
 };
 
+/**
+ * Секция АВР.
+ *
+ * @param {object} props
+ * @param {object} props.lead
+ * @returns {JSX.Element}
+ */
 export function AvrSection({ lead }) {
    const { t } = useTranslation();
    const isAvrSigningEnabled = useFeatureFlagsStore(

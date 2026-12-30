@@ -1,6 +1,9 @@
 import { useState } from 'react';
+// React: useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 
 import {
    Alert,
@@ -10,19 +13,40 @@ import {
    TextField,
    Typography,
 } from '@mui/material';
+// MUI: Alert, Box, Button, Stack, TextField, Typography — готовые элементы вёрстки
 import DescriptionOutlinedIcon from '@mui/icons-material/DescriptionOutlined';
+// Иконка DescriptionOutlined из набора MUI
 import UploadFileOutlinedIcon from '@mui/icons-material/UploadFileOutlined';
+// Иконка UploadFileOutlined из набора MUI
 
 import { DetailSection } from '../components/DetailSection';
+// DetailSection — дочерний компонент
 import { LeadDocumentCard } from '../components/documents/LeadDocumentCard';
+// LeadDocumentCard — дочерний компонент
 import { DocumentPreviewDialog } from '../components/documents/DocumentPreviewDialog';
+// DocumentPreviewDialog — дочерний компонент
 import {
    isFinishedLead,
    isCancelledLead,
    isEmergencyLead,
    isFinishedEmergencyLead,
 } from '../../../model/lead.helpers';
+// isFinishedLead, isCancelledLead, isEmergencyLead, isFinishedEmergencyLead — из
+//    lead.helpers
 
+/**
+ * Секция документов заказа.
+ *
+ * @param {object} props
+ * @param {object} [props.lead]
+ * @param {object[]} props.documents
+ * @param {Function} props.onAddDocument
+ * @param {Function} props.onDeleteDocument
+ * @param {boolean} [props.isUploading=false]
+ * @param {string} [props.uploadError='']
+ * @param {Array<string|number>} [props.deletingDocumentIds=[]]
+ * @returns {JSX.Element}
+ */
 export function LeadDocumentsSection({
    lead,
    documents,

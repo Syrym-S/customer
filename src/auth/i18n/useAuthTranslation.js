@@ -1,8 +1,17 @@
 import { useCallback, useContext } from "react";
+// React: useCallback, useContext — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import i18n from "./index";
+// i18n — из index
 import { AuthLocaleContext } from "./auth-locale.context";
+// AuthLocaleContext — из auth-locale.context
 
+/**
+ * Вспомогательная функция: translation авторизации use.
+ *
+ * @returns {*}
+ */
 export function useAuthTranslation() {
   const localized = useContext(AuthLocaleContext);
   const { t: translate } = useTranslation("translation", { i18n });

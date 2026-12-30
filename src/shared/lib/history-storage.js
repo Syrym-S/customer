@@ -1,10 +1,12 @@
 import { getCurrentUserId } from '../helpers/current-user.helpers';
+// getCurrentUserId — из current-user.helpers
 import {
    loadHistoryRaw,
    readHistoryRaw,
    removeHistoryRaw,
    writeHistoryRaw,
 } from './history-backend';
+// loadHistoryRaw, readHistoryRaw, removeHistoryRaw, writeHistoryRaw — из history-backend
 
 const GUEST_SCOPE = 'guest';
 const DEFAULT_LIMIT = 8;
@@ -13,6 +15,11 @@ export const HISTORY_TTL_MS = 7 * 24 * 60 * 60 * 1000;
 
 const registeredStores = new Set();
 
+/**
+ * Возвращает области хранения.
+ *
+ * @returns {boolean}
+ */
 function getScope() {
    const userId = getCurrentUserId();
 
@@ -21,6 +28,12 @@ function getScope() {
       : String(userId);
 }
 
+/**
+ * Создаёт store истории.
+ *
+ * @param {object} [options]
+ * @returns {*}
+ */
 export function createHistoryStore({
    keyPrefix,
    buckets,
@@ -239,6 +252,11 @@ export function createHistoryStore({
    return store;
 }
 
+/**
+ * Очищает stores истории all.
+ *
+ * @returns {void}
+ */
 export function clearAllHistoryStores() {
    registeredStores.forEach((store) => {
       store.clear();

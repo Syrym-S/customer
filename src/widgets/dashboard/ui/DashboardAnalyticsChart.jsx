@@ -1,12 +1,29 @@
 import PropTypes from 'prop-types';
+// PropTypes: проверка типов входящих пропсов
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 import { Box, Paper, Tab, Tabs, Typography } from '@mui/material';
+// MUI: Box, Paper, Tab, Tabs, Typography — готовые элементы вёрстки
 import { useTheme } from '@mui/material/styles';
+// MUI: useTheme — доступ к теме оформления
 import { BarChart } from '@mui/x-charts/BarChart';
+// MUI BarChart: столбчатая диаграмма
 
 import { formatAmount } from '../../../shared/helpers/currency-format.helpers';
+// formatAmount — из currency-format.helpers
 import { STATS_VIEW_MODE_SUM } from './DashboardStatsViewToggle';
+// STATS_VIEW_MODE_SUM — из DashboardStatsViewToggle
 
+/**
+ * Диаграмма аналитики дашборда.
+ *
+ * @param {object} props
+ * @param {object[]} props.currencies
+ * @param {string} [props.selectedCurrency]
+ * @param {Function} props.onSelectCurrency
+ * @param {string} props.viewMode
+ * @returns {JSX.Element}
+ */
 export function DashboardAnalyticsChart({
    currencies,
    selectedCurrency,

@@ -18,6 +18,10 @@ const PALETTE_KEY_TO_COLOR_PATH = {
    default: 'text.secondary',
 };
 
+/**
+ * @param {string} key
+ * @returns {string}
+ */
 export function paletteKeyToColorPath(key) {
    return PALETTE_KEY_TO_COLOR_PATH[key] || PALETTE_KEY_TO_COLOR_PATH.default;
 }

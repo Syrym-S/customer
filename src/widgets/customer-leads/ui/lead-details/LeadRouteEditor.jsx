@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
+// React: useEffect, useState — локальное состояние, эффекты и мемоизация компонента
 import { useTranslation } from "react-i18next";
+// react-i18next: useTranslation — перевод подписей интерфейса
 
 import {
    Box,
@@ -8,9 +10,13 @@ import {
    FormHelperText,
    TextField,
 } from '@mui/material';
+// MUI: Box, Checkbox, FormControlLabel, FormHelperText, TextField — готовые элементы
+//    вёрстки
 import { Controller } from 'react-hook-form';
+// react-hook-form: Controller — форма и её валидация
 
 import { useRouteMapPicker } from '../../../../features/create-lead/model/useRouteMapPicker';
+// useRouteMapPicker — хук с логикой этого экрана
 import {
    buildPointScheduleFields,
    getEndAtChangeDependentField,
@@ -20,17 +26,39 @@ import {
    validateEndAtOwnStart,
    validateStartAtChain,
 } from '../../../../features/create-lead/lib/point-schedule.helpers';
+// buildPointScheduleFields, getEndAtChangeDependentField, getEndAtMin,
+//    getStartAtChangeDependentField, getStartAtMin, validateEndAtOwnStart,
+//    validateStartAtChain — из point-schedule.helpers
 import { isInternationalRoute } from '../../../../features/create-lead/lib/route-international.helpers';
+// isInternationalRoute — из route-international.helpers
 import { routeHistoryPoints } from '../../../../shared/lib/route-history.storage';
+// routeHistoryPoints — из route-history.storage
 import { useRouteAddressSearch } from './hooks/useRouteAddressSearch';
+// useRouteAddressSearch — хук с логикой этого экрана
 import { RoutePointButtons } from './RoutePointButtons';
+// RoutePointButtons — дочерний компонент
 import { LeadRouteEditorMap } from './LeadRouteEditorMap';
+// LeadRouteEditorMap — дочерний компонент
 import { RouteAddressAutocomplete } from './RouteAddressAutocomplete';
+// RouteAddressAutocomplete — дочерний компонент
 import { RouteWaypointFields } from './RouteWaypointFields';
+// RouteWaypointFields — дочерний компонент
 import { setValueOptions } from '../../model/lead-route-editor.helpers';
+// setValueOptions — из lead-route-editor.helpers
 
 const dateFieldSx = { flex: 1, minWidth: 160 };
 
+/**
+ * Компонент маршрута заказа.
+ *
+ * @param {object} props
+ * @param {object} [props.form]
+ * @param {object} [props.setValue]
+ * @param {object} [props.control]
+ * @param {object} [props.errors]
+ * @param {object} [props.trigger]
+ * @returns {JSX.Element}
+ */
 export function LeadRouteEditor({ form, setValue, control, errors, trigger }) {
    const { t } = useTranslation();
 

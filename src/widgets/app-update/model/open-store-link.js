@@ -1,6 +1,8 @@
 import { AppLauncher } from '@capacitor/app-launcher';
+// @capacitor/app-launcher: AppLauncher
 
 import { isNative } from '../../../shared/config/platform';
+// isNative — из platform
 
 export async function openStoreLink(url) {
    const target = String(url || '').trim();
